@@ -1,0 +1,159 @@
+import XCTest
+import MLX
+@testable import PFCore
+@testable import PFByteEngine
+@testable import PFNeural
+
+final class PFNeuralTests: XCTestCase {
+
+    func testMicroProfileParameterCount() {
+        let model = PFRealTimeModel(profile: .micro, temporalEnabled: true)
+        let actualParams = model.trainableParameterCount
+
+        // Verify count is computed directly from registered tensors
+        XCTAssertGreaterThan(actualParams, 50_000, "Micro model should have at least 50K parameters")
+        XCTAssertLessThan(actualParams, 250_000, "Micro model should be around ~100K-150K parameters")
+
+        let memoryFootprint = model.parameterMemoryFootprintBytes
+        XCTAssertEqual(memoryFootprint, actualParams * MemoryLayout<Float>.size)
+    }
+
+    func testDeterministicStateTransitions() {
+        let model = PFRealTimeModel(profile: .micro, temporalEnabled: false)
+
+        let tokens = [72, 101, 108, 108, 111] // "Hello"
+        var state1 = model.createInitialState()
+        var state2 = model.createInitialState()
+
+        var logits1: [Float] = []
+        var logits2: [Float] = []
+
+        for (i, t) in tokens.enumerated() {
+            let out1 = model.forwardStep(token: t, timestamp: UInt64(i * 1000), state: &state1)
+            eval(out1, state1.state)
+            if i == tokens.count - 1 {
+                logits1 = out1.asArray(Float.self)
+            }
+        }
+
+        for (i, t) in tokens.enumerated() {
+            let out2 = model.forwardStep(token: t, timestamp: UInt64(i * 1000), state: &state2)
+            eval(out2, state2.state)
+            if i == tokens.count - 1 {
+                logits2 = out2.asArray(Float.self)
+            }
+        }
+
+        // Verify determinism
+        XCTAssertEqual(logits1.count, logits2.count)
+        for i in 0..<logits1.count {
+            XCTAssertEqual(logits1[i], logits2[i], accuracy: 1e-6, "Step outputs must be bitwise deterministic")
+        }
+
+        let stateArr1 = state1.state.asArray(Float.self)
+        let stateArr2 = state2.state.asArray(Float.self)
+        XCTAssertEqual(stateArr1.count, stateArr2.count)
+        for i in 0..<stateArr1.count {
+            XCTAssertEqual(stateArr1[i], stateArr2[i], accuracy: 1e-6, "State must be bitwise deterministic")
+        }
+    }
+
+    func testIncrementalVsFullSequenceEquivalence() {
+        // Without temporal decay to verify exact recurrence
+        let model = PFRealTimeModel(profile: .micro, temporalEnabled: false)
+
+        let tokenValues: [Int32] = [83, 119, 105, 102, 116] // "Swift"
+        let T = tokenValues.count
+
+        // 1. Incremental execution
+        var incrementalState = model.createInitialState()
+        var lastIncrementalLogits: [Float] = []
+        for (i, token) in tokenValues.enumerated() {
+            let out = model.forwardStep(token: Int(token), timestamp: UInt64(i), state: &incrementalState)
+            eval(out, incrementalState.state)
+            if i == T - 1 {
+                lastIncrementalLogits = out.asArray(Float.self)
+            }
+        }
+
+        // 2. Full-sequence batched execution
+        let tokensTensor = MLXArray(tokenValues).reshaped([1, T])
+        let (seqLogits, seqFinalState) = model.forwardSequence(tokens: tokensTensor)
+        eval(seqLogits, seqFinalState.state)
+
+        // Compare last step logits
+        let lastSeqLogitsTensor = seqLogits[0..., T - 1, 0...] // [1, vocabSize]
+        let seqLogitsArr = lastSeqLogitsTensor.asArray(Float.self)
+
+        XCTAssertEqual(lastIncrementalLogits.count, seqLogitsArr.count)
+        for i in 0..<lastIncrementalLogits.count {
+            XCTAssertEqual(
+                lastIncrementalLogits[i],
+                seqLogitsArr[i],
+                accuracy: 1e-4,
+                "Incremental and batched logits must match at index \(i)"
+            )
+        }
+
+        // Compare final states
+        let incStateArr = incrementalState.state.asArray(Float.self)
+        let seqStateArr = seqFinalState.state.asArray(Float.self)
+        XCTAssertEqual(incStateArr.count, seqStateArr.count)
+        for i in 0..<incStateArr.count {
+            XCTAssertEqual(
+                incStateArr[i],
+                seqStateArr[i],
+                accuracy: 1e-4,
+                "Incremental and batched hidden states must match at index \(i)"
+            )
+        }
+    }
+
+    func testTemporalDecayMechanics() {
+        let model = PFRealTimeModel(profile: .micro, temporalEnabled: true)
+
+        var stateShortPause = model.createInitialState()
+        var stateLongPause = model.createInitialState()
+
+        // Step 1: Same token, timestamp 0
+        _ = model.forwardStep(token: 65, timestamp: 0, state: &stateShortPause)
+        _ = model.forwardStep(token: 65, timestamp: 0, state: &stateLongPause)
+        eval(stateShortPause.state, stateLongPause.state)
+
+        // Step 2: Same token, but short pause (10ms) vs long pause (10 seconds)
+        let outShort = model.forwardStep(token: 66, timestamp: 10_000, state: &stateShortPause)
+        let outLong = model.forwardStep(token: 66, timestamp: 10_000_000, state: &stateLongPause)
+        eval(outShort, outLong, stateShortPause.state, stateLongPause.state)
+
+        let shortArr = stateShortPause.state.asArray(Float.self)
+        let longArr = stateLongPause.state.asArray(Float.self)
+
+        // The states should diverge due to softplus temporal decay
+        var maxDiff: Float = 0
+        for i in 0..<shortArr.count {
+            maxDiff = max(maxDiff, abs(shortArr[i] - longArr[i]))
+        }
+        XCTAssertGreaterThan(maxDiff, 1e-4, "Temporal decay should differentiate pauses of different durations")
+    }
+
+    func testStateSnapshotRollback() {
+        let ring = StateSnapshotRing(capacity: 8)
+        let state0 = NeuralState(numLayers: 2, batchSize: 1, hiddenDim: 192, initialTimestamp: 0)
+
+        ring.save(timestamp: 100, state: state0)
+
+        // Mutate state
+        state0.state = state0.state + MLXArray(Float(5.0))
+        eval(state0.state)
+        ring.save(timestamp: 200, state: state0)
+
+        // Rollback to timestamp 100
+        let restored = ring.rollback(toTimestamp: 100)
+        XCTAssertNotNil(restored)
+
+        let restoredArr = restored!.state.asArray(Float.self)
+        for val in restoredArr {
+            XCTAssertEqual(val, 0.0, accuracy: 1e-6, "Restored state must match original snapshot")
+        }
+    }
+}

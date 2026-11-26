@@ -1,0 +1,5 @@
+.build/
+.swiftpm/
+Package.resolved
+Checkpoints/
+*.DS_Store
