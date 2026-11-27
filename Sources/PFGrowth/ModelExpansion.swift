@@ -1,14 +1,16 @@
 import Foundation
 import MLX
+import MLXRandom
 import PFCore
 import PFNeural
 
-/// Utilities for progressive width and depth expansion with weight preservation.
+/// Utilities for model expansion including warm-start tensor widening and
+/// mathematically justified function-preserving depth and width expansion.
 public struct ModelExpansion: Sendable {
     public init() {}
 
     /// Function-preserving width expansion of a 2D weight matrix from [inOld, outOld] to [inNew, outNew].
-    /// Copies existing weights to the top-left submatrix and initializes new weights with zeros or small noise.
+    /// Copies existing weights to the top-left submatrix and initializes new weights with zeros.
     public static func expand2D(
         tensor: MLXArray,
         newShape: [Int],
@@ -28,7 +30,6 @@ public struct ModelExpansion: Sendable {
         }
 
         var result = padWithZeros ? MLXArray.zeros(newShape) : (MLXRandom.normal(newShape) * Float(0.01))
-        // Copy old weights into top-left submatrix
         eval(tensor)
         let oldValues = tensor.asArray(Float.self)
         var newValues = result.asArray(Float.self)
@@ -66,5 +67,86 @@ public struct ModelExpansion: Sendable {
         result = MLXArray(newVals).reshaped([newSize])
         eval(result)
         return result
+    }
+
+    /// Experimental Function-Preserving Depth Expansion:
+    /// Copies existing layers 0..<L_base from source.
+    /// Added layers L_base..<L_new are initialized with zero state transitions and
+    /// identity residual pass-through, ensuring the expanded model produces near-identical
+    /// outputs to the base model before training commences.
+    public static func expandDepthFunctionPreserving(
+        source: PFRealTimeModel,
+        destination: PFRealTimeModel
+    ) {
+        let srcParams = source.parameters
+        var dstParams = destination.parameters
+
+        // 1. Copy shared base components: embedding and output projection
+        for (k, v) in srcParams {
+            if k.hasPrefix("embedding.") || k.hasPrefix("output.") {
+                dstParams[k] = v
+            }
+        }
+
+        // 2. Map existing memory cell layers
+        let baseLayers = source.config.layers
+        let newLayers = destination.config.layers
+
+        for l in 0..<baseLayers {
+            let prefix = "memoryCell.layer_\(l)_"
+            for (k, v) in srcParams where k.hasPrefix(prefix) {
+                dstParams[k] = v
+            }
+        }
+
+        // 3. For newly appended layers, initialize as identity/zero-residual transformations
+        for l in baseLayers..<newLayers {
+            let prefix = "memoryCell.layer_\(l)_"
+            let hDim = destination.config.hiddenDim
+
+            // Zero transition weights
+            dstParams["\(prefix)wInput"] = MLXArray.zeros([hDim, hDim])
+            dstParams["\(prefix)wState"] = MLXArray.zeros([hDim, hDim])
+            dstParams["\(prefix)bState"] = MLXArray.zeros([hDim])
+
+            // Strongly negative gate bias closes the candidate gate (sigmoid(-12) ≈ 6e-6)
+            dstParams["\(prefix)wGate"] = MLXArray.zeros([hDim, hDim])
+            dstParams["\(prefix)uGate"] = MLXArray.zeros([hDim, hDim])
+            dstParams["\(prefix)bGate"] = MLXArray([Float](repeating: -12.0, count: hDim))
+
+            // LayerNorm pass-through
+            dstParams["\(prefix)lnGamma"] = MLXArray.ones([hDim])
+            dstParams["\(prefix)lnBeta"] = MLXArray.zeros([hDim])
+        }
+
+        destination.parameters = dstParams
+    }
+
+    /// Experimental Variance-Calibrated Width Expansion:
+    /// Compensates for LayerNorm variance scaling when widening from oldDim to newDim.
+    public static func expandWidthVarianceCalibrated(
+        source: PFRealTimeModel,
+        destination: PFRealTimeModel
+    ) {
+        // First perform standard zero-padded migration
+        WarmStartWeightMigration.migrate(source: source, destination: destination)
+
+        let oldDim = Float(source.config.hiddenDim)
+        let newDim = Float(destination.config.hiddenDim)
+        let correctionFactor = sqrt(oldDim / newDim)
+
+        var dstParams = destination.parameters
+        for (k, tensor) in dstParams where k.contains("lnGamma") {
+            // Scale the active channels of lnGamma by sqrt(oldDim / newDim)
+            let arr = tensor.asArray(Float.self)
+            var calibrated = arr
+            let oldD = Int(oldDim)
+            for i in 0..<min(oldD, calibrated.count) {
+                calibrated[i] = arr[i] * correctionFactor
+            }
+            dstParams[k] = MLXArray(calibrated).reshaped(tensor.shape)
+        }
+
+        destination.parameters = dstParams
     }
 }

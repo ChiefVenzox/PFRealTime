@@ -256,6 +256,7 @@ final class LanguageLearningTests: XCTestCase {
     }
 
     func testTTFBvsTTFCDistinction() {
+        MLXRandom.seed(42)
         let model = PFRealTimeModel(profile: .micro, temporalEnabled: false)
         let engine = InferenceEngine(model: model)
         let evaluator = GeneralizationEvaluator()
@@ -311,4 +312,55 @@ final class LanguageLearningTests: XCTestCase {
         XCTAssertLessThan(diff2, 5.0, "1M 2-Scale count (\(p2)) must be within 5% of baseline (\(p1)), got \(diff2)%")
         XCTAssertLessThan(diff3, 5.0, "1M 3-Scale count (\(p3)) must be within 5% of baseline (\(p1)), got \(diff3)%")
     }
+
+    func testPFRT10MProfileParameterCount() {
+        let model10M = PFRealTimeModel(profile: .pfrt10M, temporalEnabled: false)
+        let actualParams = model10M.trainableParameterCount
+
+        // Verify count is 10,321,640, within 3.3% of 10,000,000 target (< 5% tolerance)
+        XCTAssertEqual(actualParams, 10_321_640, "PFRT-10M must have 10,321,640 registered parameters")
+
+        let target = 10_000_000.0
+        let diffPct = abs(Double(actualParams) - target) / target * 100.0
+        XCTAssertLessThan(diffPct, 5.0, "PFRT-10M parameter count must be within 5% of 10M target, got \(diffPct)%")
+    }
+
+    func testFunctionPreservingDepthExpansionEquivalence() {
+        let baseConfig = ModelConfiguration(
+            profile: .micro,
+            customLayers: 2,
+            customHiddenDim: 64,
+            customEmbeddingDim: 64,
+            vocabSize: 264,
+            temporal: TemporalConfiguration(enabled: false),
+            memoryArchitecture: .standardMicro
+        )
+        let baseModel = PFRealTimeModel(config: baseConfig)
+
+        let expandedConfig = ModelConfiguration(
+            profile: .micro,
+            customLayers: 4,
+            customHiddenDim: 64,
+            customEmbeddingDim: 64,
+            vocabSize: 264,
+            temporal: TemporalConfiguration(enabled: false),
+            memoryArchitecture: .standardMicro
+        )
+        let expandedModel = PFRealTimeModel(config: expandedConfig)
+
+        ModelExpansion.expandDepthFunctionPreserving(source: baseModel, destination: expandedModel)
+
+        let testTokens = [72, 101, 108, 108, 111] // "Hello"
+        let (maxDiff, mse, isPreserved) = WarmStartWeightMigration.verifyOutputEquivalence(
+            source: baseModel,
+            destination: expandedModel,
+            testTokens: testTokens,
+            tolerance: 1e-4
+        )
+
+        XCTAssertTrue(isPreserved, "Depth expansion with identity-initialized residual blocks must preserve function within tolerance")
+        XCTAssertLessThan(maxDiff, 1e-4, "Max logit difference must be < 1e-4, got \(maxDiff)")
+        XCTAssertLessThan(mse, 1e-6, "MSE must be < 1e-6, got \(mse)")
+    }
 }
+

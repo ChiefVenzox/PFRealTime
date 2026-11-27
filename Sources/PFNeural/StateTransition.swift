@@ -149,15 +149,13 @@ public final class StateTransitionLayer: @unchecked Sendable {
         return (newState, output)
     }
 
-    /// Sequential forward pass over a sequence of time steps [Batch, SequenceLength, inputDim].
-    public func forwardSequence(
+    /// Baseline unoptimized sequential forward pass evaluating input projections step-by-step.
+    public func forwardSequenceUnoptimized(
         xSequence: MLXArray,
         initialState: MLXArray,
         normalizedDeltaTimes: MLXArray? = nil
     ) -> (outputs: MLXArray, finalState: MLXArray) {
-        _ = xSequence.dim(0)
         let T = xSequence.dim(1)
-
         var currentState = initialState
         var stepOutputs = [MLXArray]()
         stepOutputs.reserveCapacity(T)
@@ -177,7 +175,62 @@ public final class StateTransitionLayer: @unchecked Sendable {
                 normalizedDeltaTime: dtStep
             )
             currentState = nextState
-            // Expand dimension to [B, 1, hiddenDim] for stacking
+            stepOutputs.append(expandedDimensions(outStep, axis: 1))
+        }
+
+        let fullOutputs = concatenated(stepOutputs, axis: 1) // [B, T, hiddenDim]
+        return (fullOutputs, currentState)
+    }
+
+    /// Optimized sequential forward pass using precomputed input projections.
+    /// Batches all input-to-hidden GEMM operations (W_input * X, W_gate * X, W_res * X)
+    /// across the full sequence into 3 large batched matrix multiplications upfront.
+    /// This drastically reduces GPU kernel dispatch overhead from O(3 * T) to O(1) for input projections.
+    public func forwardSequence(
+        xSequence: MLXArray,
+        initialState: MLXArray,
+        normalizedDeltaTimes: MLXArray? = nil
+    ) -> (outputs: MLXArray, finalState: MLXArray) {
+        let T = xSequence.dim(1)
+
+        // Precompute input projections across the full sequence upfront
+        let uSeq = matmul(xSequence, wInput) // [B, T, hiddenDim]
+        let gateSeq = matmul(xSequence, wGate) // [B, T, hiddenDim]
+        let resSeq: MLXArray
+        if let wRes = wResidual {
+            resSeq = matmul(xSequence, wRes)
+        } else {
+            resSeq = xSequence
+        }
+
+        var currentState = initialState
+        var stepOutputs = [MLXArray]()
+        stepOutputs.reserveCapacity(T)
+
+        for t in 0..<T {
+            let u_t = uSeq[0..., t, 0...]
+            let gateIn_t = gateSeq[0..., t, 0...]
+            let res_t = resSeq[0..., t, 0...]
+
+            let sDecayed: MLXArray
+            if let dt = normalizedDeltaTimes {
+                let dtStep = dt[0..., t, 0...]
+                sDecayed = temporalGate.decay(state: currentState, normalizedDelta: dtStep)
+            } else {
+                sDecayed = currentState
+            }
+
+            let r = matmul(sDecayed, wState)
+            let candidate = tanh(u_t + r + bState)
+
+            let gateLinear = gateIn_t + matmul(sDecayed, uGate) + bGate
+            let g = sigmoid(gateLinear)
+
+            let newState = ((MLXArray(Float(1.0)) - g) * sDecayed) + (g * candidate)
+            let preNorm = newState + res_t
+            let outStep = applyLayerNorm(preNorm)
+
+            currentState = newState
             stepOutputs.append(expandedDimensions(outStep, axis: 1))
         }
 

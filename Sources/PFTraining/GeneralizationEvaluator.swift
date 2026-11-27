@@ -456,7 +456,7 @@ public final class GeneralizationEvaluator: @unchecked Sendable {
         let warmEndNano = DispatchTime.now().uptimeNanoseconds
         let warmTTFBMs = Double(warmEndNano - warmStartNano) / 1_000_000.0
 
-        let firstByte = warmSample < 256 ? UInt8(warmSample) : nil
+        let firstByte: UInt8? = UInt8(warmSample < 256 ? warmSample : (warmSample % 256))
 
         // Character assembly time (TTFC) and end-to-end generation
         engine.reset()

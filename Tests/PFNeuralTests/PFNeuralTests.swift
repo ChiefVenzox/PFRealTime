@@ -204,4 +204,34 @@ final class PFNeuralTests: XCTestCase {
             XCTAssertEqual(seqLastLogits[i], stepLastLogits[i], accuracy: 1e-4, "3-Scale step and sequence logits must match")
         }
     }
+
+    func testPrecomputedInputProjectionsForwardEquivalence() {
+        let layer = StateTransitionLayer(inputDim: 64, hiddenDim: 96)
+        let B = 2
+        let T = 16
+        let xSeq = MLXRandom.normal([B, T, 64])
+        let initS = MLXRandom.normal([B, 96])
+
+        let (optOut, optState) = layer.forwardSequence(xSequence: xSeq, initialState: initS)
+        let (unoptOut, unoptState) = layer.forwardSequenceUnoptimized(xSequence: xSeq, initialState: initS)
+
+        eval(optOut, unoptOut, optState, unoptState)
+
+        let diffOut = abs(optOut - unoptOut)
+        let diffState = abs(optState - unoptState)
+        eval(diffOut, diffState)
+
+        let maxDiffOut = diffOut.max().item(Float.self)
+        let maxDiffState = diffState.max().item(Float.self)
+
+        XCTAssertLessThan(maxDiffOut, 1e-5, "Precomputed input projections must match unoptimized sequential output")
+        XCTAssertLessThan(maxDiffState, 1e-5, "Final state with precomputed input projections must match unoptimized state")
+    }
+
+    func testParallelScanLinearEquivalence() {
+        let (maxDiff, isEq) = ParallelScanEngine.verifyEquivalence(batchSize: 2, sequenceLength: 32, dim: 64)
+        XCTAssertTrue(isEq, "Parallel linear associative scan must be bit-equivalent to sequential scan")
+        XCTAssertLessThan(maxDiff, 1e-4)
+    }
 }
+
