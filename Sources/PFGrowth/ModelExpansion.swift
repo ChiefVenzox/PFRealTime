@@ -149,4 +149,77 @@ public struct ModelExpansion: Sendable {
 
         destination.parameters = dstParams
     }
+
+    /// Verifies forward output equivalence across multiple random input sequences and seeds.
+    public static func verifyMultiSeedEquivalence(
+        source: PFRealTimeModel,
+        destination: PFRealTimeModel,
+        seeds: [UInt64] = [42, 123, 999],
+        sequenceLength: Int = 16,
+        tolerance: Float = 1e-4
+    ) -> (allPass: Bool, maxObservedDiff: Float, maxObservedMSE: Float) {
+        var allPass = true
+        var maxDiff: Float = 0.0
+        var maxMSE: Float = 0.0
+
+        for seed in seeds {
+            var rng = seed
+            let tokens = (0..<sequenceLength).map { _ -> Int in
+                rng = rng &* 6364136223846793005 &+ 1442695040888963407
+                return Int(rng % 256)
+            }
+            let (d, mse, isEq) = WarmStartWeightMigration.verifyOutputEquivalence(
+                source: source,
+                destination: destination,
+                testTokens: tokens,
+                tolerance: tolerance
+            )
+            if d > maxDiff { maxDiff = d }
+            if mse > maxMSE { maxMSE = mse }
+            if !isEq { allPass = false }
+        }
+        return (allPass, maxDiff, maxMSE)
+    }
+
+    /// Verifies that gradients propagate to newly introduced layers in an expanded model.
+    public static func verifyLayerGradientPropagation(
+        model: PFRealTimeModel,
+        testTokens: [Int] = [65, 66, 67, 68, 69]
+    ) -> (allLayersHaveGradients: Bool, layerGradientNorms: [String: Float]) {
+        let B = 1
+        let T = testTokens.count - 1
+        let inp = MLXArray(testTokens[0..<T].map { Int32($0) }).reshaped([B, T])
+        let tgt = MLXArray(testTokens[1...T].map { Int32($0) }).reshaped([B, T])
+
+        let paramKeys = Array(model.parameters.keys).sorted()
+        let paramValues = paramKeys.map { model.parameters[$0]! }
+
+        let lossAndGradFn = valueAndGrad({ (params: [MLXArray]) -> [MLXArray] in
+            var pDict = [String: MLXArray]()
+            for (i, k) in paramKeys.enumerated() { pDict[k] = params[i] }
+            model.parameters = pDict
+            let (logits, _) = model.forwardSequence(tokens: inp)
+            let logProbs = logits - logSumExp(logits, axis: -1, keepDims: true)
+            let targetsExpanded = expandedDimensions(tgt, axis: -1)
+            let targetLogProbs = takeAlong(logProbs, targetsExpanded, axis: -1).squeezed(axis: -1)
+            let loss = -mean(targetLogProbs)
+            return [loss]
+        }, argumentNumbers: Array(0..<paramValues.count))
+
+        let (_, grads) = lossAndGradFn(paramValues)
+        var layerNorms = [String: Float]()
+        var allPass = true
+
+        for l in 0..<model.config.layers {
+            let key = "memoryCell.layer_\(l)_wInput"
+            if let idx = paramKeys.firstIndex(of: key) {
+                let g = grads[idx]
+                eval(g)
+                let norm = sqrt((g * g).sum()).item(Float.self)
+                layerNorms["layer_\(l)"] = norm
+                if norm <= 1e-9 { allPass = false }
+            }
+        }
+        return (allPass, layerNorms)
+    }
 }

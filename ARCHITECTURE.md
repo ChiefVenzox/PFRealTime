@@ -1,6 +1,8 @@
 # PFRealTime — Real-Time Stateful Neural Engine
 ## System Architecture & Technical Specification
 
+> **Languages / Diller:** [English](Docs/en/ARCHITECTURE.md) | [Türkçe](Docs/tr/ARCHITECTURE.md)
+
 ---
 
 ### 1. Executive Summary & Core Philosophy

@@ -230,8 +230,57 @@ final class PFNeuralTests: XCTestCase {
 
     func testParallelScanLinearEquivalence() {
         let (maxDiff, isEq) = ParallelScanEngine.verifyEquivalence(batchSize: 2, sequenceLength: 32, dim: 64)
-        XCTAssertTrue(isEq, "Parallel linear associative scan must be bit-equivalent to sequential scan")
+        XCTAssertTrue(isEq, "Parallel linear associative scan must be numerically equivalent to sequential scan within tolerance")
         XCTAssertLessThan(maxDiff, 1e-4)
+    }
+
+    func testPFParallelStateForwardEquivalence() {
+        let model = PFParallelState(vocabSize: 264, embeddingDim: 32, stateDim: 48)
+        let B = 2
+        let T = 16
+        let tokens = MLXArray([Int32](repeating: 65, count: B * T)).reshaped([B, T])
+
+        let (maxDiff, mse, isEq) = model.verifyForwardEquivalence(tokens: tokens, tolerance: 1e-4)
+        XCTAssertTrue(isEq, "PFParallelState sequential and parallel scans must be numerically equivalent")
+        XCTAssertLessThan(maxDiff, 1e-4, "Max logit difference must be < 1e-4, got \(maxDiff)")
+        XCTAssertLessThan(mse, 1e-6, "MSE must be < 1e-6, got \(mse)")
+    }
+
+    func testPFParallelStateGradientEquivalence() {
+        let model = PFParallelState(vocabSize: 264, embeddingDim: 32, stateDim: 48)
+        let B = 1
+        let T = 8
+        let tokens = MLXArray([Int32](repeating: 65, count: B * T)).reshaped([B, T])
+        let targets = MLXArray([Int32](repeating: 66, count: B * T)).reshaped([B, T])
+
+        let (maxGradDiff, areGradientsEquivalent) = model.verifyGradientEquivalence(tokens: tokens, targets: targets, tolerance: 1e-3)
+        XCTAssertTrue(areGradientsEquivalent, "Gradients between sequential and parallel scan must match")
+        XCTAssertLessThan(maxGradDiff, 1e-3, "Max gradient diff must be < 1e-3, got \(maxGradDiff)")
+    }
+
+    func testPFParallelStateSingleStepIncremental() {
+        let model = PFParallelState(vocabSize: 264, embeddingDim: 32, stateDim: 48)
+        let seq = [65, 66, 67, 68]
+        let tokens = MLXArray(seq.map { Int32($0) }).reshaped([1, seq.count])
+
+        let (seqLogits, seqFinalState) = model.forwardSequential(tokens: tokens)
+        eval(seqLogits, seqFinalState)
+
+        var curState = MLXArray.zeros([1, 48])
+        var lastStepLogits: MLXArray?
+        for tok in seq {
+            let (nextS, log) = model.step(token: tok, previousState: curState)
+            eval(nextS, log)
+            curState = nextS
+            lastStepLogits = log
+        }
+
+        let seqLastLog = seqLogits[0..., seq.count - 1, 0...].asArray(Float.self)
+        let stepLog = lastStepLogits!.asArray(Float.self)
+        XCTAssertEqual(seqLastLog.count, stepLog.count)
+        for i in 0..<seqLastLog.count {
+            XCTAssertEqual(seqLastLog[i], stepLog[i], accuracy: 1e-4, "Incremental and sequential logits must match")
+        }
     }
 }
 

@@ -17,6 +17,16 @@ public struct BenchmarkResults: Sendable {
     public let modelMemoryBytes: Int
 }
 
+public struct M5RecurrenceComparison: Sendable {
+    public let unoptimizedMs: Float
+    public let precomputedProjectionsMs: Float
+    public let parallelScanMs: Float
+    public let speedupPrecomputed: Float
+    public let speedupParallelScan: Float
+    public let hardwareStatus: String // "Measured (CPU)" or "Measured (Metal GPU)"
+    public let isMetalHardwareVerified: Bool
+}
+
 public final class BenchmarkRunner: @unchecked Sendable {
     public init() {}
 
@@ -101,6 +111,65 @@ public final class BenchmarkRunner: @unchecked Sendable {
             persistentStateBytes: state.memoryFootprintBytes,
             modelParameterCount: model.trainableParameterCount,
             modelMemoryBytes: model.parameterMemoryFootprintBytes
+        )
+    }
+
+    /// Benchmarks Unoptimized vs Precomputed Projections vs Associative Parallel Scan.
+    public func benchmarkRecurrenceMechanisms(
+        batchSize: Int = 2,
+        sequenceLength: Int = 64,
+        dim: Int = 64,
+        iterations: Int = 20
+    ) -> M5RecurrenceComparison {
+        let x = MLXRandom.normal([batchSize, sequenceLength, dim])
+        let s0 = MLXRandom.normal([batchSize, dim])
+        let layer = StateTransitionLayer(inputDim: dim, hiddenDim: dim)
+
+        // 1. Unoptimized Sequential
+        let t0_unopt = DispatchTime.now().uptimeNanoseconds
+        for _ in 0..<iterations {
+            let (out, _) = layer.forwardSequenceUnoptimized(xSequence: x, initialState: s0)
+            eval(out)
+        }
+        let t1_unopt = DispatchTime.now().uptimeNanoseconds
+        let msUnopt = Float(t1_unopt - t0_unopt) / (Float(iterations) * 1_000_000.0)
+
+        // 2. Precomputed Input Projections
+        let t0_opt = DispatchTime.now().uptimeNanoseconds
+        for _ in 0..<iterations {
+            let (out, _) = layer.forwardSequence(xSequence: x, initialState: s0)
+            eval(out)
+        }
+        let t1_opt = DispatchTime.now().uptimeNanoseconds
+        let msOpt = Float(t1_opt - t0_opt) / (Float(iterations) * 1_000_000.0)
+
+        // 3. Associative Parallel Scan (Linear PFParallelState)
+        let parState = PFParallelState(vocabSize: 264, embeddingDim: dim, stateDim: dim)
+        let tok = MLXArray(Array(repeating: Int32(65), count: batchSize * sequenceLength)).reshaped([batchSize, sequenceLength])
+        let t0_par = DispatchTime.now().uptimeNanoseconds
+        for _ in 0..<iterations {
+            let (out, _) = parState.forwardParallelScan(tokens: tok)
+            eval(out)
+        }
+        let t1_par = DispatchTime.now().uptimeNanoseconds
+        let msPar = Float(t1_par - t0_par) / (Float(iterations) * 1_000_000.0)
+
+        #if os(macOS)
+        let isMetal = true
+        let status = "Measured (macOS / Metal Available)"
+        #else
+        let isMetal = false
+        let status = "Measured (Linux Cloud VM - CPU Only, Metal Pending)"
+        #endif
+
+        return M5RecurrenceComparison(
+            unoptimizedMs: msUnopt,
+            precomputedProjectionsMs: msOpt,
+            parallelScanMs: msPar,
+            speedupPrecomputed: msUnopt / max(msOpt, 0.0001),
+            speedupParallelScan: msUnopt / max(msPar, 0.0001),
+            hardwareStatus: status,
+            isMetalHardwareVerified: isMetal
         )
     }
 }

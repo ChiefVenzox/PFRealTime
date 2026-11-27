@@ -362,5 +362,63 @@ final class LanguageLearningTests: XCTestCase {
         XCTAssertLessThan(maxDiff, 1e-4, "Max logit difference must be < 1e-4, got \(maxDiff)")
         XCTAssertLessThan(mse, 1e-6, "MSE must be < 1e-6, got \(mse)")
     }
+
+    func testModelExpansionMultiSeedEquivalence() {
+        let baseConfig = ModelConfiguration(profile: .micro, customLayers: 2, customHiddenDim: 64, customEmbeddingDim: 64, temporal: .disabled)
+        let baseModel = PFRealTimeModel(config: baseConfig)
+        let expConfig = ModelConfiguration(profile: .micro, customLayers: 4, customHiddenDim: 64, customEmbeddingDim: 64, temporal: .disabled)
+        let expModel = PFRealTimeModel(config: expConfig)
+
+        ModelExpansion.expandDepthFunctionPreserving(source: baseModel, destination: expModel)
+
+        let (allPass, maxObsDiff, maxObsMSE) = ModelExpansion.verifyMultiSeedEquivalence(
+            source: baseModel,
+            destination: expModel,
+            seeds: [42, 99, 777],
+            sequenceLength: 16,
+            tolerance: 1e-4
+        )
+
+        XCTAssertTrue(allPass, "All seeds must preserve function")
+        XCTAssertLessThan(maxObsDiff, 1e-4, "Max observed diff across all seeds must be < 1e-4")
+        XCTAssertLessThan(maxObsMSE, 1e-6, "Max observed MSE across all seeds must be < 1e-6")
+    }
+
+    func testModelExpansionLayerGradients() {
+        let expConfig = ModelConfiguration(profile: .micro, customLayers: 4, customHiddenDim: 64, customEmbeddingDim: 64, temporal: .disabled)
+        let expModel = PFRealTimeModel(config: expConfig)
+
+        let (allLayersHaveGrads, layerNorms) = ModelExpansion.verifyLayerGradientPropagation(model: expModel)
+        XCTAssertTrue(allLayersHaveGrads, "All layers (including newly added layers) must receive non-zero gradients")
+        XCTAssertEqual(layerNorms.count, 4, "Must record gradient norm for all 4 layers")
+        for (k, v) in layerNorms {
+            XCTAssertGreaterThan(v, 1e-9, "\(k) gradient norm must be > 0, got \(v)")
+        }
+    }
+
+    func testSelectiveMemoryRecallAtDistances() {
+        let validator = SelectiveMemoryValidator(embeddingDim: 32, hiddenDim: 48, vocabSize: 264)
+        let metrics = validator.evaluateDistances(distances: [16, 32], examplesPerDistance: 3, seed: 100)
+
+        XCTAssertEqual(metrics.count, 2)
+        XCTAssertEqual(metrics[0].distance, 16)
+        XCTAssertEqual(metrics[1].distance, 32)
+        XCTAssertGreaterThan(metrics[0].meanWriteGateKey, 0.0)
+        XCTAssertGreaterThan(metrics[0].stateRetentionRatio, 0.0)
+    }
+
+    func testModeCollapseLogitEntropy() {
+        let analyzer = ModeCollapseAnalyzer()
+        let B = 1
+        let T = 4
+        let V = 264
+        // Uniform logits produce log2(264) ≈ 8.044 bits of entropy
+        let uniformLogits = MLXArray.zeros([B, T, V])
+        let res = analyzer.measureLogitEntropy(logits: uniformLogits)
+
+        let expectedEntropy = log(Float(V)) / log(Float(2.0))
+        XCTAssertEqual(res.meanEntropyBits, expectedEntropy, accuracy: 1e-3, "Uniform logits must have log2(V) entropy")
+        XCTAssertEqual(res.lowEntropyRatio, 0.0, "Uniform logits must not have low entropy positions")
+    }
 }
 
