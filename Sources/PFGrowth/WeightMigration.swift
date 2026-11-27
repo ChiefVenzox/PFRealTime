@@ -22,11 +22,34 @@ public struct WeightMigration: Sendable {
                 } else if dstTensor.ndim == 2 && srcTensor.ndim == 2 {
                     dstParams[key] = ModelExpansion.expand2D(tensor: srcTensor, newShape: dstTensor.shape)
                 } else if dstTensor.ndim == 1 && srcTensor.ndim == 1 {
-                    dstParams[key] = ModelExpansion.expand1D(tensor: srcTensor, newSize: dstTensor.size)
+                    let fill: Float = key.lowercased().contains("gamma") ? 1.0 : 0.0
+                    dstParams[key] = ModelExpansion.expand1D(tensor: srcTensor, newSize: dstTensor.size, fillValue: fill)
                 }
             }
         }
 
         destination.parameters = dstParams
+    }
+
+    /// Verifies that output logits produced by the migrated model closely match the source model
+    /// on a test token sequence, confirming function-preserving weight expansion.
+    public static func verifyOutputPreservation(
+        source: PFRealTimeModel,
+        destination: PFRealTimeModel,
+        testTokens: [Int] = [72, 101, 108, 108, 111, 32, 87, 111, 114, 108, 100] // "Hello World"
+    ) -> (maxDifference: Float, meanSquaredError: Float) {
+        let inputTensor = MLXArray(testTokens.map { Int32($0) }).reshaped([1, testTokens.count])
+
+        let (srcLogits, _) = source.forwardSequence(tokens: inputTensor, initialState: source.createInitialState())
+        let (dstLogits, _) = destination.forwardSequence(tokens: inputTensor, initialState: destination.createInitialState())
+
+        eval(srcLogits, dstLogits)
+
+        let diff = abs(srcLogits - dstLogits)
+        eval(diff)
+        let maxDiff = diff.max().item(Float.self)
+        let mse = (diff * diff).mean().item(Float.self)
+
+        return (maxDiff, mse)
     }
 }

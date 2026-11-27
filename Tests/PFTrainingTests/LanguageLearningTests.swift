@@ -288,4 +288,27 @@ final class LanguageLearningTests: XCTestCase {
         XCTAssertLessThan(diff2, 5.0, "2-Scale count (\(p2)) must be within 5% of baseline (\(p1)), got \(diff2)%")
         XCTAssertLessThan(diff3, 5.0, "3-Scale count (\(p3)) must be within 5% of baseline (\(p1)), got \(diff3)%")
     }
+
+    func testPFRT1MArchitecturesParameterCountsWithin5PercentTolerance() {
+        let m1 = PFRealTimeModel(profile: .pfrt1M, temporalEnabled: false, memoryArchitecture: .standardMicro)
+        let m2 = PFRealTimeModel(profile: .pfrt1M, temporalEnabled: false, memoryArchitecture: .twoTimescale)
+        let m3 = PFRealTimeModel(profile: .pfrt1M, temporalEnabled: false, memoryArchitecture: .threeTimescale)
+
+        let p1 = m1.trainableParameterCount
+        let p2 = m2.trainableParameterCount
+        let p3 = m3.trainableParameterCount
+
+        // 1-Scale 1M registered parameter count
+        XCTAssertEqual(p1, 1_031_784, "1-Scale 1M must have 1,031,784 parameters")
+
+        let d1 = Double(p1)
+        let d2 = Double(p2)
+        let d3 = Double(p3)
+
+        let diff2 = abs(d2 - d1) / d1 * 100.0
+        let diff3 = abs(d3 - d1) / d1 * 100.0
+
+        XCTAssertLessThan(diff2, 5.0, "1M 2-Scale count (\(p2)) must be within 5% of baseline (\(p1)), got \(diff2)%")
+        XCTAssertLessThan(diff3, 5.0, "1M 3-Scale count (\(p3)) must be within 5% of baseline (\(p1)), got \(diff3)%")
+    }
 }

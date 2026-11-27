@@ -17,11 +17,12 @@ Faz 5 kapsamında, saf Swift 6 ve MLX-Swift üzerinde bağımsız olarak gelişt
 2. **PFRT-Micro-2Scale (Hızlı + Uzun Ölçekli):** 116.322 parametre ($D_F=90, D_L=90$, Fark: **-%0,74**, <%5 tolerans içinde).
 3. **PFRT-Micro-3Scale (Hızlı + Orta + Uzun Ölçekli):** 117.184 parametre ($D_F=68, D_M=68, D_L=68$, Fark: **-%0,007**, <%5 tolerans içinde).
 
-### En Kritik Bilimsel Keşif: Gradyan Sönümlemesinin (Vanishing Gradient) Çözülmesi
-Doğrudan durum Jacobian gradyanı analizi ($\|\partial L_k / \partial S_0\|$), çok zaman ölçekli otoyol (highway) kapılama mekanizmasının gradyan sönümlemesini kökünden çözdüğünü ampirik olarak kanıtlamıştır:
-- **$K = 128$ adımda:** 3-Ölçekli modelin başlangıç durumuna ulaşan gradyan büyüklüğü, 1-ölçekli modele göre **853 kat** daha güçlüdür.
-- **$K = 256$ adımda:** 3-Ölçekli modelin gradyanı 1-ölçekli modele göre **337.588 kat** daha güçlüdür.
-- **$K = 512$ adımda:** Orijinal tek ölçekli modelin gradyanı makine hassasiyeti sınırına ($2,76 \times 10^{-13}$) düşerken, çok zaman ölçekli bellek gradyan akışını koruyarak ($2,99 \times 10^{-3}$) tam **2,99 Milyar kat** daha yüksek bir gradyan sinyali iletmiştir.
+### Bilimsel Düzeltme ve Gradyan Zayıflamasının (Gradient Attenuation) Karakterizasyonu
+Doğrudan durum Jacobian gradyanı analizi ($\|\partial L_k / \partial S_0\|$), çok zaman ölçekli otoyol (highway) kapılama mekanizmasının geriye doğru gradyan zayıflamasını tek ölçekli modele kıyasla önemli ölçüde yavaşlattığını göstermiştir:
+- **Normalize Zamansal Zayıflama ($\|\partial L_K / \partial S_0\| / \|\partial L_8 / \partial S_0\|$):**
+  - Tek ölçekli modelde $K=512$ adımda $1,35 \times 10^{-13}$ seviyesine (13 büyüklük mertebesi çöküş) inerken;
+  - 2-Ölçekli modelde $2,16 \times 10^{-4}$, 3-Ölçekli modelde $5,50 \times 10^{-5}$ seviyesinde kalmıştır (sönümleme 4 büyüklük mertebesiyle sınırlı kalmıştır).
+- **Önemli Metodolojik Ayrım:** Gradyan akışının korunması, geriye yayılım optimizasyonu için zorunlu bir ön koşuldur; ancak **ileri yönlü durumda (forward pass) anlamsal bilginin korunduğunu matematiksel olarak garanti etmez**. Nitekim 117K parametreli tüm modellerde tam eşleşme (exact match) hatırlama oranı **%0,00** olarak kalmıştır. Bayt doğruluğundaki %1,0'dan %1,7'ye değişim mutlak olarak yalnızca **+0,7 yüzdelik puanlık** bir farktır ve rastgele tahmin taban çizgisi (%0,39 - %1,61) aralığındadır.
 
 ---
 
@@ -137,9 +138,27 @@ Bu ölçüm, durumlar arasındaki tam Jacobian zincir kuralı çarpımını ($\p
 | **$K = 256$** | $6,2364 \times 10^{-7}$ | $2,4652 \times 10^{-1}$ | $2,1053 \times 10^{-1}$ | **337.588 kat** |
 | **$K = 512$** | $2,7674 \times 10^{-13}$ | $1,9028 \times 10^{-2}$ | $2,9912 \times 10^{-3}$ | **2.991.217.920 kat (~3 Milyar kat)** |
 
-### Bilimsel Yorum
-- Tek zaman ölçekli modelde gradyan, her adımda $0.9$ civarı bir katsayıyla üssel sönümlenerek 512 adımda makine duyarlılığı sınırına ($10^{-13}$) düşmektedir. Bu, modelin 100 bayttan daha önceki olayları optimize etmesinin matematiksel olarak imkansız olduğunu gösterir.
-- 2-Zaman Ölçekli ve 3-Zaman Ölçekli modellerde ise otoyol bağlantısı (highway connection) ve `MemoryProtection` sayesinde gradyan akışı $K=512$ adımda dahi $10^{-2} \dots 10^{-3}$ seviyesinde kalmaktadır. Bu sonuç, **tekrarlayan nöral mimarilerde uzun menzilli gradyan sönümlemesi probleminin çözüldüğünün kesin matematiksel kanıtıdır.**
+### Normalize Zamansal Gradyan Zayıflaması (Normalized Temporal Attenuation: ||dL_K / dS_0|| / ||dL_8 / dS_0||)
+
+| Zamansal Adım ($K$) | PFRT-1Scale (Orijinal) | PFRT-2Scale (Hızlı + Uzun) | PFRT-3Scale (3-Zaman Ölçekli) |
+|:---|:---:|:---:|:---:|
+| **$K = 8$** | $1,0000$ ($2,0386 \times 10^{0}$) | $1,0000$ ($8,8048 \times 10^{1}$) | $1,0000$ ($5,4392 \times 10^{1}$) |
+| **$K = 16$** | $3,4215 \times 10^{-1}$ | $3,7519 \times 10^{-1}$ | $4,8419 \times 10^{-1}$ |
+| **$K = 32$** | $2,7999 \times 10^{-1}$ | $1,8535 \times 10^{-1}$ | $1,6190 \times 10^{-1}$ |
+| **$K = 64$** | $2,9787 \times 10^{-2}$ | $6,0323 \times 10^{-2}$ | $7,4009 \times 10^{-2}$ |
+| **$K = 128$** | $4,9936 \times 10^{-4}$ | $1,1891 \times 10^{-2}$ | $1,5966 \times 10^{-2}$ |
+| **$K = 256$** | $3,0592 \times 10^{-7}$ | $2,7998 \times 10^{-3}$ | $3,8706 \times 10^{-3}$ |
+| **$K = 512$** | $1,3575 \times 10^{-13}$ | $2,1611 \times 10^{-4}$ | $5,4993 \times 10^{-5}$ |
+
+### Bilimsel Yorum ve Düzeltmeler:
+1. **Gradyan Zayıflaması Yavaşlatılmış, Ancak Ortadan Kalkmamıştır:**
+   Normalize zayıflama tablosu açıkça göstermektedir ki, 3-Ölçekli modelin $K=512$ adımda gradyan büyüklüğü başlangıç değerinin $5,50 \times 10^{-5}$'ine (~18.000'de birine) inmektedir. Tek ölçekli modeldeki $1,35 \times 10^{-13}$'lük tam çökmeye kıyasla çok daha dirençli olmakla birlikte, üssel sönümleme tamamen çözülmüş değildir. "Gradyan sönümlemesinin tamamen çözüldüğü" iddiası bilimsel olarak geri çekilmiştir.
+2. **Gradyan Akışı $\neq$ Bilgi Korunumu:**
+   Geriye doğru Jacobian gradyan akışının sıfırdan büyük kalması, geriye yayılım sırasında optimizasyon sinyalinin erken adımlara ulaşabilmesi için bir ön koşuldur; ancak **ileri yönlü durumda (forward pass) bilginin korunduğunu hiçbir şekilde matematiksel olarak garanti etmez**. İleri yönde her adımda uygulanan durum güncellemeleri, önceki bilgiyi örtmekte ve gürültüye dönüştürmektedir.
+3. **Rastgele Tahmin Taban Çizgisi (Random-Chance Baseline):**
+   - 256 baytlık tam sözlükte tekdüze rastgele tahmin doğruluğu: $1 / 256 = \%0,39$.
+   - Yalnızca alfanümerik karakterler (62 karakter) dikkate alındığında rastgele tahmin: $1 / 62 = \%1,61$.
+   - 512 bayt mesafede 3-Ölçekli modelin elde ettiği %1,7 ± %0,5'lik bayt doğruluğu, alfanümerik rastgele tahmin seviyesindedir. 1-Ölçekli modele (%1,0) kıyasla görülen fark mutlak olarak yalnızca **+0,7 yüzdelik puandır** ve modelin kimlik bilgisini başarılı biçimde hatırladığını göstermez. Tam eşleşme (exact match) oranı **%0,00** seviyesindedir.
 
 ---
 

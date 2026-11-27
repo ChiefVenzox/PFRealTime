@@ -121,3 +121,7 @@ let datasetsDir = "\(currentDir)/Datasets"
 
 buildCorpus(targetBytes: 10_240, outputPath: "\(datasetsDir)/controlled_10kb.txt")
 buildCorpus(targetBytes: 102_400, outputPath: "\(datasetsDir)/controlled_100kb.txt")
+buildCorpus(targetBytes: 1_048_576, outputPath: "\(datasetsDir)/controlled_1mb.txt")
+if CommandLine.arguments.contains("--all") {
+    buildCorpus(targetBytes: 10_485_760, outputPath: "\(datasetsDir)/controlled_10mb.txt")
+}

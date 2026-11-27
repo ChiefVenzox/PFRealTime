@@ -234,7 +234,7 @@ public final class AssociativeRecallEngine: @unchecked Sendable {
 
             var matchingBytesInSample = 0
             for i in 0..<min(keyBytes.count, genTokens.count) {
-                if keyBytes[i] == UInt8(genTokens[i]) {
+                if genTokens[i] >= 0 && genTokens[i] <= 255 && keyBytes[i] == UInt8(genTokens[i]) {
                     matchingBytesInSample += 1
                 }
             }

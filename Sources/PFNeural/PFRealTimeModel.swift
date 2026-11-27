@@ -44,22 +44,29 @@ public final class PFRealTimeModel: @unchecked Sendable {
             self.threeScaleCell = nil
         case .twoTimescale:
             self.memoryCell = nil
+            let fDim = (config.profile == .pfrt1M) ? 358 : 90
+            let lDim = (config.profile == .pfrt1M) ? 358 : 90
+            let fuseDim = (config.profile == .pfrt1M) ? 240 : 96
             self.twoScaleCell = TwoTimescaleMemoryCell(
                 inputDim: config.embeddingDim,
-                fastDim: 90,
-                longDim: 90,
-                fusedDim: 96
+                fastDim: fDim,
+                longDim: lDim,
+                fusedDim: fuseDim
             )
             self.threeScaleCell = nil
         case .threeTimescale:
             self.memoryCell = nil
             self.twoScaleCell = nil
+            let fDim = (config.profile == .pfrt1M) ? 276 : 68
+            let mDim = (config.profile == .pfrt1M) ? 276 : 68
+            let lDim = (config.profile == .pfrt1M) ? 276 : 68
+            let fuseDim = (config.profile == .pfrt1M) ? 240 : 96
             self.threeScaleCell = ThreeTimescaleMemoryCell(
                 inputDim: config.embeddingDim,
-                fastDim: 68,
-                mediumDim: 68,
-                longDim: 68,
-                fusedDim: 96
+                fastDim: fDim,
+                mediumDim: mDim,
+                longDim: lDim,
+                fusedDim: fuseDim
             )
         }
 
@@ -89,9 +96,11 @@ public final class PFRealTimeModel: @unchecked Sendable {
         case .standardMicro:
             return NeuralState(numLayers: config.layers, batchSize: batchSize, hiddenDim: config.hiddenDim)
         case .twoTimescale:
-            return NeuralState(numLayers: 2, batchSize: batchSize, hiddenDim: 90)
+            let dim = (config.profile == .pfrt1M) ? 358 : 90
+            return NeuralState(numLayers: 2, batchSize: batchSize, hiddenDim: dim)
         case .threeTimescale:
-            return NeuralState(numLayers: 3, batchSize: batchSize, hiddenDim: 68)
+            let dim = (config.profile == .pfrt1M) ? 276 : 68
+            return NeuralState(numLayers: 3, batchSize: batchSize, hiddenDim: dim)
         }
     }
 
