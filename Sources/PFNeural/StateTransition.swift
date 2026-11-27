@@ -185,6 +185,33 @@ public final class StateTransitionLayer: @unchecked Sendable {
         return (fullOutputs, currentState)
     }
 
+    /// Fast forward pass over prompt sequence computing only final step output and final state.
+    public func forwardPrompt(
+        xSequence: MLXArray,
+        initialState: MLXArray
+    ) -> (lastOutput: MLXArray, finalState: MLXArray) {
+        let T = xSequence.dim(1)
+        var currentState = initialState
+
+        for t in 0..<(T - 1) {
+            let xStep = xSequence[0..., t, 0...]
+            let u = matmul(xStep, wInput)
+            let r = matmul(currentState, wState)
+            let candidate = tanh(u + r + bState)
+            let gateLinear = matmul(xStep, wGate) + matmul(currentState, uGate) + bGate
+            let g = sigmoid(gateLinear)
+            currentState = ((MLXArray(Float(1.0)) - g) * currentState) + (g * candidate)
+
+            if (t + 1) % 64 == 0 {
+                eval(currentState)
+            }
+        }
+
+        let xLast = xSequence[0..., T - 1, 0...]
+        let (finalState, lastOut) = step(x: xLast, previousState: currentState)
+        return (lastOut, finalState)
+    }
+
     /// Numerically stable Layer Normalization along the last axis.
     private func applyLayerNorm(_ x: MLXArray) -> MLXArray {
         let mean = x.mean(axis: -1, keepDims: true)

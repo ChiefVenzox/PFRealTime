@@ -120,4 +120,32 @@ public final class MemoryCell: @unchecked Sendable {
         let updatedState = NeuralState(state: updatedStateTensor, lastTimestamp: initialState.lastTimestamp)
         return (layerInput, updatedState)
     }
+
+    /// Fast forward pass over prompt sequence computing only final step output and final state.
+    public func forwardPrompt(
+        xSequence: MLXArray,
+        initialState: NeuralState
+    ) -> (lastOutput: MLXArray, finalState: NeuralState) {
+        var layerInput = xSequence
+        var finalLayerStates = [MLXArray]()
+        finalLayerStates.reserveCapacity(numLayers)
+        var lastOut = MLXArray.zeros([1, 1])
+
+        for i in 0..<numLayers {
+            let layerInitial = initialState.state[i]
+            if i == numLayers - 1 {
+                let (out, layerFinalState) = layers[i].forwardPrompt(xSequence: layerInput, initialState: layerInitial)
+                finalLayerStates.append(expandedDimensions(layerFinalState, axis: 0))
+                lastOut = out
+            } else {
+                let (layerSeqOut, layerFinalState) = layers[i].forwardSequence(xSequence: layerInput, initialState: layerInitial)
+                finalLayerStates.append(expandedDimensions(layerFinalState, axis: 0))
+                layerInput = layerSeqOut
+            }
+        }
+
+        let updatedStateTensor = concatenated(finalLayerStates, axis: 0)
+        let updatedState = NeuralState(state: updatedStateTensor, lastTimestamp: initialState.lastTimestamp)
+        return (lastOut, updatedState)
+    }
 }

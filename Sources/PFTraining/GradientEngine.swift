@@ -1,5 +1,7 @@
 import Foundation
 import MLX
+import PFCore
+import PFNeural
 
 /// Utilities for gradient processing, clipping, and parameter update verification.
 public struct GradientEngine: Sendable {
@@ -59,5 +61,38 @@ public struct GradientEngine: Sendable {
             }
         }
         return sqrt(totalDiffSq)
+    }
+
+    /// Directly measures the gradient of the loss at step k with respect to the initial recurrent state S_0:
+    /// || dL_k / dS_0 ||, measuring the exact Jacobian chain product through the recurrent transitions.
+    public static func measureDirectStateGradient(
+        model: PFRealTimeModel,
+        truncationLength: Int,
+        tokens: [Int]
+    ) -> Float {
+        var seq = tokens
+        while seq.count < (truncationLength + 1) {
+            seq.append(contentsOf: tokens)
+        }
+        let inputSlice = Array(seq[0..<truncationLength].map { Int32($0) })
+        let targetSlice = Array(seq[1..<(truncationLength + 1)].map { Int32($0) })
+
+        let inputTokens = MLXArray(inputSlice).reshaped([1, truncationLength])
+        let targetId = Int(targetSlice[truncationLength - 1])
+
+        let gradFunc = grad { (s0Tensor: MLXArray) -> MLXArray in
+            let s0 = NeuralState(state: s0Tensor)
+            let (logits, _) = model.forwardSequence(tokens: inputTokens, timestamps: nil, initialState: s0)
+            let lastLogits = logits[0..., truncationLength - 1, 0...]
+            let logProbs = lastLogits - logSumExp(lastLogits, axis: -1, keepDims: true)
+            let loss = -logProbs[0, targetId]
+            return loss
+        }
+
+        let s0Init = model.createInitialState(batchSize: 1).state
+        let dLoss_dS0 = gradFunc(s0Init)
+        eval(dLoss_dS0)
+        let normSq = sum(dLoss_dS0 * dLoss_dS0).item(Float.self)
+        return sqrt(normSq)
     }
 }

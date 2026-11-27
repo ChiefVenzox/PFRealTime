@@ -156,4 +156,52 @@ final class PFNeuralTests: XCTestCase {
             XCTAssertEqual(val, 0.0, accuracy: 1e-6, "Restored state must match original snapshot")
         }
     }
+
+    func testTwoTimescaleForwardEquivalence() {
+        let model = PFRealTimeModel(profile: .micro, temporalEnabled: false, memoryArchitecture: .twoTimescale)
+        let tokens = [72, 101, 108, 108, 111] // "Hello"
+
+        let tokenArray = MLXArray(tokens.map { Int32($0) }).reshaped([1, tokens.count])
+        let (seqLogits, seqState) = model.forwardSequence(tokens: tokenArray)
+        eval(seqLogits, seqState.state)
+
+        var stepState = model.createInitialState()
+        var lastStepLogits: MLXArray?
+        for t in tokens {
+            lastStepLogits = model.forwardStep(token: t, timestamp: 0, state: &stepState)
+            eval(lastStepLogits!, stepState.state)
+        }
+
+        let seqLastLogits = seqLogits[0..., tokens.count - 1, 0...].asArray(Float.self)
+        let stepLastLogits = lastStepLogits!.asArray(Float.self)
+
+        XCTAssertEqual(seqLastLogits.count, stepLastLogits.count)
+        for i in 0..<seqLastLogits.count {
+            XCTAssertEqual(seqLastLogits[i], stepLastLogits[i], accuracy: 1e-4, "2-Scale step and sequence logits must match")
+        }
+    }
+
+    func testThreeTimescaleForwardEquivalence() {
+        let model = PFRealTimeModel(profile: .micro, temporalEnabled: false, memoryArchitecture: .threeTimescale)
+        let tokens = [72, 101, 108, 108, 111]
+
+        let tokenArray = MLXArray(tokens.map { Int32($0) }).reshaped([1, tokens.count])
+        let (seqLogits, seqState) = model.forwardSequence(tokens: tokenArray)
+        eval(seqLogits, seqState.state)
+
+        var stepState = model.createInitialState()
+        var lastStepLogits: MLXArray?
+        for t in tokens {
+            lastStepLogits = model.forwardStep(token: t, timestamp: 0, state: &stepState)
+            eval(lastStepLogits!, stepState.state)
+        }
+
+        let seqLastLogits = seqLogits[0..., tokens.count - 1, 0...].asArray(Float.self)
+        let stepLastLogits = lastStepLogits!.asArray(Float.self)
+
+        XCTAssertEqual(seqLastLogits.count, stepLastLogits.count)
+        for i in 0..<seqLastLogits.count {
+            XCTAssertEqual(seqLastLogits[i], stepLastLogits[i], accuracy: 1e-4, "3-Scale step and sequence logits must match")
+        }
+    }
 }

@@ -83,6 +83,13 @@ public struct TemporalConfiguration: Sendable, Codable, Equatable {
     public static let disabled = TemporalConfiguration(enabled: false)
 }
 
+/// Memory architecture type for multi-timescale recurrent neural processing.
+public enum MemoryArchitecture: String, Sendable, Codable, CaseIterable {
+    case standardMicro   = "PFRT-Micro-1Scale" // Baseline single-timescale (2 stacked layers, hidden 96, 117,192 params)
+    case twoTimescale    = "PFRT-Micro-2Scale" // Fast (90) + Long (90) with MemoryProtection & Fusion (116,322 params)
+    case threeTimescale  = "PFRT-Micro-3Scale" // Fast (68) + Medium (68) + Long (68) with MemoryProtection & Fusion (117,184 params)
+}
+
 /// Complete configuration for a PFRealTime neural engine instance.
 public struct ModelConfiguration: Sendable, Codable, Equatable {
     public var profile: ModelProfile
@@ -91,6 +98,7 @@ public struct ModelConfiguration: Sendable, Codable, Equatable {
     public var embeddingDim: Int
     public var vocabSize: Int
     public var temporal: TemporalConfiguration
+    public var memoryArchitecture: MemoryArchitecture
 
     public init(
         profile: ModelProfile = .micro,
@@ -98,7 +106,8 @@ public struct ModelConfiguration: Sendable, Codable, Equatable {
         customHiddenDim: Int? = nil,
         customEmbeddingDim: Int? = nil,
         vocabSize: Int = 264,
-        temporal: TemporalConfiguration = TemporalConfiguration()
+        temporal: TemporalConfiguration = TemporalConfiguration(),
+        memoryArchitecture: MemoryArchitecture = .standardMicro
     ) {
         self.profile = profile
         self.layers = customLayers ?? profile.layers
@@ -106,6 +115,7 @@ public struct ModelConfiguration: Sendable, Codable, Equatable {
         self.embeddingDim = customEmbeddingDim ?? profile.embeddingDim
         self.vocabSize = vocabSize
         self.temporal = temporal
+        self.memoryArchitecture = memoryArchitecture
     }
 }
 

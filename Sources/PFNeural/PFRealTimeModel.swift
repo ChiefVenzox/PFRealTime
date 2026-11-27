@@ -10,7 +10,9 @@ public final class PFRealTimeModel: @unchecked Sendable {
 
     public let embedding: ByteEmbedding
     public let temporalGate: TemporalGate
-    public let memoryCell: MemoryCell
+    public let memoryCell: MemoryCell?
+    public let twoScaleCell: TwoTimescaleMemoryCell?
+    public let threeScaleCell: ThreeTimescaleMemoryCell?
     public let outputProjection: OutputProjection
 
     public init(config: ModelConfiguration) {
@@ -30,12 +32,36 @@ public final class PFRealTimeModel: @unchecked Sendable {
             config: config.temporal
         )
 
-        self.memoryCell = MemoryCell(
-            numLayers: config.layers,
-            inputDim: config.embeddingDim,
-            hiddenDim: config.hiddenDim,
-            temporalConfig: config.temporal
-        )
+        switch config.memoryArchitecture {
+        case .standardMicro:
+            self.memoryCell = MemoryCell(
+                numLayers: config.layers,
+                inputDim: config.embeddingDim,
+                hiddenDim: config.hiddenDim,
+                temporalConfig: config.temporal
+            )
+            self.twoScaleCell = nil
+            self.threeScaleCell = nil
+        case .twoTimescale:
+            self.memoryCell = nil
+            self.twoScaleCell = TwoTimescaleMemoryCell(
+                inputDim: config.embeddingDim,
+                fastDim: 90,
+                longDim: 90,
+                fusedDim: 96
+            )
+            self.threeScaleCell = nil
+        case .threeTimescale:
+            self.memoryCell = nil
+            self.twoScaleCell = nil
+            self.threeScaleCell = ThreeTimescaleMemoryCell(
+                inputDim: config.embeddingDim,
+                fastDim: 68,
+                mediumDim: 68,
+                longDim: 68,
+                fusedDim: 96
+            )
+        }
 
         self.outputProjection = OutputProjection(
             hiddenDim: config.hiddenDim,
@@ -43,18 +69,30 @@ public final class PFRealTimeModel: @unchecked Sendable {
         )
     }
 
-    /// Convenience initializer using a predefined profile.
-    public convenience init(profile: ModelProfile = .micro, temporalEnabled: Bool = true) {
+    /// Convenience initializer using a predefined profile and architecture.
+    public convenience init(
+        profile: ModelProfile = .micro,
+        temporalEnabled: Bool = true,
+        memoryArchitecture: MemoryArchitecture = .standardMicro
+    ) {
         let conf = ModelConfiguration(
             profile: profile,
-            temporal: TemporalConfiguration(enabled: temporalEnabled)
+            temporal: TemporalConfiguration(enabled: temporalEnabled),
+            memoryArchitecture: memoryArchitecture
         )
         self.init(config: conf)
     }
 
-    /// Creates a fresh zero-initialized persistent state for this model profile.
+    /// Creates a fresh zero-initialized persistent state for this model profile and memory architecture.
     public func createInitialState(batchSize: Int = 1) -> NeuralState {
-        NeuralState(numLayers: config.layers, batchSize: batchSize, hiddenDim: config.hiddenDim)
+        switch config.memoryArchitecture {
+        case .standardMicro:
+            return NeuralState(numLayers: config.layers, batchSize: batchSize, hiddenDim: config.hiddenDim)
+        case .twoTimescale:
+            return NeuralState(numLayers: 2, batchSize: batchSize, hiddenDim: 90)
+        case .threeTimescale:
+            return NeuralState(numLayers: 3, batchSize: batchSize, hiddenDim: 68)
+        }
     }
 
     /// Dictionary of all trainable parameters registered across the model.
@@ -64,8 +102,18 @@ public final class PFRealTimeModel: @unchecked Sendable {
             for (k, v) in embedding.parameters {
                 all["embedding.\(k)"] = v
             }
-            for (k, v) in memoryCell.parameters {
-                all["memoryCell.\(k)"] = v
+            if let cell = memoryCell {
+                for (k, v) in cell.parameters {
+                    all["memoryCell.\(k)"] = v
+                }
+            } else if let cell2 = twoScaleCell {
+                for (k, v) in cell2.parameters {
+                    all["memoryCell.\(k)"] = v
+                }
+            } else if let cell3 = threeScaleCell {
+                for (k, v) in cell3.parameters {
+                    all["memoryCell.\(k)"] = v
+                }
             }
             for (k, v) in outputProjection.parameters {
                 all["output.\(k)"] = v
@@ -88,7 +136,15 @@ public final class PFRealTimeModel: @unchecked Sendable {
             }
 
             if !embParams.isEmpty { embedding.parameters = embParams }
-            if !memParams.isEmpty { memoryCell.parameters = memParams }
+            if !memParams.isEmpty {
+                if let cell = memoryCell {
+                    cell.parameters = memParams
+                } else if let cell2 = twoScaleCell {
+                    cell2.parameters = memParams
+                } else if let cell3 = threeScaleCell {
+                    cell3.parameters = memParams
+                }
+            }
             if !outParams.isEmpty { outputProjection.parameters = outParams }
         }
     }
@@ -138,12 +194,21 @@ public final class PFRealTimeModel: @unchecked Sendable {
         let embedded = embedding(tokens: tokenArray, normalizedDeltaTime: tauArray) // [1, 1, embDim]
         let xStep = embedded.squeezed(axis: 1) // [1, embDim]
 
-        // 3. Update persistent state across all stacked memory layers
-        let hidden = memoryCell.step(
-            x: xStep,
-            state: &state,
-            normalizedDeltaTime: tauArray
-        ) // [1, hiddenDim]
+        // 3. Update persistent state across memory cell
+        let hidden: MLXArray
+        if let cell = memoryCell {
+            hidden = cell.step(
+                x: xStep,
+                state: &state,
+                normalizedDeltaTime: tauArray
+            ) // [1, hiddenDim]
+        } else if let cell2 = twoScaleCell {
+            hidden = cell2.step(x: xStep, state: &state) // [1, fusedDim]
+        } else if let cell3 = threeScaleCell {
+            hidden = cell3.step(x: xStep, state: &state) // [1, fusedDim]
+        } else {
+            fatalError("No memory cell initialized")
+        }
 
         // 4. Output projection to vocabulary logits
         let logits = outputProjection(hidden) // [1, vocabSize]
@@ -179,15 +244,63 @@ public final class PFRealTimeModel: @unchecked Sendable {
         let embedded = embedding(tokens: tokens, normalizedDeltaTime: normDeltaTimes) // [B, T, embDim]
 
         // 3. Multi-layer recurrent state transitions
-        let (hiddenSeq, finalState) = memoryCell.forwardSequence(
-            xSequence: embedded,
-            initialState: state,
-            normalizedDeltaTimes: normDeltaTimes
-        ) // [B, T, hiddenDim]
+        let (hiddenSeq, finalState): (MLXArray, NeuralState)
+        if let cell = memoryCell {
+            (hiddenSeq, finalState) = cell.forwardSequence(
+                xSequence: embedded,
+                initialState: state,
+                normalizedDeltaTimes: normDeltaTimes
+            )
+        } else if let cell2 = twoScaleCell {
+            (hiddenSeq, finalState) = cell2.forwardSequence(
+                xSequence: embedded,
+                initialState: state
+            )
+        } else if let cell3 = threeScaleCell {
+            (hiddenSeq, finalState) = cell3.forwardSequence(
+                xSequence: embedded,
+                initialState: state
+            )
+        } else {
+            fatalError("No memory cell initialized")
+        }
 
         // 4. Output projection
         let logits = outputProjection(hiddenSeq) // [B, T, vocabSize]
 
         return (logits, finalState)
+    }
+
+    /// Fast forward pass over prompt sequence computing only final step output logits and final state.
+    public func forwardPrompt(
+        tokens: MLXArray,
+        initialState: NeuralState? = nil
+    ) -> (lastLogits: MLXArray, finalState: NeuralState) {
+        let B = tokens.dim(0)
+        let state = initialState ?? createInitialState(batchSize: B)
+        let embedded = embedding(tokens: tokens, normalizedDeltaTime: nil) // [B, T, embDim]
+
+        let (lastHidden, finalState): (MLXArray, NeuralState)
+        if let cell = memoryCell {
+            (lastHidden, finalState) = cell.forwardPrompt(
+                xSequence: embedded,
+                initialState: state
+            )
+        } else if let cell2 = twoScaleCell {
+            (lastHidden, finalState) = cell2.forwardPrompt(
+                xSequence: embedded,
+                initialState: state
+            )
+        } else if let cell3 = threeScaleCell {
+            (lastHidden, finalState) = cell3.forwardPrompt(
+                xSequence: embedded,
+                initialState: state
+            )
+        } else {
+            fatalError("No memory cell initialized")
+        }
+
+        let lastLogits = outputProjection(lastHidden) // [B, vocabSize]
+        return (lastLogits, finalState)
     }
 }

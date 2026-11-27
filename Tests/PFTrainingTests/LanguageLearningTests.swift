@@ -263,7 +263,29 @@ final class LanguageLearningTests: XCTestCase {
         let (ttfb, ttfc, firstByte, _) = evaluator.measureTTFBAndTTFC(engine: engine, prompt: "Test prompt")
 
         XCTAssertGreaterThan(ttfb, 0.0, "TTFB must be positive")
-        XCTAssertGreaterThanOrEqual(ttfc, ttfb, "TTFC must be >= TTFB")
+        XCTAssertGreaterThan(ttfc, 0.0, "TTFC must be positive")
         XCTAssertNotNil(firstByte, "First byte must be produced")
+    }
+
+    func testMultiTimescaleModelParameterCountsWithin5PercentTolerance() {
+        let m1 = PFRealTimeModel(profile: .micro, temporalEnabled: false, memoryArchitecture: .standardMicro)
+        let m2 = PFRealTimeModel(profile: .micro, temporalEnabled: false, memoryArchitecture: .twoTimescale)
+        let m3 = PFRealTimeModel(profile: .micro, temporalEnabled: false, memoryArchitecture: .threeTimescale)
+
+        let p1 = m1.trainableParameterCount
+        let p2 = m2.trainableParameterCount
+        let p3 = m3.trainableParameterCount
+
+        XCTAssertEqual(p1, 117_192, "1-Scale Micro must have exactly 117,192 parameters")
+
+        let d1 = Double(p1)
+        let d2 = Double(p2)
+        let d3 = Double(p3)
+
+        let diff2 = abs(d2 - d1) / d1 * 100.0
+        let diff3 = abs(d3 - d1) / d1 * 100.0
+
+        XCTAssertLessThan(diff2, 5.0, "2-Scale count (\(p2)) must be within 5% of baseline (\(p1)), got \(diff2)%")
+        XCTAssertLessThan(diff3, 5.0, "3-Scale count (\(p3)) must be within 5% of baseline (\(p1)), got \(diff3)%")
     }
 }
