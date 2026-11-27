@@ -15,34 +15,34 @@ public enum ModelProfile: String, Sendable, CaseIterable, Codable {
         case .micro:    return 2
         case .pfrt1M:   return 4
         case .pfrt10M:  return 8
-        case .pfrt50M:  return 16
-        case .pfrt124M: return 24
-        case .pfrt500M: return 32
-        case .pfrt1B:   return 40
+        case .pfrt50M:  return 14
+        case .pfrt124M: return 20
+        case .pfrt500M: return 28
+        case .pfrt1B:   return 36
         }
     }
 
     public var hiddenDim: Int {
         switch self {
         case .micro:    return 96
-        case .pfrt1M:   return 384
-        case .pfrt10M:  return 768
-        case .pfrt50M:  return 1280
-        case .pfrt124M: return 1600
-        case .pfrt500M: return 2560
-        case .pfrt1B:   return 3584
+        case .pfrt1M:   return 240
+        case .pfrt10M:  return 560
+        case .pfrt50M:  return 944
+        case .pfrt124M: return 1240
+        case .pfrt500M: return 2112
+        case .pfrt1B:   return 2640
         }
     }
 
     public var embeddingDim: Int {
         switch self {
         case .micro:    return 64
-        case .pfrt1M:   return 256
-        case .pfrt10M:  return 512
-        case .pfrt50M:  return 768
-        case .pfrt124M: return 1024
-        case .pfrt500M: return 1536
-        case .pfrt1B:   return 2048
+        case .pfrt1M:   return 160
+        case .pfrt10M:  return 384
+        case .pfrt50M:  return 640
+        case .pfrt124M: return 832
+        case .pfrt500M: return 1408
+        case .pfrt1B:   return 1760
         }
     }
 

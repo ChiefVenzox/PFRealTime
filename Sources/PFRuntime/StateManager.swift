@@ -8,6 +8,7 @@ public final class StateManager: @unchecked Sendable {
     public let model: PFRealTimeModel
     public let snapshotCapacity: Int
     public private(set) var currentState: NeuralState
+    public private(set) var lastLogits: MLXArray?
     private var snapshots: [NeuralState] = []
     public private(set) var tokenHistory: [Int] = []
     public private(set) var timestampHistory: [UInt64] = []
@@ -17,6 +18,7 @@ public final class StateManager: @unchecked Sendable {
         self.model = model
         self.snapshotCapacity = snapshotCapacity
         self.currentState = model.createInitialState()
+        self.lastLogits = nil
     }
 
     /// Advances the persistent neural state by one token and records a snapshot.
@@ -26,6 +28,7 @@ public final class StateManager: @unchecked Sendable {
 
         let logits = model.forwardStep(token: token, timestamp: timestamp, state: &currentState)
         eval(currentState.state, logits)
+        self.lastLogits = logits
 
         snapshots.append(currentState.clone())
         if snapshots.count > snapshotCapacity {
@@ -59,6 +62,7 @@ public final class StateManager: @unchecked Sendable {
         } else {
             currentState = model.createInitialState()
         }
+        self.lastLogits = nil
     }
 
     /// Resets the persistent state and history.
@@ -70,5 +74,6 @@ public final class StateManager: @unchecked Sendable {
         snapshots.removeAll(keepingCapacity: true)
         tokenHistory.removeAll(keepingCapacity: true)
         timestampHistory.removeAll(keepingCapacity: true)
+        self.lastLogits = nil
     }
 }

@@ -134,7 +134,7 @@ let package = Package(
         ),
         .testTarget(
             name: "PFTrainingTests",
-            dependencies: ["PFCore", "PFByteEngine", "PFNeural", "PFTraining"],
+            dependencies: ["PFCore", "PFByteEngine", "PFNeural", "PFTraining", "PFRuntime", "PFGrowth"],
             path: "Tests/PFTrainingTests"
         ),
         .testTarget(

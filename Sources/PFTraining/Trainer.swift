@@ -151,6 +151,89 @@ public final class Trainer: @unchecked Sendable {
         return (lossVal, updateNorm)
     }
 
+    /// Detailed TBPTT step returning gradient norms and per-layer gradient diagnostics.
+    public func trainStepDetailed(
+        inputs: MLXArray,
+        targets: MLXArray,
+        state: inout NeuralState
+    ) -> (loss: Float, updateNorm: Float, gradNorm: Float, layerGradNorms: [String: Float]) {
+        let paramKeys = Array(model.parameters.keys).sorted()
+        let paramValues = paramKeys.map { model.parameters[$0]! }
+
+        let stateTensor = state.state
+        let lastTs = state.lastTimestamp
+
+        let lossAndGradFn = valueAndGrad({ (params: [MLXArray]) -> [MLXArray] in
+            var paramDict = [String: MLXArray]()
+            for (i, k) in paramKeys.enumerated() {
+                paramDict[k] = params[i]
+            }
+            self.model.parameters = paramDict
+
+            let initialS = NeuralState(state: stateTensor, lastTimestamp: lastTs)
+            let (logits, _) = self.model.forwardSequence(
+                tokens: inputs,
+                initialState: initialS
+            )
+            let loss = self.lossFn(logits: logits, targets: targets)
+            return [loss]
+        }, argumentNumbers: Array(0..<paramValues.count))
+
+        let (lossArr, gradArr) = lossAndGradFn(paramValues)
+        let lossVal = lossArr[0].item(Float.self)
+
+        let (_, finalState) = model.forwardSequence(tokens: inputs, initialState: state)
+        eval(finalState.state)
+        state = finalState.detached()
+
+        var gradDict = [String: MLXArray]()
+        for (i, k) in paramKeys.enumerated() {
+            gradDict[k] = gradArr[i]
+        }
+
+        let rawGradNorm = GradientEngine.computeGlobalNorm(gradDict)
+        let layerNorms = GradientEngine.computePerLayerNorms(gradDict)
+
+        let clippedGrads = GradientEngine.clipGradients(gradDict, maxNorm: config.gradientClipNorm)
+
+        let oldParams = model.parameters
+        optimizer.update(model: model, gradients: clippedGrads)
+        let newParams = model.parameters
+
+        let updateNorm = GradientEngine.computeUpdateNorm(oldParams: oldParams, newParams: newParams)
+        return (lossVal, updateNorm, rawGradNorm, layerNorms)
+    }
+
+    /// Executes a full training epoch across the training split of a dataset.
+    public func trainEpoch(
+        dataset: DatasetEngine,
+        epochNumber: Int,
+        state: inout NeuralState
+    ) -> (averageLoss: Float, averageBpc: Float, durationSec: Double, throughputBytesPerSec: Double, processedBytes: Int) {
+        let startNano = DispatchTime.now().uptimeNanoseconds
+        var totalLoss: Float = 0.0
+        var stepCount = 0
+        var totalBytes = 0
+
+        let maxSteps = max(1, dataset.trainTokens.count / dataset.chunkLength)
+
+        for step in 0..<maxSteps {
+            guard let batch = dataset.generateBatch(fromSplit: .train, stepIndex: step) else { break }
+            let (loss, _) = trainStep(inputs: batch.inputs, targets: batch.targets, state: &state)
+            totalLoss += loss
+            stepCount += 1
+            totalBytes += dataset.chunkLength
+        }
+
+        let elapsedNano = DispatchTime.now().uptimeNanoseconds - startNano
+        let durationSec = max(Double(elapsedNano) / 1_000_000_000.0, 1e-6)
+        let throughput = Double(totalBytes) / durationSec
+        let avgLoss = stepCount > 0 ? (totalLoss / Float(stepCount)) : 0.0
+        let avgBpc = avgLoss / log(2.0)
+
+        return (avgLoss, avgBpc, durationSec, throughput, totalBytes)
+    }
+
     /// Single-batch overfitting harness to scientifically verify that backpropagation,
     /// gradient updates, and recurrence allow the network to memorize a multi-byte sequence.
     public func overfitSingleBatch(

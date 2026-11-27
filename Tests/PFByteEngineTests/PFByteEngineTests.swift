@@ -5,6 +5,13 @@ import MLX
 
 final class PFByteEngineTests: XCTestCase {
 
+    override func setUp() {
+        super.setUp()
+        #if os(Linux)
+        Device.setDefault(device: .cpu)
+        #endif
+    }
+
     func testLosslessByteRoundTripASCII() {
         let encoder = ByteEncoder()
         let decoder = ByteDecoder()

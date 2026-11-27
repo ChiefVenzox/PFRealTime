@@ -26,6 +26,10 @@ public final class ByteEmbedding: @unchecked Sendable {
         self.embeddingDim = embeddingDim
         self.includeTemporal = includeTemporal
 
+        #if os(Linux)
+        Device.setDefault(device: .cpu)
+        #endif
+
         // Xavier/He-style normal initialization: scale = 1.0 / sqrt(embeddingDim)
         let scale = Float(1.0 / sqrt(Double(embeddingDim)))
         self.weight = MLXRandom.normal([vocabSize, embeddingDim]) * scale

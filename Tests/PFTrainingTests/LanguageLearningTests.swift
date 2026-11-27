@@ -1,0 +1,269 @@
+import XCTest
+import MLX
+@testable import PFCore
+@testable import PFByteEngine
+@testable import PFNeural
+@testable import PFTraining
+@testable import PFRuntime
+@testable import PFGrowth
+
+final class LanguageLearningTests: XCTestCase {
+
+    override func setUp() {
+        super.setUp()
+        #if os(Linux)
+        Device.setDefault(device: .cpu)
+        #endif
+    }
+
+    func testDocumentDeduplication() {
+        let engine = DatasetEngine(chunkLength: 32)
+        let doc1 = "Yapay zeka motoru gerçek zamanlı bayt akışını kesintisiz işler."
+        let doc2 = "The neural engine processes continuous byte streams incrementally."
+
+        XCTAssertTrue(engine.addDocument(text: doc1, domain: .turkish))
+        XCTAssertTrue(engine.addDocument(text: doc2, domain: .english))
+
+        // Re-adding exact doc1 must be rejected
+        XCTAssertFalse(engine.addDocument(text: doc1, domain: .turkish), "Duplicate document must be rejected")
+        XCTAssertEqual(engine.documents.count, 2)
+    }
+
+    func testNearDuplicateDetectionAndSplitIsolation() {
+        let engine = DatasetEngine(chunkLength: 16)
+        engine.nearDuplicateThreshold = 0.70
+
+        let baseText = "The quick brown fox jumps over the lazy dog and runs away into the forest."
+        let nearDuplicate = "The quick brown fox jumps over the lazy dog and runs away into the trees."
+        let distinctText = "A completely different sentence about quantum mechanics and particle physics."
+
+        // Add base text to train
+        engine.addDocument(text: baseText, domain: .english)
+        // Add near-duplicate (will end up in candidate splits)
+        engine.addDocument(text: nearDuplicate, domain: .english)
+        engine.addDocument(text: distinctText, domain: .english)
+
+        // Split: 1 doc to train, 1 candidate to val, 1 candidate to test
+        engine.finalizeSplits(trainRatio: 0.34, valRatio: 0.33, testRatio: 0.33, enforceNearDuplicateFilter: true)
+
+        XCTAssertGreaterThan(engine.nearDuplicatesFilteredCount, 0, "Near-duplicate must be detected and filtered from val/test")
+    }
+
+    func testDocumentBoundaryPreservation() {
+        let engine = DatasetEngine(chunkLength: 32)
+        engine.addDocument(text: "Doc A", domain: .english)
+        engine.addDocument(text: "Doc B", domain: .english)
+        engine.finalizeSplits(trainRatio: 1.0, valRatio: 0.0, testRatio: 0.0, enforceNearDuplicateFilter: false)
+
+        let eosToken = ByteEncoder.eosTokenId
+        let eosOccurrences = engine.trainTokens.filter { $0 == eosToken }.count
+        XCTAssertEqual(eosOccurrences, 2, "Each document must end with explicit <EOS> boundary token")
+    }
+
+    func testNGramBaselineEvaluation() {
+        let baseline = ByteNGramBaseline(n: 3, vocabSize: 264, smoothingAlpha: 0.1)
+        let trainText = "The recurrent neural engine processes data byte by byte continuously."
+        let testText = "The recurrent neural engine processes unseen tokens."
+
+        let encoder = ByteEncoder()
+        let trainTokens = encoder.encode(text: trainText, appendEOS: true)
+        let testTokens = encoder.encode(text: testText, appendEOS: true)
+
+        baseline.train(tokens: trainTokens)
+        let evalResult = baseline.evaluate(tokens: testTokens)
+
+        XCTAssertGreaterThan(evalResult.loss, 0.0, "Loss must be positive")
+        XCTAssertGreaterThan(evalResult.bpc, 0.0, "BPC must be positive")
+        XCTAssertGreaterThanOrEqual(evalResult.accuracy, 0.0, "Accuracy must be >= 0")
+        XCTAssertLessThanOrEqual(evalResult.accuracy, 1.0, "Accuracy must be <= 1")
+    }
+
+    func testGradientPropagationAcrossAllLayers() {
+        let config = ModelConfiguration(profile: .micro, temporal: .disabled)
+        let model = PFRealTimeModel(config: config)
+        let trainer = Trainer(model: model, config: TrainingConfiguration(learningRate: 0.01))
+
+        var state = model.createInitialState()
+        let encoder = ByteEncoder()
+        let tokens = encoder.encode(text: "Real-time stateful computation")
+        let inputs = MLXArray(tokens.dropLast().map { Int32($0) }).reshaped([1, tokens.count - 1])
+        let targets = MLXArray(tokens.dropFirst().map { Int32($0) }).reshaped([1, tokens.count - 1])
+
+        let (loss, updateNorm, gradNorm, layerNorms) = trainer.trainStepDetailed(
+            inputs: inputs,
+            targets: targets,
+            state: &state
+        )
+
+        XCTAssertGreaterThan(loss, 0.0, "Loss must be positive")
+        XCTAssertGreaterThan(gradNorm, 0.0, "Global gradient norm must be positive")
+        XCTAssertGreaterThan(updateNorm, 0.0, "Parameter update norm must be positive")
+
+        // Check key layer tensors have non-zero gradients
+        XCTAssertGreaterThan(layerNorms["embedding.weight"] ?? 0, 0, "Embedding gradients must propagate")
+        XCTAssertGreaterThan(layerNorms["memoryCell.layer_0_wInput"] ?? 0, 0, "Layer 0 input weight gradients must propagate")
+        XCTAssertGreaterThan(layerNorms["memoryCell.layer_0_wState"] ?? 0, 0, "Layer 0 state weight gradients must propagate")
+        XCTAssertGreaterThan(layerNorms["memoryCell.layer_1_wState"] ?? 0, 0, "Layer 1 state weight gradients must propagate")
+        XCTAssertGreaterThan(layerNorms["output.wOut"] ?? 0, 0, "Output projection gradients must propagate")
+    }
+
+    func testParameterWeightChangeVerification() {
+        let config = ModelConfiguration(profile: .micro, temporal: .disabled)
+        let model = PFRealTimeModel(config: config)
+        let trainer = Trainer(model: model, config: TrainingConfiguration(learningRate: 0.05))
+
+        let oldWeights = model.parameters["output.wOut"]!.asArray(Float.self)
+
+        var state = model.createInitialState()
+        let inputs = MLXArray([Int32(65), Int32(66), Int32(67)]).reshaped([1, 3])
+        let targets = MLXArray([Int32(66), Int32(67), Int32(68)]).reshaped([1, 3])
+
+        _ = trainer.trainStep(inputs: inputs, targets: targets, state: &state)
+
+        let newWeights = model.parameters["output.wOut"]!.asArray(Float.self)
+        var hasChanged = false
+        for (w0, w1) in zip(oldWeights, newWeights) {
+            if abs(w0 - w1) > 1e-6 {
+                hasChanged = true
+                break
+            }
+        }
+        XCTAssertTrue(hasChanged, "Model parameters must change after optimizer update step")
+    }
+
+    func testTBPTTTruncationEffects() {
+        let config = ModelConfiguration(profile: .micro, temporal: .disabled)
+        let text = "Truncated backpropagation through time across multiple length regimes."
+        let encoder = ByteEncoder()
+        let tokens = encoder.encode(text: text)
+
+        let lengths = [8, 16, 32]
+        var losses: [Float] = []
+
+        for len in lengths {
+            let model = PFRealTimeModel(config: config)
+            let trainer = Trainer(model: model, config: TrainingConfiguration(learningRate: 0.01))
+            var state = model.createInitialState()
+
+            let inp = MLXArray(tokens.prefix(len).map { Int32($0) }).reshaped([1, len])
+            let tgt = MLXArray(tokens.dropFirst().prefix(len).map { Int32($0) }).reshaped([1, len])
+
+            let (loss, _) = trainer.trainStep(inputs: inp, targets: tgt, state: &state)
+            losses.append(loss)
+            XCTAssertFalse(loss.isNaN, "Loss for chunk length \(len) must not be NaN")
+        }
+
+        XCTAssertEqual(losses.count, 3)
+    }
+
+    func testScalingCalculatorExactParameterCounts() {
+        let model = PFRealTimeModel(profile: .micro, temporalEnabled: true)
+        let actualParams = model.trainableParameterCount
+        let calculatedParams = ScalingCalculator.calculateExactParameters(
+            layers: 2,
+            hiddenDim: 96,
+            embeddingDim: 64,
+            vocabSize: 264,
+            temporalEnabled: true
+        )
+
+        XCTAssertEqual(actualParams, calculatedParams, "ScalingCalculator exact count must match instantiated model")
+        XCTAssertEqual(actualParams, 117_448, "Micro model parameter count must be exactly 117,448")
+    }
+
+    func testPFRT1MProfileParameterCount() {
+        let model = PFRealTimeModel(profile: .pfrt1M, temporalEnabled: false)
+        let actualParams = model.trainableParameterCount
+        let calculated = ScalingCalculator.calculateExactParameters(
+            layers: ModelProfile.pfrt1M.layers,
+            hiddenDim: ModelProfile.pfrt1M.hiddenDim,
+            embeddingDim: ModelProfile.pfrt1M.embeddingDim,
+            vocabSize: 264,
+            temporalEnabled: false
+        )
+
+        XCTAssertEqual(actualParams, calculated, "PFRT-1M actual parameters must match ScalingCalculator")
+        let target = 1_000_000
+        let diffPct = abs(Double(actualParams - target)) / Double(target)
+        XCTAssertLessThan(diffPct, 0.05, "PFRT-1M parameter count (\(actualParams)) must be within 5% of 1,000,000")
+    }
+
+    func testAllProfileParameterCountsWithin5PercentTolerance() {
+        let targets: [ModelProfile: Double] = [
+            .micro:    117_000,
+            .pfrt1M:   1_000_000,
+            .pfrt10M:  10_000_000,
+            .pfrt50M:  50_000_000,
+            .pfrt124M: 124_000_000,
+            .pfrt500M: 500_000_000,
+            .pfrt1B:   1_000_000_000,
+        ]
+
+        for profile in ModelProfile.allCases {
+            guard let target = targets[profile] else { continue }
+            let count = Double(ScalingCalculator.calculateExactParameters(
+                layers: profile.layers,
+                hiddenDim: profile.hiddenDim,
+                embeddingDim: profile.embeddingDim,
+                vocabSize: 264,
+                temporalEnabled: false
+            ))
+
+            let diffPct = abs(count - target) / target
+            XCTAssertLessThan(diffPct, 0.05, "Profile \(profile.rawValue) (\(Int(count))) must be within 5% of target (\(Int(target))), got diff \(diffPct * 100)%")
+        }
+    }
+
+    func testMemoryRetentionAuditStructure() {
+        let model = PFRealTimeModel(profile: .micro, temporalEnabled: false)
+        let evaluator = GeneralizationEvaluator()
+
+        let results = evaluator.auditMemoryRetention(
+            model: model,
+            distances: [16, 32],
+            numExamplesPerDistance: 5,
+            seed: 42
+        )
+
+        XCTAssertEqual(results.count, 2)
+        XCTAssertEqual(results[0].totalEvaluated, 5)
+        XCTAssertGreaterThanOrEqual(results[0].exactMatchAccuracy, 0.0)
+        XCTAssertLessThanOrEqual(results[0].exactMatchAccuracy, 1.0)
+    }
+
+    func testGradientDecayAuditStructure() {
+        let model = PFRealTimeModel(profile: .micro, temporalEnabled: false)
+        let evaluator = GeneralizationEvaluator()
+
+        let results = evaluator.auditTBPTTGradientDecay(
+            model: model,
+            truncationLengths: [8, 16]
+        )
+
+        XCTAssertEqual(results.count, 2)
+        XCTAssertGreaterThan(results[0].globalGradientNorm, 0.0)
+        XCTAssertGreaterThan(results[1].globalGradientNorm, 0.0)
+    }
+
+    func testPerplexityCalculationFormula() {
+        let baseline = ByteNGramBaseline(n: 3, vocabSize: 264)
+        let tokens = [72, 101, 108, 108, 111, 32, 87, 111, 114, 108, 100]
+        baseline.train(tokens: tokens)
+        let res = baseline.evaluateDetailed(tokens: tokens)
+
+        let expectedPpl = exp(res.totalLoss)
+        XCTAssertEqual(res.totalPerplexity, expectedPpl, accuracy: 1e-4, "PPL must equal exp(Loss)")
+    }
+
+    func testTTFBvsTTFCDistinction() {
+        let model = PFRealTimeModel(profile: .micro, temporalEnabled: false)
+        let engine = InferenceEngine(model: model)
+        let evaluator = GeneralizationEvaluator()
+
+        let (ttfb, ttfc, firstByte, _) = evaluator.measureTTFBAndTTFC(engine: engine, prompt: "Test prompt")
+
+        XCTAssertGreaterThan(ttfb, 0.0, "TTFB must be positive")
+        XCTAssertGreaterThanOrEqual(ttfc, ttfb, "TTFC must be >= TTFB")
+        XCTAssertNotNil(firstByte, "First byte must be produced")
+    }
+}

@@ -1,0 +1,1798 @@
+PFRealTime motoru gerçek zamanlı ev verilerini işler. Morfolojik türetim dizisi: ev, evlar, evler, evda, evde, evdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü işler.
+
+The memory cell updates discrete byte sequences incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 18 + 32 = 50. Çarpımsal değer: 18 * 32 = 576. Karesel fonksiyon: f(18) = 18^2 = 324. Doğrusal denklem sistemi: y = 18x + 32.
+
+public struct StateBlock3: Sendable {
+    public let id: Int = 3
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru hızlı model verilerini aktarır. Morfolojik türetim dizisi: model, modellar, modeller, modelda, modelde, modeldan. Özyinelemeli gizli katman her yeni baytta durum tensörünü aktarır.
+
+The streaming pipeline validates continuous representations incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 3 + 47 = 50. Çarpımsal değer: 3 * 47 = 141. Karesel fonksiyon: f(3) = 3^2 = 9. Doğrusal denklem sistemi: y = 3x + 47.
+
+public struct StateBlock8: Sendable {
+    public let id: Int = 8
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru özyinelemeli ağ verilerini günceller. Morfolojik türetim dizisi: ağ, ağlar, ağler, ağda, ağde, ağdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü günceller.
+
+The recurrent network computes activation tensors incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 38 + 12 = 50. Çarpımsal değer: 38 * 12 = 456. Karesel fonksiyon: f(38) = 38^2 = 1444. Doğrusal denklem sistemi: y = 38x + 12.
+
+public struct StateBlock13: Sendable {
+    public let id: Int = 13
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru belirlenimli ev verilerini kaydeder. Morfolojik türetim dizisi: ev, evlar, evler, evda, evde, evdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü kaydeder.
+
+The gradient optimizer processes lossless UTF-8 streams incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 23 + 27 = 50. Çarpımsal değer: 23 * 27 = 621. Karesel fonksiyon: f(23) = 23^2 = 529. Doğrusal denklem sistemi: y = 23x + 27.
+
+public struct StateBlock18: Sendable {
+    public let id: Int = 18
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru kayıpsız model verilerini korur. Morfolojik türetim dizisi: model, modellar, modeller, modelda, modelde, modeldan. Özyinelemeli gizli katman her yeni baytta durum tensörünü korur.
+
+The neural engine transforms instantaneous input timestamps incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 8 + 42 = 50. Çarpımsal değer: 8 * 42 = 336. Karesel fonksiyon: f(8) = 8^2 = 64. Doğrusal denklem sistemi: y = 8x + 42.
+
+public struct StateBlock3: Sendable {
+    public let id: Int = 23
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru sürekli ağ verilerini dönüştürür. Morfolojik türetim dizisi: ağ, ağlar, ağler, ağda, ağde, ağdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü dönüştürür.
+
+The state transition gate evaluates recurrent hidden states incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 43 + 7 = 50. Çarpımsal değer: 43 * 7 = 301. Karesel fonksiyon: f(43) = 43^2 = 1849. Doğrusal denklem sistemi: y = 43x + 7.
+
+public struct StateBlock8: Sendable {
+    public let id: Int = 28
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru bağımsız ev verilerini hesaplar. Morfolojik türetim dizisi: ev, evlar, evler, evda, evde, evdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü hesaplar.
+
+The byte decoder optimizes discrete byte sequences incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 28 + 22 = 50. Çarpımsal değer: 28 * 22 = 616. Karesel fonksiyon: f(28) = 28^2 = 784. Doğrusal denklem sistemi: y = 28x + 22.
+
+public struct StateBlock13: Sendable {
+    public let id: Int = 33
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru tensörel model verilerini doğrular. Morfolojik türetim dizisi: model, modellar, modeller, modelda, modelde, modeldan. Özyinelemeli gizli katman her yeni baytta durum tensörünü doğrular.
+
+The memory cell preserves continuous representations incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 13 + 37 = 50. Çarpımsal değer: 13 * 37 = 481. Karesel fonksiyon: f(13) = 13^2 = 169. Doğrusal denklem sistemi: y = 13x + 37.
+
+public struct StateBlock18: Sendable {
+    public let id: Int = 38
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru gerçek zamanlı ağ verilerini öğrenir. Morfolojik türetim dizisi: ağ, ağlar, ağler, ağda, ağde, ağdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü öğrenir.
+
+The streaming pipeline updates activation tensors incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 48 + 2 = 50. Çarpımsal değer: 48 * 2 = 96. Karesel fonksiyon: f(48) = 48^2 = 2304. Doğrusal denklem sistemi: y = 48x + 2.
+
+public struct StateBlock3: Sendable {
+    public let id: Int = 43
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru hızlı ev verilerini işler. Morfolojik türetim dizisi: ev, evlar, evler, evda, evde, evdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü işler.
+
+The recurrent network validates lossless UTF-8 streams incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 33 + 17 = 50. Çarpımsal değer: 33 * 17 = 561. Karesel fonksiyon: f(33) = 33^2 = 1089. Doğrusal denklem sistemi: y = 33x + 17.
+
+public struct StateBlock8: Sendable {
+    public let id: Int = 48
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru özyinelemeli model verilerini aktarır. Morfolojik türetim dizisi: model, modellar, modeller, modelda, modelde, modeldan. Özyinelemeli gizli katman her yeni baytta durum tensörünü aktarır.
+
+The gradient optimizer computes instantaneous input timestamps incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 18 + 32 = 50. Çarpımsal değer: 18 * 32 = 576. Karesel fonksiyon: f(18) = 18^2 = 324. Doğrusal denklem sistemi: y = 18x + 32.
+
+public struct StateBlock13: Sendable {
+    public let id: Int = 53
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru belirlenimli ağ verilerini günceller. Morfolojik türetim dizisi: ağ, ağlar, ağler, ağda, ağde, ağdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü günceller.
+
+The neural engine processes recurrent hidden states incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 3 + 47 = 50. Çarpımsal değer: 3 * 47 = 141. Karesel fonksiyon: f(3) = 3^2 = 9. Doğrusal denklem sistemi: y = 3x + 47.
+
+public struct StateBlock18: Sendable {
+    public let id: Int = 58
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru kayıpsız ev verilerini kaydeder. Morfolojik türetim dizisi: ev, evlar, evler, evda, evde, evdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü kaydeder.
+
+The state transition gate transforms discrete byte sequences incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 38 + 12 = 50. Çarpımsal değer: 38 * 12 = 456. Karesel fonksiyon: f(38) = 38^2 = 1444. Doğrusal denklem sistemi: y = 38x + 12.
+
+public struct StateBlock3: Sendable {
+    public let id: Int = 63
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru sürekli model verilerini korur. Morfolojik türetim dizisi: model, modellar, modeller, modelda, modelde, modeldan. Özyinelemeli gizli katman her yeni baytta durum tensörünü korur.
+
+The byte decoder evaluates continuous representations incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 23 + 27 = 50. Çarpımsal değer: 23 * 27 = 621. Karesel fonksiyon: f(23) = 23^2 = 529. Doğrusal denklem sistemi: y = 23x + 27.
+
+public struct StateBlock8: Sendable {
+    public let id: Int = 68
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru bağımsız ağ verilerini dönüştürür. Morfolojik türetim dizisi: ağ, ağlar, ağler, ağda, ağde, ağdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü dönüştürür.
+
+The memory cell optimizes activation tensors incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 8 + 42 = 50. Çarpımsal değer: 8 * 42 = 336. Karesel fonksiyon: f(8) = 8^2 = 64. Doğrusal denklem sistemi: y = 8x + 42.
+
+public struct StateBlock13: Sendable {
+    public let id: Int = 73
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru tensörel ev verilerini hesaplar. Morfolojik türetim dizisi: ev, evlar, evler, evda, evde, evdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü hesaplar.
+
+The streaming pipeline preserves lossless UTF-8 streams incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 43 + 7 = 50. Çarpımsal değer: 43 * 7 = 301. Karesel fonksiyon: f(43) = 43^2 = 1849. Doğrusal denklem sistemi: y = 43x + 7.
+
+public struct StateBlock18: Sendable {
+    public let id: Int = 78
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru gerçek zamanlı model verilerini doğrular. Morfolojik türetim dizisi: model, modellar, modeller, modelda, modelde, modeldan. Özyinelemeli gizli katman her yeni baytta durum tensörünü doğrular.
+
+The recurrent network updates instantaneous input timestamps incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 28 + 22 = 50. Çarpımsal değer: 28 * 22 = 616. Karesel fonksiyon: f(28) = 28^2 = 784. Doğrusal denklem sistemi: y = 28x + 22.
+
+public struct StateBlock3: Sendable {
+    public let id: Int = 83
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru hızlı ağ verilerini öğrenir. Morfolojik türetim dizisi: ağ, ağlar, ağler, ağda, ağde, ağdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü öğrenir.
+
+The gradient optimizer validates recurrent hidden states incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 13 + 37 = 50. Çarpımsal değer: 13 * 37 = 481. Karesel fonksiyon: f(13) = 13^2 = 169. Doğrusal denklem sistemi: y = 13x + 37.
+
+public struct StateBlock8: Sendable {
+    public let id: Int = 88
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru özyinelemeli ev verilerini işler. Morfolojik türetim dizisi: ev, evlar, evler, evda, evde, evdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü işler.
+
+The neural engine computes discrete byte sequences incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 48 + 2 = 50. Çarpımsal değer: 48 * 2 = 96. Karesel fonksiyon: f(48) = 48^2 = 2304. Doğrusal denklem sistemi: y = 48x + 2.
+
+public struct StateBlock13: Sendable {
+    public let id: Int = 93
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru belirlenimli model verilerini aktarır. Morfolojik türetim dizisi: model, modellar, modeller, modelda, modelde, modeldan. Özyinelemeli gizli katman her yeni baytta durum tensörünü aktarır.
+
+The state transition gate processes continuous representations incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 33 + 17 = 50. Çarpımsal değer: 33 * 17 = 561. Karesel fonksiyon: f(33) = 33^2 = 1089. Doğrusal denklem sistemi: y = 33x + 17.
+
+public struct StateBlock18: Sendable {
+    public let id: Int = 98
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru kayıpsız ağ verilerini günceller. Morfolojik türetim dizisi: ağ, ağlar, ağler, ağda, ağde, ağdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü günceller.
+
+The byte decoder transforms activation tensors incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 18 + 32 = 50. Çarpımsal değer: 18 * 32 = 576. Karesel fonksiyon: f(18) = 18^2 = 324. Doğrusal denklem sistemi: y = 18x + 32.
+
+public struct StateBlock3: Sendable {
+    public let id: Int = 103
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru sürekli ev verilerini kaydeder. Morfolojik türetim dizisi: ev, evlar, evler, evda, evde, evdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü kaydeder.
+
+The memory cell evaluates lossless UTF-8 streams incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 3 + 47 = 50. Çarpımsal değer: 3 * 47 = 141. Karesel fonksiyon: f(3) = 3^2 = 9. Doğrusal denklem sistemi: y = 3x + 47.
+
+public struct StateBlock8: Sendable {
+    public let id: Int = 108
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru bağımsız model verilerini korur. Morfolojik türetim dizisi: model, modellar, modeller, modelda, modelde, modeldan. Özyinelemeli gizli katman her yeni baytta durum tensörünü korur.
+
+The streaming pipeline optimizes instantaneous input timestamps incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 38 + 12 = 50. Çarpımsal değer: 38 * 12 = 456. Karesel fonksiyon: f(38) = 38^2 = 1444. Doğrusal denklem sistemi: y = 38x + 12.
+
+public struct StateBlock13: Sendable {
+    public let id: Int = 113
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru tensörel ağ verilerini dönüştürür. Morfolojik türetim dizisi: ağ, ağlar, ağler, ağda, ağde, ağdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü dönüştürür.
+
+The recurrent network preserves recurrent hidden states incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 23 + 27 = 50. Çarpımsal değer: 23 * 27 = 621. Karesel fonksiyon: f(23) = 23^2 = 529. Doğrusal denklem sistemi: y = 23x + 27.
+
+public struct StateBlock18: Sendable {
+    public let id: Int = 118
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru gerçek zamanlı ev verilerini hesaplar. Morfolojik türetim dizisi: ev, evlar, evler, evda, evde, evdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü hesaplar.
+
+The gradient optimizer updates discrete byte sequences incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 8 + 42 = 50. Çarpımsal değer: 8 * 42 = 336. Karesel fonksiyon: f(8) = 8^2 = 64. Doğrusal denklem sistemi: y = 8x + 42.
+
+public struct StateBlock3: Sendable {
+    public let id: Int = 123
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru hızlı model verilerini doğrular. Morfolojik türetim dizisi: model, modellar, modeller, modelda, modelde, modeldan. Özyinelemeli gizli katman her yeni baytta durum tensörünü doğrular.
+
+The neural engine validates continuous representations incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 43 + 7 = 50. Çarpımsal değer: 43 * 7 = 301. Karesel fonksiyon: f(43) = 43^2 = 1849. Doğrusal denklem sistemi: y = 43x + 7.
+
+public struct StateBlock8: Sendable {
+    public let id: Int = 128
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru özyinelemeli ağ verilerini öğrenir. Morfolojik türetim dizisi: ağ, ağlar, ağler, ağda, ağde, ağdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü öğrenir.
+
+The state transition gate computes activation tensors incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 28 + 22 = 50. Çarpımsal değer: 28 * 22 = 616. Karesel fonksiyon: f(28) = 28^2 = 784. Doğrusal denklem sistemi: y = 28x + 22.
+
+public struct StateBlock13: Sendable {
+    public let id: Int = 133
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru belirlenimli ev verilerini işler. Morfolojik türetim dizisi: ev, evlar, evler, evda, evde, evdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü işler.
+
+The byte decoder processes lossless UTF-8 streams incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 13 + 37 = 50. Çarpımsal değer: 13 * 37 = 481. Karesel fonksiyon: f(13) = 13^2 = 169. Doğrusal denklem sistemi: y = 13x + 37.
+
+public struct StateBlock18: Sendable {
+    public let id: Int = 138
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru kayıpsız model verilerini aktarır. Morfolojik türetim dizisi: model, modellar, modeller, modelda, modelde, modeldan. Özyinelemeli gizli katman her yeni baytta durum tensörünü aktarır.
+
+The memory cell transforms instantaneous input timestamps incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 48 + 2 = 50. Çarpımsal değer: 48 * 2 = 96. Karesel fonksiyon: f(48) = 48^2 = 2304. Doğrusal denklem sistemi: y = 48x + 2.
+
+public struct StateBlock3: Sendable {
+    public let id: Int = 143
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru sürekli ağ verilerini günceller. Morfolojik türetim dizisi: ağ, ağlar, ağler, ağda, ağde, ağdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü günceller.
+
+The streaming pipeline evaluates recurrent hidden states incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 33 + 17 = 50. Çarpımsal değer: 33 * 17 = 561. Karesel fonksiyon: f(33) = 33^2 = 1089. Doğrusal denklem sistemi: y = 33x + 17.
+
+public struct StateBlock8: Sendable {
+    public let id: Int = 148
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru bağımsız ev verilerini kaydeder. Morfolojik türetim dizisi: ev, evlar, evler, evda, evde, evdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü kaydeder.
+
+The recurrent network optimizes discrete byte sequences incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 18 + 32 = 50. Çarpımsal değer: 18 * 32 = 576. Karesel fonksiyon: f(18) = 18^2 = 324. Doğrusal denklem sistemi: y = 18x + 32.
+
+public struct StateBlock13: Sendable {
+    public let id: Int = 153
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru tensörel model verilerini korur. Morfolojik türetim dizisi: model, modellar, modeller, modelda, modelde, modeldan. Özyinelemeli gizli katman her yeni baytta durum tensörünü korur.
+
+The gradient optimizer preserves continuous representations incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 3 + 47 = 50. Çarpımsal değer: 3 * 47 = 141. Karesel fonksiyon: f(3) = 3^2 = 9. Doğrusal denklem sistemi: y = 3x + 47.
+
+public struct StateBlock18: Sendable {
+    public let id: Int = 158
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru gerçek zamanlı ağ verilerini dönüştürür. Morfolojik türetim dizisi: ağ, ağlar, ağler, ağda, ağde, ağdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü dönüştürür.
+
+The neural engine updates activation tensors incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 38 + 12 = 50. Çarpımsal değer: 38 * 12 = 456. Karesel fonksiyon: f(38) = 38^2 = 1444. Doğrusal denklem sistemi: y = 38x + 12.
+
+public struct StateBlock3: Sendable {
+    public let id: Int = 163
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru hızlı ev verilerini hesaplar. Morfolojik türetim dizisi: ev, evlar, evler, evda, evde, evdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü hesaplar.
+
+The state transition gate validates lossless UTF-8 streams incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 23 + 27 = 50. Çarpımsal değer: 23 * 27 = 621. Karesel fonksiyon: f(23) = 23^2 = 529. Doğrusal denklem sistemi: y = 23x + 27.
+
+public struct StateBlock8: Sendable {
+    public let id: Int = 168
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru özyinelemeli model verilerini doğrular. Morfolojik türetim dizisi: model, modellar, modeller, modelda, modelde, modeldan. Özyinelemeli gizli katman her yeni baytta durum tensörünü doğrular.
+
+The byte decoder computes instantaneous input timestamps incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 8 + 42 = 50. Çarpımsal değer: 8 * 42 = 336. Karesel fonksiyon: f(8) = 8^2 = 64. Doğrusal denklem sistemi: y = 8x + 42.
+
+public struct StateBlock13: Sendable {
+    public let id: Int = 173
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru belirlenimli ağ verilerini öğrenir. Morfolojik türetim dizisi: ağ, ağlar, ağler, ağda, ağde, ağdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü öğrenir.
+
+The memory cell processes recurrent hidden states incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 43 + 7 = 50. Çarpımsal değer: 43 * 7 = 301. Karesel fonksiyon: f(43) = 43^2 = 1849. Doğrusal denklem sistemi: y = 43x + 7.
+
+public struct StateBlock18: Sendable {
+    public let id: Int = 178
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru kayıpsız ev verilerini işler. Morfolojik türetim dizisi: ev, evlar, evler, evda, evde, evdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü işler.
+
+The streaming pipeline transforms discrete byte sequences incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 28 + 22 = 50. Çarpımsal değer: 28 * 22 = 616. Karesel fonksiyon: f(28) = 28^2 = 784. Doğrusal denklem sistemi: y = 28x + 22.
+
+public struct StateBlock3: Sendable {
+    public let id: Int = 183
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru sürekli model verilerini aktarır. Morfolojik türetim dizisi: model, modellar, modeller, modelda, modelde, modeldan. Özyinelemeli gizli katman her yeni baytta durum tensörünü aktarır.
+
+The recurrent network evaluates continuous representations incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 13 + 37 = 50. Çarpımsal değer: 13 * 37 = 481. Karesel fonksiyon: f(13) = 13^2 = 169. Doğrusal denklem sistemi: y = 13x + 37.
+
+public struct StateBlock8: Sendable {
+    public let id: Int = 188
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru bağımsız ağ verilerini günceller. Morfolojik türetim dizisi: ağ, ağlar, ağler, ağda, ağde, ağdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü günceller.
+
+The gradient optimizer optimizes activation tensors incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 48 + 2 = 50. Çarpımsal değer: 48 * 2 = 96. Karesel fonksiyon: f(48) = 48^2 = 2304. Doğrusal denklem sistemi: y = 48x + 2.
+
+public struct StateBlock13: Sendable {
+    public let id: Int = 193
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru tensörel ev verilerini kaydeder. Morfolojik türetim dizisi: ev, evlar, evler, evda, evde, evdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü kaydeder.
+
+The neural engine preserves lossless UTF-8 streams incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 33 + 17 = 50. Çarpımsal değer: 33 * 17 = 561. Karesel fonksiyon: f(33) = 33^2 = 1089. Doğrusal denklem sistemi: y = 33x + 17.
+
+public struct StateBlock18: Sendable {
+    public let id: Int = 198
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru gerçek zamanlı model verilerini korur. Morfolojik türetim dizisi: model, modellar, modeller, modelda, modelde, modeldan. Özyinelemeli gizli katman her yeni baytta durum tensörünü korur.
+
+The state transition gate updates instantaneous input timestamps incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 18 + 32 = 50. Çarpımsal değer: 18 * 32 = 576. Karesel fonksiyon: f(18) = 18^2 = 324. Doğrusal denklem sistemi: y = 18x + 32.
+
+public struct StateBlock3: Sendable {
+    public let id: Int = 203
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru hızlı ağ verilerini dönüştürür. Morfolojik türetim dizisi: ağ, ağlar, ağler, ağda, ağde, ağdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü dönüştürür.
+
+The byte decoder validates recurrent hidden states incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 3 + 47 = 50. Çarpımsal değer: 3 * 47 = 141. Karesel fonksiyon: f(3) = 3^2 = 9. Doğrusal denklem sistemi: y = 3x + 47.
+
+public struct StateBlock8: Sendable {
+    public let id: Int = 208
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru özyinelemeli ev verilerini hesaplar. Morfolojik türetim dizisi: ev, evlar, evler, evda, evde, evdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü hesaplar.
+
+The memory cell computes discrete byte sequences incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 38 + 12 = 50. Çarpımsal değer: 38 * 12 = 456. Karesel fonksiyon: f(38) = 38^2 = 1444. Doğrusal denklem sistemi: y = 38x + 12.
+
+public struct StateBlock13: Sendable {
+    public let id: Int = 213
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru belirlenimli model verilerini doğrular. Morfolojik türetim dizisi: model, modellar, modeller, modelda, modelde, modeldan. Özyinelemeli gizli katman her yeni baytta durum tensörünü doğrular.
+
+The streaming pipeline processes continuous representations incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 23 + 27 = 50. Çarpımsal değer: 23 * 27 = 621. Karesel fonksiyon: f(23) = 23^2 = 529. Doğrusal denklem sistemi: y = 23x + 27.
+
+public struct StateBlock18: Sendable {
+    public let id: Int = 218
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru kayıpsız ağ verilerini öğrenir. Morfolojik türetim dizisi: ağ, ağlar, ağler, ağda, ağde, ağdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü öğrenir.
+
+The recurrent network transforms activation tensors incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 8 + 42 = 50. Çarpımsal değer: 8 * 42 = 336. Karesel fonksiyon: f(8) = 8^2 = 64. Doğrusal denklem sistemi: y = 8x + 42.
+
+public struct StateBlock3: Sendable {
+    public let id: Int = 223
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru sürekli ev verilerini işler. Morfolojik türetim dizisi: ev, evlar, evler, evda, evde, evdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü işler.
+
+The gradient optimizer evaluates lossless UTF-8 streams incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 43 + 7 = 50. Çarpımsal değer: 43 * 7 = 301. Karesel fonksiyon: f(43) = 43^2 = 1849. Doğrusal denklem sistemi: y = 43x + 7.
+
+public struct StateBlock8: Sendable {
+    public let id: Int = 228
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru bağımsız model verilerini aktarır. Morfolojik türetim dizisi: model, modellar, modeller, modelda, modelde, modeldan. Özyinelemeli gizli katman her yeni baytta durum tensörünü aktarır.
+
+The neural engine optimizes instantaneous input timestamps incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 28 + 22 = 50. Çarpımsal değer: 28 * 22 = 616. Karesel fonksiyon: f(28) = 28^2 = 784. Doğrusal denklem sistemi: y = 28x + 22.
+
+public struct StateBlock13: Sendable {
+    public let id: Int = 233
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru tensörel ağ verilerini günceller. Morfolojik türetim dizisi: ağ, ağlar, ağler, ağda, ağde, ağdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü günceller.
+
+The state transition gate preserves recurrent hidden states incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 13 + 37 = 50. Çarpımsal değer: 13 * 37 = 481. Karesel fonksiyon: f(13) = 13^2 = 169. Doğrusal denklem sistemi: y = 13x + 37.
+
+public struct StateBlock18: Sendable {
+    public let id: Int = 238
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru gerçek zamanlı ev verilerini kaydeder. Morfolojik türetim dizisi: ev, evlar, evler, evda, evde, evdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü kaydeder.
+
+The byte decoder updates discrete byte sequences incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 48 + 2 = 50. Çarpımsal değer: 48 * 2 = 96. Karesel fonksiyon: f(48) = 48^2 = 2304. Doğrusal denklem sistemi: y = 48x + 2.
+
+public struct StateBlock3: Sendable {
+    public let id: Int = 243
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru hızlı model verilerini korur. Morfolojik türetim dizisi: model, modellar, modeller, modelda, modelde, modeldan. Özyinelemeli gizli katman her yeni baytta durum tensörünü korur.
+
+The memory cell validates continuous representations incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 33 + 17 = 50. Çarpımsal değer: 33 * 17 = 561. Karesel fonksiyon: f(33) = 33^2 = 1089. Doğrusal denklem sistemi: y = 33x + 17.
+
+public struct StateBlock8: Sendable {
+    public let id: Int = 248
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru özyinelemeli ağ verilerini dönüştürür. Morfolojik türetim dizisi: ağ, ağlar, ağler, ağda, ağde, ağdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü dönüştürür.
+
+The streaming pipeline computes activation tensors incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 18 + 32 = 50. Çarpımsal değer: 18 * 32 = 576. Karesel fonksiyon: f(18) = 18^2 = 324. Doğrusal denklem sistemi: y = 18x + 32.
+
+public struct StateBlock13: Sendable {
+    public let id: Int = 253
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru belirlenimli ev verilerini hesaplar. Morfolojik türetim dizisi: ev, evlar, evler, evda, evde, evdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü hesaplar.
+
+The recurrent network processes lossless UTF-8 streams incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 3 + 47 = 50. Çarpımsal değer: 3 * 47 = 141. Karesel fonksiyon: f(3) = 3^2 = 9. Doğrusal denklem sistemi: y = 3x + 47.
+
+public struct StateBlock18: Sendable {
+    public let id: Int = 258
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru kayıpsız model verilerini doğrular. Morfolojik türetim dizisi: model, modellar, modeller, modelda, modelde, modeldan. Özyinelemeli gizli katman her yeni baytta durum tensörünü doğrular.
+
+The gradient optimizer transforms instantaneous input timestamps incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 38 + 12 = 50. Çarpımsal değer: 38 * 12 = 456. Karesel fonksiyon: f(38) = 38^2 = 1444. Doğrusal denklem sistemi: y = 38x + 12.
+
+public struct StateBlock3: Sendable {
+    public let id: Int = 263
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru sürekli ağ verilerini öğrenir. Morfolojik türetim dizisi: ağ, ağlar, ağler, ağda, ağde, ağdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü öğrenir.
+
+The neural engine evaluates recurrent hidden states incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 23 + 27 = 50. Çarpımsal değer: 23 * 27 = 621. Karesel fonksiyon: f(23) = 23^2 = 529. Doğrusal denklem sistemi: y = 23x + 27.
+
+public struct StateBlock8: Sendable {
+    public let id: Int = 268
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru bağımsız ev verilerini işler. Morfolojik türetim dizisi: ev, evlar, evler, evda, evde, evdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü işler.
+
+The state transition gate optimizes discrete byte sequences incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 8 + 42 = 50. Çarpımsal değer: 8 * 42 = 336. Karesel fonksiyon: f(8) = 8^2 = 64. Doğrusal denklem sistemi: y = 8x + 42.
+
+public struct StateBlock13: Sendable {
+    public let id: Int = 273
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru tensörel model verilerini aktarır. Morfolojik türetim dizisi: model, modellar, modeller, modelda, modelde, modeldan. Özyinelemeli gizli katman her yeni baytta durum tensörünü aktarır.
+
+The byte decoder preserves continuous representations incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 43 + 7 = 50. Çarpımsal değer: 43 * 7 = 301. Karesel fonksiyon: f(43) = 43^2 = 1849. Doğrusal denklem sistemi: y = 43x + 7.
+
+public struct StateBlock18: Sendable {
+    public let id: Int = 278
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru gerçek zamanlı ağ verilerini günceller. Morfolojik türetim dizisi: ağ, ağlar, ağler, ağda, ağde, ağdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü günceller.
+
+The memory cell updates activation tensors incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 28 + 22 = 50. Çarpımsal değer: 28 * 22 = 616. Karesel fonksiyon: f(28) = 28^2 = 784. Doğrusal denklem sistemi: y = 28x + 22.
+
+public struct StateBlock3: Sendable {
+    public let id: Int = 283
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru hızlı ev verilerini kaydeder. Morfolojik türetim dizisi: ev, evlar, evler, evda, evde, evdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü kaydeder.
+
+The streaming pipeline validates lossless UTF-8 streams incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 13 + 37 = 50. Çarpımsal değer: 13 * 37 = 481. Karesel fonksiyon: f(13) = 13^2 = 169. Doğrusal denklem sistemi: y = 13x + 37.
+
+public struct StateBlock8: Sendable {
+    public let id: Int = 288
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru özyinelemeli model verilerini korur. Morfolojik türetim dizisi: model, modellar, modeller, modelda, modelde, modeldan. Özyinelemeli gizli katman her yeni baytta durum tensörünü korur.
+
+The recurrent network computes instantaneous input timestamps incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 48 + 2 = 50. Çarpımsal değer: 48 * 2 = 96. Karesel fonksiyon: f(48) = 48^2 = 2304. Doğrusal denklem sistemi: y = 48x + 2.
+
+public struct StateBlock13: Sendable {
+    public let id: Int = 293
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru belirlenimli ağ verilerini dönüştürür. Morfolojik türetim dizisi: ağ, ağlar, ağler, ağda, ağde, ağdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü dönüştürür.
+
+The gradient optimizer processes recurrent hidden states incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 33 + 17 = 50. Çarpımsal değer: 33 * 17 = 561. Karesel fonksiyon: f(33) = 33^2 = 1089. Doğrusal denklem sistemi: y = 33x + 17.
+
+public struct StateBlock18: Sendable {
+    public let id: Int = 298
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru kayıpsız ev verilerini hesaplar. Morfolojik türetim dizisi: ev, evlar, evler, evda, evde, evdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü hesaplar.
+
+The neural engine transforms discrete byte sequences incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 18 + 32 = 50. Çarpımsal değer: 18 * 32 = 576. Karesel fonksiyon: f(18) = 18^2 = 324. Doğrusal denklem sistemi: y = 18x + 32.
+
+public struct StateBlock3: Sendable {
+    public let id: Int = 303
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru sürekli model verilerini doğrular. Morfolojik türetim dizisi: model, modellar, modeller, modelda, modelde, modeldan. Özyinelemeli gizli katman her yeni baytta durum tensörünü doğrular.
+
+The state transition gate evaluates continuous representations incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 3 + 47 = 50. Çarpımsal değer: 3 * 47 = 141. Karesel fonksiyon: f(3) = 3^2 = 9. Doğrusal denklem sistemi: y = 3x + 47.
+
+public struct StateBlock8: Sendable {
+    public let id: Int = 308
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru bağımsız ağ verilerini öğrenir. Morfolojik türetim dizisi: ağ, ağlar, ağler, ağda, ağde, ağdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü öğrenir.
+
+The byte decoder optimizes activation tensors incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 38 + 12 = 50. Çarpımsal değer: 38 * 12 = 456. Karesel fonksiyon: f(38) = 38^2 = 1444. Doğrusal denklem sistemi: y = 38x + 12.
+
+public struct StateBlock13: Sendable {
+    public let id: Int = 313
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru tensörel ev verilerini işler. Morfolojik türetim dizisi: ev, evlar, evler, evda, evde, evdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü işler.
+
+The memory cell preserves lossless UTF-8 streams incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 23 + 27 = 50. Çarpımsal değer: 23 * 27 = 621. Karesel fonksiyon: f(23) = 23^2 = 529. Doğrusal denklem sistemi: y = 23x + 27.
+
+public struct StateBlock18: Sendable {
+    public let id: Int = 318
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru gerçek zamanlı model verilerini aktarır. Morfolojik türetim dizisi: model, modellar, modeller, modelda, modelde, modeldan. Özyinelemeli gizli katman her yeni baytta durum tensörünü aktarır.
+
+The streaming pipeline updates instantaneous input timestamps incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 8 + 42 = 50. Çarpımsal değer: 8 * 42 = 336. Karesel fonksiyon: f(8) = 8^2 = 64. Doğrusal denklem sistemi: y = 8x + 42.
+
+public struct StateBlock3: Sendable {
+    public let id: Int = 323
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru hızlı ağ verilerini günceller. Morfolojik türetim dizisi: ağ, ağlar, ağler, ağda, ağde, ağdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü günceller.
+
+The recurrent network validates recurrent hidden states incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 43 + 7 = 50. Çarpımsal değer: 43 * 7 = 301. Karesel fonksiyon: f(43) = 43^2 = 1849. Doğrusal denklem sistemi: y = 43x + 7.
+
+public struct StateBlock8: Sendable {
+    public let id: Int = 328
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru özyinelemeli ev verilerini kaydeder. Morfolojik türetim dizisi: ev, evlar, evler, evda, evde, evdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü kaydeder.
+
+The gradient optimizer computes discrete byte sequences incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 28 + 22 = 50. Çarpımsal değer: 28 * 22 = 616. Karesel fonksiyon: f(28) = 28^2 = 784. Doğrusal denklem sistemi: y = 28x + 22.
+
+public struct StateBlock13: Sendable {
+    public let id: Int = 333
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru belirlenimli model verilerini korur. Morfolojik türetim dizisi: model, modellar, modeller, modelda, modelde, modeldan. Özyinelemeli gizli katman her yeni baytta durum tensörünü korur.
+
+The neural engine processes continuous representations incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 13 + 37 = 50. Çarpımsal değer: 13 * 37 = 481. Karesel fonksiyon: f(13) = 13^2 = 169. Doğrusal denklem sistemi: y = 13x + 37.
+
+public struct StateBlock18: Sendable {
+    public let id: Int = 338
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru kayıpsız ağ verilerini dönüştürür. Morfolojik türetim dizisi: ağ, ağlar, ağler, ağda, ağde, ağdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü dönüştürür.
+
+The state transition gate transforms activation tensors incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 48 + 2 = 50. Çarpımsal değer: 48 * 2 = 96. Karesel fonksiyon: f(48) = 48^2 = 2304. Doğrusal denklem sistemi: y = 48x + 2.
+
+public struct StateBlock3: Sendable {
+    public let id: Int = 343
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru sürekli ev verilerini hesaplar. Morfolojik türetim dizisi: ev, evlar, evler, evda, evde, evdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü hesaplar.
+
+The byte decoder evaluates lossless UTF-8 streams incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 33 + 17 = 50. Çarpımsal değer: 33 * 17 = 561. Karesel fonksiyon: f(33) = 33^2 = 1089. Doğrusal denklem sistemi: y = 33x + 17.
+
+public struct StateBlock8: Sendable {
+    public let id: Int = 348
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru bağımsız model verilerini doğrular. Morfolojik türetim dizisi: model, modellar, modeller, modelda, modelde, modeldan. Özyinelemeli gizli katman her yeni baytta durum tensörünü doğrular.
+
+The memory cell optimizes instantaneous input timestamps incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 18 + 32 = 50. Çarpımsal değer: 18 * 32 = 576. Karesel fonksiyon: f(18) = 18^2 = 324. Doğrusal denklem sistemi: y = 18x + 32.
+
+public struct StateBlock13: Sendable {
+    public let id: Int = 353
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru tensörel ağ verilerini öğrenir. Morfolojik türetim dizisi: ağ, ağlar, ağler, ağda, ağde, ağdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü öğrenir.
+
+The streaming pipeline preserves recurrent hidden states incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 3 + 47 = 50. Çarpımsal değer: 3 * 47 = 141. Karesel fonksiyon: f(3) = 3^2 = 9. Doğrusal denklem sistemi: y = 3x + 47.
+
+public struct StateBlock18: Sendable {
+    public let id: Int = 358
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru gerçek zamanlı ev verilerini işler. Morfolojik türetim dizisi: ev, evlar, evler, evda, evde, evdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü işler.
+
+The recurrent network updates discrete byte sequences incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 38 + 12 = 50. Çarpımsal değer: 38 * 12 = 456. Karesel fonksiyon: f(38) = 38^2 = 1444. Doğrusal denklem sistemi: y = 38x + 12.
+
+public struct StateBlock3: Sendable {
+    public let id: Int = 363
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru hızlı model verilerini aktarır. Morfolojik türetim dizisi: model, modellar, modeller, modelda, modelde, modeldan. Özyinelemeli gizli katman her yeni baytta durum tensörünü aktarır.
+
+The gradient optimizer validates continuous representations incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 23 + 27 = 50. Çarpımsal değer: 23 * 27 = 621. Karesel fonksiyon: f(23) = 23^2 = 529. Doğrusal denklem sistemi: y = 23x + 27.
+
+public struct StateBlock8: Sendable {
+    public let id: Int = 368
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru özyinelemeli ağ verilerini günceller. Morfolojik türetim dizisi: ağ, ağlar, ağler, ağda, ağde, ağdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü günceller.
+
+The neural engine computes activation tensors incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 8 + 42 = 50. Çarpımsal değer: 8 * 42 = 336. Karesel fonksiyon: f(8) = 8^2 = 64. Doğrusal denklem sistemi: y = 8x + 42.
+
+public struct StateBlock13: Sendable {
+    public let id: Int = 373
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru belirlenimli ev verilerini kaydeder. Morfolojik türetim dizisi: ev, evlar, evler, evda, evde, evdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü kaydeder.
+
+The state transition gate processes lossless UTF-8 streams incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 43 + 7 = 50. Çarpımsal değer: 43 * 7 = 301. Karesel fonksiyon: f(43) = 43^2 = 1849. Doğrusal denklem sistemi: y = 43x + 7.
+
+public struct StateBlock18: Sendable {
+    public let id: Int = 378
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru kayıpsız model verilerini korur. Morfolojik türetim dizisi: model, modellar, modeller, modelda, modelde, modeldan. Özyinelemeli gizli katman her yeni baytta durum tensörünü korur.
+
+The byte decoder transforms instantaneous input timestamps incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 28 + 22 = 50. Çarpımsal değer: 28 * 22 = 616. Karesel fonksiyon: f(28) = 28^2 = 784. Doğrusal denklem sistemi: y = 28x + 22.
+
+public struct StateBlock3: Sendable {
+    public let id: Int = 383
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru sürekli ağ verilerini dönüştürür. Morfolojik türetim dizisi: ağ, ağlar, ağler, ağda, ağde, ağdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü dönüştürür.
+
+The memory cell evaluates recurrent hidden states incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 13 + 37 = 50. Çarpımsal değer: 13 * 37 = 481. Karesel fonksiyon: f(13) = 13^2 = 169. Doğrusal denklem sistemi: y = 13x + 37.
+
+public struct StateBlock8: Sendable {
+    public let id: Int = 388
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru bağımsız ev verilerini hesaplar. Morfolojik türetim dizisi: ev, evlar, evler, evda, evde, evdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü hesaplar.
+
+The streaming pipeline optimizes discrete byte sequences incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 48 + 2 = 50. Çarpımsal değer: 48 * 2 = 96. Karesel fonksiyon: f(48) = 48^2 = 2304. Doğrusal denklem sistemi: y = 48x + 2.
+
+public struct StateBlock13: Sendable {
+    public let id: Int = 393
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru tensörel model verilerini doğrular. Morfolojik türetim dizisi: model, modellar, modeller, modelda, modelde, modeldan. Özyinelemeli gizli katman her yeni baytta durum tensörünü doğrular.
+
+The recurrent network preserves continuous representations incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 33 + 17 = 50. Çarpımsal değer: 33 * 17 = 561. Karesel fonksiyon: f(33) = 33^2 = 1089. Doğrusal denklem sistemi: y = 33x + 17.
+
+public struct StateBlock18: Sendable {
+    public let id: Int = 398
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru gerçek zamanlı ağ verilerini öğrenir. Morfolojik türetim dizisi: ağ, ağlar, ağler, ağda, ağde, ağdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü öğrenir.
+
+The gradient optimizer updates activation tensors incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 18 + 32 = 50. Çarpımsal değer: 18 * 32 = 576. Karesel fonksiyon: f(18) = 18^2 = 324. Doğrusal denklem sistemi: y = 18x + 32.
+
+public struct StateBlock3: Sendable {
+    public let id: Int = 403
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru hızlı ev verilerini işler. Morfolojik türetim dizisi: ev, evlar, evler, evda, evde, evdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü işler.
+
+The neural engine validates lossless UTF-8 streams incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 3 + 47 = 50. Çarpımsal değer: 3 * 47 = 141. Karesel fonksiyon: f(3) = 3^2 = 9. Doğrusal denklem sistemi: y = 3x + 47.
+
+public struct StateBlock8: Sendable {
+    public let id: Int = 408
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru özyinelemeli model verilerini aktarır. Morfolojik türetim dizisi: model, modellar, modeller, modelda, modelde, modeldan. Özyinelemeli gizli katman her yeni baytta durum tensörünü aktarır.
+
+The state transition gate computes instantaneous input timestamps incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 38 + 12 = 50. Çarpımsal değer: 38 * 12 = 456. Karesel fonksiyon: f(38) = 38^2 = 1444. Doğrusal denklem sistemi: y = 38x + 12.
+
+public struct StateBlock13: Sendable {
+    public let id: Int = 413
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru belirlenimli ağ verilerini günceller. Morfolojik türetim dizisi: ağ, ağlar, ağler, ağda, ağde, ağdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü günceller.
+
+The byte decoder processes recurrent hidden states incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 23 + 27 = 50. Çarpımsal değer: 23 * 27 = 621. Karesel fonksiyon: f(23) = 23^2 = 529. Doğrusal denklem sistemi: y = 23x + 27.
+
+public struct StateBlock18: Sendable {
+    public let id: Int = 418
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru kayıpsız ev verilerini kaydeder. Morfolojik türetim dizisi: ev, evlar, evler, evda, evde, evdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü kaydeder.
+
+The memory cell transforms discrete byte sequences incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 8 + 42 = 50. Çarpımsal değer: 8 * 42 = 336. Karesel fonksiyon: f(8) = 8^2 = 64. Doğrusal denklem sistemi: y = 8x + 42.
+
+public struct StateBlock3: Sendable {
+    public let id: Int = 423
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru sürekli model verilerini korur. Morfolojik türetim dizisi: model, modellar, modeller, modelda, modelde, modeldan. Özyinelemeli gizli katman her yeni baytta durum tensörünü korur.
+
+The streaming pipeline evaluates continuous representations incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 43 + 7 = 50. Çarpımsal değer: 43 * 7 = 301. Karesel fonksiyon: f(43) = 43^2 = 1849. Doğrusal denklem sistemi: y = 43x + 7.
+
+public struct StateBlock8: Sendable {
+    public let id: Int = 428
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru bağımsız ağ verilerini dönüştürür. Morfolojik türetim dizisi: ağ, ağlar, ağler, ağda, ağde, ağdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü dönüştürür.
+
+The recurrent network optimizes activation tensors incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 28 + 22 = 50. Çarpımsal değer: 28 * 22 = 616. Karesel fonksiyon: f(28) = 28^2 = 784. Doğrusal denklem sistemi: y = 28x + 22.
+
+public struct StateBlock13: Sendable {
+    public let id: Int = 433
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru tensörel ev verilerini hesaplar. Morfolojik türetim dizisi: ev, evlar, evler, evda, evde, evdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü hesaplar.
+
+The gradient optimizer preserves lossless UTF-8 streams incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 13 + 37 = 50. Çarpımsal değer: 13 * 37 = 481. Karesel fonksiyon: f(13) = 13^2 = 169. Doğrusal denklem sistemi: y = 13x + 37.
+
+public struct StateBlock18: Sendable {
+    public let id: Int = 438
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru gerçek zamanlı model verilerini doğrular. Morfolojik türetim dizisi: model, modellar, modeller, modelda, modelde, modeldan. Özyinelemeli gizli katman her yeni baytta durum tensörünü doğrular.
+
+The neural engine updates instantaneous input timestamps incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 48 + 2 = 50. Çarpımsal değer: 48 * 2 = 96. Karesel fonksiyon: f(48) = 48^2 = 2304. Doğrusal denklem sistemi: y = 48x + 2.
+
+public struct StateBlock3: Sendable {
+    public let id: Int = 443
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru hızlı ağ verilerini öğrenir. Morfolojik türetim dizisi: ağ, ağlar, ağler, ağda, ağde, ağdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü öğrenir.
+
+The state transition gate validates recurrent hidden states incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 33 + 17 = 50. Çarpımsal değer: 33 * 17 = 561. Karesel fonksiyon: f(33) = 33^2 = 1089. Doğrusal denklem sistemi: y = 33x + 17.
+
+public struct StateBlock8: Sendable {
+    public let id: Int = 448
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru özyinelemeli ev verilerini işler. Morfolojik türetim dizisi: ev, evlar, evler, evda, evde, evdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü işler.
+
+The byte decoder computes discrete byte sequences incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 18 + 32 = 50. Çarpımsal değer: 18 * 32 = 576. Karesel fonksiyon: f(18) = 18^2 = 324. Doğrusal denklem sistemi: y = 18x + 32.
+
+public struct StateBlock13: Sendable {
+    public let id: Int = 453
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru belirlenimli model verilerini aktarır. Morfolojik türetim dizisi: model, modellar, modeller, modelda, modelde, modeldan. Özyinelemeli gizli katman her yeni baytta durum tensörünü aktarır.
+
+The memory cell processes continuous representations incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 3 + 47 = 50. Çarpımsal değer: 3 * 47 = 141. Karesel fonksiyon: f(3) = 3^2 = 9. Doğrusal denklem sistemi: y = 3x + 47.
+
+public struct StateBlock18: Sendable {
+    public let id: Int = 458
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru kayıpsız ağ verilerini günceller. Morfolojik türetim dizisi: ağ, ağlar, ağler, ağda, ağde, ağdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü günceller.
+
+The streaming pipeline transforms activation tensors incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 38 + 12 = 50. Çarpımsal değer: 38 * 12 = 456. Karesel fonksiyon: f(38) = 38^2 = 1444. Doğrusal denklem sistemi: y = 38x + 12.
+
+public struct StateBlock3: Sendable {
+    public let id: Int = 463
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru sürekli ev verilerini kaydeder. Morfolojik türetim dizisi: ev, evlar, evler, evda, evde, evdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü kaydeder.
+
+The recurrent network evaluates lossless UTF-8 streams incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 23 + 27 = 50. Çarpımsal değer: 23 * 27 = 621. Karesel fonksiyon: f(23) = 23^2 = 529. Doğrusal denklem sistemi: y = 23x + 27.
+
+public struct StateBlock8: Sendable {
+    public let id: Int = 468
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru bağımsız model verilerini korur. Morfolojik türetim dizisi: model, modellar, modeller, modelda, modelde, modeldan. Özyinelemeli gizli katman her yeni baytta durum tensörünü korur.
+
+The gradient optimizer optimizes instantaneous input timestamps incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 8 + 42 = 50. Çarpımsal değer: 8 * 42 = 336. Karesel fonksiyon: f(8) = 8^2 = 64. Doğrusal denklem sistemi: y = 8x + 42.
+
+public struct StateBlock13: Sendable {
+    public let id: Int = 473
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru tensörel ağ verilerini dönüştürür. Morfolojik türetim dizisi: ağ, ağlar, ağler, ağda, ağde, ağdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü dönüştürür.
+
+The neural engine preserves recurrent hidden states incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 43 + 7 = 50. Çarpımsal değer: 43 * 7 = 301. Karesel fonksiyon: f(43) = 43^2 = 1849. Doğrusal denklem sistemi: y = 43x + 7.
+
+public struct StateBlock18: Sendable {
+    public let id: Int = 478
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru gerçek zamanlı ev verilerini hesaplar. Morfolojik türetim dizisi: ev, evlar, evler, evda, evde, evdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü hesaplar.
+
+The state transition gate updates discrete byte sequences incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 28 + 22 = 50. Çarpımsal değer: 28 * 22 = 616. Karesel fonksiyon: f(28) = 28^2 = 784. Doğrusal denklem sistemi: y = 28x + 22.
+
+public struct StateBlock3: Sendable {
+    public let id: Int = 483
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru hızlı model verilerini doğrular. Morfolojik türetim dizisi: model, modellar, modeller, modelda, modelde, modeldan. Özyinelemeli gizli katman her yeni baytta durum tensörünü doğrular.
+
+The byte decoder validates continuous representations incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 13 + 37 = 50. Çarpımsal değer: 13 * 37 = 481. Karesel fonksiyon: f(13) = 13^2 = 169. Doğrusal denklem sistemi: y = 13x + 37.
+
+public struct StateBlock8: Sendable {
+    public let id: Int = 488
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru özyinelemeli ağ verilerini öğrenir. Morfolojik türetim dizisi: ağ, ağlar, ağler, ağda, ağde, ağdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü öğrenir.
+
+The memory cell computes activation tensors incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 48 + 2 = 50. Çarpımsal değer: 48 * 2 = 96. Karesel fonksiyon: f(48) = 48^2 = 2304. Doğrusal denklem sistemi: y = 48x + 2.
+
+public struct StateBlock13: Sendable {
+    public let id: Int = 493
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru belirlenimli ev verilerini işler. Morfolojik türetim dizisi: ev, evlar, evler, evda, evde, evdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü işler.
+
+The streaming pipeline processes lossless UTF-8 streams incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 33 + 17 = 50. Çarpımsal değer: 33 * 17 = 561. Karesel fonksiyon: f(33) = 33^2 = 1089. Doğrusal denklem sistemi: y = 33x + 17.
+
+public struct StateBlock18: Sendable {
+    public let id: Int = 498
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru kayıpsız model verilerini aktarır. Morfolojik türetim dizisi: model, modellar, modeller, modelda, modelde, modeldan. Özyinelemeli gizli katman her yeni baytta durum tensörünü aktarır.
+
+The recurrent network transforms instantaneous input timestamps incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 18 + 32 = 50. Çarpımsal değer: 18 * 32 = 576. Karesel fonksiyon: f(18) = 18^2 = 324. Doğrusal denklem sistemi: y = 18x + 32.
+
+public struct StateBlock3: Sendable {
+    public let id: Int = 503
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru sürekli ağ verilerini günceller. Morfolojik türetim dizisi: ağ, ağlar, ağler, ağda, ağde, ağdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü günceller.
+
+The gradient optimizer evaluates recurrent hidden states incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 3 + 47 = 50. Çarpımsal değer: 3 * 47 = 141. Karesel fonksiyon: f(3) = 3^2 = 9. Doğrusal denklem sistemi: y = 3x + 47.
+
+public struct StateBlock8: Sendable {
+    public let id: Int = 508
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru bağımsız ev verilerini kaydeder. Morfolojik türetim dizisi: ev, evlar, evler, evda, evde, evdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü kaydeder.
+
+The neural engine optimizes discrete byte sequences incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 38 + 12 = 50. Çarpımsal değer: 38 * 12 = 456. Karesel fonksiyon: f(38) = 38^2 = 1444. Doğrusal denklem sistemi: y = 38x + 12.
+
+public struct StateBlock13: Sendable {
+    public let id: Int = 513
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru tensörel model verilerini korur. Morfolojik türetim dizisi: model, modellar, modeller, modelda, modelde, modeldan. Özyinelemeli gizli katman her yeni baytta durum tensörünü korur.
+
+The state transition gate preserves continuous representations incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 23 + 27 = 50. Çarpımsal değer: 23 * 27 = 621. Karesel fonksiyon: f(23) = 23^2 = 529. Doğrusal denklem sistemi: y = 23x + 27.
+
+public struct StateBlock18: Sendable {
+    public let id: Int = 518
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru gerçek zamanlı ağ verilerini dönüştürür. Morfolojik türetim dizisi: ağ, ağlar, ağler, ağda, ağde, ağdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü dönüştürür.
+
+The byte decoder updates activation tensors incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 8 + 42 = 50. Çarpımsal değer: 8 * 42 = 336. Karesel fonksiyon: f(8) = 8^2 = 64. Doğrusal denklem sistemi: y = 8x + 42.
+
+public struct StateBlock3: Sendable {
+    public let id: Int = 523
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
+
+Kullanıcı: Geri alma işlemi nasıl çalışır?
+Asistan: Durum yöneticisi son adımların durum kopyalarını saklayarak geriye sarım sağlar.
+
+PFRealTime motoru hızlı ev verilerini hesaplar. Morfolojik türetim dizisi: ev, evlar, evler, evda, evde, evdan. Özyinelemeli gizli katman her yeni baytta durum tensörünü hesaplar.
+
+The memory cell validates lossless UTF-8 streams incrementally. The persistent neural state does not recompute past sequences from scratch. Each discrete byte transition satisfies deterministic state progression.
+
+Aritmetik bağıntı: 43 + 7 = 50. Çarpımsal değer: 43 * 7 = 301. Karesel fonksiyon: f(43) = 43^2 = 1849. Doğrusal denklem sistemi: y = 43x + 7.
+
+public struct StateBlock8: Sendable {
+    public let id: Int = 528
+    public var activeState: [Float] = [Float](repeating: 0.0, count: 96)
+    public func computeNorm() -> Float {
+        return activeState.reduce(0.0) { $0 + $1 * $1 }
+    }
+}
