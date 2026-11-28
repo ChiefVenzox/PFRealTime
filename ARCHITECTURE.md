@@ -1,246 +1,156 @@
-# PFRealTime — Real-Time Stateful Neural Engine
-## System Architecture & Technical Specification
+# PFRealTime — Mathematical & Systems Architecture Specification
 
-> **Languages / Diller:** [English](Docs/en/ARCHITECTURE.md) | [Türkçe](Docs/tr/ARCHITECTURE.md)
+> **Bilingual References**: [English Docs](Docs/en/) | [Türkçe Dokümantasyon](Docs/tr/) | [Architecture Diagrams](Docs/diagrams/README.md)
 
----
+**PFRealTime** is an experimental, stateful, non-Transformer neural architecture built from scratch in Swift 6 on Apple Silicon Metal (`MLX-Swift`). Every equation below is derived directly from the active Swift implementation in `Sources/PFCore`, `Sources/PFByteEngine`, `Sources/PFNeural`, `Sources/PFTraining`, and `Sources/PFGrowth`. Conceptual or future extensions are labeled explicitly.
 
-### 1. Executive Summary & Core Philosophy
-
-**PFRealTime** is an experimental, real-time, stateful artificial intelligence engine designed from first principles. Unlike conventional request-based Large Language Models (LLMs) that require entire sequences to be batched and buffered before quadratic-complexity attention mechanisms are computed, PFRealTime functions as a **continuously operating neural stream processor**.
-
-Inspired by hardware audio digital signal processing (DSP) pipelines and low-latency interactive input handling (e.g., keyboard interrupt controllers), PFRealTime processes incoming events **incrementally at the byte level** as they arrive. The neural state is persistent across event boundaries, eliminating the need to re-encode the entire historical sequence or maintain an ever-growing Key-Value (KV) cache.
-
-#### Strict Non-Derivative Paradigm
-- **Pure Swift 6 & MLX-Swift**: Tensor math, automatic differentiation, and GPU acceleration.
-- **No External Weights or Pretrained Models**: Initialized entirely from scratch with well-characterized statistical distributions (Xavier/He/orthogonal initializers).
-- **No Tokenizer Dependency**: Direct byte-level processing over the 256 standard byte vocabulary augmented with explicit control IDs.
-- **True Recurrence over Growing Contexts**: Bounded persistent state memory $O(1)$ per time-step during inference.
-- **Deterministic and Lossless**: Bidirectional event serialization and streaming UTF-8 state machines.
+![Complete PFRealTime Architecture](Docs/diagrams/01_complete_architecture.svg)
 
 ---
 
-### 2. Foundational Mathematical Formalization
+## 1. Foundational Operational Formulation
 
-The conceptual operational formula:
-$$A[64\text{-bit}] + g = C$$
-$$C[32+32\text{-bit}] + S \times T[64\text{-bit}] = E$$
+PFRealTime originates from the real-time event-stream relation:
 
-is formalized into a rigorous continuous discrete-time dynamical system with learned continuous representations.
+$$A[64\text{-bit}] + g = C, \qquad C[32+32\text{-bit}] + S \times T[64\text{-bit}] = E$$
 
-#### 2.1 Variables Definition
-- $t \in \mathbb{N}$: Discrete sequence step index.
-- $A(t) \in [0, 2^{64}-1]$: Monotonic timestamp in microseconds or nanoseconds representing physical arrival time.
-- $g(t)$: Raw input signal (raw byte, control code, revision marker, or external audio token).
-- $C(t) = \text{Pack32}(\text{type}, \text{value})$: 64-bit packed payload composed of a 32-bit `InputType` and 32-bit `InputValue`.
-- $\Delta A(t) = A(t) - A(t-1) \ge 0$: Elapsed wall-clock time between consecutive events ($\Delta A(0) = 0$).
-- $\tau(t) \in [0, 1]$: Normalized, numerically stable temporal delta:
-  $$\tau(t) = \tanh\left(\frac{\Delta A(t)}{\tau_0}\right) \quad \text{or} \quad \log\left(1 + \frac{\Delta A(t)}{\tau_0}\right)$$
-  where $\tau_0 > 0$ is a configurable time scale.
-- $X(t) \in \mathbb{R}^{d_{\text{in}}}$: Continuous learned embedding representation combining event token identity and optional temporal representation:
-  $$X(t) = \text{Embed}(C(t)) + \mathbb{I}_{\text{temporal}} \cdot W_{\text{time}} \cdot \phi(\Delta A(t))$$
-- $S(t) \in \mathbb{R}^{d_s}$: Persistent neural state vector at step $t$.
-- $T(t) \in \mathbb{R}^{V}$: Logit distribution over the output vocabulary $V$ ($V = 256 + N_{\text{control}}$).
-- $E(t) \in \{0, \dots, V-1\}$: Discrete emitted byte or control event sampled from $\text{Softmax}(T(t) / \beta)$.
-
-#### 2.2 Discrete State Transition Dynamics
-For an $L$-layer stateful recurrent neural architecture with layer indices $l \in \{1, \dots, L\}$:
-
-At layer $l$:
-1. **Input**: $h^{(0)}(t) = X(t)$.
-2. **Optional Temporal Gated Decay**:
-   $$\lambda^{(l)} \in \mathbb{R}^{d_s} \quad (\text{learnable decay parameter})$$
-   $$\alpha^{(l)}(t) = \exp\left(-\text{softplus}(\lambda^{(l)}) \cdot \tau(t)\right) \in (0, 1]^{d_s}$$
-   $$\tilde{S}^{(l)}(t-1) = \alpha^{(l)}(t) \odot S^{(l)}(t-1)$$
-   *(When temporal processing is disabled, $\alpha^{(l)}(t) \equiv \mathbf{1}$ and $\tilde{S}^{(l)}(t-1) = S^{(l)}(t-1)$).*
-
-3. **Gated State Candidate & Update**:
-   $$u^{(l)}(t) = W_u^{(l)} h^{(l-1)}(t)$$
-   $$r^{(l)}(t) = W_r^{(l)} \tilde{S}^{(l)}(t-1)$$
-   $$g^{(l)}(t) = \sigma\left(W_g^{(l)} h^{(l-1)}(t) + U_g^{(l)} \tilde{S}^{(l)}(t-1) + b_g^{(l)}\right)$$
-   $$c^{(l)}(t) = \tanh\left(u^{(l)}(t) + r^{(l)}(t) + b_s^{(l)}\right)$$
-   $$S^{(l)}(t) = \left(1 - g^{(l)}(t)\right) \odot \tilde{S}^{(l)}(t-1) + g^{(l)}(t) \odot c^{(l)}(t)$$
-
-4. **Residual Inter-layer Propagation & Normalization**:
-   $$h^{(l)}(t) = \text{LayerNorm}\left(S^{(l)}(t) + h^{(l-1)}(t)\right)$$
-
-5. **Output Projection**:
-   $$T(t) = W_{\text{out}} h^{(L)}(t) + b_{\text{out}} \in \mathbb{R}^{V}$$
-   $$P(E(t) = k \mid S(t)) = \frac{\exp(T_k(t) / \beta)}{\sum_{j=1}^V \exp(T_j(t) / \beta)}$$
+In the implemented runtime (`Sources/PFCore/InputEvent.swift`, `BinaryEventCodec.swift`), each discrete arrival at step $t \in \mathbb{N}$ is encoded into an aligned 128-bit (`16`-byte) packet combining monotonic arrival timestamp $A_t \in \mathbb{U}_{64}$ with packed `32 + 32`-bit `(InputType, InputValue)` payload $C_t$, updating a bounded persistent neural state $S_t$ in $O(1)$ step memory without quadratic self-attention or growing Key-Value caches.
 
 ---
 
-### 3. Universal 128-Bit Binary Event Protocol
+## 2. Native 264-Symbol Byte Vocabulary & Embeddings
 
-To achieve high-throughput, low-allocation ingestion, the transport format is a fixed-size 16-byte (128-bit) binary struct aligned to 64-bit boundaries.
+Implemented in `Sources/PFByteEngine/ByteEncoder.swift` and `StreamingDecoder.swift`:
 
-```text
- 0                   1                   2                   3
- 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-|                       Timestamp (UInt64)                      |
-|                           [Bit 0..63]                         |
-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-|                       InputType (UInt32)                      |
-|                           [Bit 0..31]                         |
-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-|                      InputValue (UInt32)                      |
-|                           [Bit 0..31]                         |
-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-Total width = 16 bytes (128 bits)
-```
+- **Raw UTF-8 Bytes (`0 .. 255`)**: Lossless bijection over arbitrary Unicode strings (`ASCII`, multi-byte Turkish characters `ğ, ü, ş, ı, ö, ç, İ`, mathematical notation, source code, and 4-byte scalars).
+- **Explicit Control Symbols (`256 .. 263`)**:
+  - `256`: `<PAD>` — padding symbol (masked in cross-entropy)
+  - `257`: `<EOS>` — sequence / assistant turn termination
+  - `258`: `<DOC_RESET>` — hard recurrent & associative memory reset
+  - `259`: `<REVISION>` — interactive input revision / rollback marker
+  - `260`: `<GENERATE>` — explicit generation trigger
+  - `261`: `<USER_TURN>` — conversational user turn start
+  - `262`: `<ASSISTANT_TURN>` — conversational assistant turn start
+  - `263`: `<SYSTEM_CONTEXT>` — optional system context prefix
+- **Input Embedding Lookup** ($V = 264$, $D = 256$ in `V1`, $D = 512$ in `V2-10M`):
 
-#### Event Type Taxonomy
-| Value (`UInt32`) | Identifier | Description |
-|---|---|---|
-| `0x00000000` | `.rawByte` | Standard UTF-8 raw byte (`InputValue` in `0x00..0xFF`). |
-| `0x00000001` | `.numeric` | Direct numeric primitive (integer or fixed-point index). |
-| `0x00000002` | `.symbol` | Special syntax / math operator identifier. |
-| `0x00000003` | `.control` | Engine control signal (interrupt, halt, sync). |
-| `0x00000004` | `.sequenceBoundary` | Explicit boundary (End of Request / EOS marker). |
-| `0x00000005` | `.audioSample` | Reserved for discrete audio codebook token. |
-| `0x00000006` | `.generateRequest` | Trigger output generation mode. |
-| `0x00000007` | `.stateReset` | Hard reset of persistent neural state to zero. |
-| `0x00000008` | `.inputRevision` | Backspace / edit revision indicator. |
+$$x_t = E_{\text{emb}}[c_t] \in \mathbb{R}^{D}, \qquad E_{\text{emb}} \sim \mathcal{N}\!\left(0, \frac{1}{D}\right)$$
 
-#### Thread-Safe Lock-Free Ring Buffer
-- Power-of-2 fixed capacity ring buffer (`EventRingBuffer`).
-- Atomic head/tail indices with memory ordering semantics for zero-allocation producer-consumer event transport.
-- Built-in backpressure strategies: `dropOldest`, `blockProducer`, or `errorOnOverflow`.
+During streaming inference (`pfcli chat`), emitted bytes are decoded incrementally via a 4-state finite-state machine (`StreamingByteDecoder`) so multi-byte UTF-8 sequences are buffered until completion rather than dropped byte-by-byte.
 
 ---
 
-### 4. Lossless Tokenizer-Free Byte Engine
+## 3. Multi-Timescale Adaptive Recurrent Memory (`PFAdaptiveMemoryV5` & `PFAdaptiveMemoryV6`)
 
-Conventional LLMs rely on subword tokenizers (BPE, WordPiece, Unigram) that introduce tokenizer artifacts, language biases, multi-character boundaries, and huge embedding matrices (32K - 128K vocabulary sizes).
+Implemented in `Sources/PFNeural/PFAdaptiveMemoryV5.swift` (`V1`, 4 bands) and `Sources/PFNeural/PFUnifiedNeuralArchitectureV2_10M.swift` (`V2-10M`, 5 bands).
 
-PFRealTime operates directly on raw bytes:
-- **Base Byte Range**: 256 possible byte values ($0 \dots 255$).
-- **Control Tokens**:
-  - `ID 256`: `<PAD>`
-  - `ID 257`: `<EOS>` (Sequence Boundary)
-  - `ID 258`: `<RESET>` (State Reset)
-  - `ID 259`: `<REVISION>` (Input Revision / Backspace)
-  - `ID 260`: `<GENERATE>` (Trigger Response)
-  - `ID 261`: `<MASK>` (Auxiliary masking)
-- **Total Vocabulary Size**: $V = 264$.
+### 3.1 Numerically Stable Retention Identity & Memory Half-Life
 
-#### Incremental UTF-8 Decoding State Machine
-Streaming output byte-by-byte cannot naively call `String(bytes:encoding:)` because multi-byte Unicode codepoints (such as Turkish characters `ğ`, `ş`, `ı`, `ç`, `ö`, `ü`, and 4-byte emojis `🚀`) arrive one byte at a time.
-An incremental finite state machine (FSM) tracks the expected continuation bytes:
-- 1-byte sequence: `0xxxxxxx` (ASCII $0 \dots 127$) $\to$ Emits Unicode scalar immediately.
-- 2-byte sequence: `110xxxxx 10xxxxxx` $\to$ Buffers byte 1, emits on byte 2.
-- 3-byte sequence: `1110xxxx 10xxxxxx 10xxxxxx` $\to$ Emits on byte 3.
-- 4-byte sequence: `11110xxx 10xxxxxx 10xxxxxx 10xxxxxx` $\to$ Emits on byte 4.
-- Invalid bytes: Fallback replacement character `\u{FFFD}` without crashing or dropping subsequent valid bytes.
+Early formulations expressed continuous decay as $\alpha = \exp(-\text{softplus}(z))$. Because $\text{softplus}(z) = \ln(1 + e^z)$, Phase 22 proved and deployed the exact algebraic identity across all memory bands:
 
----
+$$\alpha(z) = \exp\!\left(-\ln(1 + e^z)\right) = \frac{1}{1 + e^z} \equiv \sigma(-z) \in (0, 1)$$
 
-### 5. Persistent Neural Model Architecture
+eliminating FP32 `exp` overflow for large positive $z$. Setting $\alpha^k = \frac{1}{2}$ yields the exact retention half-life in bytes at zero input perturbation ($z = b_r$):
 
-```text
-               +----------------------------------+
-               | Raw Binary Event (128-bit)       |
-               +-----------------+----------------+
-                                 |
-                                 v
-               +-----------------+----------------+
-               | Token & Delta-Time Extraction    |
-               +-----------------+----------------+
-                                 |
-                                 v
-               +-----------------+----------------+
-               | Trainable Embedding Layer        |
-               | (V=264 -> d_model)               |
-               +-----------------+----------------+
-                                 |
-                                 v
-       +--------------------------------------------------+
-       | Recurrent Stateful Block Layer 1                 |
-       |  - Optional Temporal Decay (alpha)               |
-       |  - State Gate (g) & Candidate (c)                |
-       |  - Persistent State S1 (retained across steps)   |
-       |  - Residual connection + LayerNorm               |
-       +-------------------------+------------------------+
-                                 |
-                                 v
-       +--------------------------------------------------+
-       | Recurrent Stateful Block Layer L                 |
-       |  - Persistent State SL                           |
-       +-------------------------+------------------------+
-                                 |
-                                 v
-               +-----------------+----------------+
-               | Output Projection Layer          |
-               | (d_model -> V=264 Logits)        |
-               +-----------------+----------------+
-                                 |
-                                 v
-               +-----------------+----------------+
-               | Temperature / Top-K / Top-P      |
-               | Sampling Engine                  |
-               +-----------------+----------------+
-                                 |
-                                 v
-               +-----------------+----------------+
-               | Streaming Incremental UTF-8 FSM  |
-               +----------------------------------+
-```
+$$t_{1/2}(b_r) = \frac{\ln 2}{-\ln \sigma(-b_r)} = \frac{\ln 2}{\ln(1 + e^{b_r})}$$
 
-#### Dual Execution Modes
-1. **Full-Sequence (Training / Evaluation)**:
-   Takes tensor shape `[Batch, SequenceLength, 1]`, processes along the temporal dimension using vectorized loops or scan operations, returning logits `[Batch, SequenceLength, VocabSize]` and updated state `[Layers, Batch, HiddenDim]`.
-2. **Incremental Single-Step (Real-Time Inference)**:
-   Takes tensor shape `[Batch, 1]` or single event, updates persistent state in-place:
-   $$S(t) \leftarrow F_\theta(S(t-1), X(t))$$
-   Produces single-step logit vector `[Batch, VocabSize]` with zero historical recomputation.
+### 3.2 Hierarchical Band Equations (`PFAdaptiveMemoryV6`, $B_d = 256$ per band)
+
+At `<DOC_RESET>` ($c_t = 258$), a GPU mask $m_t = \mathbb{I}[c_t \neq 258] \in \{0, 1\}$ zeroes prior states prior to recurrence (`sPrev_t = m_t * s_{t-1}`). For each band $k \in \{\text{fast}, \text{mid}, \text{phrase}, \text{slow}, \text{ultra}\}$ with inter-band coupling $\tilde{u}_{k,t}$:
+
+$$\begin{aligned}
+a_{k,t} &= \sigma\!\left(-\left(x_t W_{R,k} + b_{R,k} + \tilde{u}_{k,t}\right)\right) \\
+b_{k,t} &= \tanh(x_t W_{B,k} + b_{B,k}), \qquad g_{k,t} = \sigma(x_t W_{G,k} + b_{G,k}) \\
+\tilde{s}_{k,t} &= a_{k,t} \odot s_{k,t-1} + g_{k,t} \odot b_{k,t} \\
+s_{k,t} &= \frac{\tilde{s}_{k,t}}{\sqrt{\frac{1}{B_d}\sum_{i=1}^{B_d} \tilde{s}_{k,t,i}^2 + \epsilon}}, \qquad \epsilon = 10^{-5}
+\end{aligned}$$
+
+where inter-band couplings propagate faster summaries upward:
+- **Fast Band** ($b_R = +1.50$, $t_{1/2} \approx 0.41\text{ B}$): $\tilde{u}_{\text{fast},t} = 0$
+- **Mid Band** ($b_R = -0.50$, $t_{1/2} \approx 1.46\text{ B}$): $\tilde{u}_{\text{mid},t} = s_{\text{fast},t} W_{f\to m}$
+- **Syntactic Phrase Band (`V2-10M`)** ($b_R = -3.52$, $t_{1/2} \approx 24.0\text{ B}$): $\tilde{u}_{\text{phrase},t} = s_{\text{mid},t} W_{m\to p}$
+- **Slow Band** ($b_R = -2.50$, $t_{1/2} \approx 8.79\text{ B}$ base): $\tilde{u}_{\text{slow},t} = s_{\text{mid},t} W_{m\to s} + s_{\text{phrase},t} W_{p\to s}$
+- **Ultra-Slow Band** ($b_R = -8.366$, $t_{1/2} \approx 2,980\text{ B}$): $\tilde{u}_{\text{ultra},t} = s_{\text{slow},t} W_{s\to u}$
 
 ---
 
-### 6. Memory & Computational Complexity Analysis
+## 4. Error-Corrective Associative Matrix Memory
 
-#### 6.1 Inference Complexity (Per Token / Event)
-| Metric | Standard Transformer | Linear Attention / Mamba | **PFRealTime Stateful Engine** |
-|---|---|---|---|
-| **Step Time Complexity** | $O(N)$ (where $N$ is context length) | $O(1)$ | **$O(1)$** |
-| **Step Memory Allocation** | $O(N)$ (KV Cache growth) | $O(1)$ (Fixed state) | **$O(1)$ (Bounded persistent state)** |
-| **Total Sequence Time ($N$ steps)** | $O(N^2)$ | $O(N)$ | **$O(N)$** |
-| **State Memory Footprint** | Grows with $N \cdot d \cdot L$ | Fixed $(d_s \times L)$ | **Fixed $(L \times d_s \times \text{sizeof(Float32)})$** |
+Alongside vector bands, `PFAdaptiveMemoryV5` (`64 x 64`) and `PFAdaptiveMemoryV6` (`d_k = 128, d_v = 256`) maintain a bounded 2D associative state $M_t \in \mathbb{R}^{d_k \times d_v}$:
 
-For `PFRT-Micro` ($L=2, d_s=192$):
-- Persistent state size = $2 \times 192 \times 4 \text{ bytes} = 1.536 \text{ KB}$ per batch item!
-- For 100,000 steps, KV cache in Transformer would require hundreds of megabytes; PFRealTime stays strictly at **1.5 KB**.
+$$\begin{aligned}
+k_t &= \tanh(x_t W_K) \in \mathbb{R}^{d_k}, \qquad v_t = \tanh(x_t W_V) \in \mathbb{R}^{d_v}, \qquad q_t = \frac{\tanh(x_t W_Q)}{\sqrt{d_k}} \in \mathbb{R}^{d_k} \\
+w_t &= \sigma(x_t W_{\text{write}} + b_{\text{write}}) \in (0, 1), \qquad e_t = \sigma(x_t W_{\text{erase}} + b_{\text{erase}}) \in (0, 1)^{d_k} \\
+M_t &= M_{t-1} \odot \left(\mathbf{1} - (w_t e_t) \mathbf{1}_{d_v}^\top\right) + w_t \left(k_t v_t^\top\right) \\
+r_t &= q_t^\top M_t \in \mathbb{R}^{d_v}
+\end{aligned}$$
 
-#### 6.2 Training Complexity (Backpropagation Through Time — TBPTT)
-- Truncated chunk length: $K$ (e.g., $64 \dots 256$ bytes).
-- Forward pass time: $O(K \cdot L \cdot d_s^2)$.
-- Backward pass time: $O(K \cdot L \cdot d_s^2)$.
-- Detached state between chunks allows streaming through millions of bytes with constant GPU memory envelope!
+The concatenated memory readout $u_t = [s_{\text{fast},t} \;\|\; s_{\text{mid},t} \;\|\; s_{\text{slow},t} \;\|\; s_{\text{ultra},t} \;\|\; r_t] \in \mathbb{R}^{d_m}$ ($d_m = 320$ in `V1`, $1280$ in `V2-10M`) is combined with the phrase residual (`V2-10M`), RMS-normalized, and blended with a residual highway ($\beta = 0.05$):
+
+$$h_{\text{mem},t} = \gamma_{\text{state}} \odot \text{RMSNorm}\!\left(u_t + s_{\text{phrase},t} W_{\text{phraseOut}}\right) + \beta \odot u_{\text{prev},t}$$
+
+During batched sequence training (`forwardSequenceFused`), all 17 input-dependent linear projections ($W_{R,\cdot}, W_{B,\cdot}, W_{G,\cdot}, W_K, W_V, W_Q, W_{\text{write}}, W_{\text{erase}}$) are concatenated along columns and executed as **one fused Metal GEMM** `[B*T, D] x [D, G]` prior to time-stepping.
 
 ---
 
-### 7. Progressive Model Scaling Profiles
+## 5. Context-Modulated Hierarchical Computation & Adaptive Early Exit
 
-| Profile Name | Layers ($L$) | Hidden Dim ($d_s$) | Embedding Dim ($d_{\text{in}}$) | Approx Parameters | Target Usage |
-|---|---:|---:|---:|---:|---|
-| **PFRT-Micro** | 2 | 192 | 128 | **~100K** | Immediate verification, edge, unit tests |
-| **PFRT-1M** | 4 | 384 | 256 | **~1.1M** | Micro-corpus language acquisition |
-| **PFRT-10M** | 8 | 768 | 512 | **~10.2M** | Multi-lingual text & code modeling |
-| **PFRT-50M** | 16 | 1280 | 768 | **~52M** | Deep temporal modeling & reasoning |
-| **PFRT-124M** | 24 | 1600 | 1024 | **~125M** | Desktop real-time assistant |
-| **PFRT-500M** | 32 | 2560 | 1536 | **~500M** | High-capacity conversational intelligence |
-| **PFRT-1B** | 40 | 3584 | 2048 | **~1.03B** | Advanced synthesis & complex reasoning |
+In `PFUnifiedNeuralArchitectureV1`, hierarchical stages (`192 -> 288 -> 384`) transformed only $x_t$. `PFUnifiedNeuralArchitectureV2-10M` (`768 -> 1152 -> 1536`) injects recurrent memory context $h_{\text{mem},t}$ into every hierarchical stage via learnable elementwise gates $g^{(1)}, g^{(2)}, g^{(3)}$ (with a rank-$96$ bottleneck on Stage 3):
 
-Every profile calculates its precise parameter count directly from registered MLX tensors at runtime.
+$$\begin{aligned}
+h_t^{(1)} &= \max\!\left(0,\; x_t W_1 + b_1 + g^{(1)} \odot \tanh(h_{\text{mem},t} W_{m\to 1})\right) \in \mathbb{R}^{768} \\
+h_t^{(2)} &= \max\!\left(0,\; h_t^{(1)} W_{1\to 2} + b_{1\to 2} + g^{(2)} \odot \tanh(h_{\text{mem},t} W_{m\to 2})\right) \in \mathbb{R}^{1152} \\
+c_t^{(3)} &= \tanh(h_{\text{mem},t} W_{m\to \text{ctx}}) W_{\text{ctx}\to 3}, \qquad W_{m\to \text{ctx}} \in \mathbb{R}^{1280 \times 96} \\
+h_t^{(3)} &= \max\!\left(0,\; h_t^{(2)} W_{2\to 3} + b_{2\to 3} + g^{(3)} \odot c_t^{(3)}\right) \in \mathbb{R}^{1536}
+\end{aligned}$$
+
+**Entropy-Guided Early Exit (Single-Step Inference)**: When `allowEarlyExit = true`, intermediate heads $z_t^{(s)} = h_t^{(s)} W_{\text{exit},s} + b_{\text{exit},s}$ ($s \in \{1, 2\}$) compute Shannon entropy $H(p_t^{(s)}) = -\sum_{v=0}^{263} p_{t,v}^{(s)} \ln(p_{t,v}^{(s)} + 10^{-9})$ and return immediately if $H(p_t^{(s)}) \le \tau_{\text{exit}}$ (`1.20` nats in `V1`, `1.10` nats in `V2-10M`).
 
 ---
 
-### 8. Implementation Roadmap (Phases 1 to 7)
+## 6. Variance-Bounded Output Projection, Cross-Entropy & Dialogue Masking
 
-- **Phase 1 — Mathematical Foundation & Architecture Specification**: Formal equations, complexity proofs, documentation (`ARCHITECTURE.md`, `RESEARCH.md`).
-- **Phase 2 — Binary Event Protocol & Byte Engine**: 128-bit event struct, ring buffer, lossless UTF-8 incremental streaming decoder, round-trip tests.
-- **Phase 3 — Micro Neural Model (~100K)**: Initialized stateful architecture, MLX forward/backward loops, single-batch overfitting, gradient flow verification, incremental vs full sequence numerical equivalence.
-- **Phase 4 — Language Learning & Native Dataset Engine**: Native Swift streaming dataset loader, cross-entropy loss, AdamW optimizer, TBPTT training loop.
-- **Phase 5 — Persistent Real-Time Runtime & Interactive CLI**: Live event ingestion, persistent state updates, interactive terminal REPL, state rollback / backspace replay.
-- **Phase 6 — Architectural Research**: Temporal decay ablation, state gate variations, residual variations.
-- **Phase 7 — Progressive Model Scaling**: Profile expansion up to 124M+ parameters.
+The final representation $f_t = [h_t^{(3)} \;\|\; h_{\text{mem},t}] \in \mathbb{R}^{d_f}$ ($704$ in `V1`, $2816$ in `V2-10M`) undergoes LayerNorm followed by calibrated projection:
+
+$$z_t = \text{LayerNorm}(f_t) W_{\text{out}} + b_{\text{out}} \in \mathbb{R}^{264}, \qquad W_{\text{out}} \sim \mathcal{N}\!\left(0, \left(\frac{0.05}{\sqrt{d_f}}\right)^2\right)$$
+
+Bounding initial logit variance ($\sigma_z^2 \ll 0.15$) ensures untrained negative log-likelihood starts at the theoretical uniform entropy $\ln(264) \approx 5.5759$ nats rather than $\approx 10.65$ nats.
+
+Given target bytes $y_{b,t} \in \{0, \dots, 263\}$ and optional combined validity/dialogue response mask $M_{b,t} \in \{0, 1\}$ (`0` on `<PAD>` and `<USER_TURN>` prompt tokens; `1` on `<ASSISTANT_TURN>` response tokens and standard prose):
+
+$$\text{NLL}_{b,t} = \ln\!\left(\sum_{v=0}^{263} e^{z_{b,t,v}}\right) - z_{b,t,y_{b,t}}, \qquad \mathcal{L} = \frac{\sum_{b,t} M_{b,t} \, \text{NLL}_{b,t}}{\max\!\left(1, \sum_{b,t} M_{b,t}\right)}$$
+
+---
+
+## 7. TBPTT, GPU Gradient Clipping & 8-Bit `PFMetalOptimizerV2`
+
+1. **Truncated Backpropagation Through Time (TBPTT)**: Sequences are streamed in `[B, K]` windows ($K = 128$). Across chunk boundaries, recurrent bands and associative matrices are materialized and re-wrapped as detached leaf `MLXArray` tensors so long-horizon context persists forward while autograd tape memory remains $O(K)$.
+2. **GPU-Resident Global Gradient Clipping** (`Sources/PFTraining/GradientEngine.swift`): Global norm $\|g\|_2 = \sqrt{\sum_p \|g_p\|_2^2}$ and scaling factor $\min(1, G_{\max} / (\|g\|_2 + 10^{-6}))$ execute entirely as lazy Metal graph tensors without `.item()` host stalls.
+3. **Calibrated 8-Bit Block-Quantized Optimizer** (`Sources/PFTraining/PFMetalOptimizerV2.swift`, block size $B_q = 32$):
+   - Stores first moment $m$ and square-root second moment $s = \sqrt{v}$ in `Int8` tensors `qM, qV` with `Float32` per-block maxima `scaleM, scaleV` (`2.25` bytes/param vs. `8.0` bytes/param in FP32 AdamW $\implies \approx 71.88\%$ state memory reduction).
+   - Applies bias correction $\hat{m}_t = m_t / (1 - \beta_1^t)$, $\hat{v}_t = v_t / (1 - \beta_2^t)$ with scale-invariant denominator protection:
+
+$$\theta_t = (1 - \eta \lambda)\theta_{t-1} - \eta \frac{\hat{m}_t}{\max\!\left(\sqrt{\hat{v}_t} + \epsilon,\; 0.05\,|\hat{m}_t|\right)}$$
+
+achieving $\cos(\Delta \theta_{\text{8bit}}, \Delta \theta_{\text{FP32}}) \approx 0.98$ in unit calibration tests.
+
+---
+
+## 8. Knowledge-Preserving Parameter Expansion (`874,425 -> 10,130,329`)
+
+Implemented in `Sources/PFGrowth/UnifiedKnowledgeExpansion.swift`:
+
+1. **Embedding Duplication ($k_{\text{in}} = 2$)**: $E_{\text{V2}} = [E_{\text{V1}} \;\|\; E_{\text{V1}}] \in \mathbb{R}^{264 \times 512}$.
+2. **Subspace-Isometric $4\times$ Block Replication + Zero-Sum Symmetry Breaking**: For any source weight $W \in \mathbb{R}^{d_{\text{in}} \times d_{\text{out}}}$ expanded by $(k_{\text{in}}, k_{\text{out}})$, columns are replicated $k_{\text{out}}$ times with factor $\frac{1}{k_{\text{in}}}$ and rows are stacked in $(+\Delta_p, -\Delta_p)$ Gaussian pairs ($\Delta_p \sim \mathcal{N}(0, \epsilon_{\text{sym}}^2)$, $\epsilon_{\text{sym}} = 5 \times 10^{-4}$):
+
+$$\sum_{i=1}^{k_{\text{in}}} \left(\frac{1}{k_{\text{in}}} W_{\text{rep}} + (-1)^{i-1}\Delta_{\lceil i/2 \rceil}\right) = W_{\text{rep}}$$
+
+Because identical replicated vectors have identical mean and mean-square values, both `RMSNorm` and `LayerNorm` statistics remain invariant at $t=0$, while opposing $\pm\Delta_p$ blocks receive distinct gradients on step 1.
+3. **Associative Matrix Inner-Product Compensation**: Expanding $d_k: 64 \to 128$ multiplies $q_t^\top k_t$ by $\frac{2}{\sqrt{2}} = \sqrt{2}$; setting `normGammaState[1024..<1280]` scaled accordingly and initializing new `V2` pathways (`wPhraseOut = 0`, `gateStage1/2/3 = 0`) yields $t=0$ validation NLL `2.219920` vs. source `2.219913` (`Mean JSD = 3.12e-7` nats).
+
+---
+
+## 9. Implemented vs. Conceptual / Future Architectures
+
+- **Implemented & Active**: `PFUnifiedNeuralArchitectureV1` (`874,425` params), `PFUnifiedNeuralArchitectureV2-10M` (`10,130,329` params), `PFRT-1B-Parallel-Dense-27L` (`1,020,836,616` params — 27-layer affine parallel-scan architecture verified for runtime memory instantiation), `PFMetalOptimizerV2`, `UnifiedKnowledgeExpansion`, `PFAdaptiveCorpusScheduler`, `PFSustainedLearningEngineV3`.
+- **Planned Research Proposals (Not Yet Implemented)**: Custom Metal parallel prefix-scan kernels for `PFAdaptiveMemoryV6`, and unified-family scaling beyond `10.13M` (`PFUnified-50M` through `PFUnified-1B`).

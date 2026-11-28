@@ -1,0 +1,19 @@
+{
+  "datasetSHA256" : "98581dacac6b1d46f76235efca70ae7df1dd9cb08b97e7d7e5eb187e889a94cc",
+  "documentHashes" : [
+    "b2e0c7cdbf72ec3246dd0d37f27fc7e7ff3fe4318ed1a9738ec0644829bcd6fe",
+    "4b12911d8433e0a09440cbbd669fd1c4b8b181828d434935c876fa430fb125d3",
+    "8fea8673c4fc37d9d4136a87ee6afdd7f10852182fb93bd1dfdb3a698481cad7",
+    "a16de8a29fd25c6a9352f8d2a9c7eb78c20530c7eda95c2be7c9ebebedd79185"
+  ],
+  "englishBytes" : 480,
+  "manifestID" : "2098D891-87DA-4288-B0B6-57EC0A8B5F53",
+  "testSplitByteRange" : "9961562..<10485855",
+  "timestamp" : "2026-11-27T21:27:04Z",
+  "totalBytes" : 10485855,
+  "totalDocuments" : 4,
+  "trainSplitByteRange" : "0..<9437269",
+  "turkishBytes" : 516,
+  "uniqueBytes" : 91,
+  "valSplitByteRange" : "9437269..<9961562"
+}

@@ -1,0 +1,3 @@
+Scientific evaluation requires strict separation between training exposure and held-out test benchmarks, reporting both statistical compression improvements and unresolved reasoning limitations transparently.
+
+Bilimsel değerlendirme, eğitim verisi ile ayrılmış test ölçütleri arasında kesin bir ayrım yapılmasını ve hem istatistiksel sıkıştırma kazanımlarının hem de henüz çözülmemiş akıl yürütme sınırlarının şeffaf biçimde raporlanmasını gerektirir.

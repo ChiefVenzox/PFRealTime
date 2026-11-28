@@ -1,0 +1,24 @@
+{
+  "domainBreakdown" : {
+    "dialogue" : 1,
+    "encyclopedic" : 2,
+    "literature" : 6,
+    "scientific" : 3,
+    "technical" : 346
+  },
+  "englishBytes" : 6250816,
+  "exactDuplicateCount" : 0,
+  "license" : "CC-BY-4.0 \/ Public Domain \/ BSD \/ POSIX",
+  "manifestID" : "1441320E-CD1B-456E-BF58-089FF9FE1707",
+  "nearDuplicateCount" : 0,
+  "rejectedCorruptedCount" : 0,
+  "testBytes" : 1274253,
+  "timestamp" : "2026-11-28T11:59:44Z",
+  "totalDocuments" : 358,
+  "totalSourceBytes" : 6257881,
+  "trainBytes" : 4563477,
+  "turkishBytes" : 7065,
+  "uniqueBytes" : 6257881,
+  "utf8ValidityPercent" : 100,
+  "valBytes" : 420151
+}

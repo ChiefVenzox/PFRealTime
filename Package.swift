@@ -57,6 +57,8 @@ let package = Package(
                 "PFCore",
                 "PFByteEngine",
                 "PFNeural",
+                "PFRuntime",
+                "PFGrowth",
                 .product(name: "MLX", package: "mlx-swift"),
                 .product(name: "MLXRandom", package: "mlx-swift"),
             ],
@@ -81,6 +83,7 @@ let package = Package(
             name: "PFGrowth",
             dependencies: [
                 "PFCore",
+                "PFByteEngine",
                 "PFNeural",
                 .product(name: "MLX", package: "mlx-swift"),
                 .product(name: "MLXRandom", package: "mlx-swift"),
@@ -96,6 +99,7 @@ let package = Package(
                 "PFByteEngine",
                 "PFNeural",
                 "PFRuntime",
+                "PFTraining",
                 .product(name: "MLX", package: "mlx-swift"),
             ],
             path: "Sources/PFBenchmark"
@@ -129,12 +133,12 @@ let package = Package(
         ),
         .testTarget(
             name: "PFNeuralTests",
-            dependencies: ["PFCore", "PFByteEngine", "PFNeural"],
+            dependencies: ["PFCore", "PFByteEngine", "PFNeural", "PFTraining", "PFBenchmark", "PFRuntime"],
             path: "Tests/PFNeuralTests"
         ),
         .testTarget(
             name: "PFTrainingTests",
-            dependencies: ["PFCore", "PFByteEngine", "PFNeural", "PFTraining", "PFRuntime", "PFGrowth"],
+            dependencies: ["PFCore", "PFByteEngine", "PFNeural", "PFTraining", "PFRuntime", "PFGrowth", "PFBenchmark"],
             path: "Tests/PFTrainingTests"
         ),
         .testTarget(

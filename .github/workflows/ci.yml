@@ -1,0 +1,53 @@
+name: Swift Build & Portable Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      run_metal_gpu_tests:
+        description: "Attempt hardware-dependent Metal GPU test suites (requires Metal shader support)"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-portable-tests:
+    name: Swift 6 Build & CPU-Portable Verification
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Inspect Swift & macOS environment
+        run: |
+          sw_vers
+          uname -m
+          swift --version
+
+      - name: Verify repository governance & secret hygiene
+        run: |
+          test -f LICENSE
+          test -f NOTICE
+          test -f CITATION.cff
+          test -f MODEL_CARD.md
+          test -f BENCHMARKS.md
+          ! git ls-files | grep -E '^Checkpoints/|^backups/|\.safetensors$|\.ckpt$|\.bin$'
+
+      - name: Build PFRealTime targets (Debug)
+        run: swift build
+
+      - name: Run CPU-portable binary protocol & ring-buffer tests (PFCoreTests)
+        run: swift test --filter PFCoreTests
+
+      - name: Optional hardware-dependent Metal GPU suite (manual dispatch only)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_metal_gpu_tests == true }}
+        run: |
+          echo "Note: Full 172-test MLX-Swift suite requires Apple Silicon Metal compute shaders."
+          swift test

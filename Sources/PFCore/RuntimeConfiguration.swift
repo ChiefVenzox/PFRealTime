@@ -128,6 +128,7 @@ public struct TrainingConfiguration: Sendable, Codable {
     public var batchSize: Int
     public var seed: UInt64
     public var warmupSteps: Int
+    public var labelSmoothing: Float
 
     public init(
         learningRate: Float = 1e-3,
@@ -136,7 +137,8 @@ public struct TrainingConfiguration: Sendable, Codable {
         chunkLength: Int = 64,
         batchSize: Int = 1,
         seed: UInt64 = 42,
-        warmupSteps: Int = 100
+        warmupSteps: Int = 100,
+        labelSmoothing: Float = 0.0
     ) {
         self.learningRate = learningRate
         self.weightDecay = weightDecay
@@ -145,6 +147,7 @@ public struct TrainingConfiguration: Sendable, Codable {
         self.batchSize = batchSize
         self.seed = seed
         self.warmupSteps = warmupSteps
+        self.labelSmoothing = labelSmoothing
     }
 }
 

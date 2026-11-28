@@ -94,7 +94,7 @@ final class PFByteEngineTests: XCTestCase {
         XCTAssertEqual(embedding.weight.shape, [ByteEncoder.vocabSize, 64])
 
         let tokens = MLXArray([10, 20, 30, 40]).reshaped([1, 4])
-        let deltaTimes = MLXArray([0.1, 0.2, 0.3, 0.4]).reshaped([1, 4, 1])
+        let deltaTimes = MLXArray([Float]([0.1, 0.2, 0.3, 0.4])).reshaped([1, 4, 1])
 
         let out = embedding(tokens: tokens, normalizedDeltaTime: deltaTimes)
         eval(out)

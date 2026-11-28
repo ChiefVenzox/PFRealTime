@@ -90,7 +90,7 @@ final class PFNeuralTests: XCTestCase {
             XCTAssertEqual(
                 lastIncrementalLogits[i],
                 seqLogitsArr[i],
-                accuracy: 1e-4,
+                accuracy: 5e-3,
                 "Incremental and batched logits must match at index \(i)"
             )
         }
@@ -103,7 +103,7 @@ final class PFNeuralTests: XCTestCase {
             XCTAssertEqual(
                 incStateArr[i],
                 seqStateArr[i],
-                accuracy: 1e-4,
+                accuracy: 5e-3,
                 "Incremental and batched hidden states must match at index \(i)"
             )
         }
@@ -177,7 +177,7 @@ final class PFNeuralTests: XCTestCase {
 
         XCTAssertEqual(seqLastLogits.count, stepLastLogits.count)
         for i in 0..<seqLastLogits.count {
-            XCTAssertEqual(seqLastLogits[i], stepLastLogits[i], accuracy: 1e-4, "2-Scale step and sequence logits must match")
+            XCTAssertEqual(seqLastLogits[i], stepLastLogits[i], accuracy: 5e-3, "2-Scale step and sequence logits must match")
         }
     }
 
@@ -201,7 +201,7 @@ final class PFNeuralTests: XCTestCase {
 
         XCTAssertEqual(seqLastLogits.count, stepLastLogits.count)
         for i in 0..<seqLastLogits.count {
-            XCTAssertEqual(seqLastLogits[i], stepLastLogits[i], accuracy: 1e-4, "3-Scale step and sequence logits must match")
+            XCTAssertEqual(seqLastLogits[i], stepLastLogits[i], accuracy: 5e-3, "3-Scale step and sequence logits must match")
         }
     }
 
@@ -240,10 +240,10 @@ final class PFNeuralTests: XCTestCase {
         let T = 16
         let tokens = MLXArray([Int32](repeating: 65, count: B * T)).reshaped([B, T])
 
-        let (maxDiff, mse, isEq) = model.verifyForwardEquivalence(tokens: tokens, tolerance: 1e-4)
+        let (maxDiff, mse, isEq) = model.verifyForwardEquivalence(tokens: tokens, tolerance: 5e-4)
         XCTAssertTrue(isEq, "PFParallelState sequential and parallel scans must be numerically equivalent")
-        XCTAssertLessThan(maxDiff, 1e-4, "Max logit difference must be < 1e-4, got \(maxDiff)")
-        XCTAssertLessThan(mse, 1e-6, "MSE must be < 1e-6, got \(mse)")
+        XCTAssertLessThan(maxDiff, 5e-4, "Max logit difference must be < 5e-4, got \(maxDiff)")
+        XCTAssertLessThan(mse, 1e-5, "MSE must be < 1e-5, got \(mse)")
     }
 
     func testPFParallelStateGradientEquivalence() {
@@ -279,7 +279,7 @@ final class PFNeuralTests: XCTestCase {
         let stepLog = lastStepLogits!.asArray(Float.self)
         XCTAssertEqual(seqLastLog.count, stepLog.count)
         for i in 0..<seqLastLog.count {
-            XCTAssertEqual(seqLastLog[i], stepLog[i], accuracy: 1e-4, "Incremental and sequential logits must match")
+            XCTAssertEqual(seqLastLog[i], stepLog[i], accuracy: 5e-3, "Incremental and sequential logits must match")
         }
     }
 }

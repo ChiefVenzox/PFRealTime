@@ -1,0 +1,3 @@
+In numerical optimization on Apple Metal GPUs, fusing independent gate projections into a single matrix multiplication increases arithmetic intensity and eliminates host-device synchronization overhead. Quantizing first and second optimizer moments to 8-bit block representations reduces state memory while preserving update direction alignment.
+
+Birleşik bellek mimarisinde işlemci ve grafik çekirdekleri aynı fiziksel bellek havuzunu paylaşır. Doğrusal cebir izdüşümlerinin tek bir toplu matris çarpımında birleştirilmesi ve gradyan kırpma işleminin tamamen GPU üzerinde yürütülmesi eğitim verimini önemli ölçüde artırır.

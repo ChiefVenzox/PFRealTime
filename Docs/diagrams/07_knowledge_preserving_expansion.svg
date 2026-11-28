@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="960" height="380" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <rect width="960" height="380" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="480" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">7. Knowledge-Preserving Architectural Expansion (874,425 -&gt; 10,130,329 Params)</text>
+  <text x="480" y="54" text-anchor="middle" font-size="12" fill="#475569">Subspace-Isometric Block Replication + Zero-Sum Orthogonal Split (Mean JSD = 3.12e-7 nats at t = 0)</text>
+
+  <rect x="35" y="88" width="245" height="205" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="157" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#0369a1">Source: V1 (874,425)</text>
+  <text x="157" y="138" text-anchor="middle" font-size="11" fill="#0f172a">Embed: [264 x 256]</text>
+  <text x="157" y="158" text-anchor="middle" font-size="11" fill="#0f172a">4 Bands: 4 x 64 = 256</text>
+  <text x="157" y="178" text-anchor="middle" font-size="11" fill="#0f172a">Matrix M_t: [64 x 64]</text>
+  <text x="157" y="198" text-anchor="middle" font-size="11" fill="#0f172a">Stages: 192 -&gt; 288 -&gt; 384</text>
+  <text x="157" y="226" text-anchor="middle" font-size="11" font-weight="600" fill="#0369a1">Val NLL (t=0): 2.219913</text>
+  <text x="157" y="246" text-anchor="middle" font-size="11" font-weight="600" fill="#0369a1">Test NLL (t=0): 2.136331</text>
+
+  <rect x="330" y="88" width="300" height="205" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="480" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">Isometric Operators (PFGrowth)</text>
+  <text x="480" y="140" text-anchor="middle" font-size="10.5" fill="#0f172a">1. Embed Duplication: [E_1 || E_1] (256 -&gt; 512)</text>
+  <text x="480" y="162" text-anchor="middle" font-size="10.5" fill="#0f172a">2. 4x Block Scaling: W / k_in +/- Delta_p</text>
+  <text x="480" y="180" text-anchor="middle" font-size="10.5" fill="#78350f">Sum_i (+/- Delta_p) == 0 (Exact RMS/LN Mean)</text>
+  <text x="480" y="202" text-anchor="middle" font-size="10.5" fill="#0f172a">3. Matrix M_t (4x2) + 1/sqrt(2) Query Norm</text>
+  <text x="480" y="224" text-anchor="middle" font-size="10.5" fill="#0f172a">4. Zero-Init New Gates: wPhraseOut=0, g_ctx=0</text>
+  <text x="480" y="252" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">56 / 67 Modules Active Gradients on Step 1</text>
+
+  <rect x="680" y="88" width="245" height="205" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="802" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">Expanded: V2 (10,130,329)</text>
+  <text x="802" y="138" text-anchor="middle" font-size="11" fill="#0f172a">Embed: [264 x 512]</text>
+  <text x="802" y="158" text-anchor="middle" font-size="11" fill="#0f172a">5 Bands: 5 x 256 (+Phrase 24B)</text>
+  <text x="802" y="178" text-anchor="middle" font-size="11" fill="#0f172a">Matrix M_t: [128 x 256]</text>
+  <text x="802" y="198" text-anchor="middle" font-size="11" fill="#0f172a">Ctx Stages: 768 -&gt; 1152 -&gt; 1536</text>
+  <text x="802" y="226" text-anchor="middle" font-size="11" font-weight="600" fill="#166534">Val NLL (t=0): 2.219920</text>
+  <text x="802" y="246" text-anchor="middle" font-size="11" font-weight="600" fill="#166534">After +300 Steps Test: 2.0864</text>
+
+  <line x1="280" y1="190" x2="330" y2="190" stroke="#334155" stroke-width="2.2"/>
+  <line x1="630" y1="190" x2="680" y2="190" stroke="#334155" stroke-width="2.2"/>
+
+  <rect x="60" y="312" width="840" height="46" rx="8" fill="#fff1f2" stroke="#e11d48"/>
+  <text x="480" y="340" text-anchor="middle" font-size="11.5" font-weight="600" fill="#9f1239">Baseline Contrast at t=0:  Naive Zero-Padded 10M Val NLL = 27.8798  |  Fresh Random 10M Val NLL = 5.5722  |  Isometric Expanded = 2.2199</text>
+</svg>

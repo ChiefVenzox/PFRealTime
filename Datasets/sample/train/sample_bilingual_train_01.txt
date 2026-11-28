@@ -1,0 +1,6 @@
+Stateful neural architectures process incoming UTF-8 bytes incrementally while maintaining a bounded recurrent memory representation across sequence boundaries. Multi-timescale retention bands allow fast character transitions and slower lexical structures to coexist without quadratic attention caches.
+
+Özyinelemeli sinirsel mimariler, gelen UTF-8 baytlarını adım adım işleyerek dizi sınırları boyunca sabit boyutlu bir bellek temsili korur. Çoklu zaman ölçekli tutma bantları, hızlı karakter geçişleri ile daha yavaş sözlüksel yapıların karesel dikkat önbelleklerine ihtiyaç duymadan birlikte öğrenilmesini sağlar.
+
+User: How does byte-level modeling handle agglutinative Turkish suffixes?
+Assistant: Because the model operates directly over raw UTF-8 bytes (0..255) rather than fixed subword vocabularies, productive Turkish suffixes and vowel-harmony transitions are represented losslessly without out-of-vocabulary fragmentation.

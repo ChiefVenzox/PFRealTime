@@ -58,9 +58,9 @@ public final class SelectiveMemoryCell: @unchecked Sendable {
         self.uGate = MLXRandom.normal([hiddenDim, hiddenDim]) * hScale
         self.bGate = MLXArray.zeros([hiddenDim])
 
-        // Write gate initialized slightly negative to encourage selective retention
+        // Write gate initialized negative to enforce selective state protection and prevent noise decay
         self.wWrite = MLXRandom.normal([inputDim, hiddenDim]) * inScale
-        self.bWrite = MLXArray([Float](repeating: 0.0, count: hiddenDim))
+        self.bWrite = MLXArray([Float](repeating: -0.8, count: hiddenDim))
 
         self.wRead = MLXRandom.normal([inputDim, hiddenDim]) * inScale
         self.bRead = MLXArray.zeros([hiddenDim])

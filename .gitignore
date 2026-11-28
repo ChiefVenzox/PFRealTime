@@ -1,5 +1,97 @@
+# ==============================================================================
+# PFRealTime — Git Ignore Configuration
+# Preserves local checkpoints, backups, and raw training corpora while keeping
+# reproducible Swift source code, manifests, samples, and sanitized evidence.
+# ==============================================================================
+
+# Swift Package Manager & Xcode Build Artifacts
 .build/
 .swiftpm/
-Package.resolved
+DerivedData/
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+*.xcuserstate
+xcuserdata/
+*.Moved-aside
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# macOS System Metadata
+.DS_Store
+**/.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Local Research Backups & Checkpoints (Preserved Locally, Excluded from Git)
+backups/
+Backups/
 Checkpoints/
-*.DS_Store
+checkpoints/
+
+# Model Weights & Binary State Artifacts
+*.safetensors
+*.gguf
+*.ckpt
+*.mlx
+*.bin
+
+# Credentials, Certificates & Environment Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.cer
+*.crt
+*credentials*.json
+*secret*
+!SECURITY.md
+
+# Runtime Logs, Scratch & Temporary Files
+*.log
+*.tmp
+*.swp
+*.swo
+*~
+__pycache__/
+*.pyc
+
+# Large / Derived / External Local Training Corpora
+Datasets/raw/
+Datasets/cache/
+Datasets/downloads/
+Datasets/corpus_phase25/
+Datasets/corpus_store/
+Datasets/local_quickstart_corpus/
+Datasets/controlled_100kb.txt
+Datasets/controlled_1mb.txt
+Datasets/controlled_10mb.txt
+Datasets/natural_corpus.txt
+Datasets/natural_corpus_1mb.txt
+Datasets/natural_corpus_10mb.txt
+Datasets/genuine_corpus_1mb.txt
+Datasets/genuine_corpus_10mb.txt
+Datasets/natural_test_development.txt
+Datasets/natural_test_final_untouched.txt
+Datasets/natural_test_locked.txt
+Datasets/natural_test_phase15_untouched.txt
+
+# Explicitly Allow Reproducible Dataset Documentation, Scripts, Manifests & Samples
+!Datasets/README.md
+!Datasets/LICENSES.md
+!Datasets/*.swift
+!Datasets/manifest_*.json
+!Datasets/controlled_10kb.txt
+!Datasets/natural_corpus_100kb.txt
+!Datasets/sample/
+!Datasets/sample/**
+
+# Private / Unsanitized Local Evidence Logs (Keep Public Sanitized Collection)
+Evidence/phase*/
+Evidence/post_training/
+!Evidence/public/
+!Evidence/public/**

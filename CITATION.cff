@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you reference PFRealTime in technical or scientific work, please cite this software repository."
+type: software
+title: "PFRealTime: An Experimental Stateful Neural Intelligence Architecture with Adaptive Memory and Knowledge-Preserving Expansion"
+abstract: >-
+  An independent, experimental, non-Transformer neural intelligence research
+  framework built from scratch in Swift 6 with native Apple Metal acceleration
+  via MLX-Swift. Investigates tokenizer-free 264-symbol byte-level learning,
+  multi-timescale adaptive recurrent states, error-corrective associative matrix
+  memory, context-modulated hierarchical computation, quantized GPU-resident
+  optimization, balanced English-Turkish corpus scheduling, and subspace-isometric
+  knowledge-preserving architectural expansion (874K to 10.13M parameters).
+authors:
+  - family-names: "Kaba"
+    given-names: "Hakan Batuhan"
+    alias: "ChiefVenzox"
+version: "0.1.0-alpha"
+date-released: "2026-11-28"
+license: "Apache-2.0"
+repository-code: "https://github.com/ChiefVenzox/PFRealTime"
+url: "https://github.com/ChiefVenzox/PFRealTime"
+keywords:
+  - "swift"
+  - "mlx-swift"
+  - "apple-silicon"
+  - "metal-gpu"
+  - "non-transformer"
+  - "stateful-neural-architecture"
+  - "adaptive-memory"
+  - "byte-level-language-model"
+  - "knowledge-preserving-expansion"
+  - "continual-learning"

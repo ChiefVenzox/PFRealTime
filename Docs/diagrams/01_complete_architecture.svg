@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" width="980" height="560" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <rect width="980" height="560" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="490" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">1. Complete PFRealTime Unified Neural Architecture (V1 874K &amp; V2 10.13M)</text>
+  <text x="490" y="54" text-anchor="middle" font-size="12" fill="#475569">Non-Transformer Stateful Byte-Level Architecture on Native Apple Metal GPU (MLX-Swift)</text>
+
+  <!-- Input Stream -->
+  <rect x="40" y="80" width="200" height="72" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="140" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#0369a1">Raw UTF-8 &amp; Event Stream</text>
+  <text x="140" y="125" text-anchor="middle" font-size="11" fill="#0f172a">128-bit Binary Event / Bytes 0..255</text>
+  <text x="140" y="141" text-anchor="middle" font-size="11" fill="#334155">+ 8 Control IDs (V = 264, Reset=258)</text>
+
+  <!-- Embedding -->
+  <rect x="280" y="80" width="190" height="72" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="375" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#5b21b6">Native Byte Embedding</text>
+  <text x="375" y="125" text-anchor="middle" font-size="11" fill="#0f172a">V1: [264 x 256] | V2: [264 x 512]</text>
+  <text x="375" y="141" text-anchor="middle" font-size="11" fill="#334155">Tokenizer-Free Lookup x_t</text>
+
+  <!-- Adaptive Memory Core -->
+  <rect x="60" y="195" width="410" height="230" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="265" y="220" text-anchor="middle" font-size="14" font-weight="700" fill="#92400e">PFAdaptiveMemory (V5 / V6) — O(1) Persistent State</text>
+  <rect x="80" y="234" width="370" height="84" rx="6" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="265" y="254" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">Multi-Timescale Sigmoid-Gated Bands (a = sigmoid(-z))</text>
+  <text x="265" y="272" text-anchor="middle" font-size="11" fill="#1e293b">Fast (0.41B) -&gt; Mid (1.46B) -&gt; Phrase (24.0B, V2) -&gt; Slow (8.8B) -&gt; Ultra (2,980B)</text>
+  <text x="265" y="290" text-anchor="middle" font-size="11" fill="#475569">Per-Band RMSNorm + GPU &lt;DOC_RESET&gt; Masking</text>
+  <text x="265" y="306" text-anchor="middle" font-size="10.5" fill="#64748b">Fused 17-Projection Metal GEMM: [B*T, D] x [D, G]</text>
+
+  <rect x="80" y="330" width="370" height="78" rx="6" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="265" y="350" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">Error-Corrective Associative Matrix Memory M_t</text>
+  <text x="265" y="368" text-anchor="middle" font-size="11" fill="#1e293b">V1: [64 x 64] | V2: [128 x 256] Outer-Product Key-Value Store</text>
+  <text x="265" y="386" text-anchor="middle" font-size="11" fill="#475569">M_t = M_{t-1} * (1 - w_t * e_t) + w_t * (k_t * v_t^T), Readout r_t = q_t^T M_t</text>
+  <text x="265" y="401" text-anchor="middle" font-size="10.5" fill="#64748b">State RMSNorm + Highway Residual (beta = 0.05) -&gt; h_mem (320 / 1280)</text>
+
+  <!-- Context-Modulated Hierarchy -->
+  <rect x="520" y="195" width="420" height="230" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="730" y="220" text-anchor="middle" font-size="14" font-weight="700" fill="#166534">Context-Modulated Hierarchical Compute</text>
+
+  <rect x="542" y="236" width="245" height="46" rx="6" fill="#f0fdf4" stroke="#22c55e"/>
+  <text x="664" y="256" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">Stage 1 (192 / 768) + ctx_1(h_mem)</text>
+  <text x="664" y="272" text-anchor="middle" font-size="10.5" fill="#334155">ReLU(x_t W_1 + b_1 + g_1 * tanh(h_mem W_m1))</text>
+
+  <rect x="802" y="236" width="118" height="46" rx="6" fill="#fef2f2" stroke="#ef4444" stroke-dasharray="4,2"/>
+  <text x="861" y="256" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">Early Exit 1</text>
+  <text x="861" y="271" text-anchor="middle" font-size="10" fill="#7f1d1d">H(p_1) &lt;= tau</text>
+
+  <rect x="542" y="298" width="245" height="46" rx="6" fill="#f0fdf4" stroke="#22c55e"/>
+  <text x="664" y="318" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">Stage 2 (288 / 1152) + ctx_2(h_mem)</text>
+  <text x="664" y="334" text-anchor="middle" font-size="10.5" fill="#334155">ReLU(h_1 W_12 + b_12 + g_2 * tanh(h_mem W_m2))</text>
+
+  <rect x="802" y="298" width="118" height="46" rx="6" fill="#fef2f2" stroke="#ef4444" stroke-dasharray="4,2"/>
+  <text x="861" y="318" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">Early Exit 2</text>
+  <text x="861" y="333" text-anchor="middle" font-size="10" fill="#7f1d1d">H(p_2) &lt;= tau</text>
+
+  <rect x="542" y="360" width="378" height="48" rx="6" fill="#f0fdf4" stroke="#22c55e"/>
+  <text x="731" y="380" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">Stage 3 Deep Abstraction (384 / 1536) + Bottleneck ctx_3</text>
+  <text x="731" y="396" text-anchor="middle" font-size="10.5" fill="#334155">ReLU(h_2 W_23 + b_23 + g_3 * (tanh(h_mem W_ctx96) W_c3))</text>
+
+  <!-- Fusion & Output -->
+  <rect x="240" y="458" width="500" height="76" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.8"/>
+  <text x="490" y="482" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Fused LayerNorm [h_3 || h_mem] (704 / 2816) + Variance-Bounded Head</text>
+  <text x="490" y="501" text-anchor="middle" font-size="11" fill="#334155">Logits z_t in R^264 (sigma^2 &lt;= 0.15) -&gt; Top-K / Top-P Sampler -&gt; StreamingByteDecoder (UTF-8 FSM)</text>
+  <text x="490" y="519" text-anchor="middle" font-size="11" fill="#475569">Training: Masked Cross-Entropy + TBPTT + GPU Grad Clip + 8-Bit PFMetalOptimizerV2</text>
+
+  <!-- Arrows -->
+  <line x1="240" y1="116" x2="280" y2="116" stroke="#334155" stroke-width="2"/>
+  <line x1="340" y1="152" x2="265" y2="195" stroke="#334155" stroke-width="2"/>
+  <line x1="415" y1="152" x2="640" y2="236" stroke="#334155" stroke-width="2"/>
+  <line x1="470" y1="310" x2="542" y2="262" stroke="#d97706" stroke-width="2"/>
+  <line x1="470" y1="320" x2="542" y2="320" stroke="#d97706" stroke-width="2"/>
+  <line x1="470" y1="330" x2="542" y2="380" stroke="#d97706" stroke-width="2"/>
+  <line x1="265" y1="425" x2="380" y2="458" stroke="#334155" stroke-width="2"/>
+  <line x1="730" y1="425" x2="600" y2="458" stroke="#334155" stroke-width="2"/>
+</svg>

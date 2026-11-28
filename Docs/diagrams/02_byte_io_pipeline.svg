@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="960" height="320" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <rect width="960" height="320" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="480" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">2. Tokenizer-Free 264-Symbol Byte Input &amp; Streaming UTF-8 Output Pipeline</text>
+
+  <rect x="30" y="75" width="165" height="105" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="112" y="102" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0369a1">Bilingual UTF-8 Input</text>
+  <text x="112" y="122" text-anchor="middle" font-size="11" fill="#0f172a">"Şiir" / "Math" / Code</text>
+  <text x="112" y="140" text-anchor="middle" font-size="10.5" fill="#334155">'Ş' -&gt; [0xC5, 0x9E]</text>
+  <text x="112" y="158" text-anchor="middle" font-size="10.5" fill="#475569">Zero OOV Fragmentation</text>
+
+  <rect x="225" y="75" width="185" height="105" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="317" y="102" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5b21b6">264-Symbol Encoder</text>
+  <text x="317" y="122" text-anchor="middle" font-size="10.5" fill="#0f172a">0..255: Raw UTF-8 Bytes</text>
+  <text x="317" y="138" text-anchor="middle" font-size="10.5" fill="#334155">256 PAD | 257 EOS | 258 RESET</text>
+  <text x="317" y="154" text-anchor="middle" font-size="10.5" fill="#334155">261 USER | 262 ASST | 263 SYS</text>
+
+  <rect x="440" y="75" width="155" height="105" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="517" y="102" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">Exact Conditioning</text>
+  <text x="517" y="122" text-anchor="middle" font-size="10.5" fill="#0f172a">Ingest x_1 .. x_T once</text>
+  <text x="517" y="139" text-anchor="middle" font-size="10.5" fill="#334155">Sample y_1 from logits_T</text>
+  <text x="517" y="156" text-anchor="middle" font-size="10.5" fill="#475569">(No double-x_T bug)</text>
+
+  <rect x="625" y="75" width="140" height="105" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="695" y="102" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534">Stochastic Sampler</text>
+  <text x="695" y="122" text-anchor="middle" font-size="10.5" fill="#0f172a">Temperature T = 0.75</text>
+  <text x="695" y="139" text-anchor="middle" font-size="10.5" fill="#334155">Top-K (40) + Top-P (0.90)</text>
+  <text x="695" y="156" text-anchor="middle" font-size="10.5" fill="#475569">Halt on &lt;EOS&gt; (257)</text>
+
+  <rect x="795" y="75" width="140" height="105" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+  <text x="865" y="102" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">UTF-8 FSM Decoder</text>
+  <text x="865" y="122" text-anchor="middle" font-size="10.5" fill="#0f172a">1B: 0xxxxxxx -&gt; Emit</text>
+  <text x="865" y="138" text-anchor="middle" font-size="10.5" fill="#334155">2–4B: Buffer Cont. Bytes</text>
+  <text x="865" y="154" text-anchor="middle" font-size="10.5" fill="#475569">Lossless 'ğ, ü, ş, ı, ö, ç'</text>
+
+  <line x1="195" y1="127" x2="225" y2="127" stroke="#334155" stroke-width="2"/>
+  <line x1="410" y1="127" x2="440" y2="127" stroke="#334155" stroke-width="2"/>
+  <line x1="595" y1="127" x2="625" y2="127" stroke="#334155" stroke-width="2"/>
+  <line x1="765" y1="127" x2="795" y2="127" stroke="#334155" stroke-width="2"/>
+
+  <rect x="60" y="215" width="840" height="72" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="480" y="240" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">128-Bit Binary Event Transport (PFCore/InputEvent.swift)</text>
+  <text x="480" y="262" text-anchor="middle" font-size="11" fill="#475569">[ Bits 0..63: Monotonic Timestamp UInt64 ]  |  [ Bits 64..95: InputType UInt32 ]  |  [ Bits 96..127: InputValue UInt32 ]  -&gt;  Lock-Free EventRingBuffer</text>
+</svg>

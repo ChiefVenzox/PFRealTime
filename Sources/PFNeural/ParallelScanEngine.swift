@@ -65,7 +65,7 @@ public struct ParallelScanEngine: Sendable {
         inputs: MLXArray,
         initialState: MLXArray? = nil
     ) -> MLXArray {
-        let B = gates.dim(0)
+        _ = gates.dim(0)
         let T = gates.dim(1)
         _ = gates.dim(2)
 

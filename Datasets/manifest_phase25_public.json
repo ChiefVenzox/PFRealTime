@@ -1,0 +1,52 @@
+{
+  "cleanedUniqueBytes" : 3114547,
+  "domainByteDistribution" : {
+    "dialogue" : 8177,
+    "general" : 798798,
+    "literature" : 441428,
+    "mathematics" : 156157,
+    "scientific" : 645315,
+    "technical" : 1064672
+  },
+  "domainPercentageDistribution" : {
+    "dialogue" : 0.2625421931343466,
+    "general" : 25.647325277159087,
+    "literature" : 14.173104467519673,
+    "mathematics" : 5.013794943534325,
+    "scientific" : 20.719385515774846,
+    "technical" : 34.18384760287772
+  },
+  "englishBytes" : 1542235,
+  "englishPercentage" : 49.517152895750165,
+  "evalPartitionBytes" : {
+    "en_dialogue" : 1072,
+    "literature" : 131756,
+    "mathematics" : 10012,
+    "science" : 149129,
+    "technical" : 17253,
+    "tr_dialogue" : 915,
+    "tr_general" : 47485
+  },
+  "exactDuplicatesRejected" : 32,
+  "expansionMilestonesStatus" : {
+    "1_verified_cleaned_foundation" : "Achieved (2.97 MB 100% unique deduplicated EN+TR)",
+    "2_50MB_milestone" : "Streaming Harvester & Disk Architecture Ready (In Progress)",
+    "3_100MB_milestone" : "O(1) Disk-Backed PFAdaptiveCorpusScheduler Verified",
+    "4_500MB_to_1GB_plus" : "O(1) Buffered FileHandle Streaming Verified (<10 MB Host RAM)"
+  },
+  "legacyCleanedDocuments" : 156,
+  "lowQualityOrCorruptRejected" : 11,
+  "manifestID" : "66D45A57-367D-4080-920C-26F3C83045CD",
+  "nearDuplicatesRejected" : 253,
+  "newlyExpandedDocuments" : 113,
+  "rawTotalBytes" : 20120677,
+  "roffArtifactsRemovedCount" : 210292,
+  "testBytes" : 70124,
+  "timestamp" : "2026-11-28T20:12:38Z",
+  "totalDocuments" : 269,
+  "totalRemovedFormattingBytes" : 17006130,
+  "trainBytes" : 2756925,
+  "turkishBytes" : 1572312,
+  "turkishPercentage" : 50.48284710424983,
+  "validationBytes" : 287498
+}

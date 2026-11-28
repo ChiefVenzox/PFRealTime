@@ -36,6 +36,13 @@ public struct GradientEngine: Sendable {
         guard maxNorm > 0 else { return gradients }
 
         let globalNorm = computeGlobalNorm(gradients)
+        if globalNorm.isNaN || globalNorm.isInfinite {
+            var zeroGrads = [String: MLXArray]()
+            for (k, grad) in gradients {
+                zeroGrads[k] = MLXArray.zeros(grad.shape)
+            }
+            return zeroGrads
+        }
         if globalNorm > maxNorm && globalNorm > 0 {
             let scale = MLXArray(maxNorm / globalNorm)
             var clipped = [String: MLXArray]()
@@ -45,6 +52,34 @@ public struct GradientEngine: Sendable {
             return clipped
         }
         return gradients
+    }
+
+    /// 100% GPU-resident global norm computation and gradient clipping.
+    /// Eliminates 84+ per-step `.item(Float.self)` host-GPU pipeline synchronization stalls.
+    public static func clipGradientsGPU(
+        _ gradients: [String: MLXArray],
+        maxNorm: Float
+    ) -> (clipped: [String: MLXArray], globalNormTensor: MLXArray) {
+        var sumSqList: [MLXArray] = []
+        sumSqList.reserveCapacity(gradients.count)
+        for (_, g) in gradients {
+            sumSqList.append((g * g).sum())
+        }
+        guard !sumSqList.isEmpty else {
+            return (gradients, MLXArray(Float(0.0)))
+        }
+        let totalSq = sumSqList.dropFirst().reduce(sumSqList[0]) { $0 + $1 }
+        let globalNorm = sqrt(totalSq)
+        guard maxNorm > 0 else {
+            return (gradients, globalNorm)
+        }
+        let clipScale = minimum(MLXArray(Float(1.0)), MLXArray(maxNorm) / (globalNorm + MLXArray(Float(1e-8))))
+        var clipped: [String: MLXArray] = [:]
+        clipped.reserveCapacity(gradients.count)
+        for (k, g) in gradients {
+            clipped[k] = g * clipScale
+        }
+        return (clipped, globalNorm)
     }
 
     /// Computes the L2 norm of the difference between new and old parameters to verify updates.

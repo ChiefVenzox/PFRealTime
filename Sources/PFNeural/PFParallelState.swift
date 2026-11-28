@@ -99,6 +99,26 @@ public final class PFParallelState: @unchecked Sendable {
         self.bOut = MLXArray.zeros([vocabSize])
     }
 
+    /// Convenience initializer using a predefined profile to match standard parameter counts.
+    public convenience init(profile: ModelProfile) {
+        switch profile {
+        case .micro:
+            self.init(vocabSize: 264, embeddingDim: 80, stateDim: 144) // ~115K params
+        case .pfrt1M:
+            self.init(vocabSize: 264, embeddingDim: 352, stateDim: 512) // ~1,034,248 params (matched to 1M)
+        case .pfrt10M:
+            self.init(vocabSize: 264, embeddingDim: 1024, stateDim: 1792) // ~10.3M params
+        case .pfrt50M:
+            self.init(vocabSize: 264, embeddingDim: 2304, stateDim: 4096) // ~50.4M params
+        case .pfrt124M:
+            self.init(vocabSize: 264, embeddingDim: 3584, stateDim: 6400) // ~124M params
+        case .pfrt500M:
+            self.init(vocabSize: 264, embeddingDim: 7168, stateDim: 12800) // ~500M params
+        case .pfrt1B:
+            self.init(vocabSize: 264, embeddingDim: 10240, stateDim: 18176) // ~1.005B params
+        }
+    }
+
     public var parameters: [String: MLXArray] {
         get {
             [

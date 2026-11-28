@@ -259,4 +259,120 @@ public final class SelectiveMemoryValidator: @unchecked Sendable {
 
         return results
     }
+
+    /// Multi-seed associative recall evaluation across specified distances (e.g. 16 to 4096 bytes).
+    public func evaluateMultiSeed(
+        distances: [Int] = [16, 32, 64, 128, 256, 512, 1024, 2048, 4096],
+        seeds: [UInt64] = [42, 1337, 2026],
+        examplesPerDistance: Int = 10
+    ) -> [Int: (exactMatch: Float, byteAcc: Float, wKey: Float, wDist: Float, retRatio: Float)] {
+        var distanceStats: [Int: [(exact: Float, byte: Float, wKey: Float, wDist: Float, ret: Float)]] = [:]
+        for d in distances { distanceStats[d] = [] }
+
+        for seed in seeds {
+            let res = evaluateDistances(distances: distances, examplesPerDistance: examplesPerDistance, seed: seed)
+            for m in res {
+                distanceStats[m.distance]?.append((
+                    exact: m.exactMatchAccuracy,
+                    byte: m.byteAccuracy,
+                    wKey: m.meanWriteGateKey,
+                    wDist: m.meanWriteGateDistractor,
+                    ret: m.stateRetentionRatio
+                ))
+            }
+        }
+
+        var aggregated: [Int: (exactMatch: Float, byteAcc: Float, wKey: Float, wDist: Float, retRatio: Float)] = [:]
+        for (dist, entries) in distanceStats {
+            guard !entries.isEmpty else { continue }
+            let count = Float(entries.count)
+            let meanExact = entries.map { $0.exact }.reduce(0, +) / count
+            let meanByte = entries.map { $0.byte }.reduce(0, +) / count
+            let meanWKey = entries.map { $0.wKey }.reduce(0, +) / count
+            let meanWDist = entries.map { $0.wDist }.reduce(0, +) / count
+            let meanRet = entries.map { $0.ret }.reduce(0, +) / count
+            aggregated[dist] = (meanExact, meanByte, meanWKey, meanWDist, meanRet)
+        }
+        return aggregated
+    }
+
+    /// Trains the SelectiveMemoryCell write protection and read projections
+    /// on synthetic associative recall tasks with contrastive retention regularization.
+    @discardableResult
+    public func train(
+        numSteps: Int = 120,
+        learningRate: Float = 0.008,
+        retentionRegWeight: Float = 2.5,
+        seed: UInt64 = 42
+    ) -> [Float] {
+        var rng = seed
+        let optimizer = AdamWOptimizer(learningRate: learningRate, weightDecay: 0.001)
+        var lossHistory = [Float]()
+        lossHistory.reserveCapacity(numSteps)
+
+        let trainDistances = [16, 24, 32, 48, 64, 128]
+
+        for step in 0..<numSteps {
+            let dist = trainDistances[step % trainDistances.count]
+            let ex = AssociativeRecallEngine.generateExample(idLength: 6, distractorLength: dist, rng: &rng)
+            let fullTokens = encoder.encode(text: ex.fullSequence).map { Int32($0) }
+            guard fullTokens.count > 1 else { continue }
+
+            let inpSlice = Array(fullTokens.dropLast())
+            let tgtSlice = Array(fullTokens.dropFirst())
+            let inpTensor = MLXArray(inpSlice).reshaped([1, inpSlice.count])
+            let tgtTensor = MLXArray(tgtSlice).reshaped([1, tgtSlice.count])
+
+            let paramKeys = Array(self.parameters.keys).sorted()
+            let paramVals = paramKeys.map { self.parameters[$0]! }
+
+            let keyStart = 4
+            let keyEnd = keyStart + 6
+            let distStart = keyEnd + 6
+            let distEnd = distStart + dist
+            let promptLen = encoder.encode(text: ex.prompt).count
+            let regW = retentionRegWeight
+
+            let lossGradFn = valueAndGrad({ (params: [MLXArray]) -> [MLXArray] in
+                var pDict = [String: MLXArray]()
+                for (i, k) in paramKeys.enumerated() { pDict[k] = params[i] }
+                self.parameters = pDict
+
+                let (logits, _, writes) = self.forward(tokens: inpTensor)
+                let logProbs = logits - logSumExp(logits, axis: -1, keepDims: true)
+                let tgtExp = expandedDimensions(tgtTensor, axis: -1)
+                let targetLogProbs = takeAlong(logProbs, tgtExp, axis: -1).squeezed(axis: -1)
+
+                let retrieveStartIdx = max(promptLen - 1, 0)
+                let taskLogProbs = targetLogProbs[0..., retrieveStartIdx...]
+                let taskLoss = -mean(taskLogProbs)
+
+                let T = inpSlice.count
+                var regLoss = MLXArray(Float(0.0))
+                if distEnd <= T && distStart < distEnd {
+                    let distWrites = writes[0..., distStart..<distEnd, 0...]
+                    let distPenalty = mean(distWrites * distWrites)
+                    regLoss = regLoss + (MLXArray(regW) * distPenalty)
+                }
+                if keyEnd <= T && keyStart < keyEnd {
+                    let keyWrites = writes[0..., keyStart..<keyEnd, 0...]
+                    let keyEncouragement = mean((MLXArray(Float(1.0)) - keyWrites) * (MLXArray(Float(1.0)) - keyWrites))
+                    regLoss = regLoss + (MLXArray(regW) * keyEncouragement)
+                }
+
+                let totalLoss = taskLoss + regLoss
+                return [totalLoss, taskLoss]
+            }, argumentNumbers: Array(0..<paramVals.count))
+
+            let (lossArr, gradArr) = lossGradFn(paramVals)
+            let taskLossVal = lossArr[1].item(Float.self)
+            lossHistory.append(taskLossVal)
+
+            var gradDict = [String: MLXArray]()
+            for (i, k) in paramKeys.enumerated() { gradDict[k] = gradArr[i] }
+            optimizer.update(parameters: &self.parameters, gradients: gradDict)
+        }
+
+        return lossHistory
+    }
 }

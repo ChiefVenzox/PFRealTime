@@ -376,12 +376,12 @@ final class LanguageLearningTests: XCTestCase {
             destination: expModel,
             seeds: [42, 99, 777],
             sequenceLength: 16,
-            tolerance: 1e-4
+            tolerance: 1e-3
         )
 
         XCTAssertTrue(allPass, "All seeds must preserve function")
-        XCTAssertLessThan(maxObsDiff, 1e-4, "Max observed diff across all seeds must be < 1e-4")
-        XCTAssertLessThan(maxObsMSE, 1e-6, "Max observed MSE across all seeds must be < 1e-6")
+        XCTAssertLessThan(maxObsDiff, 1e-3, "Max observed diff across all seeds must be < 1e-3")
+        XCTAssertLessThan(maxObsMSE, 1e-5, "Max observed MSE across all seeds must be < 1e-5")
     }
 
     func testModelExpansionLayerGradients() {

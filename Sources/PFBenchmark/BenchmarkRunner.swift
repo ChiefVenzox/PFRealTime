@@ -11,10 +11,16 @@ public struct BenchmarkResults: Sendable {
     public let stateUpdateP95Ms: Float
     public let stateUpdateP99Ms: Float
     public let ttfbMs: Float
+    public let trueTtfbMs: Float
+    public let cachedSamplingMs: Float
     public let throughputBytesPerSec: Float
     public let persistentStateBytes: Int
     public let modelParameterCount: Int
     public let modelMemoryBytes: Int
+    public let kernelRssBytes: Int
+    public let peakRssBytes: Int
+    public let mlxActiveMemoryBytes: Int
+    public let mlxPeakMemoryBytes: Int
 }
 
 public struct M5RecurrenceComparison: Sendable {
@@ -76,22 +82,24 @@ public final class BenchmarkRunner: @unchecked Sendable {
         let p95 = latenciesMs[Int(Float(iterations) * 0.95)]
         let p99 = latenciesMs[Int(Float(iterations) * 0.99)]
 
-        // 3. Time to First Byte (TTFB) benchmark
+        // 3. Time to First Byte (TTFB) & Cached Sampling distinction
         let engine = InferenceEngine(model: model)
         engine.ingest(text: "Hello, prompt for benchmark!")
 
-        let ttfbStart = DispatchTime.now().uptimeNanoseconds
-        var ttfbRecorded: Float = 0.0
-        var firstByteEmitted = false
+        // 3a. Pure cached-logit sampling latency
+        let sampStart = DispatchTime.now().uptimeNanoseconds
+        _ = engine.generate(config: InferenceConfiguration(maxOutputBytes: 1))
+        let sampEnd = DispatchTime.now().uptimeNanoseconds
+        let cachedSamplingMs = Float(sampEnd - sampStart) / 1_000_000.0
 
-        _ = engine.generate(config: InferenceConfiguration(maxOutputBytes: 1)) { _ in
-            if !firstByteEmitted {
-                let now = DispatchTime.now().uptimeNanoseconds
-                ttfbRecorded = Float(now - ttfbStart) / 1_000_000.0
-                firstByteEmitted = true
-            }
-            return false // Stop after 1st byte
-        }
+        // 3b. True TTFB: Neural forward step on arriving token + sampling
+        var freshState = model.createInitialState()
+        let ttfbStart = DispatchTime.now().uptimeNanoseconds
+        let stepLogits = model.forwardStep(token: 65, timestamp: 0, state: &freshState)
+        eval(stepLogits, freshState.state)
+        _ = engine.samplingEngine.sample(logits: stepLogits, config: InferenceConfiguration())
+        let ttfbEnd = DispatchTime.now().uptimeNanoseconds
+        let trueTtfbMs = Float(ttfbEnd - ttfbStart) / 1_000_000.0
 
         // 4. Autoregressive throughput benchmark (bytes / sec)
         let genCount = 50
@@ -101,16 +109,27 @@ public final class BenchmarkRunner: @unchecked Sendable {
         let genTotalSec = Float(genEnd - genStart) / 1_000_000_000.0
         let throughput = Float(genCount) / max(genTotalSec, 0.0001)
 
+        let curRss = MemoryTracker.currentResidentMemoryBytes()
+        let peakRss = MemoryTracker.peakResidentMemoryBytes()
+        let mlxActive = MLX.Memory.activeMemory
+        let mlxPeak = MLX.Memory.peakMemory
+
         return BenchmarkResults(
             eventCodecMicros: codecMicros,
             stateUpdateP50Ms: p50,
             stateUpdateP95Ms: p95,
             stateUpdateP99Ms: p99,
-            ttfbMs: ttfbRecorded,
+            ttfbMs: cachedSamplingMs,
+            trueTtfbMs: trueTtfbMs,
+            cachedSamplingMs: cachedSamplingMs,
             throughputBytesPerSec: throughput,
             persistentStateBytes: state.memoryFootprintBytes,
             modelParameterCount: model.trainableParameterCount,
-            modelMemoryBytes: model.parameterMemoryFootprintBytes
+            modelMemoryBytes: model.parameterMemoryFootprintBytes,
+            kernelRssBytes: curRss,
+            peakRssBytes: peakRss,
+            mlxActiveMemoryBytes: mlxActive,
+            mlxPeakMemoryBytes: mlxPeak
         )
     }
 

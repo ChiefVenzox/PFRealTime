@@ -1,139 +1,37 @@
-# PFRealTime — Real-Time Stateful Neural Engine
-## Research Foundations, Mathematical Hypotheses & Experimental Design
+# PFRealTime — Research Program, Hypotheses & Experimental Findings
+
+**PFRealTime** investigates a specific foundational question in machine learning:
+
+> *How much linguistic structure, temporal retention, and adaptive computation can an independent, non-Transformer stateful neural architecture acquire per parameter when trained from scratch directly on raw UTF-8 bytes on consumer Apple Silicon hardware?*
+
+For detailed empirical tables see [`BENCHMARKS.md`](BENCHMARKS.md); for exact mathematical formulations see [`ARCHITECTURE.md`](ARCHITECTURE.md); for comprehensive bilingual narratives see [`Docs/research/PFRealTime_Technical_Research_Report_EN.md`](Docs/research/PFRealTime_Technical_Research_Report_EN.md) and [`Docs/research/PFRealTime_Teknik_Arastirma_Raporu_TR.md`](Docs/research/PFRealTime_Teknik_Arastirma_Raporu_TR.md).
 
 ---
 
-### 1. Research Motivation & Core Problem Formulation
+## 1. Core Research Hypotheses & Empirical Status (`v0.1.0-alpha`)
 
-Modern generative language models operate predominantly under the **batched request-response paradigm**:
-1. An entire user query is accumulated into a buffer.
-2. The sequence is tokenized using subword dictionaries (BPE/WordPiece).
-3. The prompt is projected through self-attention layers with quadratic computational complexity $O(N^2)$ and an ever-growing Key-Value (KV) cache of memory complexity $O(N \cdot L \cdot d)$.
-4. The generation loop autoregressively generates tokens one by one, continually attending over the cached past.
-
-#### Limitations of the Conventional Paradigm in Real-Time Applications:
-- **High Initial Latency (Time to First Token - TTFT)**: No computation occurs while the user is typing or streaming audio.
-- **Unbounded Memory Growth**: The KV cache grows linearly with sequence length. In continuous, uninterrupted interactive sessions, memory exhaustion inevitably occurs or requires heuristic cache eviction.
-- **Tokenizer Fragility & Bias**: Subword tokenizers fragment non-English languages (e.g. Turkish agglutinative morphology), code identifiers, and emojis inconsistently.
-- **Disconnection from Physical Time**: Traditional models are completely agnostic to the rate and rhythm of input arrival ($\Delta t$).
-
-#### Research Hypothesis:
-Can an independently designed, stateful neural recurrent engine operating on raw bytes:
-1. Maintain a **strictly bounded memory envelope** ($O(1)$ state size) across continuous streams?
-2. Ingest and update its internal neural state incrementally with sub-millisecond latencies per event?
-3. Acquire meaningful lexical, syntactic, and semantic capabilities directly from raw byte transitions without pre-existing tokenizers or external pretrained weights?
-4. Incorporate physical elapsed time ($\Delta A$) without compromising typing-speed-invariant language comprehension?
+| Research Pillar | Hypothesis | Status Through Phase 25 |
+|---|---|---|
+| **H1: Tokenizer-Free Byte Recurrence** | A `264`-symbol byte vocabulary with streaming UTF-8 decoding can learn English and agglutinative Turkish orthography without subword tokenizers. | **Validated at lexical/morphological level**: `100%` UTF-8 validity on Improved 874K, `100.0%` Turkish vowel-harmony probe accuracy, `86.84%` word-boundary probe accuracy (`V2-10M`). Full syntactic fluency remains open. |
+| **H2: Multi-Timescale + Associative State** | Combining exponential half-life bands (`0.41 B .. 2,980 B`) with an error-corrective outer-product matrix $M_t$ outperforms single-scale recurrence per parameter. | **Validated on language-modeling NLL**: `PFUnifiedNeuralArchitectureV1` (`874K`) achieves `2.1363` Test NLL (`3.082` BPB), outperforming smoothed $N$-gram baselines (`3.6858` Bigram) and short-run vanilla RNNs at strictly $O(1)$ inference state memory. |
+| **H3: Subspace-Isometric Knowledge Expansion** | Learned representations in a compact recurrent-associative model (`874K`) can be transferred at $t=0$ into a `10.13M` model without loss spikes. | **Validated**: `Mean JSD = 3.12e-7` nats (`Val NLL: 2.219913 -> 2.219920` at $t=0$), versus `27.88` nats for naive zero-padding and `5.57` nats for random init. |
+| **H4: GPU-Resident 8-Bit Optimization** | Block-quantized `Int8` moments (`m` and $\sqrt{v}$) on Metal GPU can match FP32 AdamW update geometry while cutting optimizer RAM by `>70%`. | **Validated**: `71.88%` optimizer-state memory reduction, $\cos(\Delta W) \approx 0.98$, and `16.07x` throughput acceleration (`625 -> 10,045.8 B/s` on `874K`) once projections and clipping are fused on GPU. |
+| **H5: Emergent Zero-Shot Symbolic Reasoning** | Compact byte-level stateful pretraining (`~5.5 MB` exposure) yields exact multi-step key-value recall and arithmetic reasoning. | **Falsified / Unsuccessful at current scale & exposure**: `0 / 32` (`0.0%`) exact-match accuracy across 5 reasoning benchmarks, though cross-entropy conditioning beats state-reset baselines on multi-KV and morphological rules. |
 
 ---
 
-### 2. Recurrent State Transition Dynamics & Gradient Analysis
+## 2. Key Diagnostic Lessons from Phases 1–25
 
-#### 2.1 Baseline Gated Recurrent Architecture
-The candidate state update function operates as follows:
-$$u(t) = W_{\text{in}} x(t) + b_u$$
-$$r(t) = W_{\text{state}} S(t-1) + b_r$$
-$$g(t) = \sigma\left(W_{\text{gate}} x(t) + U_{\text{gate}} S(t-1) + b_{\text{gate}}\right)$$
-$$c(t) = \tanh\left(u(t) + r(t) + b_c\right)$$
-$$S(t) = (1 - g(t)) \odot S(t-1) + g(t) \odot c(t)$$
-
-#### 2.2 Gradient Flow & Vanishing/Exploding Gradient Mitigation
-In vanilla RNNs ($S(t) = \tanh(W x(t) + U S(t-1))$), the backpropagation gradient across $k$ steps is:
-$$\frac{\partial S(t)}{\partial S(t-k)} = \prod_{j=1}^k \frac{\partial S(t-j+1)}{\partial S(t-j)} = \prod_{j=1}^k \text{diag}\left(1 - \tanh^2(\cdot)\right) U^T$$
-As $k$ grows, if the spectral radius $\rho(U) > 1$, gradients explode exponentially; if $\rho(U) < 1$, gradients vanish exponentially.
-
-In the PFRealTime Gated Architecture:
-$$\frac{\partial S(t)}{\partial S(t-1)} = \text{diag}(1 - g(t)) + \text{diag}(c(t) - S(t-1)) \frac{\partial g(t)}{\partial S(t-1)} + \text{diag}(g(t)) \frac{\partial c(t)}{\partial S(t-1)}$$
-When the state gate $g(t) \to 0$, the Jacobian simplifies to:
-$$\frac{\partial S(t)}{\partial S(t-1)} \approx \text{diag}(1 - g(t)) \approx \mathbf{I}$$
-This linear highway allows error gradients to propagate across long temporal spans without exponential attenuation, directly enabling the persistence of long-term memory across thousands of byte transitions.
-
-#### Gradient Stabilization Mechanisms:
-1. **Gradient Clipping by Global Norm**: All parameter gradients $\nabla_\theta \mathcal{L}$ are clipped to a maximum norm $G_{\text{max}} = 1.0$:
-   $$\tilde{\nabla}_\theta = \frac{\nabla_\theta}{\max\left(1, \frac{\|\nabla_\theta\|_2}{G_{\text{max}}}\right)}$$
-2. **Pre-LayerNorm on State Projections**: Normalizing $S(t)$ before feed-forward projection guarantees bounded activation magnitudes.
-3. **Truncated Backpropagation Through Time (TBPTT)**: State vectors are passed forward across chunk boundaries during training, while the computational graph is detached at sequence boundaries of length $K$.
+1. **Data Hygiene Dominates Architecture Tweaks**: Between Phases 21 and 24, `44,100` optimization steps on a `99.89%` English `pod2man`/`roff`-dominated corpus caused the model to emit syntactically structured Perl manual macros (`\f(CW\*(C`, `"\"\(bu\" 4"`) in response to `"Hello, how are you?"`. Reconstructing a clean `50/50` English-Turkish corpus (`210,292` macros removed) and scheduling deficits dynamically (`PFAdaptiveCorpusScheduler`) eliminated `100%` of `roff` artifacts (`84 -> 0`) within `2,500` steps.
+2. **Subtle Inference Boundary Bugs Mask Learned Representations**: Feeding the final prompt byte $x_T$ twice on generation step 0 distorted prompt-boundary probabilities (`Mean JSD = 0.0891` nats), while single-byte `String(bytes:encoding:)` calls silently dropped multi-byte UTF-8 Turkish output bytes.
+3. **Persistent State Self-Contamination**: Carrying uncurated model generations forward in persistent recurrent state (`persistent` mode) amplified domain attractors `4x` in Phase 24 (`JSD = 0.0346` nats vs. clean reset), whereas updating persistent memory strictly on user turns (`user_input_only`) reduced drift by `84%`.
+4. **Numerical Identities Prevent Silent FP32 Divergence**: Replacing $\exp(-\text{softplus}(z))$ with $\sigma(-z)$ and bounding output-head initialization variance ($\sigma^2 \le 0.15$) permanently eliminated `0x00` null-byte collapse and `NaN` weight corruption.
+5. **Single-Slot Checkpointing Loses Best Generalization**: Overwriting a single weights file lost Phase 24's step-`40,200` validation minimum (`2.1652` nats), motivating atomic four-category persistence (`latest/`, `best_validation/`, `historical/`, `graceful_shutdown/`) and dedicated background-queue `SIGINT`/`SIGTERM` handling.
 
 ---
 
-### 3. Temporal Processing & Ablation Research
+## 3. Open Scientific Problems for Phase 26+
 
-#### 3.1 Mathematical Temporal Gate
-For consecutive input events with timestamps $A(t)$ and $A(t-1)$, the elapsed physical time is $\Delta A(t) = A(t) - A(t-1)$.
-Normalized elapsed time:
-$$\tau(t) = \log\left(1 + \frac{\Delta A(t)}{\Delta A_0}\right) \in [0, \infty)$$
-where $\Delta A_0$ is a base scaling constant (e.g. $10^5 \ \mu\text{s} = 100 \ \text{ms}$).
-
-The bounded learnable decay vector $\alpha(t) \in (0, 1]^{d_s}$ is formulated as:
-$$\alpha(t) = \exp\left(-\text{softplus}(\lambda) \cdot \tau(t)\right)$$
-where $\lambda \in \mathbb{R}^{d_s}$ is a trainable decay parameter initialized to negative values (ensuring $\text{softplus}(\lambda) \approx 0$ initially, so state retention defaults to $1.0$).
-
-Decayed prior state:
-$$\tilde{S}(t-1) = \alpha(t) \odot S(t-1)$$
-
-#### 3.2 Controlled Ablation Design
-| Configuration | Delta Time ($\Delta A$) | State Decay ($\alpha$) | Objective |
-|---|---|---|---|
-| **A: Static (Baseline)** | Set to $0$ | $\alpha \equiv 1$ | Pure textual and sequential byte learning. |
-| **B: Temporal Decay Only** | Actual $\Delta A$ | Active $\alpha(t)$ | Investigates whether physical pause duration naturally signals phrase/turn boundaries. |
-| **C: Temporal Feature Injection** | Actual $\Delta A$ | Active $\alpha(t) + W_\tau \tau(t)$ | Evaluates whether explicit temporal embeddings assist conversational rhythm. |
-
-**Safeguard against Speed Dependency**: The training corpus will introduce randomized artificial inter-byte jitters and uniform zero deltas to verify that text comprehension is invariant to typing speed.
-
----
-
-### 4. Tokenizer-Free Byte Processing Mechanics
-
-#### 4.1 Why Direct Byte-Level Modeling?
-- **Vocabulary Economy**: Only 256 byte tokens $+ 8$ control tokens $= 264$ embedding entries. Compare to 32,000 for standard LLMs. Parameter footprint of embedding matrix:
-  $$264 \times 128 \times 4 \text{ bytes} \approx 135 \text{ KB}$$
-  (vs 40+ MB for subword embeddings).
-- **Zero Out-of-Vocabulary (OOV)**: Every Unicode character, binary payload, control code, and Turkish text sequence (`ç, ğ, ı, ö, ş, ü`) decomposes losslessly into valid UTF-8 byte sequences.
-- **Lossless Reversibility**: The round-trip mapping $\text{Bytes} \leftrightarrow \text{Text}$ is mathematically bijective for all valid UTF-8 sequences.
-
-#### 4.2 Incremental Decoding State Machine
-A streaming UTF-8 parser must decode codepoints incrementally as individual bytes arrive:
-- State $S_0$ (Idle / ASCII): Byte $b < 0x80 \to$ Emit ASCII codepoint.
-- State $S_2$ (Expecting 1 continuation byte): Byte $0xC0 \dots 0xDF \to$ Store lead byte, transition to $S_{2,1}$.
-- State $S_3$ (Expecting 2 continuation bytes): Byte $0xE0 \dots 0xEF \to$ Transition to $S_{3,1}$.
-- State $S_4$ (Expecting 3 continuation bytes): Byte $0xF0 \dots 0xF7 \to$ Transition to $S_{4,1}$.
-- Continuation verification: Every subsequent byte must satisfy $0x80 \le b \le 0xBF$.
-- Invalid sequences emit Unicode Replacement Character `\u{FFFD}` and reset without dropping subsequent bytes.
-
----
-
-### 5. Memory & Latency Complexity Verification
-
-#### 5.1 Complexity Metrics
-| Architecture | Prompt Processing | Autoregressive Generation Step | Peak Memory vs Context Length $N$ |
-|---|---|---|---|
-| **Transformer (Attention)** | $O(N^2 \cdot d)$ | $O(N \cdot d)$ | $O(N \cdot L \cdot d)$ (Unbounded KV Cache) |
-| **Linear Attention** | $O(N \cdot d^2)$ | $O(d^2)$ | $O(L \cdot d^2)$ (Bounded) |
-| **PFRealTime Stateful Engine** | $O(N \cdot d_s^2)$ | $O(d_s^2)$ | $O(L \cdot d_s)$ (Strictly Bounded $O(1)$) |
-
-#### 5.2 Real Performance Research Targets
-1. **Binary Event Conversion**: $\le 0.1 \ \text{ms}$ (bit-packing, validation, ring-buffer enqueue).
-2. **Single-Byte State Transition (Micro Profile)**: $1 \dots 5 \ \text{ms}$ on CPU/Metal.
-3. **Time to First Byte (TTFB)**: $\le 50 \ \text{ms}$ upon receiving `.generateRequest`.
-4. **Throughput**: $\ge 200$ bytes/sec in autoregressive generation mode.
-5. **Memory Overhead**: Persistent state footprint $\le 2 \ \text{KB}$ for Micro profile.
-
----
-
-### 6. Mandatory Scientific Validation Protocol
-
-To guard against fabricated claims, every milestone must pass deterministic verification:
-
-1. **Lossless UTF-8 Round-Trip**: All Unicode blocks (ASCII, Turkish, Cyrillic, CJK, Emoji, Control codes) must decode bit-for-bit identical to source strings.
-2. **Binary Event Serialization Round-Trip**: 128-bit packed structs must deserialize to exact original values.
-3. **Deterministic State Transitions**: Identical input events and initial states must yield bitwise identical output states across repeated runs.
-4. **Equivalence Test (Full-Sequence vs Incremental)**:
-   For any sequence $X = [x_1, \dots, x_N]$:
-   $$\|S_{\text{incremental}}(x_N) - S_{\text{batched}}(X)[:, N, :]\|_\infty < 10^{-5}$$
-5. **Single-Batch Overfitting Test**:
-   The model must overfit a fixed multi-byte string (e.g. `"PFRealTime Stateful Engine"`) to cross-entropy loss $< 0.05$ within 200 epochs, demonstrating functional gradient backpropagation and parameter updates.
-6. **Gradient & Weight Update Verification**:
-   Verify that $\theta_{t+1} \neq \theta_t$ and $\|\theta_{t+1} - \theta_t\| > 0$ after every optimizer step.
-7. **Checkpoint Restoration Equivalence**:
-   Saving model parameters to disk and loading them into a fresh model instance must yield zero divergence in state and logits.
-8. **State Rollback & Replay Verification**:
-   Simulating backspace revisions by restoring state snapshots must match clean forward execution from the revision point.
+1. **Corpus Volume Bottleneck**: `2.97 MB` of unique cleaned text (`8,177` unique bytes of native dialogue) is far below the data regime required for `10,130,329` parameters to acquire broad syntactic fluency and world regularities without multi-epoch memorization.
+2. **Sequential Recurrence Scan Overhead at `10M+` Scale**: Although input projections are fused into a single Metal GEMM, the recurrent loop over $T=128$ steps still launches per-step elementwise/matrix ops (`1,934.6 B/s` effective on `V2-10M`). Custom Metal parallel prefix-scan kernels are needed to scale unified training toward `50M–1B`.
+3. **Bridging Statistical Compression to Reasoning**: Achieving `0/32` exact match on associative and symbolic reasoning demonstrates that low byte-level perplexity (`8.06`) does not automatically yield exact algorithmic recall or conversational comprehension.

@@ -1,0 +1,45 @@
+PFRealTime — Independent Neural Intelligence Architecture
+Copyright 2026 Hakan Batuhan Kaba (ChiefVenzox)
+
+This product includes original software and research documentation developed
+by Hakan Batuhan Kaba (https://github.com/ChiefVenzox/PFRealTime), licensed
+under the Apache License, Version 2.0 (see LICENSE).
+
+Licensing History Note:
+Commits prior to v0.1.0-alpha (through commit 691b71a8) included an informal
+"MIT License" summary line in README.md without a standalone LICENSE file.
+Beginning with v0.1.0-alpha, the sole copyright holder formally publishes the
+PFRealTime source code and documentation under the Apache License, Version 2.0.
+No patent ownership or granted patent portfolio is claimed by the author; the
+standard Apache License 2.0 clauses apply solely as written in LICENSE.
+
+================================================================================
+Third-Party Swift Package Dependencies (Fetched via Swift Package Manager)
+================================================================================
+
+PFRealTime does not bundle third-party source code in Sources/ or Tests/, but
+links against the following open-source packages declared in Package.swift and
+Package.resolved:
+
+1. MLX-Swift (https://github.com/ml-explore/mlx-swift, version 0.31.6)
+   Copyright (c) 2023 ml-explore (Apple Inc.)
+   License: MIT License
+
+2. Swift Argument Parser (https://github.com/apple/swift-argument-parser, version 1.8.2)
+   Copyright (c) 2020 Apple Inc. and the Swift project authors
+   License: Apache License 2.0 with Runtime Library Exception
+
+3. Swift Numerics (https://github.com/apple/swift-numerics, version 1.1.1)
+   Copyright (c) 2019-2021 Apple Inc. and the Swift Numerics project authors
+   License: Apache License 2.0 with Runtime Library Exception
+
+================================================================================
+Datasets and External Corpora
+================================================================================
+
+Apache License 2.0 applies exclusively to PFRealTime source code, documentation,
+and original sample files listed in Datasets/LICENSES.md. External corpora
+reconstructed locally during research experiments (such as Wikimedia Foundation
+extracts under CC-BY-SA-4.0 or local macOS system manual pages under BSD,
+POSIX, MIT, or Artistic-2.0 licenses) retain their respective upstream licenses
+and are excluded from this repository. See Datasets/LICENSES.md for details.

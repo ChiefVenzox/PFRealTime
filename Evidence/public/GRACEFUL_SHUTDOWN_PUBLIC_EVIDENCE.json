@@ -1,0 +1,28 @@
+{
+  "timestamp": "2026-11-28T23:21:42+03:00",
+  "rootCauseResolved": "Phase 24 registered DispatchSource.makeSignalSource(signal: SIGINT, queue: .main) while blocking the main thread inside a synchronous training loop without draining RunLoop.main, and ignored kernel SIGINT via signal(SIGINT, SIG_IGN). Phase 25 resolves this permanently via PFGracefulShutdownController on a dedicated high-priority background serial queue (com.pfrealtime.shutdown) handling both SIGINT and SIGTERM.",
+  "sigintTest": {
+    "signal": "SIGINT (2)",
+    "processID": 16272,
+    "exitCode": 0,
+    "processTerminatedCleanly": true,
+    "checkpointDirectory": "Checkpoints/phase25_sigint_test/graceful_shutdown",
+    "hasWeightsBin": true,
+    "hasOptimizer8BitBin": true,
+    "hasRecurrentStateBin": true,
+    "hasSchedulerStateJson": true,
+    "verifiedStepPreserved": 46608
+  },
+  "sigtermTest": {
+    "signal": "SIGTERM (15)",
+    "processID": 16295,
+    "exitCode": 0,
+    "processTerminatedCleanly": true,
+    "checkpointDirectory": "Checkpoints/phase25_sigterm_test/graceful_shutdown",
+    "hasWeightsBin": true,
+    "hasOptimizer8BitBin": true,
+    "hasRecurrentStateBin": true,
+    "hasSchedulerStateJson": true,
+    "verifiedStepPreserved": 46608
+  }
+}

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <rect width="960" height="400" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="480" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">3. Multi-Timescale Adaptive Recurrent Memory (PFAdaptiveMemoryV6 — 5 Bands)</text>
+  <text x="480" y="54" text-anchor="middle" font-size="12" fill="#475569">Exact Sigmoid Retention a_k = sigmoid(-z_k) === exp(-softplus(z_k))  |  Half-Life t_{1/2} = ln(2) / ln(1 + exp(b_R))</text>
+
+  <rect x="35" y="85" width="165" height="210" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="117" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">Band 1: Fast</text>
+  <text x="117" y="132" text-anchor="middle" font-size="11" fill="#0f172a">Dim: 64 (V1) / 256 (V2)</text>
+  <text x="117" y="152" text-anchor="middle" font-size="11" font-weight="600" fill="#1e40af">b_R = +1.50</text>
+  <text x="117" y="170" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">t_{1/2} ≈ 0.41 Bytes</text>
+  <text x="117" y="196" text-anchor="middle" font-size="10.5" fill="#334155">UTF-8 continuation</text>
+  <text x="117" y="212" text-anchor="middle" font-size="10.5" fill="#334155">&amp; local digrams</text>
+  <text x="117" y="255" text-anchor="middle" font-size="10" fill="#475569">RMSNorm(s_fast)</text>
+
+  <rect x="222" y="85" width="165" height="210" rx="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="304" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#4338ca">Band 2: Mid</text>
+  <text x="304" y="132" text-anchor="middle" font-size="11" fill="#0f172a">Dim: 64 (V1) / 256 (V2)</text>
+  <text x="304" y="152" text-anchor="middle" font-size="11" font-weight="600" fill="#3730a3">b_R = -0.50</text>
+  <text x="304" y="170" text-anchor="middle" font-size="11" font-weight="700" fill="#312e81">t_{1/2} ≈ 1.46 Bytes</text>
+  <text x="304" y="196" text-anchor="middle" font-size="10.5" fill="#334155">Syllables &amp; vowel</text>
+  <text x="304" y="212" text-anchor="middle" font-size="10.5" fill="#334155">harmony transitions</text>
+  <text x="304" y="255" text-anchor="middle" font-size="10" fill="#475569">+ s_fast * W_{f-&gt;m}</text>
+
+  <rect x="409" y="85" width="165" height="210" rx="8" fill="#fae8ff" stroke="#a21caf" stroke-width="1.8"/>
+  <text x="491" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#86198f">Band 3: Phrase (V2)</text>
+  <text x="491" y="132" text-anchor="middle" font-size="11" fill="#0f172a">Dim: 256 (New in 10M)</text>
+  <text x="491" y="152" text-anchor="middle" font-size="11" font-weight="600" fill="#701a75">b_R = -3.52</text>
+  <text x="491" y="170" text-anchor="middle" font-size="11" font-weight="700" fill="#701a75">t_{1/2} ≈ 24.0 Bytes</text>
+  <text x="491" y="196" text-anchor="middle" font-size="10.5" fill="#334155">Multi-word phrases</text>
+  <text x="491" y="212" text-anchor="middle" font-size="10.5" fill="#334155">&amp; syntactic clauses</text>
+  <text x="491" y="255" text-anchor="middle" font-size="10" fill="#475569">+ s_mid * W_{m-&gt;p}</text>
+
+  <rect x="596" y="85" width="165" height="210" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="678" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309">Band 4: Slow</text>
+  <text x="678" y="132" text-anchor="middle" font-size="11" fill="#0f172a">Dim: 64 (V1) / 256 (V2)</text>
+  <text x="678" y="152" text-anchor="middle" font-size="11" font-weight="600" fill="#92400e">b_R = -2.50</text>
+  <text x="678" y="170" text-anchor="middle" font-size="11" font-weight="700" fill="#78350f">t_{1/2} ≈ 8.79 Bytes+</text>
+  <text x="678" y="196" text-anchor="middle" font-size="10.5" fill="#334155">Lexical stems &amp;</text>
+  <text x="678" y="212" text-anchor="middle" font-size="10.5" fill="#334155">word boundaries</text>
+  <text x="678" y="255" text-anchor="middle" font-size="10" fill="#475569">+ s_mid + s_phrase</text>
+
+  <rect x="783" y="85" width="145" height="210" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+  <text x="855" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">Band 5: Ultra</text>
+  <text x="855" y="132" text-anchor="middle" font-size="11" fill="#0f172a">Dim: 64 (V1) / 256 (V2)</text>
+  <text x="855" y="152" text-anchor="middle" font-size="11" font-weight="600" fill="#14532d">b_R = -8.366</text>
+  <text x="855" y="170" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">t_{1/2} ≈ 2,980 Bytes</text>
+  <text x="855" y="196" text-anchor="middle" font-size="10.5" fill="#334155">Paragraph language</text>
+  <text x="855" y="212" text-anchor="middle" font-size="10.5" fill="#334155">&amp; discourse state</text>
+  <text x="855" y="255" text-anchor="middle" font-size="10" fill="#475569">+ s_slow * W_{s-&gt;u}</text>
+
+  <line x1="200" y1="190" x2="222" y2="190" stroke="#334155" stroke-width="2"/>
+  <line x1="387" y1="190" x2="409" y2="190" stroke="#334155" stroke-width="2"/>
+  <line x1="574" y1="190" x2="596" y2="190" stroke="#334155" stroke-width="2"/>
+  <line x1="761" y1="190" x2="783" y2="190" stroke="#334155" stroke-width="2"/>
+
+  <rect x="60" y="320" width="840" height="54" rx="8" fill="#fff1f2" stroke="#e11d48" stroke-width="1.4"/>
+  <text x="480" y="343" text-anchor="middle" font-size="12" font-weight="700" fill="#9f1239">Document Boundary Isolation (&lt;DOC_RESET&gt; = Symbol 258)</text>
+  <text x="480" y="361" text-anchor="middle" font-size="11" fill="#4c0519">GPU Broadcast Mask m_t = (token_t != 258) zeroes all 5 recurrent bands and M_t cleanly without CPU host sync</text>
+</svg>

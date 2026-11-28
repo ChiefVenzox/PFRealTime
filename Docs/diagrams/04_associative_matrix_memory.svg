@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 360" width="920" height="360" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <rect width="920" height="360" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="460" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">4. Error-Corrective Associative Matrix Memory M_t</text>
+  <text x="460" y="54" text-anchor="middle" font-size="12" fill="#475569">Bounded 2D Key-Value Tensor: [B, 64, 64] in V1 (874K)  |  [B, 128, 256] in V2 (10.13M)</text>
+
+  <rect x="35" y="90" width="215" height="225" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="142" y="116" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5b21b6">Projections from x_t</text>
+  <text x="142" y="144" text-anchor="middle" font-size="11" fill="#0f172a">Key: k_t = tanh(x_t W_K)</text>
+  <text x="142" y="168" text-anchor="middle" font-size="11" fill="#0f172a">Value: v_t = tanh(x_t W_V)</text>
+  <text x="142" y="192" text-anchor="middle" font-size="11" fill="#0f172a">Query: q_t = tanh(x_t W_Q)/sqrt(d_k)</text>
+  <text x="142" y="220" text-anchor="middle" font-size="11" fill="#4c1d95">Write Gate: w_t = sigmoid(x_t W_w - 1)</text>
+  <text x="142" y="244" text-anchor="middle" font-size="11" fill="#4c1d95">Erase Gate: e_t = sigmoid(x_t W_e)</text>
+  <text x="142" y="280" text-anchor="middle" font-size="10.5" fill="#64748b">All 5 projections fused into</text>
+  <text x="142" y="295" text-anchor="middle" font-size="10.5" fill="#64748b">the batched Metal input GEMM</text>
+
+  <rect x="295" y="90" width="330" height="225" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="460" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">Selective Erase &amp; Outer-Product Write</text>
+  <rect x="318" y="136" width="284" height="58" rx="6" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="460" y="158" text-anchor="middle" font-size="11.5" font-weight="600" fill="#78350f">1. Key-Selective Erase Factor</text>
+  <text x="460" y="178" text-anchor="middle" font-size="11" fill="#1e293b">E_t = 1 - (w_t * e_t) in (0, 1)^{d_k x 1}</text>
+  <rect x="318" y="208" width="284" height="84" rx="6" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="460" y="230" text-anchor="middle" font-size="11.5" font-weight="600" fill="#78350f">2. Bounded State Update</text>
+  <text x="460" y="252" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">M_t = (M_{t-1} * E_t) + w_t * (k_t v_t^T)</text>
+  <text x="460" y="274" text-anchor="middle" font-size="10.5" fill="#475569">Prevents unbounded Frobenius norm growth</text>
+
+  <rect x="670" y="90" width="215" height="225" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="777" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">Content Readout</text>
+  <text x="777" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">r_t = q_t^T M_t in R^{d_v}</text>
+  <text x="777" y="190" text-anchor="middle" font-size="11" fill="#334155">Concatenated with 4/5 bands:</text>
+  <text x="777" y="212" text-anchor="middle" font-size="10.5" fill="#0f172a">[s_fast || s_mid || s_slow || s_ultra || r_t]</text>
+  <text x="777" y="248" text-anchor="middle" font-size="10.5" fill="#475569">O(d_k * d_v) constant size</text>
+  <text x="777" y="266" text-anchor="middle" font-size="10.5" fill="#475569">(131 KB per lane in V2-10M)</text>
+
+  <line x1="250" y1="202" x2="295" y2="202" stroke="#334155" stroke-width="2"/>
+  <line x1="625" y1="202" x2="670" y2="202" stroke="#334155" stroke-width="2"/>
+</svg>

@@ -16,6 +16,18 @@ public final class AdamWOptimizer: @unchecked Sendable {
     private var v: [String: MLXArray] = [:]
     public private(set) var stepCount: Int = 0
 
+    public var firstMoments: [String: MLXArray] {
+        get { m }
+        set { m = newValue }
+    }
+    public var secondMoments: [String: MLXArray] {
+        get { v }
+        set { v = newValue }
+    }
+    public func setStepCount(_ count: Int) {
+        stepCount = count
+    }
+
     public init(
         learningRate: Float = 1e-3,
         beta1: Float = 0.9,
@@ -32,8 +44,14 @@ public final class AdamWOptimizer: @unchecked Sendable {
 
     /// Performs an optimization step given the model and parameter gradients.
     public func update(model: PFRealTimeModel, gradients: [String: MLXArray]) {
-        stepCount += 1
         var params = model.parameters
+        update(parameters: &params, gradients: gradients)
+        model.parameters = params
+    }
+
+    /// Generic optimization step updating any dictionary of parameter tensors.
+    public func update(parameters: inout [String: MLXArray], gradients: [String: MLXArray]) {
+        stepCount += 1
 
         let b1 = MLXArray(beta1)
         let oneMinusB1 = MLXArray(1.0 - beta1)
@@ -48,7 +66,7 @@ public final class AdamWOptimizer: @unchecked Sendable {
         let biasCorrection2 = MLXArray(1.0 - pow(beta2, Float(stepCount)))
 
         for (name, grad) in gradients {
-            guard var theta = params[name] else { continue }
+            guard var theta = parameters[name] else { continue }
 
             // Retrieve or initialize moments
             let mPrev = m[name] ?? MLXArray.zeros(grad.shape)
@@ -72,10 +90,8 @@ public final class AdamWOptimizer: @unchecked Sendable {
             theta = (theta * wd) - updateStep
 
             eval(theta, mNext, vNext)
-            params[name] = theta
+            parameters[name] = theta
         }
-
-        model.parameters = params
     }
 }
 

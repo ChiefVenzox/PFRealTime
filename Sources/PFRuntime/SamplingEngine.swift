@@ -62,10 +62,13 @@ public final class SamplingEngine: @unchecked Sendable {
             }
 
             var cumulative: Float = 0.0
+            var keptAtLeastOne = false
             for idx in sortedIndices {
-                cumulative += probs[idx]
-                if cumulative > config.topP {
+                if keptAtLeastOne && cumulative >= config.topP {
                     logitValues[idx] = -Float.infinity
+                } else {
+                    cumulative += probs[idx]
+                    keptAtLeastOne = true
                 }
             }
         }
@@ -75,6 +78,11 @@ public final class SamplingEngine: @unchecked Sendable {
         for val in logitValues where val > maxL {
             maxL = val
         }
+        guard maxL > -Float.infinity else {
+            let cpuLogits = flatLogits.asArray(Float.self)
+            return (0..<V).max(by: { cpuLogits[$0] < cpuLogits[$1] }) ?? 0
+        }
+
         var sumExp: Float = 0.0
         var unnormProbs = [Float](repeating: 0, count: V)
         for i in 0..<V {
@@ -83,6 +91,10 @@ public final class SamplingEngine: @unchecked Sendable {
                 unnormProbs[i] = e
                 sumExp += e
             }
+        }
+
+        guard sumExp > 0.0 && !sumExp.isNaN && !sumExp.isInfinite else {
+            return (0..<V).max(by: { logitValues[$0] < logitValues[$1] }) ?? 0
         }
 
         let r = Float.random(in: 0..<sumExp)

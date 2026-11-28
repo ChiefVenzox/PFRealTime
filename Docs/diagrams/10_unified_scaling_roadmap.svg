@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 370" width="980" height="370" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <rect width="980" height="370" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="490" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">10. PFRealTime Unified Architecture Scaling Roadmap (874K to 1.02B)</text>
+  <text x="490" y="54" text-anchor="middle" font-size="12" fill="#475569">Solid Green = Implemented &amp; Trained  |  Blue = Registered Runtime Verified  |  Dashed Slate = Planned Research</text>
+
+  <!-- Implemented Unified -->
+  <rect x="25" y="88" width="140" height="155" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="95" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">Unified V1</text>
+  <text x="95" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">874,425</text>
+  <text x="95" y="150" text-anchor="middle" font-size="10" fill="#334155">D=256 | 4 Bands</text>
+  <text x="95" y="166" text-anchor="middle" font-size="10" fill="#334155">M_t: 64x64</text>
+  <text x="95" y="192" text-anchor="middle" font-size="10" font-weight="600" fill="#15803d">Trained (Step 46.6K)</text>
+  <text x="95" y="210" text-anchor="middle" font-size="10" fill="#15803d">Test BPB: 3.082</text>
+
+  <rect x="180" y="88" width="150" height="155" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="255" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">Unified V2-10M</text>
+  <text x="255" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">10,130,329</text>
+  <text x="255" y="150" text-anchor="middle" font-size="10" fill="#334155">D=512 | 5 Bands</text>
+  <text x="255" y="166" text-anchor="middle" font-size="10" fill="#334155">M_t: 128x256</text>
+  <text x="255" y="192" text-anchor="middle" font-size="10" font-weight="600" fill="#15803d">Expanded + Trained</text>
+  <text x="255" y="210" text-anchor="middle" font-size="10" fill="#15803d">Test BPB: 3.010</text>
+
+  <!-- Planned Unified -->
+  <rect x="345" y="88" width="115" height="155" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5,3"/>
+  <text x="402" y="112" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Unified 50M</text>
+  <text x="402" y="132" text-anchor="middle" font-size="10.5" fill="#0f172a">~50.18M</text>
+  <text x="402" y="150" text-anchor="middle" font-size="10" fill="#475569">D=768 | 5B</text>
+  <text x="402" y="166" text-anchor="middle" font-size="10" fill="#475569">M_t: 256x512</text>
+  <text x="402" y="200" text-anchor="middle" font-size="10" fill="#64748b">Planned</text>
+
+  <rect x="472" y="88" width="115" height="155" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5,3"/>
+  <text x="529" y="112" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Unified 124M</text>
+  <text x="529" y="132" text-anchor="middle" font-size="10.5" fill="#0f172a">~124.86M</text>
+  <text x="529" y="150" text-anchor="middle" font-size="10" fill="#475569">D=1024 | 6B</text>
+  <text x="529" y="166" text-anchor="middle" font-size="10" fill="#475569">M_t: 384x768</text>
+  <text x="529" y="200" text-anchor="middle" font-size="10" fill="#64748b">Planned</text>
+
+  <rect x="599" y="88" width="115" height="155" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5,3"/>
+  <text x="656" y="112" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Unified 250M</text>
+  <text x="656" y="132" text-anchor="middle" font-size="10.5" fill="#0f172a">~251.41M</text>
+  <text x="656" y="150" text-anchor="middle" font-size="10" fill="#475569">D=1280 | 6B</text>
+  <text x="656" y="166" text-anchor="middle" font-size="10" fill="#475569">M_t: 512x1024</text>
+  <text x="656" y="200" text-anchor="middle" font-size="10" fill="#64748b">Planned</text>
+
+  <rect x="726" y="88" width="110" height="155" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5,3"/>
+  <text x="781" y="112" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Unified 500M</text>
+  <text x="781" y="132" text-anchor="middle" font-size="10.5" fill="#0f172a">~503.88M</text>
+  <text x="781" y="150" text-anchor="middle" font-size="10" fill="#475569">D=1536 | 6B</text>
+  <text x="781" y="166" text-anchor="middle" font-size="10" fill="#475569">M_t: 512x1536</text>
+  <text x="781" y="200" text-anchor="middle" font-size="10" fill="#64748b">Planned</text>
+
+  <rect x="848" y="88" width="110" height="155" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5,3"/>
+  <text x="903" y="112" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Unified 1B</text>
+  <text x="903" y="132" text-anchor="middle" font-size="10.5" fill="#0f172a">~1.02B</text>
+  <text x="903" y="150" text-anchor="middle" font-size="10" fill="#475569">D=2048 | 6B</text>
+  <text x="903" y="166" text-anchor="middle" font-size="10" fill="#475569">M_t: 768x2048</text>
+  <text x="903" y="200" text-anchor="middle" font-size="10" fill="#64748b">Long-Term Target</text>
+
+  <!-- Separate Parallel Dense 1B -->
+  <rect x="60" y="268" width="860" height="72" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
+  <text x="490" y="294" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0369a1">Existing Parallel-Scan Family: PFRT-1B-Parallel-Dense-27L (1,020,836,616 Exact Parameters)</text>
+  <text x="490" y="316" text-anchor="middle" font-size="11" fill="#0f172a">Status: Registered 27-Layer Affine State Architecture — Instantiated &amp; Memory-Verified (~11.09 GB RSS on 24 GiB M5; Sustained Pretraining Not Completed)</text>
+</svg>

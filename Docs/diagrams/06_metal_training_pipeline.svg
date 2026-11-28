@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" width="960" height="340" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <rect width="960" height="340" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="480" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">6. Native Apple Metal GPU Training Pipeline (16.07x 874K Acceleration)</text>
+  <text x="480" y="54" text-anchor="middle" font-size="12" fill="#475569">Zero Per-Step Host Sync: Fused 17-Gate GEMM + GPU Grad Clip + GPU 8-Bit Block-Quantized Optimizer</text>
+
+  <rect x="28" y="90" width="165" height="145" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="110" y="116" text-anchor="middle" font-size="12" font-weight="700" fill="#0369a1">1. Multi-Lane Stream</text>
+  <text x="110" y="138" text-anchor="middle" font-size="10.5" fill="#0f172a">Shape [B, T] (8x128 / 4x128)</text>
+  <text x="110" y="156" text-anchor="middle" font-size="10.5" fill="#334155">O(1) Buffered Disk Read</text>
+  <text x="110" y="174" text-anchor="middle" font-size="10.5" fill="#334155">&lt;DOC_RESET&gt; = 258</text>
+  <text x="110" y="205" text-anchor="middle" font-size="10" fill="#475569">TBPTT Leaf State Carry</text>
+
+  <rect x="215" y="90" width="175" height="145" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="302" y="116" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">2. Fused Input GEMM</text>
+  <text x="302" y="138" text-anchor="middle" font-size="10.5" fill="#0f172a">17 Gate/KV Projections</text>
+  <text x="302" y="156" text-anchor="middle" font-size="10.5" font-weight="600" fill="#4c1d95">1 Batched Metal GEMM</text>
+  <text x="302" y="174" text-anchor="middle" font-size="10.5" fill="#334155">[B*T, D] x [D, G]</text>
+  <text x="302" y="205" text-anchor="middle" font-size="10" fill="#475569">GPU Broadcast Reset Mask</text>
+
+  <rect x="412" y="90" width="165" height="145" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="494" y="116" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">3. Autograd VJP</text>
+  <text x="494" y="138" text-anchor="middle" font-size="10.5" fill="#0f172a">MLX.valueAndGrad</text>
+  <text x="494" y="156" text-anchor="middle" font-size="10.5" fill="#334155">Masked Cross-Entropy</text>
+  <text x="494" y="174" text-anchor="middle" font-size="10.5" fill="#334155">84.7 ms (V1) / 129.9 ms (V2)</text>
+  <text x="494" y="205" text-anchor="middle" font-size="10" fill="#475569">Detach Next Leaf State</text>
+
+  <rect x="599" y="90" width="155" height="145" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="676" y="116" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">4. GPU Grad Clip</text>
+  <text x="676" y="138" text-anchor="middle" font-size="10.5" fill="#0f172a">clipGradientsGPU</text>
+  <text x="676" y="156" text-anchor="middle" font-size="10.5" fill="#334155">Global Norm &lt;= 1.0</text>
+  <text x="676" y="174" text-anchor="middle" font-size="10.5" font-weight="600" fill="#14532d">Zero .item() Barriers</text>
+  <text x="676" y="205" text-anchor="middle" font-size="10" fill="#475569">Single Lazy Graph Scale</text>
+
+  <rect x="776" y="90" width="156" height="145" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+  <text x="854" y="116" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">5. 8-Bit Metal Opt</text>
+  <text x="854" y="138" text-anchor="middle" font-size="10.5" fill="#0f172a">Int8 qM, qS (s=sqrt(v))</text>
+  <text x="854" y="156" text-anchor="middle" font-size="10.5" fill="#334155">Block Size = 32</text>
+  <text x="854" y="174" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f172a">71.88% State Savings</text>
+  <text x="854" y="205" text-anchor="middle" font-size="10" fill="#475569">6.0 ms (V1) / 21.5 ms (V2)</text>
+
+  <line x1="193" y1="162" x2="215" y2="162" stroke="#334155" stroke-width="2"/>
+  <line x1="390" y1="162" x2="412" y2="162" stroke="#334155" stroke-width="2"/>
+  <line x1="577" y1="162" x2="599" y2="162" stroke="#334155" stroke-width="2"/>
+  <line x1="754" y1="162" x2="776" y2="162" stroke="#334155" stroke-width="2"/>
+
+  <rect x="60" y="260" width="840" height="54" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="480" y="283" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Measured M5 Throughput: 874K V1 = 10,045.8 B/s effective (11,193.6 B/s active GPU)  |  10.13M V2 = 1,934.6 B/s effective (3,356.0 B/s active GPU)</text>
+  <text x="480" y="302" text-anchor="middle" font-size="11" fill="#475569">Peak Process RSS: 425.78 MB (874K V1)  |  1,715.6 – 1,845.6 MB (10.13M V2) on 24 GiB Unified Memory</text>
+</svg>
