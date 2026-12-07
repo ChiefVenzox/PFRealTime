@@ -1,0 +1,13 @@
+{
+  "correctedStepBPB" : 2.5161148098769632,
+  "correctedStepNLL" : 1.7440378864313399,
+  "correctedStepPerplexity" : 5.7203951571954805,
+  "elapsedSeconds" : 23.32846200466156,
+  "fullMetalBPB" : 2.5161150443705123,
+  "fullMetalNLL" : 1.7440380489698821,
+  "fullMetalPerplexity" : 5.7203960869802462,
+  "maximumAbsLogitDifference" : 0.001251220703125,
+  "sampleBytes" : 24576,
+  "stepMinusFullBPB" : -2.3449354875794793e-07,
+  "targets" : 23934
+}

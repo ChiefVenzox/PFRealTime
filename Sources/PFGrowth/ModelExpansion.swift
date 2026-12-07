@@ -109,13 +109,14 @@ public struct ModelExpansion: Sendable {
             dstParams["\(prefix)wState"] = MLXArray.zeros([hDim, hDim])
             dstParams["\(prefix)bState"] = MLXArray.zeros([hDim])
 
-            // Strongly negative gate bias closes the candidate gate (sigmoid(-12) ≈ 6e-6)
+            // Strongly negative gate bias closes the candidate gate (sigmoid(-16) ≈ 1.1e-7)
             dstParams["\(prefix)wGate"] = MLXArray.zeros([hDim, hDim])
             dstParams["\(prefix)uGate"] = MLXArray.zeros([hDim, hDim])
-            dstParams["\(prefix)bGate"] = MLXArray([Float](repeating: -12.0, count: hDim))
+            dstParams["\(prefix)bGate"] = MLXArray([Float](repeating: -16.0, count: hDim))
 
-            // LayerNorm pass-through
-            dstParams["\(prefix)lnGamma"] = MLXArray.ones([hDim])
+            // LayerNorm pass-through with sqrt(1 + eps) epsilon-shrinkage compensation
+            let epsCompensatedGamma = Float(sqrt(1.0 + 1e-5))
+            dstParams["\(prefix)lnGamma"] = MLXArray([Float](repeating: epsCompensatedGamma, count: hDim))
             dstParams["\(prefix)lnBeta"] = MLXArray.zeros([hDim])
         }
 

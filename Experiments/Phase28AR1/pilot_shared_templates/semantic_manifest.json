@@ -1,0 +1,22 @@
+{
+  "counts" : {
+    "development-en-basic" : 20,
+    "development-en-pair_variant" : 20,
+    "development-tr-basic" : 20,
+    "development-tr-pair_variant" : 20,
+    "locked_test-en-basic" : 40,
+    "locked_test-en-pair_variant" : 40,
+    "locked_test-tr-basic" : 40,
+    "locked_test-tr-pair_variant" : 40,
+    "train-en-basic" : 120,
+    "train-en-pair_variant" : 80,
+    "train-tr-basic" : 120,
+    "train-tr-pair_variant" : 80
+  },
+  "exactContextLeakageCount" : 0,
+  "heldoutTestAccess" : "Locked until one model selected on development metrics",
+  "seed" : 280141,
+  "sha256" : "f941f88152c67999db3f7649f329a73f21c7d4b4da71d6b4c28775bbd430961d",
+  "uniqueIDs" : true,
+  "validPairs" : true
+}

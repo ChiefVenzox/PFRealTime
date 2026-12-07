@@ -1,0 +1,259 @@
+{
+  "aggregation" : "Target-weighted mean NLL per group, then divide by ln(2); independent sample and domain strata kept separate.",
+  "finalCheckpointStep" : 294860,
+  "recencyCaveat" : "Byte recurrence is a local statistical proxy, not semantic dependency complexity.",
+  "rows" : [
+    {
+      "category" : "all",
+      "deltaBPB" : -0.054271482915382897,
+      "finalBPB" : 2.0610866278004463,
+      "finalNLL" : 1.4286363849496846,
+      "group" : "all",
+      "sourceBPB" : 2.115358110715829,
+      "sourceNLL" : 1.4662545103172895,
+      "targets" : 23934
+    },
+    {
+      "category" : "ascii_letter",
+      "deltaBPB" : -0.075168105653190459,
+      "finalBPB" : 2.1833266337875723,
+      "finalNLL" : 1.5133667004512921,
+      "group" : "byte",
+      "sourceBPB" : 2.2584947394407631,
+      "sourceNLL" : 1.5654692609528331,
+      "targets" : 17506
+    },
+    {
+      "category" : "control_token",
+      "deltaBPB" : 2.7803293200188546,
+      "finalBPB" : 30.230515996623122,
+      "finalNLL" : 20.954196929931641,
+      "group" : "byte",
+      "sourceBPB" : 27.450186676604268,
+      "sourceNLL" : 19.027019500732422,
+      "targets" : 42
+    },
+    {
+      "category" : "digit",
+      "deltaBPB" : -0.16440514970634493,
+      "finalBPB" : 3.6650823589521768,
+      "finalNLL" : 2.5404415036276946,
+      "group" : "byte",
+      "sourceBPB" : 3.8294875086585214,
+      "sourceNLL" : 2.6543984696161833,
+      "targets" : 278
+    },
+    {
+      "category" : "punctuation_symbol",
+      "deltaBPB" : -0.018438784279033324,
+      "finalBPB" : 4.4654963562290835,
+      "finalNLL" : 3.0952462091208983,
+      "group" : "byte",
+      "sourceBPB" : 4.4839351405081169,
+      "sourceNLL" : 3.1080270004568633,
+      "targets" : 805
+    },
+    {
+      "category" : "utf8_nonascii_byte",
+      "deltaBPB" : -0.079747713465948541,
+      "finalBPB" : 1.2917715197452053,
+      "finalNLL" : 0.89538778683902476,
+      "group" : "byte",
+      "sourceBPB" : 1.3715192332111539,
+      "sourceNLL" : 0.95066468958404937,
+      "targets" : 1601
+    },
+    {
+      "category" : "whitespace",
+      "deltaBPB" : 0.023881495475190011,
+      "finalBPB" : 0.85286492738175845,
+      "finalNLL" : 0.59116091981312835,
+      "group" : "byte",
+      "sourceBPB" : 0.82898343190656842,
+      "sourceNLL" : 0.5746075285569453,
+      "targets" : 3702
+    },
+    {
+      "category" : "not_seen_in_window",
+      "deltaBPB" : -0.020233789017310388,
+      "finalBPB" : 3.6145962960931137,
+      "finalNLL" : 2.505447231499363,
+      "group" : "byte_recency",
+      "sourceBPB" : 3.634830085110424,
+      "sourceNLL" : 2.5194722253087565,
+      "targets" : 3526
+    },
+    {
+      "category" : "seen_earlier_256",
+      "deltaBPB" : -0.12747524540383751,
+      "finalBPB" : 2.4315707959335811,
+      "finalNLL" : 1.6854364415332639,
+      "group" : "byte_recency",
+      "sourceBPB" : 2.5590460413374188,
+      "sourceNLL" : 1.773795548476121,
+      "targets" : 4062
+    },
+    {
+      "category" : "seen_last_32",
+      "deltaBPB" : -0.064945488637911122,
+      "finalBPB" : 1.8488257355723532,
+      "finalNLL" : 1.2815083459586436,
+      "group" : "byte_recency",
+      "sourceBPB" : 1.9137712242102645,
+      "sourceNLL" : 1.3265251282980997,
+      "targets" : 8308
+    },
+    {
+      "category" : "seen_last_8",
+      "deltaBPB" : -0.021176631697883225,
+      "finalBPB" : 1.4117810432364071,
+      "finalNLL" : 0.97857204968729372,
+      "group" : "byte_recency",
+      "sourceBPB" : 1.4329576749342903,
+      "sourceNLL" : 0.99325057224243785,
+      "targets" : 8038
+    },
+    {
+      "category" : "common_ge_1pct",
+      "deltaBPB" : -0.059086913848215482,
+      "finalBPB" : 1.7404489766298683,
+      "finalNLL" : 1.2063873010594353,
+      "group" : "frequency",
+      "sourceBPB" : 1.7995358904780836,
+      "sourceNLL" : 1.2473432288013142,
+      "targets" : 20690
+    },
+    {
+      "category" : "medium",
+      "deltaBPB" : -0.065664300984553184,
+      "finalBPB" : 3.7059031226352026,
+      "finalNLL" : 2.5687363008828878,
+      "group" : "frequency",
+      "sourceBPB" : 3.7715674236197558,
+      "sourceNLL" : 2.6142513259737705,
+      "targets" : 3141
+    },
+    {
+      "category" : "rare_lt_0p01pct",
+      "deltaBPB" : 1.2604480079154166,
+      "finalBPB" : 16.309867136958555,
+      "finalNLL" : 11.305138421290129,
+      "group" : "frequency",
+      "sourceBPB" : 15.049419129043139,
+      "sourceNLL" : 10.431462438361159,
+      "targets" : 103
+    },
+    {
+      "category" : "0_15",
+      "deltaBPB" : -0.005349546571955157,
+      "finalBPB" : 2.3710302513607946,
+      "finalNLL" : 1.6434729337530731,
+      "group" : "position",
+      "sourceBPB" : 2.3763797979327497,
+      "sourceNLL" : 1.647180956876698,
+      "targets" : 1476
+    },
+    {
+      "category" : "128_255",
+      "deltaBPB" : -0.063245901169953586,
+      "finalBPB" : 2.009600242892895,
+      "finalNLL" : 1.3929487424137914,
+      "group" : "position",
+      "sourceBPB" : 2.0728461440628485,
+      "sourceNLL" : 1.4367874604917177,
+      "targets" : 11984
+    },
+    {
+      "category" : "16_63",
+      "deltaBPB" : -0.060581040897581789,
+      "finalBPB" : 2.086274928027791,
+      "finalNLL" : 1.446095584235366,
+      "group" : "position",
+      "sourceBPB" : 2.1468559689253728,
+      "sourceNLL" : 1.4880871619289116,
+      "targets" : 4505
+    },
+    {
+      "category" : "64_127",
+      "deltaBPB" : -0.043588753977590614,
+      "finalBPB" : 2.0688036249243917,
+      "finalNLL" : 1.4339853997485366,
+      "group" : "position",
+      "sourceBPB" : 2.1123923789019821,
+      "sourceNLL" : 1.4641988216722246,
+      "targets" : 5969
+    },
+    {
+      "category" : "general",
+      "deltaBPB" : -0.073861647491627214,
+      "finalBPB" : 2.051456912281846,
+      "finalNLL" : 1.4219615747883727,
+      "group" : "domain",
+      "sourceBPB" : 2.1253185597734734,
+      "sourceNLL" : 1.4731585674987067,
+      "targets" : 7807
+    },
+    {
+      "category" : "scientific",
+      "deltaBPB" : -0.15112450588924434,
+      "finalBPB" : 1.7618175307923618,
+      "finalNLL" : 1.2211988541298102,
+      "group" : "domain",
+      "sourceBPB" : 1.9129420366816061,
+      "sourceNLL" : 1.3259503793004548,
+      "targets" : 7636
+    },
+    {
+      "category" : "literature",
+      "deltaBPB" : -0.10607062906682047,
+      "finalBPB" : 1.7757386127527488,
+      "finalNLL" : 1.2308482128409963,
+      "group" : "domain",
+      "sourceBPB" : 1.8818092418195693,
+      "sourceNLL" : 1.3043707703188827,
+      "targets" : 7811
+    },
+    {
+      "category" : "dialogue",
+      "deltaBPB" : -0.12748932248717953,
+      "finalBPB" : 2.073929312675209,
+      "finalNLL" : 1.4375382557614464,
+      "group" : "domain",
+      "sourceBPB" : 2.2014186351623888,
+      "sourceNLL" : 1.5259071201949326,
+      "targets" : 7802
+    },
+    {
+      "category" : "mathematics",
+      "deltaBPB" : 0.01263987377182548,
+      "finalBPB" : 2.6555691608479153,
+      "finalNLL" : 1.8407002766236722,
+      "group" : "domain",
+      "sourceBPB" : 2.6429292870760897,
+      "sourceNLL" : 1.8319389837560978,
+      "targets" : 5871
+    },
+    {
+      "category" : "technical",
+      "deltaBPB" : -0.021061390761969879,
+      "finalBPB" : 1.9032545981348445,
+      "finalNLL" : 1.3192355585849191,
+      "group" : "domain",
+      "sourceBPB" : 1.9243159888968144,
+      "sourceNLL" : 1.3338342022102498,
+      "targets" : 7874
+    },
+    {
+      "category" : "historical",
+      "deltaBPB" : -0.13394132334984676,
+      "finalBPB" : 1.8796827383003216,
+      "finalNLL" : 1.3028967904000655,
+      "group" : "domain",
+      "sourceBPB" : 2.0136240616501686,
+      "sourceNLL" : 1.3957378410404797,
+      "targets" : 7811
+    }
+  ],
+  "sampleByteBudget" : 24576,
+  "sourceCheckpointStep" : 176382
+}

@@ -1,0 +1,135 @@
+{
+  "elapsedSeconds" : 0.79119205474853516,
+  "languages" : [
+    {
+      "basicCorrect" : 0,
+      "basicGenerationAccuracy" : 0,
+      "basicN" : 0,
+      "basicRankCorrect" : 0,
+      "basicRankingAccuracy" : 0,
+      "bothCorrectAccuracy" : 0,
+      "bothCorrectPairs" : 0,
+      "counterfactualPairs" : 1,
+      "language" : "tr",
+      "meanContextAdvantageVsFree" : 0.13346153606902011,
+      "meanContextAdvantageVsReordered" : 0.013285184113376758
+    },
+    {
+      "basicCorrect" : 0,
+      "basicGenerationAccuracy" : 0,
+      "basicN" : 0,
+      "basicRankCorrect" : 0,
+      "basicRankingAccuracy" : 0,
+      "bothCorrectAccuracy" : 0,
+      "bothCorrectPairs" : 0,
+      "counterfactualPairs" : 1,
+      "language" : "en",
+      "meanContextAdvantageVsFree" : 0.32441671288813079,
+      "meanContextAdvantageVsReordered" : -0.035137252921265683
+    }
+  ],
+  "rows" : [
+    {
+      "alternative" : "Sarı.",
+      "alternativeNLLPerByte" : 2.6425071704129079,
+      "category" : "critical_cat",
+      "contextAdvantageVsFreeNatsPerByte" : 0.14688714119640522,
+      "contextAdvantageVsReorderedNatsPerByte" : 0.0012492987726777649,
+      "correctAnswerRankedFirst" : false,
+      "correctNLLPerByte" : 3.2130005647051103,
+      "expected" : "Mavi.",
+      "generated" : "yeşil",
+      "generatedTokenIds" : [
+        121,
+        101,
+        197,
+        159,
+        105,
+        108,
+        10
+      ],
+      "generationCorrect" : false,
+      "id" : "critical-tr-blue",
+      "language" : "tr",
+      "pairID" : "critical-tr",
+      "prompt" : "Bağlam: Ali'nin kedisi mavidir.\nSoru: Ali'nin kedisi ne renktir?\nYanıt: ",
+      "split" : "post_selection_diagnostic"
+    },
+    {
+      "alternative" : "Mavi.",
+      "alternativeNLLPerByte" : 3.2294114659634672,
+      "category" : "critical_cat",
+      "contextAdvantageVsFreeNatsPerByte" : 0.12003593094163501,
+      "contextAdvantageVsReorderedNatsPerByte" : 0.025321069454075751,
+      "correctAnswerRankedFirst" : true,
+      "correctNLLPerByte" : 2.6011669673071092,
+      "expected" : "Sarı.",
+      "generated" : "yeşil",
+      "generatedTokenIds" : [
+        121,
+        101,
+        197,
+        159,
+        105,
+        108,
+        10
+      ],
+      "generationCorrect" : false,
+      "id" : "critical-tr-yellow",
+      "language" : "tr",
+      "pairID" : "critical-tr",
+      "prompt" : "Bağlam: Ali'nin kedisi sarıdır.\nSoru: Ali'nin kedisi ne renktir?\nYanıt: ",
+      "split" : "post_selection_diagnostic"
+    },
+    {
+      "alternative" : "Yellow.",
+      "alternativeNLLPerByte" : 2.4438202542847551,
+      "category" : "critical_cat",
+      "contextAdvantageVsFreeNatsPerByte" : 0.17809017527690951,
+      "contextAdvantageVsReorderedNatsPerByte" : -0.060417169938967064,
+      "correctAnswerRankedFirst" : false,
+      "correctNLLPerByte" : 3.045397499288288,
+      "expected" : "Blue.",
+      "generated" : "green",
+      "generatedTokenIds" : [
+        103,
+        114,
+        101,
+        101,
+        110,
+        10
+      ],
+      "generationCorrect" : false,
+      "id" : "critical-en-blue",
+      "language" : "en",
+      "pairID" : "critical-en",
+      "prompt" : "Context: Ali's cat is blue.\nQuestion: What color is Ali's cat?\nAnswer: ",
+      "split" : "post_selection_diagnostic"
+    },
+    {
+      "alternative" : "Blue.",
+      "alternativeNLLPerByte" : 2.9890507033090548,
+      "category" : "critical_cat",
+      "contextAdvantageVsFreeNatsPerByte" : 0.47074325049935206,
+      "contextAdvantageVsReorderedNatsPerByte" : -0.0098573359035643016,
+      "correctAnswerRankedFirst" : true,
+      "correctNLLPerByte" : 2.2755005595651214,
+      "expected" : "Yellow.",
+      "generated" : "green",
+      "generatedTokenIds" : [
+        103,
+        114,
+        101,
+        101,
+        110,
+        10
+      ],
+      "generationCorrect" : false,
+      "id" : "critical-en-yellow",
+      "language" : "en",
+      "pairID" : "critical-en",
+      "prompt" : "Context: Ali's cat is yellow.\nQuestion: What color is Ali's cat?\nAnswer: ",
+      "split" : "post_selection_diagnostic"
+    }
+  ]
+}

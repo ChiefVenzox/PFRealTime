@@ -1,0 +1,6 @@
+{
+  "exactSHA256DuplicatesRejected" : 0,
+  "minHashNearDuplicatesRejected" : 56,
+  "uniqueCleanedBytesRetained" : 56479594,
+  "uniqueDocumentsRetained" : 10280
+}

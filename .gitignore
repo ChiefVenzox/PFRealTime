@@ -29,6 +29,7 @@ backups/
 Backups/
 Checkpoints/
 checkpoints/
+Storage/
 
 # Model Weights & Binary State Artifacts
 *.safetensors
@@ -80,6 +81,19 @@ Datasets/natural_test_final_untouched.txt
 Datasets/natural_test_locked.txt
 Datasets/natural_test_phase15_untouched.txt
 
+# Phase 26–28 licensed corpora stay local; publish only provenance manifests.
+Datasets/corpus_phase26/*
+!Datasets/corpus_phase26/manifest_phase26.json
+!Datasets/corpus_phase26/license_registry_phase26.json
+!Datasets/corpus_phase26/source_registry_phase26.json
+!Datasets/corpus_phase26/quality_report_phase26.json
+!Datasets/corpus_phase26/deduplication_report_phase26.json
+Datasets/dialogue_phase27/*
+!Datasets/dialogue_phase27/manifest_dialogue_phase27.json
+Datasets/dialogue_phase28/
+Datasets/knowledge_phase28/*
+!Datasets/knowledge_phase28/manifest_knowledge_phase28.json
+
 # Explicitly Allow Reproducible Dataset Documentation, Scripts, Manifests & Samples
 !Datasets/README.md
 !Datasets/LICENSES.md
@@ -93,5 +107,10 @@ Datasets/natural_test_phase15_untouched.txt
 # Private / Unsanitized Local Evidence Logs (Keep Public Sanitized Collection)
 Evidence/phase*/
 Evidence/post_training/
+Evidence/storage_audit/
 !Evidence/public/
 !Evidence/public/**
+
+# Local PDF inspection images and compiled verifier.
+Experiments/Phase28AR1/pdf_preview/
+Experiments/Phase28AR1/verify_integrity

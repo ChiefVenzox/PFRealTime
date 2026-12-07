@@ -1,0 +1,30 @@
+{
+  "counterfactual" : {
+    "forwardGraphCalls" : 400,
+    "inputTokensProcessedIncludingRepeatedCalls" : 45954,
+    "optimizerSteps" : 100,
+    "reverseModePasses" : 100,
+    "supervisedTargetPositionsIncludingRepeatedCalls" : 2544
+  },
+  "hybrid" : {
+    "forwardGraphCalls" : 800,
+    "inputTokensProcessedIncludingRepeatedCalls" : 92245,
+    "optimizerSteps" : 100,
+    "reverseModePasses" : 100,
+    "supervisedTargetPositionsIncludingRepeatedCalls" : 16088
+  },
+  "masked" : {
+    "forwardGraphCalls" : 300,
+    "inputTokensProcessedIncludingRepeatedCalls" : 34634,
+    "optimizerSteps" : 100,
+    "reverseModePasses" : 100,
+    "supervisedTargetPositionsIncludingRepeatedCalls" : 1887
+  },
+  "standard" : {
+    "forwardGraphCalls" : 300,
+    "inputTokensProcessedIncludingRepeatedCalls" : 34634,
+    "optimizerSteps" : 100,
+    "reverseModePasses" : 100,
+    "supervisedTargetPositionsIncludingRepeatedCalls" : 34634
+  }
+}

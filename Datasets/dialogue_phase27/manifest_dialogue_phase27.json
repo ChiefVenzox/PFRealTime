@@ -1,0 +1,18 @@
+{
+  "datasetDirectory" : "\/Users\/hakankaba\/Desktop\/PFRealTime\/Datasets\/dialogue_phase27",
+  "englishConversations" : 1410,
+  "englishUniqueBytes" : 410593,
+  "humanLicensedBytes" : 463938,
+  "manifestSHA256" : "f9f66657676065e2e5c96ff75721e5892cbc31760285ffac3383866a8993a2a3",
+  "manualExperimentalSeedBytes" : 4236,
+  "testConversations" : 176,
+  "totalConversations" : 1599,
+  "totalSupervisedResponseBytes" : 315874,
+  "totalUniqueBytes" : 468174,
+  "trainConversations" : 1268,
+  "turkishConversations" : 189,
+  "turkishUniqueBytes" : 57581,
+  "validationConversations" : 155,
+  "zeroHeldOutPromptLeakageVerified" : true,
+  "zeroTreeOverlapVerified" : true
+}

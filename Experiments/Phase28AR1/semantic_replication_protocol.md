@@ -1,0 +1,7 @@
+# Phase 28A-R1 semantic replication: split-specific language templates
+
+Frozen after the pilot revealed that its exact entity IDs and contexts were disjoint but sentence templates overlapped across partitions. The pilot results and four checkpoints were archived under `pilot_shared_templates/` and `Checkpoints/phase28ar1_semantic_research_pilot_shared_templates/`; the pilot's locked results remain visible and cannot inform replication model choice.
+
+This replication changes **only the dataset split templates** before any new adaptation. Training, development, and locked test use distinct wording for each of 10 categories in both languages, plus disjoint entity identifiers. Basic and counterfactual sizes, answers, pair validity, seed 280141, fixed 100-step initial budget, conditional +10 percentage point development both-correct expansion rule, FP32 AdamW LR 1e-4 and clip 1, all semantic acceptance thresholds, A1 evidence, and 10,130,329 parameter ceiling stay unchanged. Four arms begin from the same immutable Phase 26 checkpoint with fresh optimizer states. Selection uses development results and independent BPB only; one locked test of the preselected diagnostic winner is permitted.
+
+The replication is distinct from the pilot. Both outcomes will be reported. No locked-test feedback from the pilot is used to tune the objective, budget, or numerical gate. The pilot exposed data-design weakness, not a reason to erase failed generations.

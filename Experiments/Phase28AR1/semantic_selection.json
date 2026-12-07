@@ -1,0 +1,21 @@
+{
+  "selectedArm": "masked",
+  "selectionType": "diagnostic_only_not_promotion",
+  "selectionTimeLocal": "2026-12-07 15:26 Europe/Istanbul",
+  "lockedTestUsedForSelection": false,
+  "replicationDatasetSHA256": "cada177daae2c53d4b07f4c8b7daa0558bff863354274cdf7339e5712822ab21",
+  "initialBudgetStepsPerArm": 100,
+  "expansionCriterion": ">=10 percentage point aggregate development both-correct gain over baseline with finite gradients",
+  "baselineBothCorrectPairs": "0/20",
+  "bestBothCorrectPairs": "1/20",
+  "expansionCriterionMet": false,
+  "reason": "Masked had the only development counterfactual pair with both free answers correct (1/20) and the highest basic greedy count (9/40). The aggregate pair gain is 5 percentage points, below the frozen 10-point expansion gate. Its independent sample BPB 2.484339 fails the 2.10 retention requirement. The locked test is a one-time diagnostic, with no production promotion or semantic-success claim.",
+  "developmentBasicCorrect": {"standard": 7, "masked": 9, "counterfactual": 0, "hybrid": 8},
+  "developmentBothCorrectPairs": {"standard": 0, "masked": 1, "counterfactual": 0, "hybrid": 0},
+  "sampleBPB": {
+    "standard": 2.5139549969875064,
+    "masked": 2.484339100119623,
+    "counterfactual": 2.0973064166429354,
+    "hybrid": 2.3898072888623805
+  }
+}

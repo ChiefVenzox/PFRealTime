@@ -1,0 +1,13 @@
+id,hypothesis,predeclared_test,observed_result,status
+H01,Byte tokenizer destroys valid text,UTF8 roundtrip and 256 byte collision test,Zero valid losses and zero collisions,REJECTED
+H02,Target shift or masking is wrong,Manual NLL and masked future perturbation,Loss error 2.09e-7 and future difference zero,REJECTED
+H03,Incremental inference matches sequence inference,Absolute logit tolerance 0.02,Trained max difference 2.2443,REJECTED
+H04,Correct context conveys semantic answer,Context free and shuffled controls,Shuffled advantage 0.0000133 nats,REJECTED
+H05,Trained model retrieves counterbalanced distant fact,Two assignments and distractor at 8 through 1024 bytes,Rank accuracy 0.5 at all distances,REJECTED
+H06,Micro training can fit elementary responses,Forty steps and 20 percent NLL reduction,94.18 percent reduction,PASSED
+H07,Micro training generalizes composition,Heldout composition NLL after fitting,3.9941 to 4.2973 worsened,REJECTED
+H08,Phase26 improves semantic answer ranking,Source and final heldout paired cases,24 of 30 to 23 of 30,REJECTED
+H09,Phase26 lowers heldout byte NLL,Exact sample and full test reproduction,Sample 2.1154 to 2.0611 and full 1.9135 to 1.8283,PASSED
+H10,Final model uses all registered parameters,One batch production loss gradients,507408 early exit parameters zero gradient,REJECTED
+H11,Trained stage activations retain random baseline density,Same prompt trained versus random,Stage1 near zero 97.68 versus 50.34 percent,REJECTED
+H12,Low BPB establishes coherent generation,Bilingual heldout generation and BPB,Zero acceptable of 30 despite 2.0611 sample BPB,REJECTED

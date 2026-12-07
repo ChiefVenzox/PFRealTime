@@ -6,32 +6,39 @@ import PFByteEngine
 import PFNeural
 import PFTraining
 
-/// Upgraded Phase 25 Interactive Neural Inference CLI (`pfcli chat`).
-/// Resolves:
-/// 1. Double-last-byte prompt ingestion defect (processes final prompt byte once and samples byte 0 from its logits).
-/// 2. Multi-byte UTF-8 Turkish character dropping (`StreamingByteDecoder` decodes incremental UTF-8 cleanly).
-/// 3. Automatic architecture detection (`PFUnifiedNeuralArchitectureV1` vs `PFUnifiedNeuralArchitectureV2-10M`)
-///    across both Phase 25 complete checkpoint directories (`latest/`, `best_validation/`) and legacy Phase 24 dirs.
-/// 4. Explicit inference modes (`completion`, `persistent`, `dialogue`, `user_input_only`), `topK`, `seed`,
-///    generation cancellation on SIGINT, and real TTFB / throughput telemetry.
+/// Upgraded Phase 26 Interactive Neural Inference CLI (`pfcli chat`).
+/// Supports:
+/// - Phase 26 (`Phase26CheckpointMetadata`), Phase 25 (`Phase25CompleteCheckpointMetadata`), and Phase 24 checkpoints.
+/// - Automatic architecture detection (`PFUnifiedNeuralArchitectureV2-10M` and `PFUnifiedNeuralArchitectureV1`).
+/// - Explicit inference modes (`completion`, `persistent`, `dialogue`, `user_input_only`).
+/// - Validated native 264-symbol language conditioning (`--lang auto|en|tr|none` via `<SYSTEM_CONTEXT>LANG=EN|TR\n`, zero character filtering).
+/// - Temperature, Top-K, Top-P, deterministic/auto seeds, `<EOS>` termination, incremental UTF-8 streaming, and SIGINT cancellation.
 public func runUnifiedInteractiveCLI(args: [String]) {
     printBanner()
     print("===================================================================")
-    print(" PFRealTime — Phase 25 Interactive Neural Inference REPL")
+    print(" PFRealTime — Phase 26 Interactive Neural Inference REPL")
     print(" Pure Swift 6 & MLX-Swift | Native Apple Silicon M5 Metal GPU")
     print("===================================================================\n")
 
-    var checkpointDir = "Checkpoints/phase25_improved_874k"
-    if !FileManager.default.fileExists(atPath: checkpointDir) {
-        checkpointDir = "Checkpoints/phase24_sustained_production"
-    }
-    var temp: Float = 0.70
+    let defaultCandidates = [
+        "Checkpoints/phase28_production_delta_10m",
+        "Checkpoints/phase27_dialogue_consolidation",
+        "Checkpoints/phase26_production_10m",
+        "Checkpoints/phase25_unified_10m",
+        "Checkpoints/phase25_improved_874k",
+        "Checkpoints/phase24_sustained_production"
+    ]
+    var checkpointDir = defaultCandidates.first(where: { FileManager.default.fileExists(atPath: $0) }) ?? "Checkpoints/phase26_production_10m"
+
+    var temp: Float = 0.65
     var topK: Int = 40
     var topP: Float = 0.90
     var maxOutputBytes: Int = 160
     var seed: UInt64 = 42
     var useFixedSeed: Bool = false
+    var resetEachTurn: Bool = false
     var mode: UnifiedInferenceMode = .independentCompletion
+    var langMode: LanguageConditioningMode = .autoDetect
     var singlePromptExit: String? = nil
 
     var idx = 2
@@ -40,10 +47,10 @@ public func runUnifiedInteractiveCLI(args: [String]) {
         if a == "--checkpoint-dir" && idx + 1 < args.count {
             checkpointDir = args[idx + 1]; idx += 2
         } else if (a == "--temp" || a == "--temperature") && idx + 1 < args.count {
-            temp = Float(args[idx + 1]) ?? 0.70; idx += 2
-        } else if a == "--topk" && idx + 1 < args.count {
+            temp = Float(args[idx + 1]) ?? 0.65; idx += 2
+        } else if (a == "--topk" || a == "--top-k") && idx + 1 < args.count {
             topK = Int(args[idx + 1]) ?? 40; idx += 2
-        } else if a == "--topp" && idx + 1 < args.count {
+        } else if (a == "--topp" || a == "--top-p") && idx + 1 < args.count {
             topP = Float(args[idx + 1]) ?? 0.90; idx += 2
         } else if a == "--max-bytes" && idx + 1 < args.count {
             maxOutputBytes = Int(args[idx + 1]) ?? 160; idx += 2
@@ -51,8 +58,24 @@ public func runUnifiedInteractiveCLI(args: [String]) {
             seed = UInt64(args[idx + 1]) ?? 42
             useFixedSeed = true
             idx += 2
+        } else if a == "--reset-each-turn" {
+            resetEachTurn = true
+            idx += 1
         } else if a == "--mode" && idx + 1 < args.count {
-            if let m = UnifiedInferenceMode(rawValue: args[idx + 1]) { mode = m }
+            let mv = args[idx + 1]
+            if mv == "dialogue_isolated" || mv == "qa" {
+                mode = .experimentalDialogue
+                resetEachTurn = true
+            } else if let m = UnifiedInferenceMode(rawValue: mv) {
+                mode = m
+            }
+            idx += 2
+        } else if a == "--lang" && idx + 1 < args.count {
+            let v = args[idx + 1].lowercased()
+            if v == "none" || v == "unconditioned" { langMode = .unconditioned }
+            else if v == "en" || v == "english" { langMode = .english }
+            else if v == "tr" || v == "turkish" { langMode = .turkish }
+            else { langMode = .autoDetect }
             idx += 2
         } else if a == "--prompt" && idx + 1 < args.count {
             singlePromptExit = args[idx + 1]; idx += 2
@@ -65,7 +88,8 @@ public func runUnifiedInteractiveCLI(args: [String]) {
     let model = loaded.model
     print("✓ Loaded Architecture: \(model.architectureIdentifier) (\(model.parameterCount) parameters)")
     print("✓ Checkpoint Source:   \(loaded.resolvedPath)")
-    print("✓ Verified Step:       \(loaded.step) | Supervised Exposure: \(loaded.supervisedBytes) bytes\n")
+    print("✓ Verified Step:       \(loaded.step) | Supervised Exposure: \(loaded.supervisedBytes) bytes")
+    print("✓ Language Context:    \(langMode.rawValue)\n")
 
     let shutdown = PFGracefulShutdownController()
     shutdown.installSignalHandlers()
@@ -73,28 +97,47 @@ public func runUnifiedInteractiveCLI(args: [String]) {
     var persistentState: [String: MLXArray]? = nil
     var turnCount = 0
 
+    func resolveConditionedLanguage(for input: String) -> String? {
+        switch langMode {
+        case .unconditioned: return nil
+        case .english: return "en"
+        case .turkish: return "tr"
+        case .autoDetect: return PFLanguageConditioningEngine.inferPromptLanguage(input)
+        }
+    }
+
     func runSingleTurn(_ rawInput: String) {
-        let lang = PFNativeCorpusReconstructor.classifyLanguage(text: rawInput)
         let startState: [String: MLXArray]?
-        switch mode {
-        case .independentCompletion, .resetAfterResponse:
+        if resetEachTurn {
             startState = nil
-        case .persistentContinuation, .userInputOnly, .experimentalDialogue:
-            startState = persistentState
+        } else {
+            switch mode {
+            case .independentCompletion, .resetAfterResponse:
+                startState = nil
+            case .persistentContinuation, .userInputOnly, .experimentalDialogue:
+                startState = persistentState
+            }
         }
 
-        let promptTokens: [Int32]
+        let condLang = resolveConditionedLanguage(for: rawInput)
+        var promptTokens: [Int32] = []
         let stopEOS: Bool
         if mode == .experimentalDialogue {
-            promptTokens = PFDialogueLearningPipeline.encodeInferenceDialoguePrompt(
+            promptTokens = PFPhase27DialogueFormatter.encodeInferencePrompt(
                 userPrompt: rawInput,
-                language: lang,
-                isFirstTurn: (startState == nil)
+                language: condLang,
+                isFreshConversation: startState == nil
             )
             stopEOS = true
         } else {
-            promptTokens = Array(rawInput.utf8).map { Int32($0) }
-            stopEOS = false
+            if startState == nil {
+                promptTokens.append(Int32(ByteEncoder.resetTokenId))
+            }
+            if let cl = condLang, startState == nil {
+                promptTokens.append(contentsOf: PFLanguageConditioningEngine.prefixTokens(for: cl))
+            }
+            promptTokens.append(contentsOf: Array(rawInput.utf8).map { Int32($0) })
+            stopEOS = true
         }
 
         let activeSeed = useFixedSeed ? seed : UInt64.random(in: 1...UInt64.max)
@@ -143,7 +186,19 @@ public func runUnifiedInteractiveCLI(args: [String]) {
                 ttfbMs = Double(DispatchTime.now().uptimeNanoseconds - t0.uptimeNanoseconds) / 1e6
             }
             if stopEOS && chosen == PFDialogueControlTokens.eosToken {
+                // Feed <EOS=257> into recurrent state so multi-turn dialogue state matches training!
+                let (_, nst, _, _, _) = model.forwardStepOpaque(tokenID: chosen, state: curState, allowEarlyExit: false)
+                curState = nst
                 break
+            }
+            if chosen >= 256 {
+                if stepIdx + 1 < maxOutputBytes {
+                    let (nz, nst, _, _, _) = model.forwardStepOpaque(tokenID: chosen, state: curState, allowEarlyExit: false)
+                    eval(nz)
+                    curState = nst
+                    stepLogits = nz
+                }
+                continue
             }
             let b = UInt8(clamping: max(0, min(255, chosen)))
             generatedCount += 1
@@ -167,17 +222,21 @@ public func runUnifiedInteractiveCLI(args: [String]) {
         let elapsed = Double(DispatchTime.now().uptimeNanoseconds - t0.uptimeNanoseconds) / 1e9
         let bps = elapsed > 0 ? Double(generatedCount) / elapsed : 0.0
 
-        switch mode {
-        case .independentCompletion, .resetAfterResponse:
+        if resetEachTurn {
             persistentState = nil
-        case .userInputOnly:
-            persistentState = promptEndState
-        case .persistentContinuation, .experimentalDialogue:
-            persistentState = curState
+        } else {
+            switch mode {
+            case .independentCompletion, .resetAfterResponse:
+                persistentState = nil
+            case .userInputOnly:
+                persistentState = promptEndState
+            case .persistentContinuation, .experimentalDialogue:
+                persistentState = curState
+            }
         }
         turnCount += 1
-        print(String(format: "\n[Metrics: %d bytes | TTFB: %.2f ms | Throughput: %.1f B/s | Mode: %@ | Seed: %llu]\n",
-                     generatedCount, ttfbMs, bps, mode.rawValue, activeSeed))
+        print(String(format: "\n[Metrics: %d bytes | TTFB: %.2f ms | Throughput: %.1f B/s | Mode: %@ | Lang: %@ | Seed: %llu]\n",
+                     generatedCount, ttfbMs, bps, mode.rawValue, condLang ?? "none", activeSeed))
     }
 
     if let oneShot = singlePromptExit {
@@ -186,9 +245,10 @@ public func runUnifiedInteractiveCLI(args: [String]) {
     }
 
     print("""
-    Interactive REPL Ready (Mode: \(mode.rawValue)).
+    Interactive REPL Ready (Mode: \(mode.rawValue) | Lang: \(langMode.rawValue)).
     Commands:
       :mode <completion|persistent|dialogue|user_input_only>
+      :lang <auto|en|tr|none> - Native <SYSTEM_CONTEXT> language conditioning (current: \(langMode.rawValue))
       :temp <val>      - Sampling temperature (current: \(temp))
       :topk <val>      - Top-K cutoff (current: \(topK))
       :topp <val>      - Nucleus Top-P cutoff (current: \(topP))
@@ -204,7 +264,7 @@ public func runUnifiedInteractiveCLI(args: [String]) {
             print("\nExiting PFRealTime interactive runtime.")
             break
         }
-        print("PFRT[\(mode.rawValue)]> ", terminator: "")
+        print("PFRT[\(mode.rawValue):\(langMode.rawValue)]> ", terminator: "")
         fflush(stdout)
         guard let line = readLine() else { break }
         let trimmed = line.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -216,17 +276,24 @@ public func runUnifiedInteractiveCLI(args: [String]) {
             persistentState = nil
             print("[Recurrent neural state reset to zero; learned weights untouched]\n")
         } else if trimmed == ":info" || trimmed == ":stats" {
-            let rssMB = Double(MemoryTracker.currentResidentMemoryBytes()) / 1_048_576.0
+            let mem = PFHardwareResourceMonitor.captureSnapshot()
             print("""
             --- [PFRealTime Runtime Diagnostics] ---
             • Architecture: \(model.architectureIdentifier)
             • Parameters:   \(model.parameterCount)
             • Checkpoint:   \(loaded.resolvedPath) (Step \(loaded.step))
-            • Mode:         \(mode.rawValue) (Turns in session: \(turnCount))
+            • Mode / Lang:  \(mode.rawValue) / \(langMode.rawValue) (Turns in session: \(turnCount))
             • Sampling:     temp=\(temp), topK=\(topK), topP=\(topP), maxBytes=\(maxOutputBytes)
-            • Resident RAM: \(String(format: "%.2f MB", rssMB))
+            • Memory:       RSS \(String(format: "%.1f MB", mem.processRSS_MB)) | MLX Active \(String(format: "%.1f MB", mem.mlxActiveMemory_MB))
             ----------------------------------------
             """)
+        } else if trimmed.hasPrefix(":lang ") {
+            let arg = String(trimmed.dropFirst(6)).trimmingCharacters(in: .whitespaces).lowercased()
+            if arg == "none" || arg == "unconditioned" { langMode = .unconditioned }
+            else if arg == "en" || arg == "english" { langMode = .english }
+            else if arg == "tr" || arg == "turkish" { langMode = .turkish }
+            else { langMode = .autoDetect }
+            print("[Language conditioning = \(langMode.rawValue)]\n")
         } else if trimmed.hasPrefix(":temp ") {
             if let v = Float(trimmed.dropFirst(6).trimmingCharacters(in: .whitespaces)) {
                 temp = v; print("[Temperature = \(temp)]\n")
@@ -268,7 +335,11 @@ public func runUnifiedInteractiveCLI(args: [String]) {
 public func loadUnifiedModelForInference(from dir: URL) -> (model: PFUnifiedArchitectureModeling, resolvedPath: String, step: Int, supervisedBytes: Int) {
     let fm = FileManager.default
     let candidates = [
+        dir.appendingPathComponent("best_combined_validation"),
+        dir.appendingPathComponent("best_factual_validation"),
+        dir.appendingPathComponent("best_dialogue_validation"),
         dir.appendingPathComponent("best_validation"),
+        dir.appendingPathComponent("best_general_validation"),
         dir.appendingPathComponent("latest"),
         dir.appendingPathComponent("graceful_shutdown"),
         dir
@@ -279,21 +350,68 @@ public func loadUnifiedModelForInference(from dir: URL) -> (model: PFUnifiedArch
         let wURL = c.appendingPathComponent("weights.bin")
         if fm.fileExists(atPath: mURL.path) && fm.fileExists(atPath: wURL.path),
            let mData = try? Data(contentsOf: mURL),
-           let meta = try? JSONDecoder().decode(Phase25CompleteCheckpointMetadata.self, from: mData),
+           let jsonMeta = try? JSONSerialization.jsonObject(with: mData) as? [String: Any],
+           let archStr = jsonMeta["architecture"] as? String,
+           archStr == "PFUnifiedNeuralArchitectureV3-10M-Delta" {
+            let v3 = PFUnifiedNeuralArchitectureV3_10M_Delta()
+            if let loaded = v3.loadCheckpointBundle(from: c) {
+                return (v3, c.path, loaded.step, loaded.cumulativeBytes)
+            }
+        }
+        if fm.fileExists(atPath: mURL.path) && fm.fileExists(atPath: wURL.path),
+           let mData = try? Data(contentsOf: mURL),
            let wData = try? Data(contentsOf: wURL),
            let pDict = try? PropertyListSerialization.propertyList(from: wData, format: nil) as? [String: [Float]] {
-            let model: PFUnifiedArchitectureModeling = (meta.architecture == "PFUnifiedNeuralArchitectureV2-10M")
-                ? PFUnifiedNeuralArchitectureV2_10M()
-                : PFUnifiedNeuralArchitectureV1()
-            var newP = model.parameters
-            for (k, arr) in pDict {
-                if let ex = newP[k], ex.size == arr.count {
-                    newP[k] = MLXArray(arr).reshaped(ex.shape)
+            if let meta26 = try? JSONDecoder().decode(Phase26CheckpointMetadata.self, from: mData) {
+                let model: PFUnifiedArchitectureModeling = (meta26.architecture == "PFUnifiedNeuralArchitectureV2-10M")
+                    ? PFUnifiedNeuralArchitectureV2_10M()
+                    : PFUnifiedNeuralArchitectureV1()
+                var newP = model.parameters
+                for (k, arr) in pDict {
+                    if let ex = newP[k], ex.size == arr.count {
+                        newP[k] = MLXArray(arr).reshaped(ex.shape)
+                    }
                 }
+                eval(Array(newP.values))
+                model.parameters = newP
+                return (model, c.path, meta26.globalStep, meta26.cumulativeSupervisedBytes)
             }
-            eval(Array(newP.values))
-            model.parameters = newP
-            return (model, c.path, meta.step, meta.cumulativeSupervisedBytes)
+            if let json27 = try? JSONSerialization.jsonObject(with: mData) as? [String: Any],
+               let arch = json27["architecture"] as? String {
+                let model: PFUnifiedArchitectureModeling
+                if arch == "PFUnifiedNeuralArchitectureV2-10M-DeltaExperimental" {
+                    model = PFUnifiedNeuralArchitectureV2_DeltaExperimental()
+                } else if arch == "PFUnifiedNeuralArchitectureV2-10M" {
+                    model = PFUnifiedNeuralArchitectureV2_10M()
+                } else {
+                    model = PFUnifiedNeuralArchitectureV1()
+                }
+                var newP = model.parameters
+                for (k, arr) in pDict {
+                    if let ex = newP[k], ex.size == arr.count {
+                        newP[k] = MLXArray(arr).reshaped(ex.shape)
+                    }
+                }
+                eval(Array(newP.values))
+                model.parameters = newP
+                let step = json27["globalStep"] as? Int ?? (json27["step"] as? Int ?? 0)
+                let supB = json27["cumulativeSupervisedBytes"] as? Int ?? 0
+                return (model, c.path, step, supB)
+            }
+            if let meta25 = try? JSONDecoder().decode(Phase25CompleteCheckpointMetadata.self, from: mData) {
+                let model: PFUnifiedArchitectureModeling = (meta25.architecture == "PFUnifiedNeuralArchitectureV2-10M")
+                    ? PFUnifiedNeuralArchitectureV2_10M()
+                    : PFUnifiedNeuralArchitectureV1()
+                var newP = model.parameters
+                for (k, arr) in pDict {
+                    if let ex = newP[k], ex.size == arr.count {
+                        newP[k] = MLXArray(arr).reshaped(ex.shape)
+                    }
+                }
+                eval(Array(newP.values))
+                model.parameters = newP
+                return (model, c.path, meta25.step, meta25.cumulativeSupervisedBytes)
+            }
         }
     }
 

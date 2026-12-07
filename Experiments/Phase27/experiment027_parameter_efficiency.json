@@ -1,0 +1,1167 @@
+{
+  "components" : [
+    {
+      "component" : "context_modulation",
+      "oneBatchGradientL2Norm" : 6.3816152203730159,
+      "oneBatchNearZeroGradientFraction" : 0.56223163866629178,
+      "parameterFraction" : 0.26962520170865134,
+      "parameters" : 2731392,
+      "tensorCount" : 7
+    },
+    {
+      "component" : "early_exit",
+      "oneBatchGradientL2Norm" : 0,
+      "oneBatchNearZeroGradientFraction" : 1,
+      "parameterFraction" : 0.050088008000529892,
+      "parameters" : 507408,
+      "tensorCount" : 4
+    },
+    {
+      "component" : "embedding",
+      "oneBatchGradientL2Norm" : 1.9545793727192233,
+      "oneBatchNearZeroGradientFraction" : 0.92803030303030298,
+      "parameterFraction" : 0.01334290327589558,
+      "parameters" : 135168,
+      "tensorCount" : 1
+    },
+    {
+      "component" : "final_output",
+      "oneBatchGradientL2Norm" : 2.4778991201430904,
+      "oneBatchNearZeroGradientFraction" : 0.56457988576309182,
+      "parameterFraction" : 0.073967982678548747,
+      "parameters" : 749320,
+      "tensorCount" : 4
+    },
+    {
+      "component" : "hierarchical_stages",
+      "oneBatchGradientL2Norm" : 2.6589796640582026,
+      "oneBatchNearZeroGradientFraction" : 0.79454518040696454,
+      "parameterFraction" : 0.30116297308804085,
+      "parameters" : 3050880,
+      "tensorCount" : 6
+    },
+    {
+      "component" : "memory",
+      "oneBatchGradientL2Norm" : 10.711687665200746,
+      "oneBatchNearZeroGradientFraction" : 0.00044246575203447984,
+      "parameterFraction" : 0.29181293124833357,
+      "parameters" : 2956161,
+      "tensorCount" : 45
+    }
+  ],
+  "nontrainablePersistentParameterCount" : 0,
+  "oneBatchLossNLL" : 2.3531718254089355,
+  "oneBatchNonfiniteGradientCount" : 0,
+  "parameterCount" : 10130329,
+  "rankCaveat" : "Participation ratio is not algebraic rank; gradient participation comes from one fixed synthetic batch.",
+  "registeredTrainableParameterCount" : 10130329,
+  "selectedMatrixEffectiveRankProxies" : [
+    {
+      "maximumPossibleRank" : 264,
+      "participationRatioRankProxy" : 5.0959983204965846,
+      "shape" : [
+        2816,
+        264
+      ],
+      "tensor" : "wFinalOut"
+    },
+    {
+      "maximumPossibleRank" : 96,
+      "participationRatioRankProxy" : 69.429564242045245,
+      "shape" : [
+        1280,
+        96
+      ],
+      "tensor" : "wMemCtxBottleneck"
+    },
+    {
+      "maximumPossibleRank" : 512,
+      "participationRatioRankProxy" : 62.07735450120596,
+      "shape" : [
+        512,
+        768
+      ],
+      "tensor" : "wStage1"
+    },
+    {
+      "maximumPossibleRank" : 768,
+      "participationRatioRankProxy" : 72.203352456183993,
+      "shape" : [
+        1280,
+        768
+      ],
+      "tensor" : "wMemToStage1"
+    }
+  ],
+  "selectedMatrixRankControls" : [
+    {
+      "finalRankProxy" : 5.0959983204965846,
+      "randomRankProxy" : 241.25694251372218,
+      "sourceRankProxy" : 4.9534633776337973,
+      "tensor" : "wFinalOut"
+    },
+    {
+      "finalRankProxy" : 69.429564242045245,
+      "randomRankProxy" : 89.192625688098104,
+      "sourceRankProxy" : 65.26315258231709,
+      "tensor" : "wMemCtxBottleneck"
+    },
+    {
+      "finalRankProxy" : 62.07735450120596,
+      "randomRankProxy" : 306.86160667676603,
+      "sourceRankProxy" : 64.047191801603148,
+      "tensor" : "wStage1"
+    },
+    {
+      "finalRankProxy" : 72.203352456183993,
+      "randomRankProxy" : 480.18341283298622,
+      "sourceRankProxy" : 71.640396644992549,
+      "tensor" : "wMemToStage1"
+    }
+  ],
+  "tensorCount" : 67,
+  "tensors" : [
+    {
+      "component" : "early_exit",
+      "gradientL2Norm" : 0,
+      "maxAbsWeight" : 0,
+      "meanAbsWeight" : 0,
+      "name" : "bExitStage1",
+      "nearZeroGradientFraction" : 1,
+      "nearZeroWeightFraction" : 1,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 264,
+      "shape" : [
+        264
+      ],
+      "weightL2Norm" : 0
+    },
+    {
+      "component" : "early_exit",
+      "gradientL2Norm" : 0,
+      "maxAbsWeight" : 0,
+      "meanAbsWeight" : 0,
+      "name" : "bExitStage2",
+      "nearZeroGradientFraction" : 1,
+      "nearZeroWeightFraction" : 1,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 264,
+      "shape" : [
+        264
+      ],
+      "weightL2Norm" : 0
+    },
+    {
+      "component" : "final_output",
+      "gradientL2Norm" : 0.14442702026453139,
+      "maxAbsWeight" : 7.7892022132873535,
+      "meanAbsWeight" : 1.2733870283153728,
+      "name" : "bFinalOut",
+      "nearZeroGradientFraction" : 0.39015151515151514,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 264,
+      "shape" : [
+        264
+      ],
+      "weightL2Norm" : 32.585571417500404
+    },
+    {
+      "component" : "hierarchical_stages",
+      "gradientL2Norm" : 0.26696091222585433,
+      "maxAbsWeight" : 0.35767653584480286,
+      "meanAbsWeight" : 0.1921291205938663,
+      "name" : "bStage1",
+      "nearZeroGradientFraction" : 0.73697916666666663,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 768,
+      "shape" : [
+        768
+      ],
+      "weightL2Norm" : 5.5496817860966345
+    },
+    {
+      "component" : "hierarchical_stages",
+      "gradientL2Norm" : 0.61373445333697474,
+      "maxAbsWeight" : 48.344139099121094,
+      "meanAbsWeight" : 0.42437018277858368,
+      "name" : "bStage1To2",
+      "nearZeroGradientFraction" : 0.26996527777777779,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 1152,
+      "shape" : [
+        1152
+      ],
+      "weightL2Norm" : 84.939220384465813
+    },
+    {
+      "component" : "hierarchical_stages",
+      "gradientL2Norm" : 0.21428592144022252,
+      "maxAbsWeight" : 18.208450317382812,
+      "meanAbsWeight" : 0.19381042816827806,
+      "name" : "bStage2To3",
+      "nearZeroGradientFraction" : 0.265625,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 1536,
+      "shape" : [
+        1536
+      ],
+      "weightL2Norm" : 33.69444245523006
+    },
+    {
+      "component" : "embedding",
+      "gradientL2Norm" : 1.9545793727192233,
+      "maxAbsWeight" : 14.989678382873535,
+      "meanAbsWeight" : 0.1734999630387874,
+      "name" : "embedding",
+      "nearZeroGradientFraction" : 0.92803030303030298,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 135168,
+      "shape" : [
+        264,
+        512
+      ],
+      "weightL2Norm" : 176.61267765345173
+    },
+    {
+      "component" : "context_modulation",
+      "gradientL2Norm" : 0.22734941109694248,
+      "maxAbsWeight" : 0.94472867250442505,
+      "meanAbsWeight" : 0.2456134728830269,
+      "name" : "gateStage1",
+      "nearZeroGradientFraction" : 0.73697916666666663,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 768,
+      "shape" : [
+        768
+      ],
+      "weightL2Norm" : 9.6284836352252672
+    },
+    {
+      "component" : "context_modulation",
+      "gradientL2Norm" : 0.54474510306601898,
+      "maxAbsWeight" : 20.064340591430664,
+      "meanAbsWeight" : 0.44744168328463257,
+      "name" : "gateStage2",
+      "nearZeroGradientFraction" : 0.26996527777777779,
+      "nearZeroWeightFraction" : 0.026909722222222224,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 1152,
+      "shape" : [
+        1152
+      ],
+      "weightL2Norm" : 34.529763513267746
+    },
+    {
+      "component" : "context_modulation",
+      "gradientL2Norm" : 0.49526563120545469,
+      "maxAbsWeight" : 2.6494348049163818,
+      "meanAbsWeight" : 0.19081014776770644,
+      "name" : "gateStage3",
+      "nearZeroGradientFraction" : 0.26627604166666669,
+      "nearZeroWeightFraction" : 0.041666666666666664,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 1536,
+      "shape" : [
+        1536
+      ],
+      "weightL2Norm" : 9.8531894132207416
+    },
+    {
+      "component" : "final_output",
+      "gradientL2Norm" : 0.8572088985310472,
+      "maxAbsWeight" : 0.31709086894989014,
+      "meanAbsWeight" : 0.026316329781967115,
+      "name" : "lnBeta",
+      "nearZeroGradientFraction" : 0,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 2816,
+      "shape" : [
+        2816
+      ],
+      "weightL2Norm" : 2.2248678498618117
+    },
+    {
+      "component" : "final_output",
+      "gradientL2Norm" : 0.4152885319193238,
+      "maxAbsWeight" : 1.7631394863128662,
+      "meanAbsWeight" : 0.6385501229198719,
+      "name" : "lnGamma",
+      "nearZeroGradientFraction" : 0,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 2816,
+      "shape" : [
+        2816
+      ],
+      "weightL2Norm" : 39.148827790666594
+    },
+    {
+      "component" : "memory",
+      "gradientL2Norm" : 0.10406750739598254,
+      "maxAbsWeight" : 0.51593303680419922,
+      "meanAbsWeight" : 0.12642456496905652,
+      "name" : "mem_bB_fast",
+      "nearZeroGradientFraction" : 0,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 256,
+      "shape" : [
+        256
+      ],
+      "weightL2Norm" : 2.5466433504733414
+    },
+    {
+      "component" : "memory",
+      "gradientL2Norm" : 0.12286563639199874,
+      "maxAbsWeight" : 0.62293809652328491,
+      "meanAbsWeight" : 0.10797667538008682,
+      "name" : "mem_bB_mid",
+      "nearZeroGradientFraction" : 0,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 256,
+      "shape" : [
+        256
+      ],
+      "weightL2Norm" : 2.3263468021959124
+    },
+    {
+      "component" : "memory",
+      "gradientL2Norm" : 0.27488107999849443,
+      "maxAbsWeight" : 0.13223835825920105,
+      "meanAbsWeight" : 0.028575233427034163,
+      "name" : "mem_bB_phrase",
+      "nearZeroGradientFraction" : 0,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 256,
+      "shape" : [
+        256
+      ],
+      "weightL2Norm" : 0.60770630897812028
+    },
+    {
+      "component" : "memory",
+      "gradientL2Norm" : 0.098011884995842138,
+      "maxAbsWeight" : 0.61117440462112427,
+      "meanAbsWeight" : 0.077196779185328523,
+      "name" : "mem_bB_slow",
+      "nearZeroGradientFraction" : 0,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 256,
+      "shape" : [
+        256
+      ],
+      "weightL2Norm" : 1.7133489635078256
+    },
+    {
+      "component" : "memory",
+      "gradientL2Norm" : 0.14372074179866934,
+      "maxAbsWeight" : 0.28099170327186584,
+      "meanAbsWeight" : 0.053504519313378296,
+      "name" : "mem_bB_ultra",
+      "nearZeroGradientFraction" : 0,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 256,
+      "shape" : [
+        256
+      ],
+      "weightL2Norm" : 1.107088039437933
+    },
+    {
+      "component" : "memory",
+      "gradientL2Norm" : 0.027183004024550449,
+      "maxAbsWeight" : 0.64349067211151123,
+      "meanAbsWeight" : 0.19674041335656511,
+      "name" : "mem_bEraseGate",
+      "nearZeroGradientFraction" : 0,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 128,
+      "shape" : [
+        128
+      ],
+      "weightL2Norm" : 2.8154250609618403
+    },
+    {
+      "component" : "memory",
+      "gradientL2Norm" : 0.15848144126504457,
+      "maxAbsWeight" : 0.60179984569549561,
+      "meanAbsWeight" : 0.25511760645713366,
+      "name" : "mem_bG_fast",
+      "nearZeroGradientFraction" : 0,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 256,
+      "shape" : [
+        256
+      ],
+      "weightL2Norm" : 4.6099073680613687
+    },
+    {
+      "component" : "memory",
+      "gradientL2Norm" : 0.15227806819838982,
+      "maxAbsWeight" : 0.61513197422027588,
+      "meanAbsWeight" : 0.15207181872438014,
+      "name" : "mem_bG_mid",
+      "nearZeroGradientFraction" : 0,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 256,
+      "shape" : [
+        256
+      ],
+      "weightL2Norm" : 3.1011566715822267
+    },
+    {
+      "component" : "memory",
+      "gradientL2Norm" : 0.23040835176938237,
+      "maxAbsWeight" : 1.2985936403274536,
+      "meanAbsWeight" : 0.51932610926451162,
+      "name" : "mem_bG_phrase",
+      "nearZeroGradientFraction" : 0,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 256,
+      "shape" : [
+        256
+      ],
+      "weightL2Norm" : 8.5908237125433491
+    },
+    {
+      "component" : "memory",
+      "gradientL2Norm" : 0.15392173276632293,
+      "maxAbsWeight" : 1.0964834690093994,
+      "meanAbsWeight" : 0.21862120984451394,
+      "name" : "mem_bG_slow",
+      "nearZeroGradientFraction" : 0,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 256,
+      "shape" : [
+        256
+      ],
+      "weightL2Norm" : 4.3118141299162795
+    },
+    {
+      "component" : "memory",
+      "gradientL2Norm" : 0.15499851089863526,
+      "maxAbsWeight" : 1.369196891784668,
+      "meanAbsWeight" : 0.64939495148064452,
+      "name" : "mem_bG_ultra",
+      "nearZeroGradientFraction" : 0,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 256,
+      "shape" : [
+        256
+      ],
+      "weightL2Norm" : 11.940073719279265
+    },
+    {
+      "component" : "memory",
+      "gradientL2Norm" : 0.12588328148160219,
+      "maxAbsWeight" : 2.1588737964630127,
+      "meanAbsWeight" : 1.6204055985435843,
+      "name" : "mem_bR_fast",
+      "nearZeroGradientFraction" : 0,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 256,
+      "shape" : [
+        256
+      ],
+      "weightL2Norm" : 26.054194273720551
+    },
+    {
+      "component" : "memory",
+      "gradientL2Norm" : 0.10457742876288981,
+      "maxAbsWeight" : 0.68402576446533203,
+      "meanAbsWeight" : 0.20630251430702629,
+      "name" : "mem_bR_mid",
+      "nearZeroGradientFraction" : 0,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 256,
+      "shape" : [
+        256
+      ],
+      "weightL2Norm" : 3.7969502244856868
+    },
+    {
+      "component" : "memory",
+      "gradientL2Norm" : 0.072964347507067748,
+      "maxAbsWeight" : 3.766345739364624,
+      "meanAbsWeight" : 3.4255976229906082,
+      "name" : "mem_bR_phrase",
+      "nearZeroGradientFraction" : 0,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 256,
+      "shape" : [
+        256
+      ],
+      "weightL2Norm" : 54.825659906357735
+    },
+    {
+      "component" : "memory",
+      "gradientL2Norm" : 0.19511831535790139,
+      "maxAbsWeight" : 2.5570971965789795,
+      "meanAbsWeight" : 2.2824647016823292,
+      "name" : "mem_bR_slow",
+      "nearZeroGradientFraction" : 0,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 256,
+      "shape" : [
+        256
+      ],
+      "weightL2Norm" : 36.571038738037899
+    },
+    {
+      "component" : "memory",
+      "gradientL2Norm" : 0.089160484676182511,
+      "maxAbsWeight" : 8.450037956237793,
+      "meanAbsWeight" : 8.0806985404342413,
+      "name" : "mem_bR_ultra",
+      "nearZeroGradientFraction" : 0,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 256,
+      "shape" : [
+        256
+      ],
+      "weightL2Norm" : 129.33236200888811
+    },
+    {
+      "component" : "memory",
+      "gradientL2Norm" : 0.018012786284089088,
+      "maxAbsWeight" : 1.0438523292541504,
+      "meanAbsWeight" : 1.0438523292541504,
+      "name" : "mem_bWriteGate",
+      "nearZeroGradientFraction" : 0,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 1,
+      "shape" : [
+        1
+      ],
+      "weightL2Norm" : 1.0438523292541504
+    },
+    {
+      "component" : "memory",
+      "gradientL2Norm" : 0.5471989497769818,
+      "maxAbsWeight" : 2.1650900840759277,
+      "meanAbsWeight" : 0.30655123857241051,
+      "name" : "mem_highwayBeta",
+      "nearZeroGradientFraction" : 0,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 1280,
+      "shape" : [
+        1280
+      ],
+      "weightL2Norm" : 14.294460332616424
+    },
+    {
+      "component" : "memory",
+      "gradientL2Norm" : 0.55733779478197054,
+      "maxAbsWeight" : 1.8268018960952759,
+      "meanAbsWeight" : 0.9425117380451411,
+      "name" : "mem_normGammaState",
+      "nearZeroGradientFraction" : 0,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 1280,
+      "shape" : [
+        1280
+      ],
+      "weightL2Norm" : 35.059382202189447
+    },
+    {
+      "component" : "memory",
+      "gradientL2Norm" : 0.26807875276595505,
+      "maxAbsWeight" : 0.69812470674514771,
+      "meanAbsWeight" : 0.11289535475834669,
+      "name" : "mem_wB_fast",
+      "nearZeroGradientFraction" : 7.62939453125e-06,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 131072,
+      "shape" : [
+        512,
+        256
+      ],
+      "weightL2Norm" : 51.432561778403617
+    },
+    {
+      "component" : "memory",
+      "gradientL2Norm" : 0.29928389987671578,
+      "maxAbsWeight" : 0.81311577558517456,
+      "meanAbsWeight" : 0.12432388521600531,
+      "name" : "mem_wB_mid",
+      "nearZeroGradientFraction" : 1.52587890625e-05,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 131072,
+      "shape" : [
+        512,
+        256
+      ],
+      "weightL2Norm" : 56.731442449905664
+    },
+    {
+      "component" : "memory",
+      "gradientL2Norm" : 0.79017545718580218,
+      "maxAbsWeight" : 0.81084698438644409,
+      "meanAbsWeight" : 0.11291471201308485,
+      "name" : "mem_wB_phrase",
+      "nearZeroGradientFraction" : 7.62939453125e-06,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 131072,
+      "shape" : [
+        512,
+        256
+      ],
+      "weightL2Norm" : 52.467087978377478
+    },
+    {
+      "component" : "memory",
+      "gradientL2Norm" : 0.26816719617254825,
+      "maxAbsWeight" : 1.2603235244750977,
+      "meanAbsWeight" : 0.14785040312935674,
+      "name" : "mem_wB_slow",
+      "nearZeroGradientFraction" : 2.288818359375e-05,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 131072,
+      "shape" : [
+        512,
+        256
+      ],
+      "weightL2Norm" : 68.521660148623965
+    },
+    {
+      "component" : "memory",
+      "gradientL2Norm" : 0.3686751109630409,
+      "maxAbsWeight" : 1.1314312219619751,
+      "meanAbsWeight" : 0.12079454408466284,
+      "name" : "mem_wB_ultra",
+      "nearZeroGradientFraction" : 2.288818359375e-05,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 131072,
+      "shape" : [
+        512,
+        256
+      ],
+      "weightL2Norm" : 56.657675769073535
+    },
+    {
+      "component" : "memory",
+      "gradientL2Norm" : 0.062225070046506091,
+      "maxAbsWeight" : 1.1210070848464966,
+      "meanAbsWeight" : 0.19278720520270559,
+      "name" : "mem_wEraseGate",
+      "nearZeroGradientFraction" : 0.0001068115234375,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 65536,
+      "shape" : [
+        512,
+        128
+      ],
+      "weightL2Norm" : 62.780152082512771
+    },
+    {
+      "component" : "memory",
+      "gradientL2Norm" : 1.5121500629136155,
+      "maxAbsWeight" : 0.90913987159729004,
+      "meanAbsWeight" : 0.12372025730897453,
+      "name" : "mem_wFastToMid",
+      "nearZeroGradientFraction" : 1.52587890625e-05,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 65536,
+      "shape" : [
+        256,
+        256
+      ],
+      "weightL2Norm" : 40.617822889860321
+    },
+    {
+      "component" : "memory",
+      "gradientL2Norm" : 0.48898187500911505,
+      "maxAbsWeight" : 0.6367877721786499,
+      "meanAbsWeight" : 0.10140829646359847,
+      "name" : "mem_wG_fast",
+      "nearZeroGradientFraction" : 2.288818359375e-05,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 131072,
+      "shape" : [
+        512,
+        256
+      ],
+      "weightL2Norm" : 46.483928602375059
+    },
+    {
+      "component" : "memory",
+      "gradientL2Norm" : 0.45033292391783114,
+      "maxAbsWeight" : 0.83010232448577881,
+      "meanAbsWeight" : 0.11109196762607761,
+      "name" : "mem_wG_mid",
+      "nearZeroGradientFraction" : 0,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 131072,
+      "shape" : [
+        512,
+        256
+      ],
+      "weightL2Norm" : 51.333491211715142
+    },
+    {
+      "component" : "memory",
+      "gradientL2Norm" : 0.80714050010997485,
+      "maxAbsWeight" : 1.0700013637542725,
+      "meanAbsWeight" : 0.10345541110454066,
+      "name" : "mem_wG_phrase",
+      "nearZeroGradientFraction" : 1.52587890625e-05,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 131072,
+      "shape" : [
+        512,
+        256
+      ],
+      "weightL2Norm" : 48.765567396363991
+    },
+    {
+      "component" : "memory",
+      "gradientL2Norm" : 0.45066530460684628,
+      "maxAbsWeight" : 0.7011222243309021,
+      "meanAbsWeight" : 0.11340493960585371,
+      "name" : "mem_wG_slow",
+      "nearZeroGradientFraction" : 1.52587890625e-05,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 131072,
+      "shape" : [
+        512,
+        256
+      ],
+      "weightL2Norm" : 52.029889943941974
+    },
+    {
+      "component" : "memory",
+      "gradientL2Norm" : 0.53626859190887122,
+      "maxAbsWeight" : 0.95719724893569946,
+      "meanAbsWeight" : 0.12735076612952279,
+      "name" : "mem_wG_ultra",
+      "nearZeroGradientFraction" : 2.288818359375e-05,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 131072,
+      "shape" : [
+        512,
+        256
+      ],
+      "weightL2Norm" : 59.775116934422165
+    },
+    {
+      "component" : "memory",
+      "gradientL2Norm" : 0.25541731688352165,
+      "maxAbsWeight" : 0.64006853103637695,
+      "meanAbsWeight" : 0.10530386486836629,
+      "name" : "mem_wKey",
+      "nearZeroGradientFraction" : 1.52587890625e-05,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 65536,
+      "shape" : [
+        512,
+        128
+      ],
+      "weightL2Norm" : 34.032413641107112
+    },
+    {
+      "component" : "memory",
+      "gradientL2Norm" : 0.94519816866051354,
+      "maxAbsWeight" : 2.404984712600708,
+      "meanAbsWeight" : 0.16250083315266253,
+      "name" : "mem_wMidToPhrase",
+      "nearZeroGradientFraction" : 0,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 65536,
+      "shape" : [
+        256,
+        256
+      ],
+      "weightL2Norm" : 54.600639960950453
+    },
+    {
+      "component" : "memory",
+      "gradientL2Norm" : 1.9460970135847568,
+      "maxAbsWeight" : 0.89150863885879517,
+      "meanAbsWeight" : 0.11032186564918224,
+      "name" : "mem_wMidToSlow",
+      "nearZeroGradientFraction" : 0,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 65536,
+      "shape" : [
+        256,
+        256
+      ],
+      "weightL2Norm" : 36.78955244818156
+    },
+    {
+      "component" : "memory",
+      "gradientL2Norm" : 9.6149627457799216,
+      "maxAbsWeight" : 3.4215209484100342,
+      "meanAbsWeight" : 0.079984432709230849,
+      "name" : "mem_wPhraseOut",
+      "nearZeroGradientFraction" : 1.8310546874999999e-05,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 327680,
+      "shape" : [
+        256,
+        1280
+      ],
+      "weightL2Norm" : 60.89631702558443
+    },
+    {
+      "component" : "memory",
+      "gradientL2Norm" : 3.117127724091147,
+      "maxAbsWeight" : 1.3750004768371582,
+      "meanAbsWeight" : 0.14408093881469192,
+      "name" : "mem_wPhraseToSlow",
+      "nearZeroGradientFraction" : 4.57763671875e-05,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 65536,
+      "shape" : [
+        256,
+        256
+      ],
+      "weightL2Norm" : 49.039907021139591
+    },
+    {
+      "component" : "memory",
+      "gradientL2Norm" : 0.1904293008689997,
+      "maxAbsWeight" : 0.52232128381729126,
+      "meanAbsWeight" : 0.096960556975296666,
+      "name" : "mem_wQuery",
+      "nearZeroGradientFraction" : 1.52587890625e-05,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 65536,
+      "shape" : [
+        512,
+        128
+      ],
+      "weightL2Norm" : 31.255599666487853
+    },
+    {
+      "component" : "memory",
+      "gradientL2Norm" : 0.34550692746613981,
+      "maxAbsWeight" : 1.2302342653274536,
+      "meanAbsWeight" : 0.17460251216335637,
+      "name" : "mem_wR_fast",
+      "nearZeroGradientFraction" : 3.0517578125e-05,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 131072,
+      "shape" : [
+        512,
+        256
+      ],
+      "weightL2Norm" : 79.895092569950819
+    },
+    {
+      "component" : "memory",
+      "gradientL2Norm" : 0.24685188842861772,
+      "maxAbsWeight" : 1.1719208955764771,
+      "meanAbsWeight" : 0.16832001569336544,
+      "name" : "mem_wR_mid",
+      "nearZeroGradientFraction" : 7.62939453125e-06,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 131072,
+      "shape" : [
+        512,
+        256
+      ],
+      "weightL2Norm" : 77.893557896576766
+    },
+    {
+      "component" : "memory",
+      "gradientL2Norm" : 0.159602615621357,
+      "maxAbsWeight" : 1.9207043647766113,
+      "meanAbsWeight" : 0.15796419030100228,
+      "name" : "mem_wR_phrase",
+      "nearZeroGradientFraction" : 0.00011444091796875,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 131072,
+      "shape" : [
+        512,
+        256
+      ],
+      "weightL2Norm" : 74.582885019677718
+    },
+    {
+      "component" : "memory",
+      "gradientL2Norm" : 0.33648896413304974,
+      "maxAbsWeight" : 10.212860107421875,
+      "meanAbsWeight" : 0.20714619781484803,
+      "name" : "mem_wR_slow",
+      "nearZeroGradientFraction" : 6.866455078125e-05,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 131072,
+      "shape" : [
+        512,
+        256
+      ],
+      "weightL2Norm" : 123.22062139351129
+    },
+    {
+      "component" : "memory",
+      "gradientL2Norm" : 0.20451057226182598,
+      "maxAbsWeight" : 2.4131765365600586,
+      "meanAbsWeight" : 0.17177664555559341,
+      "name" : "mem_wR_ultra",
+      "nearZeroGradientFraction" : 0.00885772705078125,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 131072,
+      "shape" : [
+        512,
+        256
+      ],
+      "weightL2Norm" : 83.427011514933554
+    },
+    {
+      "component" : "memory",
+      "gradientL2Norm" : 1.2574462307343699,
+      "maxAbsWeight" : 2.2687480449676514,
+      "meanAbsWeight" : 0.13512191443379451,
+      "name" : "mem_wSlowToUltra",
+      "nearZeroGradientFraction" : 0.001129150390625,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 65536,
+      "shape" : [
+        256,
+        256
+      ],
+      "weightL2Norm" : 45.962972208785018
+    },
+    {
+      "component" : "memory",
+      "gradientL2Norm" : 0.10848607654137334,
+      "maxAbsWeight" : 0.80399525165557861,
+      "meanAbsWeight" : 0.11513159148702963,
+      "name" : "mem_wVal",
+      "nearZeroGradientFraction" : 3.814697265625e-05,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 131072,
+      "shape" : [
+        512,
+        256
+      ],
+      "weightL2Norm" : 52.902850151587081
+    },
+    {
+      "component" : "memory",
+      "gradientL2Norm" : 0.044828201363636529,
+      "maxAbsWeight" : 0.62182581424713135,
+      "meanAbsWeight" : 0.13359816204388153,
+      "name" : "mem_wWriteGate",
+      "nearZeroGradientFraction" : 0,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 512,
+      "shape" : [
+        512,
+        1
+      ],
+      "weightL2Norm" : 3.930608864390067
+    },
+    {
+      "component" : "context_modulation",
+      "gradientL2Norm" : 0.45822674822620646,
+      "maxAbsWeight" : 26.181076049804688,
+      "meanAbsWeight" : 0.1893947485202431,
+      "name" : "wCtxToStage3",
+      "nearZeroGradientFraction" : 0.2663302951388889,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 147456,
+      "shape" : [
+        96,
+        1536
+      ],
+      "weightL2Norm" : 210.20547952978555
+    },
+    {
+      "component" : "early_exit",
+      "gradientL2Norm" : 0,
+      "maxAbsWeight" : 0.0050440011546015739,
+      "meanAbsWeight" : 0.00081947704501215003,
+      "name" : "wExitStage1",
+      "nearZeroGradientFraction" : 1,
+      "nearZeroWeightFraction" : 9.8642676767676776e-06,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 202752,
+      "shape" : [
+        768,
+        264
+      ],
+      "weightL2Norm" : 0.46239711218711954
+    },
+    {
+      "component" : "early_exit",
+      "gradientL2Norm" : 0,
+      "maxAbsWeight" : 0.0041593187488615513,
+      "meanAbsWeight" : 0.00070789680958251232,
+      "name" : "wExitStage2",
+      "nearZeroGradientFraction" : 1,
+      "nearZeroWeightFraction" : 9.8642676767676776e-06,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 304128,
+      "shape" : [
+        1152,
+        264
+      ],
+      "weightL2Norm" : 0.48976037538367967
+    },
+    {
+      "component" : "final_output",
+      "gradientL2Norm" : 2.2829483623067106,
+      "maxAbsWeight" : 44.062126159667969,
+      "meanAbsWeight" : 0.17027782893149843,
+      "name" : "wFinalOut",
+      "nearZeroGradientFraction" : 0.56891894800275478,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 743424,
+      "shape" : [
+        2816,
+        264
+      ],
+      "weightL2Norm" : 398.78256152746616
+    },
+    {
+      "component" : "context_modulation",
+      "gradientL2Norm" : 1.7884325290183367,
+      "maxAbsWeight" : 0.89365750551223755,
+      "meanAbsWeight" : 0.10626133492183026,
+      "name" : "wMemCtxBottleneck",
+      "nearZeroGradientFraction" : 8.951822916666666e-05,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 122880,
+      "shape" : [
+        1280,
+        96
+      ],
+      "weightL2Norm" : 47.311720533465156
+    },
+    {
+      "component" : "context_modulation",
+      "gradientL2Norm" : 2.4446126867904061,
+      "maxAbsWeight" : 16.495105743408203,
+      "meanAbsWeight" : 0.1814745914676211,
+      "name" : "wMemToStage1",
+      "nearZeroGradientFraction" : 0.83185221354166672,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 983040,
+      "shape" : [
+        1280,
+        768
+      ],
+      "weightL2Norm" : 512.72474999252518
+    },
+    {
+      "component" : "context_modulation",
+      "gradientL2Norm" : 5.5449703282655332,
+      "maxAbsWeight" : 53.099327087402344,
+      "meanAbsWeight" : 0.6042806894819831,
+      "name" : "wMemToStage2",
+      "nearZeroGradientFraction" : 0.45936550564236112,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 1474560,
+      "shape" : [
+        1280,
+        1152
+      ],
+      "weightL2Norm" : 2423.2712098202123
+    },
+    {
+      "component" : "hierarchical_stages",
+      "gradientL2Norm" : 0.70925827853609247,
+      "maxAbsWeight" : 1.3151092529296875,
+      "meanAbsWeight" : 0.045906187616805288,
+      "name" : "wStage1",
+      "nearZeroGradientFraction" : 0.73758188883463538,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 393216,
+      "shape" : [
+        512,
+        768
+      ],
+      "weightL2Norm" : 38.963997577716285
+    },
+    {
+      "component" : "hierarchical_stages",
+      "gradientL2Norm" : 1.8699504248257277,
+      "maxAbsWeight" : 37.184738159179688,
+      "meanAbsWeight" : 0.22582676350314321,
+      "name" : "wStage1To2",
+      "nearZeroGradientFraction" : 0.94585390444155093,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 884736,
+      "shape" : [
+        768,
+        1152
+      ],
+      "weightL2Norm" : 791.54185390186592
+    },
+    {
+      "component" : "hierarchical_stages",
+      "gradientL2Norm" : 1.6051649114344575,
+      "maxAbsWeight" : 110.2808837890625,
+      "meanAbsWeight" : 0.64746445849772705,
+      "name" : "wStage2To3",
+      "nearZeroGradientFraction" : 0.73237496835214122,
+      "nearZeroWeightFraction" : 0,
+      "nonfiniteGradientCount" : 0,
+      "parameters" : 1769472,
+      "shape" : [
+        1152,
+        1536
+      ],
+      "weightL2Norm" : 4696.7527469196993
+    }
+  ]
+}

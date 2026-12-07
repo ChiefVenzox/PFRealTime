@@ -1,0 +1,12 @@
+{
+  "freshOptimizerStepAfter" : 1,
+  "maskedLossNLL" : 2.9842154979705811,
+  "maxFreshWeightMovement" : 0.00010013580322265625,
+  "maxRestoredWeightMovement" : 0.00033454596996307373,
+  "maxWeightDifferenceAfterOneUpdate" : 0.00037665292620658875,
+  "originalOptimizerWasNotUsedForResearchTraining" : true,
+  "preclipGradientNorm" : 33.347003936767578,
+  "restoredOptimizerStepAfter" : 248261,
+  "sameStartingWeightsAndGradient" : true,
+  "sourceOptimizerStepBefore" : 248260
+}

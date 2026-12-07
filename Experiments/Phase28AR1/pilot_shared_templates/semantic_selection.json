@@ -1,0 +1,28 @@
+{
+  "selectedArm": "masked",
+  "selectionType": "diagnostic_only_not_promotion",
+  "selectionTimeLocal": "2026-12-07 15:15 Europe/Istanbul",
+  "lockedTestUsedForSelection": false,
+  "initialBudgetStepsPerArm": 100,
+  "expansionCriterion": ">=10 percentage point development both-correct gain over baseline with finite gradients",
+  "expansionCriterionMet": false,
+  "reason": "All four arms scored zero both-correct pairs on development. The masked arm had the highest basic greedy accuracy, 9/40 versus 8/40 standard and hybrid and 0/40 counterfactual. Its sample BPB 2.484224 fails the 2.10 retention limit, so it is selected only for one locked diagnostic evaluation. No arm is eligible for semantic success or production promotion.",
+  "developmentBasicCorrect": {
+    "standard": 8,
+    "masked": 9,
+    "counterfactual": 0,
+    "hybrid": 8
+  },
+  "developmentBothCorrectPairs": {
+    "standard": 0,
+    "masked": 0,
+    "counterfactual": 0,
+    "hybrid": 0
+  },
+  "sampleBPB": {
+    "standard": 2.5161150443705123,
+    "masked": 2.4842236655402123,
+    "counterfactual": 2.0809632539981253,
+    "hybrid": 2.3902262574207924
+  }
+}

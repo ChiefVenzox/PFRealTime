@@ -1,0 +1,1387 @@
+{
+  "random" : {
+    "label" : "random",
+    "reference" : "Native Swift Double serial dot using stored Float32 inputs and weights",
+    "rows" : [
+      {
+        "cpuMatmulVsDouble" : {
+          "maxAbs" : 8.2709368742772682e-08,
+          "maxRelativeFloor1e-6" : 0.0013685676698202854,
+          "meanAbs" : 1.2437610721979475e-08,
+          "p95Abs" : 3.4145439489763341e-08,
+          "rms" : 1.7567213980614549e-08
+        },
+        "fusedShape" : [
+          1,
+          27,
+          4481
+        ],
+        "fusedStrides" : [
+          120987,
+          4481,
+          1
+        ],
+        "fusedVsDouble" : {
+          "maxAbs" : 8.2709368742772682e-08,
+          "maxRelativeFloor1e-6" : 0.0013685676698202854,
+          "meanAbs" : 1.2437610721979475e-08,
+          "p95Abs" : 3.4145439489763341e-08,
+          "rms" : 1.7567213980614549e-08
+        },
+        "fusedVsSeparateToken" : {
+          "maxAbs" : 1.0430812835693359e-07,
+          "maxRelativeFloor1e-6" : 0.0011824588155991056,
+          "meanAbs" : 1.3998956660543627e-08,
+          "p95Abs" : 3.7252902984619141e-08,
+          "rms" : 1.9465880231871876e-08
+        },
+        "inputDType" : "float32",
+        "inputMaxAbs" : 0.16040809452533722,
+        "inputShape" : [
+          1,
+          27,
+          512
+        ],
+        "inputStrides" : [
+          13824,
+          512,
+          1
+        ],
+        "outputDType" : "float32",
+        "position" : 0,
+        "projection" : "r_fast",
+        "referenceMaxAbs" : 0.10651451188967237,
+        "separateSequenceVsDouble" : {
+          "maxAbs" : 2.5273429231364997e-08,
+          "maxRelativeFloor1e-6" : 0.00023780304569849878,
+          "meanAbs" : 6.1185609794693233e-09,
+          "p95Abs" : 1.5796400553921841e-08,
+          "rms" : 7.8367274731027402e-09
+        },
+        "separateTokenVsDouble" : {
+          "maxAbs" : 2.6097233707389478e-08,
+          "maxRelativeFloor1e-6" : 0.00018588904807755705,
+          "meanAbs" : 5.6113095186770707e-09,
+          "p95Abs" : 1.4129423953762599e-08,
+          "rms" : 7.0215643467325349e-09
+        },
+        "stepShape" : [
+          1,
+          256
+        ],
+        "stepStrides" : [
+          256,
+          1
+        ],
+        "weightDType" : "float32",
+        "weightMaxAbs" : 0.19673457741737366,
+        "weightShape" : [
+          512,
+          256
+        ],
+        "weightStrides" : [
+          256,
+          1
+        ],
+        "width" : 256
+      },
+      {
+        "cpuMatmulVsDouble" : {
+          "maxAbs" : 7.6299313561678517e-08,
+          "maxRelativeFloor1e-6" : 5.2405886774115541e-05,
+          "meanAbs" : 1.2203387559099523e-08,
+          "p95Abs" : 3.9405721005691952e-08,
+          "rms" : 1.7931990823228534e-08
+        },
+        "fusedShape" : [
+          1,
+          27,
+          4481
+        ],
+        "fusedStrides" : [
+          120987,
+          4481,
+          1
+        ],
+        "fusedVsDouble" : {
+          "maxAbs" : 7.6299313561678517e-08,
+          "maxRelativeFloor1e-6" : 5.2405886774115541e-05,
+          "meanAbs" : 1.2203387559099523e-08,
+          "p95Abs" : 3.9405721005691952e-08,
+          "rms" : 1.7931990823228534e-08
+        },
+        "fusedVsSeparateToken" : {
+          "maxAbs" : 8.9406967163085938e-08,
+          "maxRelativeFloor1e-6" : 7.2134486103866345e-05,
+          "meanAbs" : 1.3432753576125833e-08,
+          "p95Abs" : 3.7252902984619141e-08,
+          "rms" : 1.9292254378734242e-08
+        },
+        "inputDType" : "float32",
+        "inputMaxAbs" : 0.13176824152469635,
+        "inputShape" : [
+          1,
+          27,
+          512
+        ],
+        "inputStrides" : [
+          13824,
+          512,
+          1
+        ],
+        "outputDType" : "float32",
+        "position" : 26,
+        "projection" : "r_fast",
+        "referenceMaxAbs" : 0.11535538990641479,
+        "separateSequenceVsDouble" : {
+          "maxAbs" : 3.5477377702264334e-08,
+          "maxRelativeFloor1e-6" : 4.7207794685354994e-05,
+          "meanAbs" : 6.9370597211856162e-09,
+          "p95Abs" : 1.7857344951702214e-08,
+          "rms" : 8.9489952302303525e-09
+        },
+        "separateTokenVsDouble" : {
+          "maxAbs" : 1.8263661277773124e-08,
+          "maxRelativeFloor1e-6" : 2.367969439446448e-05,
+          "meanAbs" : 5.3795564930069937e-09,
+          "p95Abs" : 1.359083743462941e-08,
+          "rms" : 6.6884289185578197e-09
+        },
+        "stepShape" : [
+          1,
+          256
+        ],
+        "stepStrides" : [
+          256,
+          1
+        ],
+        "weightDType" : "float32",
+        "weightMaxAbs" : 0.19673457741737366,
+        "weightShape" : [
+          512,
+          256
+        ],
+        "weightStrides" : [
+          256,
+          1
+        ],
+        "width" : 256
+      },
+      {
+        "cpuMatmulVsDouble" : {
+          "maxAbs" : 6.8564612418220428e-08,
+          "maxRelativeFloor1e-6" : 7.8713211783697516e-05,
+          "meanAbs" : 1.2991586928390775e-08,
+          "p95Abs" : 4.0428567646411118e-08,
+          "rms" : 1.8494636282272407e-08
+        },
+        "fusedShape" : [
+          1,
+          27,
+          4481
+        ],
+        "fusedStrides" : [
+          120987,
+          4481,
+          1
+        ],
+        "fusedVsDouble" : {
+          "maxAbs" : 6.8564612418220428e-08,
+          "maxRelativeFloor1e-6" : 7.8713211783697516e-05,
+          "meanAbs" : 1.2991586928390775e-08,
+          "p95Abs" : 4.0428567646411118e-08,
+          "rms" : 1.8494636282272407e-08
+        },
+        "fusedVsSeparateToken" : {
+          "maxAbs" : 7.4505805969238281e-08,
+          "maxRelativeFloor1e-6" : 0.00012462127415656732,
+          "meanAbs" : 1.4359443412104156e-08,
+          "p95Abs" : 3.8184225559234619e-08,
+          "rms" : 1.9789149549151868e-08
+        },
+        "inputDType" : "float32",
+        "inputMaxAbs" : 0.16040809452533722,
+        "inputShape" : [
+          1,
+          27,
+          512
+        ],
+        "inputStrides" : [
+          13824,
+          512,
+          1
+        ],
+        "outputDType" : "float32",
+        "position" : 0,
+        "projection" : "r_ultra",
+        "referenceMaxAbs" : 0.11219404561042158,
+        "separateSequenceVsDouble" : {
+          "maxAbs" : 3.0935108058516292e-08,
+          "maxRelativeFloor1e-6" : 4.8985380946112633e-05,
+          "meanAbs" : 6.8451993174584592e-09,
+          "p95Abs" : 1.8695957698655619e-08,
+          "rms" : 9.0058039936392575e-09
+        },
+        "separateTokenVsDouble" : {
+          "maxAbs" : 2.1326388724429712e-08,
+          "maxRelativeFloor1e-6" : 4.590234196452741e-05,
+          "meanAbs" : 5.3056185683629444e-09,
+          "p95Abs" : 1.3508383455221318e-08,
+          "rms" : 6.7723773694281347e-09
+        },
+        "stepShape" : [
+          1,
+          256
+        ],
+        "stepStrides" : [
+          256,
+          1
+        ],
+        "weightDType" : "float32",
+        "weightMaxAbs" : 0.19871090352535248,
+        "weightShape" : [
+          512,
+          256
+        ],
+        "weightStrides" : [
+          256,
+          1
+        ],
+        "width" : 256
+      },
+      {
+        "cpuMatmulVsDouble" : {
+          "maxAbs" : 7.1593807118852659e-08,
+          "maxRelativeFloor1e-6" : 3.7488675128413804e-05,
+          "meanAbs" : 1.174718999265422e-08,
+          "p95Abs" : 3.3334645863081214e-08,
+          "rms" : 1.6140099379200351e-08
+        },
+        "fusedShape" : [
+          1,
+          27,
+          4481
+        ],
+        "fusedStrides" : [
+          120987,
+          4481,
+          1
+        ],
+        "fusedVsDouble" : {
+          "maxAbs" : 7.1593807118852659e-08,
+          "maxRelativeFloor1e-6" : 3.7488675128413804e-05,
+          "meanAbs" : 1.174718999265422e-08,
+          "p95Abs" : 3.3334645863081214e-08,
+          "rms" : 1.6140099379200351e-08
+        },
+        "fusedVsSeparateToken" : {
+          "maxAbs" : 7.4505805969238281e-08,
+          "maxRelativeFloor1e-6" : 0.000103140429331278,
+          "meanAbs" : 1.2979683106095763e-08,
+          "p95Abs" : 3.2596290111541748e-08,
+          "rms" : 1.7351818473556457e-08
+        },
+        "inputDType" : "float32",
+        "inputMaxAbs" : 0.13176824152469635,
+        "inputShape" : [
+          1,
+          27,
+          512
+        ],
+        "inputStrides" : [
+          13824,
+          512,
+          1
+        ],
+        "outputDType" : "float32",
+        "position" : 26,
+        "projection" : "r_ultra",
+        "referenceMaxAbs" : 0.11053818653311615,
+        "separateSequenceVsDouble" : {
+          "maxAbs" : 2.4716685871617461e-08,
+          "maxRelativeFloor1e-6" : 1.2230094431525831e-05,
+          "meanAbs" : 6.5177421248145893e-09,
+          "p95Abs" : 1.7604811369115181e-08,
+          "rms" : 8.4244461034528535e-09
+        },
+        "separateTokenVsDouble" : {
+          "maxAbs" : 2.2720688080957174e-08,
+          "maxRelativeFloor1e-6" : 6.564498355107729e-05,
+          "meanAbs" : 4.6277691320094125e-09,
+          "p95Abs" : 1.1771563099283178e-08,
+          "rms" : 5.9467424274474566e-09
+        },
+        "stepShape" : [
+          1,
+          256
+        ],
+        "stepStrides" : [
+          256,
+          1
+        ],
+        "weightDType" : "float32",
+        "weightMaxAbs" : 0.19871090352535248,
+        "weightShape" : [
+          512,
+          256
+        ],
+        "weightStrides" : [
+          256,
+          1
+        ],
+        "width" : 256
+      },
+      {
+        "cpuMatmulVsDouble" : {
+          "maxAbs" : 6.6295137490790523e-08,
+          "maxRelativeFloor1e-6" : 9.7476414838863415e-06,
+          "meanAbs" : 1.13720918809889e-08,
+          "p95Abs" : 3.050875665988606e-08,
+          "rms" : 1.5870532428495151e-08
+        },
+        "fusedShape" : [
+          1,
+          27,
+          4481
+        ],
+        "fusedStrides" : [
+          120987,
+          4481,
+          1
+        ],
+        "fusedVsDouble" : {
+          "maxAbs" : 6.6295137490790523e-08,
+          "maxRelativeFloor1e-6" : 9.7476414838863415e-06,
+          "meanAbs" : 1.13720918809889e-08,
+          "p95Abs" : 3.050875665988606e-08,
+          "rms" : 1.5870532428495151e-08
+        },
+        "fusedVsSeparateToken" : {
+          "maxAbs" : 7.4505805969238281e-08,
+          "maxRelativeFloor1e-6" : 2.0348352986732602e-05,
+          "meanAbs" : 1.3066937754047103e-08,
+          "p95Abs" : 3.7252902984619141e-08,
+          "rms" : 1.8283572510021182e-08
+        },
+        "inputDType" : "float32",
+        "inputMaxAbs" : 0.16040809452533722,
+        "inputShape" : [
+          1,
+          27,
+          512
+        ],
+        "inputStrides" : [
+          13824,
+          512,
+          1
+        ],
+        "outputDType" : "float32",
+        "position" : 0,
+        "projection" : "key",
+        "referenceMaxAbs" : 0.11793479247378358,
+        "separateSequenceVsDouble" : {
+          "maxAbs" : 2.5526824844884777e-08,
+          "maxRelativeFloor1e-6" : 3.9899918990273323e-06,
+          "meanAbs" : 5.7692312230719445e-09,
+          "p95Abs" : 1.478064235935217e-08,
+          "rms" : 7.522182101739486e-09
+        },
+        "separateTokenVsDouble" : {
+          "maxAbs" : 2.6876581932233634e-08,
+          "maxRelativeFloor1e-6" : 1.1875145954496174e-05,
+          "meanAbs" : 5.2148242136352164e-09,
+          "p95Abs" : 1.478064235935217e-08,
+          "rms" : 7.0524892600374286e-09
+        },
+        "stepShape" : [
+          1,
+          128
+        ],
+        "stepStrides" : [
+          128,
+          1
+        ],
+        "weightDType" : "float32",
+        "weightMaxAbs" : 0.18309836089611053,
+        "weightShape" : [
+          512,
+          128
+        ],
+        "weightStrides" : [
+          128,
+          1
+        ],
+        "width" : 128
+      },
+      {
+        "cpuMatmulVsDouble" : {
+          "maxAbs" : 5.808576602345239e-08,
+          "maxRelativeFloor1e-6" : 9.4816348162186738e-05,
+          "meanAbs" : 9.6672651679219904e-09,
+          "p95Abs" : 2.9446462074256274e-08,
+          "rms" : 1.4009629809664777e-08
+        },
+        "fusedShape" : [
+          1,
+          27,
+          4481
+        ],
+        "fusedStrides" : [
+          120987,
+          4481,
+          1
+        ],
+        "fusedVsDouble" : {
+          "maxAbs" : 5.808576602345239e-08,
+          "maxRelativeFloor1e-6" : 9.4816348162186738e-05,
+          "meanAbs" : 9.6672651679219904e-09,
+          "p95Abs" : 2.9446462074256274e-08,
+          "rms" : 1.4009629809664777e-08
+        },
+        "fusedVsSeparateToken" : {
+          "maxAbs" : 5.9604644775390625e-08,
+          "maxRelativeFloor1e-6" : 0.00088487584830084702,
+          "meanAbs" : 1.1419373890930729e-08,
+          "p95Abs" : 3.3527612686157227e-08,
+          "rms" : 1.5679269067574109e-08
+        },
+        "inputDType" : "float32",
+        "inputMaxAbs" : 0.13176824152469635,
+        "inputShape" : [
+          1,
+          27,
+          512
+        ],
+        "inputStrides" : [
+          13824,
+          512,
+          1
+        ],
+        "outputDType" : "float32",
+        "position" : 26,
+        "projection" : "key",
+        "referenceMaxAbs" : 0.11312740353149052,
+        "separateSequenceVsDouble" : {
+          "maxAbs" : 1.9730816390450823e-08,
+          "maxRelativeFloor1e-6" : 0.00011227384521797754,
+          "meanAbs" : 5.3147918649135492e-09,
+          "p95Abs" : 1.2071982552486205e-08,
+          "rms" : 6.5855609320253753e-09
+        },
+        "separateTokenVsDouble" : {
+          "maxAbs" : 1.7879705284037928e-08,
+          "maxRelativeFloor1e-6" : 0.00098055987020999563,
+          "meanAbs" : 4.8836487884730328e-09,
+          "p95Abs" : 1.2071982552486205e-08,
+          "rms" : 6.1693406455074819e-09
+        },
+        "stepShape" : [
+          1,
+          128
+        ],
+        "stepStrides" : [
+          128,
+          1
+        ],
+        "weightDType" : "float32",
+        "weightMaxAbs" : 0.18309836089611053,
+        "weightShape" : [
+          512,
+          128
+        ],
+        "weightStrides" : [
+          128,
+          1
+        ],
+        "width" : 128
+      },
+      {
+        "cpuMatmulVsDouble" : {
+          "maxAbs" : 7.0626771986326276e-08,
+          "maxRelativeFloor1e-6" : 5.0267931324073042e-05,
+          "meanAbs" : 1.288619664180684e-08,
+          "p95Abs" : 3.405215776020043e-08,
+          "rms" : 1.8217214499759192e-08
+        },
+        "fusedShape" : [
+          1,
+          27,
+          4481
+        ],
+        "fusedStrides" : [
+          120987,
+          4481,
+          1
+        ],
+        "fusedVsDouble" : {
+          "maxAbs" : 7.0626771986326276e-08,
+          "maxRelativeFloor1e-6" : 5.0267931324073042e-05,
+          "meanAbs" : 1.288619664180684e-08,
+          "p95Abs" : 3.405215776020043e-08,
+          "rms" : 1.8217214499759192e-08
+        },
+        "fusedVsSeparateToken" : {
+          "maxAbs" : 7.8231096267700195e-08,
+          "maxRelativeFloor1e-6" : 4.9068217732038147e-05,
+          "meanAbs" : 1.3802036846755072e-08,
+          "p95Abs" : 3.7252902984619141e-08,
+          "rms" : 1.9534784648440825e-08
+        },
+        "inputDType" : "float32",
+        "inputMaxAbs" : 0.16040809452533722,
+        "inputShape" : [
+          1,
+          27,
+          512
+        ],
+        "inputStrides" : [
+          13824,
+          512,
+          1
+        ],
+        "outputDType" : "float32",
+        "position" : 0,
+        "projection" : "erase_gate",
+        "referenceMaxAbs" : 0.12428716982891776,
+        "separateSequenceVsDouble" : {
+          "maxAbs" : 2.3545882618658531e-08,
+          "maxRelativeFloor1e-6" : 2.6007713373210527e-05,
+          "meanAbs" : 5.0084612085802145e-09,
+          "p95Abs" : 1.1438810607056205e-08,
+          "rms" : 6.3651554601748792e-09
+        },
+        "separateTokenVsDouble" : {
+          "maxAbs" : 1.8889391203980033e-08,
+          "maxRelativeFloor1e-6" : 1.9446078205641395e-05,
+          "meanAbs" : 5.2860080648258015e-09,
+          "p95Abs" : 1.2370346073875549e-08,
+          "rms" : 6.6067025178521205e-09
+        },
+        "stepShape" : [
+          1,
+          128
+        ],
+        "stepStrides" : [
+          128,
+          1
+        ],
+        "weightDType" : "float32",
+        "weightMaxAbs" : 0.18743641674518585,
+        "weightShape" : [
+          512,
+          128
+        ],
+        "weightStrides" : [
+          128,
+          1
+        ],
+        "width" : 128
+      },
+      {
+        "cpuMatmulVsDouble" : {
+          "maxAbs" : 6.2215810142651762e-08,
+          "maxRelativeFloor1e-6" : 4.5213555791551822e-05,
+          "meanAbs" : 1.2382367256837508e-08,
+          "p95Abs" : 3.5787593069547263e-08,
+          "rms" : 1.7422532774488823e-08
+        },
+        "fusedShape" : [
+          1,
+          27,
+          4481
+        ],
+        "fusedStrides" : [
+          120987,
+          4481,
+          1
+        ],
+        "fusedVsDouble" : {
+          "maxAbs" : 6.2215810142651762e-08,
+          "maxRelativeFloor1e-6" : 4.5213555791551822e-05,
+          "meanAbs" : 1.2382367256837508e-08,
+          "p95Abs" : 3.5787593069547263e-08,
+          "rms" : 1.7422532774488823e-08
+        },
+        "fusedVsSeparateToken" : {
+          "maxAbs" : 5.9604644775390625e-08,
+          "maxRelativeFloor1e-6" : 7.4096164433841072e-05,
+          "meanAbs" : 1.2509872249211185e-08,
+          "p95Abs" : 3.3527612686157227e-08,
+          "rms" : 1.7305578205544133e-08
+        },
+        "inputDType" : "float32",
+        "inputMaxAbs" : 0.13176824152469635,
+        "inputShape" : [
+          1,
+          27,
+          512
+        ],
+        "inputStrides" : [
+          13824,
+          512,
+          1
+        ],
+        "outputDType" : "float32",
+        "position" : 26,
+        "projection" : "erase_gate",
+        "referenceMaxAbs" : 0.14155949871962814,
+        "separateSequenceVsDouble" : {
+          "maxAbs" : 1.636076760180849e-08,
+          "maxRelativeFloor1e-6" : 1.5293671113665045e-05,
+          "meanAbs" : 5.2838016181525505e-09,
+          "p95Abs" : 1.2153163234454589e-08,
+          "rms" : 6.41608777413907e-09
+        },
+        "separateTokenVsDouble" : {
+          "maxAbs" : 1.7454494478236215e-08,
+          "maxRelativeFloor1e-6" : 2.8880468710330762e-05,
+          "meanAbs" : 4.899757690857452e-09,
+          "p95Abs" : 1.1804476715560064e-08,
+          "rms" : 6.1229479919693084e-09
+        },
+        "stepShape" : [
+          1,
+          128
+        ],
+        "stepStrides" : [
+          128,
+          1
+        ],
+        "weightDType" : "float32",
+        "weightMaxAbs" : 0.18743641674518585,
+        "weightShape" : [
+          512,
+          128
+        ],
+        "weightStrides" : [
+          128,
+          1
+        ],
+        "width" : 128
+      }
+    ],
+    "tokens" : [
+      72,
+      101,
+      108,
+      108,
+      111,
+      44,
+      32,
+      100,
+      195,
+      188,
+      110,
+      121,
+      97,
+      33,
+      32,
+      84,
+      101,
+      115,
+      116,
+      105,
+      110,
+      103,
+      32,
+      49,
+      50,
+      51,
+      46
+    ],
+    "totalProjectionWidth" : 4481
+  },
+  "seed" : 280128,
+  "trained" : {
+    "label" : "trained",
+    "reference" : "Native Swift Double serial dot using stored Float32 inputs and weights",
+    "rows" : [
+      {
+        "cpuMatmulVsDouble" : {
+          "maxAbs" : 2.7476961861339078e-06,
+          "maxRelativeFloor1e-6" : 3.9212028443663854e-06,
+          "meanAbs" : 4.198702944952263e-07,
+          "p95Abs" : 1.5458664903711394e-06,
+          "rms" : 6.5494621914262248e-07
+        },
+        "fusedShape" : [
+          1,
+          27,
+          4481
+        ],
+        "fusedStrides" : [
+          120987,
+          4481,
+          1
+        ],
+        "fusedVsDouble" : {
+          "maxAbs" : 2.7476961861339078e-06,
+          "maxRelativeFloor1e-6" : 3.9212028443663854e-06,
+          "meanAbs" : 4.198702944952263e-07,
+          "p95Abs" : 1.5458664903711394e-06,
+          "rms" : 6.5494621914262248e-07
+        },
+        "fusedVsSeparateToken" : {
+          "maxAbs" : 2.86102294921875e-06,
+          "maxRelativeFloor1e-6" : 5.4170471766124404e-06,
+          "meanAbs" : 4.5747947297059e-07,
+          "p95Abs" : 1.6689300537109375e-06,
+          "rms" : 6.9205056194174958e-07
+        },
+        "inputDType" : "float32",
+        "inputMaxAbs" : 0.48483583331108093,
+        "inputShape" : [
+          1,
+          27,
+          512
+        ],
+        "inputStrides" : [
+          13824,
+          512,
+          1
+        ],
+        "outputDType" : "float32",
+        "position" : 0,
+        "projection" : "r_fast",
+        "referenceMaxAbs" : 5.4454613813449404,
+        "separateSequenceVsDouble" : {
+          "maxAbs" : 1.2468324538383868e-06,
+          "maxRelativeFloor1e-6" : 1.0314284814370105e-05,
+          "meanAbs" : 1.7018789184080545e-07,
+          "p95Abs" : 4.4135608234796564e-07,
+          "rms" : 2.3307787105956328e-07
+        },
+        "separateTokenVsDouble" : {
+          "maxAbs" : 5.1937064604601346e-07,
+          "maxRelativeFloor1e-6" : 7.5865698405018511e-06,
+          "meanAbs" : 1.2178549989129493e-07,
+          "p95Abs" : 3.3144851907529471e-07,
+          "rms" : 1.5861285391233608e-07
+        },
+        "stepShape" : [
+          1,
+          256
+        ],
+        "stepStrides" : [
+          256,
+          1
+        ],
+        "weightDType" : "float32",
+        "weightMaxAbs" : 1.2302342653274536,
+        "weightShape" : [
+          512,
+          256
+        ],
+        "weightStrides" : [
+          256,
+          1
+        ],
+        "width" : 256
+      },
+      {
+        "cpuMatmulVsDouble" : {
+          "maxAbs" : 3.0932069234879123e-06,
+          "maxRelativeFloor1e-6" : 2.4317233240491244e-06,
+          "meanAbs" : 4.884968723952918e-07,
+          "p95Abs" : 1.426518745573091e-06,
+          "rms" : 6.8735577429230446e-07
+        },
+        "fusedShape" : [
+          1,
+          27,
+          4481
+        ],
+        "fusedStrides" : [
+          120987,
+          4481,
+          1
+        ],
+        "fusedVsDouble" : {
+          "maxAbs" : 3.0932069234879123e-06,
+          "maxRelativeFloor1e-6" : 2.4317233240491244e-06,
+          "meanAbs" : 4.884968723952918e-07,
+          "p95Abs" : 1.426518745573091e-06,
+          "rms" : 6.8735577429230446e-07
+        },
+        "fusedVsSeparateToken" : {
+          "maxAbs" : 3.0994415283203125e-06,
+          "maxRelativeFloor1e-6" : 2.1548573861758651e-05,
+          "meanAbs" : 5.269284883979708e-07,
+          "p95Abs" : 1.430511474609375e-06,
+          "rms" : 7.3331877139153573e-07
+        },
+        "inputDType" : "float32",
+        "inputMaxAbs" : 0.70877331495285034,
+        "inputShape" : [
+          1,
+          27,
+          512
+        ],
+        "inputStrides" : [
+          13824,
+          512,
+          1
+        ],
+        "outputDType" : "float32",
+        "position" : 26,
+        "projection" : "r_fast",
+        "referenceMaxAbs" : 4.8052083025844805,
+        "separateSequenceVsDouble" : {
+          "maxAbs" : 8.2035516868472769e-07,
+          "maxRelativeFloor1e-6" : 7.0618025146283683e-06,
+          "meanAbs" : 1.6142010757287553e-07,
+          "p95Abs" : 4.4990027081581729e-07,
+          "rms" : 2.1889532790588501e-07
+        },
+        "separateTokenVsDouble" : {
+          "maxAbs" : 6.1015630592464731e-07,
+          "maxRelativeFloor1e-6" : 2.3979780455737433e-05,
+          "meanAbs" : 1.5508974207724163e-07,
+          "p95Abs" : 4.0062913964078462e-07,
+          "rms" : 2.0145637158929614e-07
+        },
+        "stepShape" : [
+          1,
+          256
+        ],
+        "stepStrides" : [
+          256,
+          1
+        ],
+        "weightDType" : "float32",
+        "weightMaxAbs" : 1.2302342653274536,
+        "weightShape" : [
+          512,
+          256
+        ],
+        "weightStrides" : [
+          256,
+          1
+        ],
+        "width" : 256
+      },
+      {
+        "cpuMatmulVsDouble" : {
+          "maxAbs" : 2.1181523184310436e-06,
+          "maxRelativeFloor1e-6" : 4.3864971240872773e-05,
+          "meanAbs" : 3.0636234341683383e-07,
+          "p95Abs" : 1.0308182876173078e-06,
+          "rms" : 4.8918331178846606e-07
+        },
+        "fusedShape" : [
+          1,
+          27,
+          4481
+        ],
+        "fusedStrides" : [
+          120987,
+          4481,
+          1
+        ],
+        "fusedVsDouble" : {
+          "maxAbs" : 2.1181523184310436e-06,
+          "maxRelativeFloor1e-6" : 4.3864971240872773e-05,
+          "meanAbs" : 3.0636234341683383e-07,
+          "p95Abs" : 1.0308182876173078e-06,
+          "rms" : 4.8918331178846606e-07
+        },
+        "fusedVsSeparateToken" : {
+          "maxAbs" : 2.384185791015625e-06,
+          "maxRelativeFloor1e-6" : 0.00028334632622496422,
+          "meanAbs" : 3.3858304959721863e-07,
+          "p95Abs" : 1.1920928955078125e-06,
+          "rms" : 5.1438143428752501e-07
+        },
+        "inputDType" : "float32",
+        "inputMaxAbs" : 0.48483583331108093,
+        "inputShape" : [
+          1,
+          27,
+          512
+        ],
+        "inputStrides" : [
+          13824,
+          512,
+          1
+        ],
+        "outputDType" : "float32",
+        "position" : 0,
+        "projection" : "r_ultra",
+        "referenceMaxAbs" : 5.7258267308974213,
+        "separateSequenceVsDouble" : {
+          "maxAbs" : 9.3926585026382625e-07,
+          "maxRelativeFloor1e-6" : 0.00015195316147804581,
+          "meanAbs" : 1.3272111301902039e-07,
+          "p95Abs" : 3.6868570019166214e-07,
+          "rms" : 1.8805180724899202e-07
+        },
+        "separateTokenVsDouble" : {
+          "maxAbs" : 6.9932380508674896e-07,
+          "maxRelativeFloor1e-6" : 0.00029524607228102116,
+          "meanAbs" : 1.3516797200991565e-07,
+          "p95Abs" : 4.1110022230839149e-07,
+          "rms" : 1.8352646433950625e-07
+        },
+        "stepShape" : [
+          1,
+          256
+        ],
+        "stepStrides" : [
+          256,
+          1
+        ],
+        "weightDType" : "float32",
+        "weightMaxAbs" : 2.4131765365600586,
+        "weightShape" : [
+          512,
+          256
+        ],
+        "weightStrides" : [
+          256,
+          1
+        ],
+        "width" : 256
+      },
+      {
+        "cpuMatmulVsDouble" : {
+          "maxAbs" : 4.2183015853680672e-06,
+          "maxRelativeFloor1e-6" : 1.6946102163886007e-05,
+          "meanAbs" : 6.0374885288373616e-07,
+          "p95Abs" : 2.1884469996180655e-06,
+          "rms" : 9.4884571549893845e-07
+        },
+        "fusedShape" : [
+          1,
+          27,
+          4481
+        ],
+        "fusedStrides" : [
+          120987,
+          4481,
+          1
+        ],
+        "fusedVsDouble" : {
+          "maxAbs" : 4.2183015853680672e-06,
+          "maxRelativeFloor1e-6" : 1.6946102163886007e-05,
+          "meanAbs" : 6.0374885288373616e-07,
+          "p95Abs" : 2.1884469996180655e-06,
+          "rms" : 9.4884571549893845e-07
+        },
+        "fusedVsSeparateToken" : {
+          "maxAbs" : 4.291534423828125e-06,
+          "maxRelativeFloor1e-6" : 3.5551405444587631e-05,
+          "meanAbs" : 6.3100742409005761e-07,
+          "p95Abs" : 1.9073486328125e-06,
+          "rms" : 9.8760090728747439e-07
+        },
+        "inputDType" : "float32",
+        "inputMaxAbs" : 0.70877331495285034,
+        "inputShape" : [
+          1,
+          27,
+          512
+        ],
+        "inputStrides" : [
+          13824,
+          512,
+          1
+        ],
+        "outputDType" : "float32",
+        "position" : 26,
+        "projection" : "r_ultra",
+        "referenceMaxAbs" : 7.7410843559997762,
+        "separateSequenceVsDouble" : {
+          "maxAbs" : 9.0048568024414521e-07,
+          "maxRelativeFloor1e-6" : 4.0471596421135201e-06,
+          "meanAbs" : 1.8360850586218898e-07,
+          "p95Abs" : 5.2135301853439842e-07,
+          "rms" : 2.4814775835835833e-07
+        },
+        "separateTokenVsDouble" : {
+          "maxAbs" : 9.2405934282169255e-07,
+          "maxRelativeFloor1e-6" : 1.8604641859535723e-05,
+          "meanAbs" : 1.696171044869273e-07,
+          "p95Abs" : 4.8760596982333482e-07,
+          "rms" : 2.2734455985233759e-07
+        },
+        "stepShape" : [
+          1,
+          256
+        ],
+        "stepStrides" : [
+          256,
+          1
+        ],
+        "weightDType" : "float32",
+        "weightMaxAbs" : 2.4131765365600586,
+        "weightShape" : [
+          512,
+          256
+        ],
+        "weightStrides" : [
+          256,
+          1
+        ],
+        "width" : 256
+      },
+      {
+        "cpuMatmulVsDouble" : {
+          "maxAbs" : 1.2445964130414211e-06,
+          "maxRelativeFloor1e-6" : 2.0873877937742485e-06,
+          "meanAbs" : 2.6322156460078031e-07,
+          "p95Abs" : 8.5171671360129153e-07,
+          "rms" : 3.7297553920865774e-07
+        },
+        "fusedShape" : [
+          1,
+          27,
+          4481
+        ],
+        "fusedStrides" : [
+          120987,
+          4481,
+          1
+        ],
+        "fusedVsDouble" : {
+          "maxAbs" : 1.2445964130414211e-06,
+          "maxRelativeFloor1e-6" : 2.0873877937742485e-06,
+          "meanAbs" : 2.6322156460078031e-07,
+          "p95Abs" : 8.5171671360129153e-07,
+          "rms" : 3.7297553920865774e-07
+        },
+        "fusedVsSeparateToken" : {
+          "maxAbs" : 1.3113021850585938e-06,
+          "maxRelativeFloor1e-6" : 1.831148804934464e-06,
+          "meanAbs" : 2.8355862013995647e-07,
+          "p95Abs" : 8.3446502685546875e-07,
+          "rms" : 3.979468727098292e-07
+        },
+        "inputDType" : "float32",
+        "inputMaxAbs" : 0.48483583331108093,
+        "inputShape" : [
+          1,
+          27,
+          512
+        ],
+        "inputStrides" : [
+          13824,
+          512,
+          1
+        ],
+        "outputDType" : "float32",
+        "position" : 0,
+        "projection" : "key",
+        "referenceMaxAbs" : 2.1001625058232802,
+        "separateSequenceVsDouble" : {
+          "maxAbs" : 3.7995737600660107e-07,
+          "maxRelativeFloor1e-6" : 2.3847224224984738e-06,
+          "meanAbs" : 6.1959765939451072e-08,
+          "p95Abs" : 1.4362824929392559e-07,
+          "rms" : 8.1787469709380363e-08
+        },
+        "separateTokenVsDouble" : {
+          "maxAbs" : 4.2196491500945399e-07,
+          "maxRelativeFloor1e-6" : 3.8163458707567866e-06,
+          "meanAbs" : 7.912295360784985e-08,
+          "p95Abs" : 1.9561229191999985e-07,
+          "rms" : 1.0470206051261073e-07
+        },
+        "stepShape" : [
+          1,
+          128
+        ],
+        "stepStrides" : [
+          128,
+          1
+        ],
+        "weightDType" : "float32",
+        "weightMaxAbs" : 0.64006853103637695,
+        "weightShape" : [
+          512,
+          128
+        ],
+        "weightStrides" : [
+          128,
+          1
+        ],
+        "width" : 128
+      },
+      {
+        "cpuMatmulVsDouble" : {
+          "maxAbs" : 1.2089360010847372e-06,
+          "maxRelativeFloor1e-6" : 1.7171294361106737e-05,
+          "meanAbs" : 3.3376110143891078e-07,
+          "p95Abs" : 8.9921436363660234e-07,
+          "rms" : 4.4150632327367829e-07
+        },
+        "fusedShape" : [
+          1,
+          27,
+          4481
+        ],
+        "fusedStrides" : [
+          120987,
+          4481,
+          1
+        ],
+        "fusedVsDouble" : {
+          "maxAbs" : 1.2089360010847372e-06,
+          "maxRelativeFloor1e-6" : 1.7171294361106737e-05,
+          "meanAbs" : 3.3376110143891078e-07,
+          "p95Abs" : 8.9921436363660234e-07,
+          "rms" : 4.4150632327367829e-07
+        },
+        "fusedVsSeparateToken" : {
+          "maxAbs" : 1.1920928955078125e-06,
+          "maxRelativeFloor1e-6" : 2.5029004198983528e-05,
+          "meanAbs" : 3.6551500670611858e-07,
+          "p95Abs" : 9.5367431640625e-07,
+          "rms" : 4.7024187828947901e-07
+        },
+        "inputDType" : "float32",
+        "inputMaxAbs" : 0.70877331495285034,
+        "inputShape" : [
+          1,
+          27,
+          512
+        ],
+        "inputStrides" : [
+          13824,
+          512,
+          1
+        ],
+        "outputDType" : "float32",
+        "position" : 26,
+        "projection" : "key",
+        "referenceMaxAbs" : 2.5632833379044504,
+        "separateSequenceVsDouble" : {
+          "maxAbs" : 2.6037401279488392e-07,
+          "maxRelativeFloor1e-6" : 6.6800617664138563e-06,
+          "meanAbs" : 8.0266606828532146e-08,
+          "p95Abs" : 1.9706059162238887e-07,
+          "rms" : 9.9914894518559954e-08
+        },
+        "separateTokenVsDouble" : {
+          "maxAbs" : 3.6395284119805638e-07,
+          "maxRelativeFloor1e-6" : 7.8579065134519107e-06,
+          "meanAbs" : 9.8425327316631773e-08,
+          "p95Abs" : 2.4364268214061013e-07,
+          "rms" : 1.2493642518510058e-07
+        },
+        "stepShape" : [
+          1,
+          128
+        ],
+        "stepStrides" : [
+          128,
+          1
+        ],
+        "weightDType" : "float32",
+        "weightMaxAbs" : 0.64006853103637695,
+        "weightShape" : [
+          512,
+          128
+        ],
+        "weightStrides" : [
+          128,
+          1
+        ],
+        "width" : 128
+      },
+      {
+        "cpuMatmulVsDouble" : {
+          "maxAbs" : 2.9612886391916504e-06,
+          "maxRelativeFloor1e-6" : 3.3998740234666297e-05,
+          "meanAbs" : 3.7844603954751647e-07,
+          "p95Abs" : 1.0093243485442827e-06,
+          "rms" : 5.500899415336807e-07
+        },
+        "fusedShape" : [
+          1,
+          27,
+          4481
+        ],
+        "fusedStrides" : [
+          120987,
+          4481,
+          1
+        ],
+        "fusedVsDouble" : {
+          "maxAbs" : 2.9612886391916504e-06,
+          "maxRelativeFloor1e-6" : 3.3998740234666297e-05,
+          "meanAbs" : 3.7844603954751647e-07,
+          "p95Abs" : 1.0093243485442827e-06,
+          "rms" : 5.500899415336807e-07
+        },
+        "fusedVsSeparateToken" : {
+          "maxAbs" : 3.0994415283203125e-06,
+          "maxRelativeFloor1e-6" : 5.0357902211913406e-05,
+          "meanAbs" : 3.916284185834229e-07,
+          "p95Abs" : 1.0728836059570312e-06,
+          "rms" : 5.6463781546497897e-07
+        },
+        "inputDType" : "float32",
+        "inputMaxAbs" : 0.48483583331108093,
+        "inputShape" : [
+          1,
+          27,
+          512
+        ],
+        "inputStrides" : [
+          13824,
+          512,
+          1
+        ],
+        "outputDType" : "float32",
+        "position" : 0,
+        "projection" : "erase_gate",
+        "referenceMaxAbs" : 4.0399579559234526,
+        "separateSequenceVsDouble" : {
+          "maxAbs" : 4.5663444936394626e-07,
+          "maxRelativeFloor1e-6" : 2.250880925470017e-05,
+          "meanAbs" : 1.277857933935098e-07,
+          "p95Abs" : 3.2750813527826494e-07,
+          "rms" : 1.6569965808166169e-07
+        },
+        "separateTokenVsDouble" : {
+          "maxAbs" : 5.8342975384206852e-07,
+          "maxRelativeFloor1e-6" : 1.6359985831813813e-05,
+          "meanAbs" : 1.5048833617930472e-07,
+          "p95Abs" : 3.5087032435043852e-07,
+          "rms" : 1.9121694351469969e-07
+        },
+        "stepShape" : [
+          1,
+          128
+        ],
+        "stepStrides" : [
+          128,
+          1
+        ],
+        "weightDType" : "float32",
+        "weightMaxAbs" : 1.1210070848464966,
+        "weightShape" : [
+          512,
+          128
+        ],
+        "weightStrides" : [
+          128,
+          1
+        ],
+        "width" : 128
+      },
+      {
+        "cpuMatmulVsDouble" : {
+          "maxAbs" : 2.3325879126012694e-06,
+          "maxRelativeFloor1e-6" : 3.3951672276418552e-06,
+          "meanAbs" : 4.4658745387246871e-07,
+          "p95Abs" : 1.0525244440451331e-06,
+          "rms" : 6.0072267518808209e-07
+        },
+        "fusedShape" : [
+          1,
+          27,
+          4481
+        ],
+        "fusedStrides" : [
+          120987,
+          4481,
+          1
+        ],
+        "fusedVsDouble" : {
+          "maxAbs" : 2.3325879126012694e-06,
+          "maxRelativeFloor1e-6" : 3.3951672276418552e-06,
+          "meanAbs" : 4.4658745387246871e-07,
+          "p95Abs" : 1.0525244440451331e-06,
+          "rms" : 6.0072267518808209e-07
+        },
+        "fusedVsSeparateToken" : {
+          "maxAbs" : 2.1457672119140625e-06,
+          "maxRelativeFloor1e-6" : 1.1325028312570781e-05,
+          "meanAbs" : 4.5332126319408417e-07,
+          "p95Abs" : 1.1920928955078125e-06,
+          "rms" : 6.1265454209044568e-07
+        },
+        "inputDType" : "float32",
+        "inputMaxAbs" : 0.70877331495285034,
+        "inputShape" : [
+          1,
+          27,
+          512
+        ],
+        "inputStrides" : [
+          13824,
+          512,
+          1
+        ],
+        "outputDType" : "float32",
+        "position" : 26,
+        "projection" : "erase_gate",
+        "referenceMaxAbs" : 3.8608095640012596,
+        "separateSequenceVsDouble" : {
+          "maxAbs" : 5.5618128103063214e-07,
+          "maxRelativeFloor1e-6" : 1.6616149821483202e-06,
+          "meanAbs" : 1.2562346971375276e-07,
+          "p95Abs" : 3.2048646358973087e-07,
+          "rms" : 1.6539781256441809e-07
+        },
+        "separateTokenVsDouble" : {
+          "maxAbs" : 5.4317622355526396e-07,
+          "maxRelativeFloor1e-6" : 8.5709792466963645e-06,
+          "meanAbs" : 1.4192704698192922e-07,
+          "p95Abs" : 3.6986306684028136e-07,
+          "rms" : 1.8218005020584553e-07
+        },
+        "stepShape" : [
+          1,
+          128
+        ],
+        "stepStrides" : [
+          128,
+          1
+        ],
+        "weightDType" : "float32",
+        "weightMaxAbs" : 1.1210070848464966,
+        "weightShape" : [
+          512,
+          128
+        ],
+        "weightStrides" : [
+          128,
+          1
+        ],
+        "width" : 128
+      }
+    ],
+    "tokens" : [
+      72,
+      101,
+      108,
+      108,
+      111,
+      44,
+      32,
+      100,
+      195,
+      188,
+      110,
+      121,
+      97,
+      33,
+      32,
+      84,
+      101,
+      115,
+      116,
+      105,
+      110,
+      103,
+      32,
+      49,
+      50,
+      51,
+      46
+    ],
+    "totalProjectionWidth" : 4481
+  }
+}

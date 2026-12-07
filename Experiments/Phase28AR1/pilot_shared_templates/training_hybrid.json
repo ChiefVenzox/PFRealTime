@@ -1,0 +1,147 @@
+{
+  "arm" : "hybrid",
+  "checkpoint" : {
+    "optimizerBytes" : 81048341,
+    "path" : "\/Users\/hakankaba\/Desktop\/Diğer Projeler\/PFRealTime\/Checkpoints\/phase28ar1_semantic_research\/hybrid\/latest",
+    "weightsBytes" : 131690982,
+    "weightsSHA256" : "7348ed6684fac1f26ae31c19f05e2b458e218ce0630eb0a5763915627ece980e"
+  },
+  "clipNorm" : 1,
+  "developmentSummary" : [
+    {
+      "basicCorrect" : 4,
+      "basicGenerationAccuracy" : 0.20000000000000001,
+      "basicN" : 20,
+      "basicRankCorrect" : 12,
+      "basicRankingAccuracy" : 0.59999999999999998,
+      "bothCorrectAccuracy" : 0,
+      "bothCorrectPairs" : 0,
+      "counterfactualPairs" : 10,
+      "language" : "tr",
+      "meanContextAdvantageVsFree" : null,
+      "meanContextAdvantageVsReordered" : null
+    },
+    {
+      "basicCorrect" : 4,
+      "basicGenerationAccuracy" : 0.20000000000000001,
+      "basicN" : 20,
+      "basicRankCorrect" : 6,
+      "basicRankingAccuracy" : 0.29999999999999999,
+      "bothCorrectAccuracy" : 0,
+      "bothCorrectPairs" : 0,
+      "counterfactualPairs" : 10,
+      "language" : "en",
+      "meanContextAdvantageVsFree" : null,
+      "meanContextAdvantageVsReordered" : null
+    }
+  ],
+  "endStep" : 100,
+  "freshOptimizer" : true,
+  "history" : [
+    {
+      "elapsedSeconds" : 0.094823956489562988,
+      "gradientNorm" : 9.9917526245117188,
+      "loss" : 2.0841996669769287,
+      "peakRSSBytes" : 1202946048,
+      "processedBytes" : 257,
+      "step" : 1,
+      "supervisedBytes" : 18
+    },
+    {
+      "elapsedSeconds" : 0.86048400402069092,
+      "gradientNorm" : 4.9210357666015625,
+      "loss" : 1.1481279134750366,
+      "peakRSSBytes" : 1205911552,
+      "processedBytes" : 3437,
+      "step" : 10,
+      "supervisedBytes" : 197
+    },
+    {
+      "elapsedSeconds" : 1.7139729261398315,
+      "gradientNorm" : 6.4674181938171387,
+      "loss" : 1.5039634704589844,
+      "peakRSSBytes" : 1205911552,
+      "processedBytes" : 6974,
+      "step" : 20,
+      "supervisedBytes" : 385
+    },
+    {
+      "elapsedSeconds" : 2.5145529508590698,
+      "gradientNorm" : 2.6640183925628662,
+      "loss" : 0.63962864875793457,
+      "peakRSSBytes" : 1205911552,
+      "processedBytes" : 10356,
+      "step" : 30,
+      "supervisedBytes" : 572
+    },
+    {
+      "elapsedSeconds" : 3.3719959259033203,
+      "gradientNorm" : 2.3007407188415527,
+      "loss" : 0.70405095815658569,
+      "peakRSSBytes" : 1205911552,
+      "processedBytes" : 13982,
+      "step" : 40,
+      "supervisedBytes" : 764
+    },
+    {
+      "elapsedSeconds" : 4.2270439863204956,
+      "gradientNorm" : 2.5501980781555176,
+      "loss" : 0.55939179658889771,
+      "peakRSSBytes" : 1205911552,
+      "processedBytes" : 17631,
+      "step" : 50,
+      "supervisedBytes" : 952
+    },
+    {
+      "elapsedSeconds" : 5.0816600322723389,
+      "gradientNorm" : 1.7410434484481812,
+      "loss" : 0.57080787420272827,
+      "peakRSSBytes" : 1205911552,
+      "processedBytes" : 21029,
+      "step" : 60,
+      "supervisedBytes" : 1141
+    },
+    {
+      "elapsedSeconds" : 5.8893049955368042,
+      "gradientNorm" : 2.2735881805419922,
+      "loss" : 0.49437513947486877,
+      "peakRSSBytes" : 1205911552,
+      "processedBytes" : 24451,
+      "step" : 70,
+      "supervisedBytes" : 1330
+    },
+    {
+      "elapsedSeconds" : 6.7138669490814209,
+      "gradientNorm" : 2.4144210815429688,
+      "loss" : 0.48256301879882812,
+      "peakRSSBytes" : 1205911552,
+      "processedBytes" : 27937,
+      "step" : 80,
+      "supervisedBytes" : 1502
+    },
+    {
+      "elapsedSeconds" : 7.5471960306167603,
+      "gradientNorm" : 1.4678951501846313,
+      "loss" : 0.55461001396179199,
+      "peakRSSBytes" : 1205911552,
+      "processedBytes" : 31467,
+      "step" : 90,
+      "supervisedBytes" : 1697
+    },
+    {
+      "elapsedSeconds" : 8.3755829334259033,
+      "gradientNorm" : 2.5996215343475342,
+      "loss" : 0.47410303354263306,
+      "peakRSSBytes" : 1205911552,
+      "processedBytes" : 34934,
+      "step" : 100,
+      "supervisedBytes" : 1887
+    }
+  ],
+  "learningRate" : 0.0001,
+  "nonfinite" : false,
+  "processedBytes" : 34934,
+  "startStep" : 0,
+  "supervisedBytes" : 1887,
+  "trainingElapsedSeconds" : 8.3761140108108521
+}

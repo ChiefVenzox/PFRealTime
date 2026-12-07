@@ -103,6 +103,10 @@ public final class StreamingByteDecoder: @unchecked Sendable {
         if token >= 0 && token <= 255 {
             return feed(UInt8(token))
         }
+        if token == ByteEncoder.resetTokenId || token == ByteEncoder.eosTokenId {
+            let incomplete = flush()
+            return incomplete.isEmpty ? nil : incomplete
+        }
         return nil
     }
 

@@ -249,4 +249,97 @@ public final class PFMetalOptimizerV2: @unchecked Sendable {
         }
         self.gpuStates = restored
     }
+
+    /// Exports 8-bit quantized moment buffers as contiguous binary Data blobs (~100x faster than ASCII JSON arrays).
+    public func exportCompactBinaryData() throws -> Data {
+        var statesPayload: [String: [String: Any]] = [:]
+        for (name, st) in gpuStates {
+            eval(st.qM, st.scaleM, st.qV, st.scaleV)
+            let qMArray = st.qM.asArray(Int8.self)
+            let qVArray = st.qV.asArray(Int8.self)
+            let sMArray = st.scaleM.asArray(Float.self)
+            let sVArray = st.scaleV.asArray(Float.self)
+            let qMData = qMArray.withUnsafeBufferPointer { Data(buffer: $0) }
+            let qVData = qVArray.withUnsafeBufferPointer { Data(buffer: $0) }
+            let sMData = sMArray.withUnsafeBufferPointer { Data(buffer: $0) }
+            let sVData = sVArray.withUnsafeBufferPointer { Data(buffer: $0) }
+            statesPayload[name] = [
+                "qM": qMData,
+                "qV": qVData,
+                "sM": sMData,
+                "sV": sVData,
+                "sMShape": st.scaleM.shape,
+                "sVShape": st.scaleV.shape,
+                "qShape": st.qM.shape,
+                "origShape": st.originalShape,
+                "total": st.totalElements,
+                "pad": st.padCount
+            ]
+        }
+        let root: [String: Any] = [
+            "format": "pf_opt8_bin_v2",
+            "stepCount": stepCount,
+            "blockSize": blockSize,
+            "beta1": beta1,
+            "beta2": beta2,
+            "eps": eps,
+            "weightDecay": weightDecay,
+            "states": statesPayload
+        ]
+        return try PropertyListSerialization.data(fromPropertyList: root, format: .binary, options: 0)
+    }
+
+    /// Restores optimizer state from compact binary Data blobs, raw JSON, or Phase 25 binary-plist-wrapped JSON.
+    public func restoreFromAnyData(_ data: Data) -> Bool {
+        if let plist = try? PropertyListSerialization.propertyList(from: data, format: nil) {
+            if let root = plist as? [String: Any],
+               (root["format"] as? String) == "pf_opt8_bin_v2",
+               let statesDict = root["states"] as? [String: [String: Any]] {
+                self.stepCount = (root["stepCount"] as? Int) ?? self.stepCount
+                if let b1 = (root["beta1"] as? NSNumber)?.floatValue { self.beta1 = b1 }
+                if let b2 = (root["beta2"] as? NSNumber)?.floatValue { self.beta2 = b2 }
+                if let ep = (root["eps"] as? NSNumber)?.floatValue { self.eps = ep }
+                if let wd = (root["weightDecay"] as? NSNumber)?.floatValue { self.weightDecay = wd }
+                var restored: [String: GPUQuantizedState] = [:]
+                var toEval: [MLXArray] = []
+                for (name, entry) in statesDict {
+                    guard let qMData = entry["qM"] as? Data,
+                          let qVData = entry["qV"] as? Data,
+                          let sMData = entry["sM"] as? Data,
+                          let sVData = entry["sV"] as? Data,
+                          let sMShape = entry["sMShape"] as? [Int],
+                          let sVShape = entry["sVShape"] as? [Int],
+                          let qShape = entry["qShape"] as? [Int],
+                          let origShape = entry["origShape"] as? [Int],
+                          let total = entry["total"] as? Int,
+                          let pad = entry["pad"] as? Int else { continue }
+                    let qMArr: [Int8] = qMData.withUnsafeBytes { Array($0.bindMemory(to: Int8.self)) }
+                    let qVArr: [Int8] = qVData.withUnsafeBytes { Array($0.bindMemory(to: Int8.self)) }
+                    let sMArr: [Float] = sMData.withUnsafeBytes { Array($0.bindMemory(to: Float.self)) }
+                    let sVArr: [Float] = sVData.withUnsafeBytes { Array($0.bindMemory(to: Float.self)) }
+                    let qM = MLXArray(qMArr).reshaped(qShape)
+                    let sM = MLXArray(sMArr).reshaped(sMShape)
+                    let qV = MLXArray(qVArr).reshaped(qShape)
+                    let sV = MLXArray(sVArr).reshaped(sVShape)
+                    restored[name] = GPUQuantizedState(
+                        qM: qM, scaleM: sM, qV: qV, scaleV: sV,
+                        originalShape: origShape, totalElements: total, padCount: pad
+                    )
+                    toEval.append(contentsOf: [qM, sM, qV, sV])
+                }
+                if !toEval.isEmpty { eval(toEval) }
+                self.gpuStates = restored
+                return true
+            } else if let innerJSON = plist as? Data,
+                      let snap = try? JSONDecoder().decode(OptimizerStateSnapshot.self, from: innerJSON) {
+                restoreStateSnapshot(snap)
+                return true
+            }
+        }
+        if let snap = try? JSONDecoder().decode(OptimizerStateSnapshot.self, from: data) {
+            restoreStateSnapshot(snap)
+            return true
+        }
+        return false
+    }
 }

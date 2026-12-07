@@ -123,14 +123,31 @@ func printUsage() {
       pfcli phase25
           Run Phase 25 Genuine Language Acquisition, Balanced Neural Learning, Knowledge Retention & 10M Unified Scaling suite.
 
+      pfcli phase26
+          Run Phase 26 Large-Scale Knowledge Acquisition, Native Parallel Learning & Genuine Language Intelligence suite.
+
+      pfcli phase27
+          Run Phase 27 Semantic Conditioning, Relational Neural Memory, Supervised Dialogue Learning & Contextual Intelligence suite.
+
+      pfcli phase28
+          Run Phase 28 Delta-Rule Unified Intelligence, Factual Knowledge Acquisition & Semantic Generalization suite.
+
+      pfcli eval-phase28 [--checkpoint-dir <path>]
+          Run Phase 28 post-training intelligence, factual generalization, and bilingual conversational evaluation.
+
+      pfcli eval-phase26-completion --checkpoint-dir <path> [--output-file <path>] [--max-test-bytes <int>]
+          Measure held-out Phase 26 BPB using the same 256-byte window method as the sustained-training audit.
+
       pfcli eval-post-training
           Run comprehensive Post-Training Intelligence and Language Evaluation on the production checkpoint.
 
-      pfcli chat [--checkpoint-dir <path>] [--mode <completion|persistent|dialogue|user_input_only>] [--temp <float>] [--topk <int>] [--topp <float>] [--max-bytes <int>] [--seed <int>]
+      pfcli chat [--checkpoint-dir <path>] [--mode <completion|persistent|dialogue|user_input_only>] [--lang <auto|en|tr|none>] [--temp <float>] [--topk <int>] [--topp <float>] [--max-bytes <int>] [--seed <int>]
           Start native interactive neural chat REPL with automatic unified architecture detection.
 
-      pfcli train-sustained [--model <PFUnifiedNeuralArchitectureV1|PFUnifiedNeuralArchitectureV2-10M>] [--corpus-dir <path>] [--duration-hours <float>] [--batch-size <int>] [--chunk-size <int>] [--optimizer <metal-8bit|adamw>] [--learning-rate <float>] [--checkpoint-interval-mins <int>] [--checkpoint-dir <path>] [--initial-checkpoint <path>] [--expand-from <path>] [--resume]
+      pfcli train-sustained [--model <PFUnifiedNeuralArchitectureV1|PFUnifiedNeuralArchitectureV2-10M|PFUnifiedNeuralArchitectureV3-10M-Delta>] [--corpus-dir <path>] [--duration-hours <float>] [--batch-size <int>] [--chunk-size <int>] [--optimizer <metal-8bit|fp32|fp32-uncapped|mixed-fp16|error-feedback-8bit>] [--learning-rate <float>] [--min-lr <float>] [--warmup-steps <int>] [--validation-every-steps <int>] [--checkpoint-interval-mins <int>] [--checkpoint-dir <path>] [--migrate-from <path>] [--curriculum-stage <balanced|stage_a|stage_b|stage_c|stage_d>] [--execution-mode <metal-parallel|sequential-fallback>] [--resume]
           Run extended foundation model sustained pretraining on Apple Silicon Metal GPU.
+          For V2-10M, fp32 uses a normalized-step cap of 20; fp32-uncapped is diagnostic only.
+          V3-10M-Delta defaults to FP32 AdamW; V1/V2 retain their existing optimizer defaults.
 
       pfcli help
           Show this help message.
@@ -4346,6 +4363,21 @@ case "phase24":
 
 case "phase25":
     runPhase25Suite()
+
+case "phase26":
+    runPhase26Suite()
+
+case "phase27":
+    runPhase27Suite()
+
+case "phase28":
+    runPhase28Suite()
+
+case "eval-phase28":
+    runPhase28PostTrainingEval(args: args)
+
+case "eval-phase26-completion":
+    runPhase26CompletionEvaluation(args: args)
 
 case "eval-post-training", "evaluate-post-training":
     _ = PostTrainingEvaluator().executePostTrainingEvaluation()

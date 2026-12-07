@@ -1,0 +1,84 @@
+{
+  "fourArmBudgetPass" : true,
+  "gateA1Pass" : true,
+  "gateA2ResearchPass" : true,
+  "integrityPass" : true,
+  "lockedTest" : [
+    {
+      "basicCorrect" : 8,
+      "basicGenerationAccuracy" : 0.20000000000000001,
+      "basicN" : 40,
+      "basicRankCorrect" : 21,
+      "basicRankingAccuracy" : 0.52500000000000002,
+      "bothCorrectAccuracy" : 0,
+      "bothCorrectPairs" : 0,
+      "counterfactualPairs" : 20,
+      "language" : "tr",
+      "meanContextAdvantageVsFree" : 0.086402020548383501,
+      "meanContextAdvantageVsReordered" : 0.0015225916624801814
+    },
+    {
+      "basicCorrect" : 9,
+      "basicGenerationAccuracy" : 0.22500000000000001,
+      "basicN" : 40,
+      "basicRankCorrect" : 22,
+      "basicRankingAccuracy" : 0.55000000000000004,
+      "bothCorrectAccuracy" : 0.050000000000000003,
+      "bothCorrectPairs" : 1,
+      "counterfactualPairs" : 20,
+      "language" : "en",
+      "meanContextAdvantageVsFree" : 0.054197437656962867,
+      "meanContextAdvantageVsReordered" : -0.0065618133256368323
+    }
+  ],
+  "phase" : "28A-R1",
+  "phase29Started" : false,
+  "pilotPreserved" : true,
+  "postAdaptationBPBByArm" : {
+    "counterfactual" : 2.0973064166429354,
+    "hybrid" : 2.3898072888623805,
+    "masked" : 2.4843391001196231,
+    "standard" : 2.5139549969875064
+  },
+  "preAdaptationBPB" : 2.0612725454837117,
+  "selectedDiagnosticArm" : "masked",
+  "semanticAcceptancePass" : false,
+  "semanticDatasetPass" : true,
+  "status" : "complete",
+  "tf32OffIndependentSampleMaximumRawLogit" : 0.002288818359375,
+  "tf32OffMaximumRawLogit" : 0.0009765625,
+  "tf32OnMaximumRawLogit" : 2.18621826171875,
+  "verdict" : "PARTIAL",
+  "wilson95" : [
+    {
+      "basicGenerationWilson95" : [
+        0.10499989725437704,
+        0.34757306346399502
+      ],
+      "basicRankingWilson95" : [
+        0.37497362106692478,
+        0.670645298873211
+      ],
+      "counterfactualBothCorrectWilson95" : [
+        0,
+        0.16112515805281938
+      ],
+      "language" : "tr"
+    },
+    {
+      "basicGenerationWilson95" : [
+        0.12316091323540743,
+        0.37503096742310027
+      ],
+      "basicRankingWilson95" : [
+        0.39829091798932054,
+        0.69294692189095075
+      ],
+      "counterfactualBothCorrectWilson95" : [
+        0.0088814488007954023,
+        0.23613119344674205
+      ],
+      "language" : "en"
+    }
+  ]
+}

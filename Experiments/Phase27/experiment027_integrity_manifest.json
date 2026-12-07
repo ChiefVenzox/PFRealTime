@@ -1,0 +1,62 @@
+{
+  "architecture" : "PFUnifiedNeuralArchitectureV2-10M",
+  "backupFileCount" : 2018,
+  "backupHashFailures" : [
+
+  ],
+  "corpusManifestSHA256" : "46179f769002b2a995305c1af710934409d58b556f3b59e8b8d86e64caab996b",
+  "corpusRecordsSHA256" : "552d1f5628fae0cf40c73105a0af1315379483430fa568b3e8f08ae1bff099e2",
+  "crossSplitExactContentSHAOverlap" : {
+    "train_test" : 0,
+    "train_validation" : 0,
+    "validation_test" : 0
+  },
+  "crossSplitOriginalDocumentIDOverlap" : {
+    "train_test" : 0,
+    "train_validation" : 0,
+    "validation_test" : 0
+  },
+  "decodedParameterCount" : 10130329,
+  "durationSeconds" : 28800.026358166,
+  "execution" : "Swift 6 + MLX-Swift + native Apple Metal scan",
+  "globalStep" : 294860,
+  "hardware" : {
+    "chip" : "Apple M5",
+    "cpuCores" : 10,
+    "unifiedMemoryGB" : 24
+  },
+  "metadataParameterCount" : 10130329,
+  "momentNonfinite" : 0,
+  "negativeVariance" : 0,
+  "nonfiniteWeights" : 0,
+  "optimizerMaxNormalizedStep" : 20,
+  "optimizerSHA256" : "3e8f010b112955ca2f907e5070fba3fe1590aa33d1ec27344142ebb753da4518",
+  "optimizerShapeFailures" : 0,
+  "optimizerStepCount" : 248260,
+  "optimizerTensorCount" : 67,
+  "reportedParameterCount" : 874425,
+  "seeds" : {
+    "audit" : 270027,
+    "decoding" : 270029,
+    "microOverfit" : 270031
+  },
+  "shapeFailures" : [
+
+  ],
+  "sourceCheckpointHashFailures" : [
+
+  ],
+  "splitBytes" : {
+    "test" : 4171964,
+    "train" : 47768880,
+    "validation" : 4538750
+  },
+  "splitDocumentCounts" : {
+    "test" : 763,
+    "train" : 8759,
+    "validation" : 758
+  },
+  "varianceNonfinite" : 0,
+  "weightsMatchMetadata" : true,
+  "weightsSHA256" : "2b952911f9f0f11890875f4bebc89452ef66d7b4737596b265cd3f863af26ade"
+}

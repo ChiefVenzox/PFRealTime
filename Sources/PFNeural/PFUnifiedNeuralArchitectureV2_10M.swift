@@ -61,6 +61,15 @@ public final class PFAdaptiveMemoryV6: @unchecked Sendable {
     public var normGammaState: MLXArray
     public var highwayBeta: MLXArray
 
+    /// Enables Phase 26 native Metal associative matrix scan + threadgroup-resident RMS-band kernels
+    /// after numerical forward & VJP validation passes. Preserves sequential fallback when false.
+    public var useAcceleratedMetalKernels: Bool = true
+
+    /// Experimental Phase 28A-R1 projection modes. The default preserves the
+    /// checkpoint's accelerated training graph and existing production behavior.
+    public enum ProjectionExecution { case fused, separateSequence, separateToken }
+    public var projectionExecution: ProjectionExecution = .fused
+
     private let eps: Float = 1e-5
 
     public typealias MemoryStateV6 = (
@@ -210,7 +219,9 @@ public final class PFAdaptiveMemoryV6: @unchecked Sendable {
         let wg = sigmoid(matmul(x, wWriteGate) + bWriteGate).reshaped([B, 1, 1])
         let eg = sigmoid(matmul(x, wEraseGate) + bEraseGate).reshaped([B, keyDim, 1])
 
-        let writeTensor = matmul(key.reshaped([B, keyDim, 1]), val.reshaped([B, 1, valDim]))
+        // A rank-one outer product has no reduction. Elementwise broadcast retains
+        // FP32 precision and matches the native Metal matrix-memory kernel.
+        let writeTensor = key.reshaped([B, keyDim, 1]) * val.reshaped([B, 1, valDim])
         let eraseFactor = MLXArray(Float(1.0)) - (eg * wg)
         let updatedMat = (state.matrixMem * eraseFactor) + (writeTensor * wg)
         let retrievedVal = matmul(query.reshaped([B, 1, keyDim]), updatedMat).reshaped([B, valDim])
@@ -235,16 +246,31 @@ public final class PFAdaptiveMemoryV6: @unchecked Sendable {
         let B = xSeq.shape[0]
         let T = xSeq.shape[1]
 
-        let wFused = concatenated([
+        let projectionWeights = [
             wR_fast, wB_fast, wG_fast,
             wR_mid, wB_mid, wG_mid,
             wR_phrase, wB_phrase, wG_phrase,
             wR_slow, wB_slow, wG_slow,
             wR_ultra, wB_ultra, wG_ultra,
             wKey, wVal, wQuery, wWriteGate, wEraseGate
-        ], axis: -1)
-
-        let projAll = matmul(xSeq, wFused)
+        ]
+        let projAll: MLXArray
+        switch projectionExecution {
+        case .fused:
+            projAll = matmul(xSeq, concatenated(projectionWeights, axis: -1))
+        case .separateSequence:
+            projAll = concatenated(projectionWeights.map { matmul(xSeq, $0) }, axis: -1)
+        case .separateToken:
+            let totalWidth = projectionWeights.reduce(0) { $0 + $1.shape[1] }
+            var rows: [MLXArray] = []
+            rows.reserveCapacity(T)
+            for t in 0..<T {
+                let x = xSeq[0..., t, 0...].reshaped([B, embeddingDim])
+                let row = concatenated(projectionWeights.map { matmul(x, $0) }, axis: -1)
+                rows.append(row.reshaped([B, 1, totalWidth]))
+            }
+            projAll = concatenated(rows, axis: 1)
+        }
         var col = 0
         func sliceProj(_ width: Int) -> MLXArray {
             let s = projAll[0..., 0..., col..<(col + width)]
@@ -273,6 +299,64 @@ public final class PFAdaptiveMemoryV6: @unchecked Sendable {
         let wgSeq = sigmoid(sliceProj(1) + bWriteGate)
         let egSeq = sigmoid(sliceProj(keyDim) + bEraseGate)
 
+        if useAcceleratedMetalKernels {
+            let rMask = resetMask ?? MLXArray.ones([B, T])
+
+            // 1. Band 1 (Fast) — Threadgroup-resident exact SIMD RMS scan
+            let (sFastSeq, prevFastSeq, sFastFinal) = PFMetalAssociativeScan.scanRMSBandExact(
+                aSeq: pAf, uSeq: uFast, s0: initialState.sFast, resetMask: rMask
+            )
+
+            // 2. Band 2 (Mid) — Fused inter-band GEMM + exact SIMD RMS scan
+            let aMidSeq = sigmoid(-(pRmBase + matmul(sFastSeq, wFastToMid)))
+            let (sMidSeq, prevMidSeq, sMidFinal) = PFMetalAssociativeScan.scanRMSBandExact(
+                aSeq: aMidSeq, uSeq: uMid, s0: initialState.sMid, resetMask: rMask
+            )
+
+            // 3. Band 3 (Phrase) — Fused [wMidToPhrase | wMidToSlow] GEMM + exact SIMD RMS scan
+            let midCoupled = matmul(sMidSeq, concatenated([wMidToPhrase, wMidToSlow], axis: -1))
+            let midToPhraseSeq = midCoupled[0..., 0..., 0..<phraseDim]
+            let midToSlowSeq = midCoupled[0..., 0..., phraseDim..<(phraseDim + slowDim)]
+
+            let aPhraseSeq = sigmoid(-(pRpBase + midToPhraseSeq))
+            let (sPhraseSeq, _, sPhraseFinal) = PFMetalAssociativeScan.scanRMSBandExact(
+                aSeq: aPhraseSeq, uSeq: uPhrase, s0: initialState.sPhrase, resetMask: rMask
+            )
+
+            // 4. Band 4 (Slow) — Fused [wPhraseToSlow | wPhraseOut] GEMM + exact SIMD RMS scan
+            let phraseCoupled = matmul(sPhraseSeq, concatenated([wPhraseToSlow, wPhraseOut], axis: -1))
+            let phraseToSlowSeq = phraseCoupled[0..., 0..., 0..<slowDim]
+            let phraseContribSeq = phraseCoupled[0..., 0..., slowDim..<(slowDim + stateDim)]
+
+            let aSlowSeq = sigmoid(-(pRsBase + midToSlowSeq + phraseToSlowSeq))
+            let (sSlowSeq, prevSlowSeq, sSlowFinal) = PFMetalAssociativeScan.scanRMSBandExact(
+                aSeq: aSlowSeq, uSeq: uSlow, s0: initialState.sSlow, resetMask: rMask
+            )
+
+            // 5. Band 5 (Ultra-Slow) — Batched GEMM + exact SIMD RMS scan
+            let aUltraSeq = sigmoid(-(pRuBase + matmul(sSlowSeq, wSlowToUltra)))
+            let (sUltraSeq, prevUltraSeq, sUltraFinal) = PFMetalAssociativeScan.scanRMSBandExact(
+                aSeq: aUltraSeq, uSeq: uUltra, s0: initialState.sUltra, resetMask: rMask
+            )
+
+            // 6. Associative Matrix Memory [B, 128, 256] — Fused Metal associative scan + VJP
+            let (retrievedSeq, prevMatMeanSeq, finalMat) = PFMetalAssociativeScan.scanAssociativeMatrixMemoryV6(
+                keySeq: keySeq, valSeq: valSeq, querySeq: querySeq,
+                wgSeq: wgSeq, egSeq: egSeq, initMat: initialState.matrixMem, resetMask: rMask
+            )
+
+            let combinedSeq = concatenated([sFastSeq, sMidSeq, sSlowSeq, sUltraSeq, retrievedSeq], axis: -1)
+            let sPrevSeq = concatenated([prevFastSeq, prevMidSeq, prevSlowSeq, prevUltraSeq, prevMatMeanSeq], axis: -1)
+            let outSeq = (combinedSeq * normGammaState) + (sPrevSeq * highwayBeta) + phraseContribSeq
+
+            let finalMem: MemoryStateV6 = (
+                sFast: sFastFinal, sMid: sMidFinal, sPhrase: sPhraseFinal,
+                sSlow: sSlowFinal, sUltra: sUltraFinal, matrixMem: finalMat
+            )
+            return (outputSeq: outSeq, finalState: finalMem)
+        }
+
+        // Trusted Sequential Reference Fallback
         var sFast = initialState.sFast
         var sMid = initialState.sMid
         var sPhrase = initialState.sPhrase
@@ -324,7 +408,7 @@ public final class PFAdaptiveMemoryV6: @unchecked Sendable {
             let vExp = valSeq[0..., t, 0...].reshaped([B, 1, valDim])
             let wg = wgSeq[0..., t, 0...].reshaped([B, 1, 1])
             let eg = egSeq[0..., t, 0...].reshaped([B, keyDim, 1])
-            let writeTensor = matmul(kExp, vExp)
+            let writeTensor = kExp * vExp
             matMem = (matMem * (MLXArray(Float(1.0)) - (eg * wg))) + (writeTensor * wg)
 
             let qExp = querySeq[0..., t, 0...].reshaped([B, 1, keyDim])
@@ -577,7 +661,8 @@ public final class PFUnifiedNeuralArchitectureV2_10M: PFUnifiedArchitectureModel
     public func forwardStep(
         tokenID: Int32,
         state: PFAdaptiveMemoryV6.MemoryStateV6?,
-        allowEarlyExit: Bool = false
+        allowEarlyExit: Bool = false,
+        computeEntropy: Bool = true
     ) -> (logits: MLXArray, nextState: PFAdaptiveMemoryV6.MemoryStateV6, exitStage: Int, entropy: Float, hiddenSummary: MLXArray) {
         let curState: PFAdaptiveMemoryV6.MemoryStateV6
         if tokenID == Int32(ByteEncoder.resetTokenId) || state == nil {
@@ -623,10 +708,56 @@ public final class PFUnifiedNeuralArchitectureV2_10M: PFUnifiedArchitectureModel
         let norm = ((fused - mean) / sqrt(variance + eps)) * lnGamma + lnBeta
 
         let finalLogits = matmul(norm, wFinalOut) + bFinalOut
-        let pFinal = softmax(finalLogits, axis: -1)
-        let entFinal = -(pFinal * log(pFinal + 1e-9)).sum().item(Float.self)
+        let entFinal: Float
+        if computeEntropy {
+            let pFinal = softmax(finalLogits, axis: -1)
+            entFinal = -(pFinal * log(pFinal + 1e-9)).sum().item(Float.self)
+        } else {
+            entFinal = .nan
+        }
 
         return (finalLogits, nextMemState, 3, entFinal, norm)
+    }
+
+    /// Phase 28A-R1 canonical recurrence: one checkpoint-compatible token step
+    /// per position. This intentionally does not use the fused sequence GEMMs.
+    /// Input tokens are discrete; gradients flow through model parameters.
+    public func forwardSequenceCanonical(
+        tokens: MLXArray,
+        initialState: PFAdaptiveMemoryV6.MemoryStateV6? = nil,
+        isDocumentStart: Bool = false
+    ) -> (logits: MLXArray, finalState: PFAdaptiveMemoryV6.MemoryStateV6) {
+        precondition(tokens.shape.count == 2 && tokens.shape[0] == 1 && tokens.shape[1] > 0)
+        let ids = tokens.asArray(Int32.self)
+        var state = isDocumentStart ? nil : initialState
+        var rows: [MLXArray] = []
+        rows.reserveCapacity(ids.count)
+        for id in ids {
+            let (logits, next, _, _, _) = forwardStep(
+                tokenID: id, state: state, allowEarlyExit: false, computeEntropy: false)
+            rows.append(logits.reshaped([1, 1, vocabSize]))
+            state = next
+        }
+        return (concatenated(rows, axis: 1), state!)
+    }
+
+    public func canonicalLoss(
+        tokens: MLXArray,
+        lossMask: MLXArray? = nil,
+        isDocumentStart: Bool = false
+    ) -> MLXArray {
+        let count = tokens.shape[1]
+        precondition(count >= 2)
+        let inputs = tokens[0..., 0..<(count - 1)]
+        let targets = tokens[0..., 1..<count]
+        let (logits, _) = forwardSequenceCanonical(tokens: inputs, isDocumentStart: isDocumentStart)
+        let logProbs = logits - logSumExp(logits, axis: -1, keepDims: true)
+        let tokenNLL = -takeAlong(logProbs, targets.reshaped([1, count - 1, 1]), axis: -1).squeezed(axis: -1)
+        if let mask = lossMask {
+            let targetMask = mask[0..., 1..<count]
+            return (tokenNLL * targetMask).sum() / maximum(targetMask.sum(), MLXArray(Float(1.0)))
+        }
+        return tokenNLL.mean()
     }
 
     public func forwardSequence(
@@ -781,8 +912,13 @@ public struct UnifiedScalingRoadmapEntry: Codable, Sendable {
 }
 
 public enum PFUnifiedScalingRoadmap {
-    public static func generateRoadmap(actualV1Params: Int, actualV2Params: Int, actual1BParams: Int) -> [UnifiedScalingRoadmapEntry] {
-        [
+    public static func generateRoadmap(
+        actualV1Params: Int,
+        actualV2Params: Int,
+        actual1BParams: Int,
+        actualV3DeltaParams: Int? = nil
+    ) -> [UnifiedScalingRoadmapEntry] {
+        var list: [UnifiedScalingRoadmapEntry] = [
             UnifiedScalingRoadmapEntry(
                 profileName: "PFUnifiedNeuralArchitectureV1",
                 architectureFamily: "Unified",
@@ -799,7 +935,7 @@ public enum PFUnifiedScalingRoadmap {
             UnifiedScalingRoadmapEntry(
                 profileName: "PFUnifiedNeuralArchitectureV2-10M",
                 architectureFamily: "Unified",
-                implementationStatus: "Implemented & Verified in Phase 25",
+                implementationStatus: "Implemented & Verified in Phase 25–27 (Step 176,382)",
                 targetParameters: 10_000_000,
                 exactParameters: actualV2Params,
                 embeddingDim: 512,
@@ -808,7 +944,24 @@ public enum PFUnifiedScalingRoadmap {
                 matrixMemoryShape: "128x256",
                 hierarchicalStages: [768, 1152, 1536],
                 estimated8BitTrainRAM_MB: 142.0
-            ),
+            )
+        ]
+        if let v3 = actualV3DeltaParams {
+            list.append(UnifiedScalingRoadmapEntry(
+                profileName: "PFUnifiedNeuralArchitectureV3-10M-Delta",
+                architectureFamily: "Unified",
+                implementationStatus: "Implemented & Verified in Phase 28 (Delta-Rule Relational Memory)",
+                targetParameters: 10_130_000,
+                exactParameters: v3,
+                embeddingDim: 512,
+                temporalBands: 5,
+                stateVectorDim: 1280,
+                matrixMemoryShape: "256x128 (Delta-Rule)",
+                hierarchicalStages: [768, 1152, 1536],
+                estimated8BitTrainRAM_MB: 148.0
+            ))
+        }
+        list.append(contentsOf: [
             UnifiedScalingRoadmapEntry(
                 profileName: "PFUnified-50M (Roadmap)",
                 architectureFamily: "Unified",
@@ -887,6 +1040,7 @@ public enum PFUnifiedScalingRoadmap {
                 hierarchicalStages: [6144, 8192, 12288],
                 estimated8BitTrainRAM_MB: 11420.0
             )
-        ]
+        ])
+        return list
     }
 }

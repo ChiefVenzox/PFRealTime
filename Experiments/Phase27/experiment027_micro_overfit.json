@@ -1,0 +1,107 @@
+{
+  "actualOptimizerSteps" : 40,
+  "finalHeldoutNLLByExample" : [
+    2.2118139266967773,
+    4.2975177764892578
+  ],
+  "finalMeanTrainNLL" : 0.19144348800182343,
+  "finalTrainNLLByExample" : [
+    0.038914203643798828,
+    0.2816922664642334,
+    0.19474303722381592,
+    0.25042444467544556
+  ],
+  "gradientClipNorm" : 1,
+  "heldoutExamples" : [
+    {
+      "answer" : "green",
+      "label" : "heldout_entity",
+      "prompt" : "Fact: L=green. Question: L? Answer: "
+    },
+    {
+      "answer" : "dorn",
+      "label" : "heldout_composition",
+      "prompt" : "Fact: Every miv is a dorn. Sela is a miv. Question: Sela? Answer: "
+    }
+  ],
+  "history" : [
+    {
+      "currentTrainingNLL" : 4.6141371726989746,
+      "meanHeldoutNLL" : 3.3039486408233643,
+      "meanTrainingNLL" : 3.0962428450584412,
+      "preclipGradientNorm" : 45.881969451904297,
+      "step" : 1
+    },
+    {
+      "currentTrainingNLL" : 1.6874489784240723,
+      "meanHeldoutNLL" : 2.8917121887207031,
+      "meanTrainingNLL" : 1.3123892545700073,
+      "preclipGradientNorm" : 18.346321105957031,
+      "step" : 10
+    },
+    {
+      "currentTrainingNLL" : 0.76220965385437012,
+      "meanHeldoutNLL" : 2.9497182369232178,
+      "meanTrainingNLL" : 0.65490250289440155,
+      "preclipGradientNorm" : 8.7560262680053711,
+      "step" : 20
+    },
+    {
+      "currentTrainingNLL" : 0.58542317152023315,
+      "meanHeldoutNLL" : 3.0847927331924438,
+      "meanTrainingNLL" : 0.35282164812088013,
+      "preclipGradientNorm" : 8.5871076583862305,
+      "step" : 30
+    },
+    {
+      "currentTrainingNLL" : 0.26690435409545898,
+      "meanHeldoutNLL" : 3.2546658515930176,
+      "meanTrainingNLL" : 0.19144348800182343,
+      "preclipGradientNorm" : 6.9833226203918457,
+      "step" : 40
+    }
+  ],
+  "initialHeldoutNLLByExample" : [
+    2.512423038482666,
+    3.9940638542175293
+  ],
+  "initialMeanTrainNLL" : 3.2913867831230164,
+  "initialTrainNLLByExample" : [
+    4.6141371726989746,
+    3.4504315853118896,
+    2.4059710502624512,
+    2.69500732421875
+  ],
+  "interpretationLimit" : "Fitting four short masked answers cannot establish semantic generalization.",
+  "isolatedModel" : true,
+  "learningRate" : 0.0001,
+  "maximumSteps" : 40,
+  "nonfiniteEncountered" : false,
+  "predeclaredLearnabilitySignalPassed" : true,
+  "productionWeightsModified" : false,
+  "seed" : 270031,
+  "sourceCheckpointStep" : 294860,
+  "trainExamples" : [
+    {
+      "answer" : "ABAB",
+      "label" : "deterministic_pattern",
+      "prompt" : "Pattern: ABABAB. Continue: "
+    },
+    {
+      "answer" : "red",
+      "label" : "entity_attribute",
+      "prompt" : "Fact: K=red. Question: K? Answer: "
+    },
+    {
+      "answer" : "four",
+      "label" : "question_answer",
+      "prompt" : "Question: two plus two? Answer: "
+    },
+    {
+      "answer" : "blue",
+      "label" : "context_response",
+      "prompt" : "Fact: Mira owns a blue key. Question: key color? Answer: "
+    }
+  ],
+  "trainNLLReductionFraction" : 0.9418350073642292
+}

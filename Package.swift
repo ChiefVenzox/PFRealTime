@@ -15,6 +15,9 @@ let package = Package(
         .library(name: "PFGrowth", targets: ["PFGrowth"]),
         .library(name: "PFBenchmark", targets: ["PFBenchmark"]),
         .executable(name: "pfcli", targets: ["PFCLI"]),
+        .executable(name: "pfphase27audit", targets: ["PFPhase27AuditCLI"]),
+        .executable(name: "pfphase28math", targets: ["PFPhase28MathCLI"]),
+        .executable(name: "pfphase28ar1", targets: ["PFPhase28AR1CLI"]),
     ],
     dependencies: [
         .package(url: "https://github.com/ml-explore/mlx-swift", "0.31.1"..."0.31.6"),
@@ -47,7 +50,8 @@ let package = Package(
                 .product(name: "MLX", package: "mlx-swift"),
                 .product(name: "MLXRandom", package: "mlx-swift"),
             ],
-            path: "Sources/PFNeural"
+            path: "Sources/PFNeural",
+            exclude: ["PFMetalAssociativeScan.metal"]
         ),
 
         // Native dataset engine, cross-entropy loss, AdamW, TBPTT training loop
@@ -118,6 +122,36 @@ let package = Package(
                 "PFBenchmark",
             ],
             path: "Sources/PFCLI"
+        ),
+
+        .executableTarget(
+            name: "PFPhase27AuditCLI",
+            dependencies: [
+                "PFCore", "PFByteEngine", "PFNeural", "PFTraining",
+                .product(name: "MLX", package: "mlx-swift"),
+                .product(name: "MLXRandom", package: "mlx-swift"),
+            ],
+            path: "Experiments/Phase27/Sources"
+        ),
+
+        .executableTarget(
+            name: "PFPhase28MathCLI",
+            dependencies: [
+                "PFCore", "PFByteEngine", "PFNeural", "PFTraining",
+                .product(name: "MLX", package: "mlx-swift"),
+                .product(name: "MLXRandom", package: "mlx-swift"),
+            ],
+            path: "Experiments/Phase28/Sources"
+        ),
+
+        .executableTarget(
+            name: "PFPhase28AR1CLI",
+            dependencies: [
+                "PFCore", "PFByteEngine", "PFNeural", "PFTraining",
+                .product(name: "MLX", package: "mlx-swift"),
+                .product(name: "MLXRandom", package: "mlx-swift"),
+            ],
+            path: "Experiments/Phase28AR1/Sources"
         ),
 
         // Unit & Integration Tests

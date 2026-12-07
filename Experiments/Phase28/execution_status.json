@@ -1,0 +1,33 @@
+{
+  "phase": 28,
+  "verdict": "PARTIAL",
+  "researchTrainingStarted": false,
+  "phase29Started": false,
+  "phase28A": {
+    "status": "FAIL",
+    "predeclaredMaximumAbsoluteLogit": 0.02,
+    "measuredMaximumAbsoluteLogitAfterCorrection": 2.18621826171875,
+    "heldoutSampleMaximumAbsoluteLogitAfterCorrection": 3.162994384765625,
+    "streamingDecoderResetDefectCorrected": true,
+    "matrixOuterProductNumericalDefectCorrected": true,
+    "originalCheckpointIntact": true,
+    "sourceCheckpointIntact": true,
+    "backupFilesVerified": 2018
+  },
+  "gates": {
+    "A_mathematical_correctness": "FAIL",
+    "B_data_integrity": "NOT_EVALUATED_GATE_A_BLOCK",
+    "C_basic_semantics": "NOT_EVALUATED_GATE_A_BLOCK",
+    "D_generalization": "NOT_EVALUATED_GATE_A_BLOCK",
+    "E_language_modeling_preservation_after_adaptation": "NOT_EVALUATED_GATE_A_BLOCK",
+    "F_parameter_and_compute_efficiency_of_adaptation": "NOT_EVALUATED_GATE_A_BLOCK",
+    "G_integrity": "PASS"
+  },
+  "protectedReferenceParameterCount": 10130329,
+  "originalPhase26SampleBPB": 2.0610866278004463,
+  "currentFullMetalSampleBPB": 2.061086653604012,
+  "correctedStepSampleBPB": 2.0612726096071805,
+  "historicalPhase27SemanticGeneration": "0/30 acceptable",
+  "semanticLearningCandidate": null,
+  "phase28ResearchCheckpoint": null
+}

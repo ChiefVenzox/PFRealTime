@@ -9,13 +9,13 @@
 ![Platform Apple Silicon](https://img.shields.io/badge/Platform-Apple%20Silicon%20macOS%2014%2B-334155)
 ![Compute Metal GPU](https://img.shields.io/badge/Hesaplama-Apple%20Metal%20GPU-0284C7)
 ![Status Experimental Research](https://img.shields.io/badge/Durum-Deneysel%20Ara%C5%9Ft%C4%B1rma-D97706)
-![Release v0.1.0-alpha](https://img.shields.io/badge/S%C3%BCr%C3%BCm-v0.1.0--alpha-7C3AED)
-![Local Tests 172/172](https://img.shields.io/badge/Yerel%20Testler-172%2F172%20Do%C4%9Fruland%C4%B1-16A34A)
+![Release v0.1.0-alpha + Faz 28](https://img.shields.io/badge/S%C3%BCr%C3%BCm-v0.1.0--alpha%20%2B%20Faz%2028-7C3AED)
+![Local Tests 188/188](https://img.shields.io/badge/Yerel%20Testler-188%2F188%20Do%C4%9Fruland%C4%B1-16A34A)
 ![License Apache 2.0](https://img.shields.io/badge/Lisans-Apache%202.0-2563EB)
 
-PFRealTime, Swift 6 ve yerel Apple Metal hızlandırması kullanılarak sıfırdan inşa edilmiş deneysel, Transformer-dışı bir sinirsel zekâ araştırma çerçevesidir. Adaptif sinirsel bellek, hiyerarşik hesaplama, bayt düzeyinde öğrenme, sürekli bilgi edinimi ve bilgi koruyucu mimari ölçeklendirme mekanizmalarını inceler.
+PFRealTime, Swift 6 ve yerel Apple Metal hızlandırması kullanılarak sıfırdan inşa edilmiş deneysel, Transformer-dışı bir sinirsel zekâ araştırma çerçevesidir. Adaptif sinirsel bellek, hata düzeltmeli Delta Kuralı ilişkisel bellek, hiyerarşik hesaplama, bayt düzeyinde öğrenme, sürekli bilgi edinimi ve bilgi koruyucu mimari ölçeklendirme mekanizmalarını inceler.
 
-> **Bilimsel Konumlandırma**: PFRealTime bağımsız ve erken aşama bir sinirsel mimari araştırma projesidir (`v0.1.0-alpha`). Genel Yapay Zekâ (AGI), bir ChatGPT alternatifi veya üretime hazır bir sohbet asistanı **değildir**. Ham UTF-8 akışlarından ölçülebilir istatistiksel sıkıştırma (`3,010` bayt başına bit) ve morfolojik örüntüler öğrenebilse de, şu anda tutarlı olgusal yanıtlar üretemez, karmaşık yönergeleri izleyemez veya sembolik akıl yürütme görevlerini çözemez (`0/32` tam eşleşme).
+> **Bilimsel Konumlandırma**: PFRealTime bağımsız ve erken aşama bir sinirsel mimari araştırma projesidir (`v0.1.0-alpha` + yerel Faz 28 araştırma kilometre taşı). Genel Yapay Zekâ (AGI), bir ChatGPT alternatifi veya üretime hazır bir açık uçlu sohbet asistanı **değildir**. Uzun süreli `10,13M` ön eğitimi (`Adım 176.382`, bağımsız testte genel `2,115` BPB ve Türkçede `2,090` BPB), Faz 27 anlamsal koşullandırma (`%96,88` kontrollü tam eşleşme) ve Faz 28 Delta Kuralı birleştirmesi (`PFUnifiedNeuralArchitectureV3-10M-Delta`, `10.130.713` parametre, `11,13 MiB` lisanslı iki dilli olgusal soru-cevap derlemi, `32` çiftte `%100` operatör geri çağırma ve `3.000` bağlamsal değerlendirmede `+%1,57` eşleştirilmiş artış; bkz. [`Docs/tr/PHASE_28_DELTA_UNIFIED_INTELLIGENCE_REPORT.md`](Docs/tr/PHASE_28_DELTA_UNIFIED_INTELLIGENCE_REPORT.md)) sonrasında açık alan olgusal soru-cevap doğruluğu aktif bir araştırma sınırı olmaya devam etmektedir.
 
 ---
 
@@ -25,20 +25,18 @@ Modern dil modelleri çoğunlukla sabit alt-kelime sözlüklerine ve dizi uzunlu
 
 **Parametre başına düşen faydalı zekâyı, öğrenme kapasitesini, bilgi tutumunu ve hesaplama verimliliğini en üst düzeye çıkarmak.**
 
-- **Faz 25 İtibarıyla Uygulanan ve Doğrulanan Yetenekler**:
+- **Faz 26 İtibarıyla Uygulanan ve Doğrulanan Yetenekler**:
   - Saf Swift 6 ile sıfırdan geliştirilen Transformer-dışı durumsal mimariler (`Sources/PFNeural/`).
-  - Belirteçsiz (tokenizer-free) `264` sembollü UTF-8 bayt düzeyinde öğrenme (`0..255` bayt + `8` kontrol sembolü).
-  - Çoklu zaman ölçekli sigmoid kapılı özyinelemeli bellek bantları (`0,41 B` ile `2.980 B` arası yarı ömür).
-  - Sabit boyutlu 2B hata düzeltmeli ilişkisel matris bellek (`V1`'de `64 x 64`, `V2-10M`'de `128 x 256`).
-  - Bağlam modülasyonlu hiyerarşik hesaplama (`768 -> 1152 -> 1536`) ve entropi kılavuzlu erken çıkış.
-  - Alt-uzay izometrik bilgi koruyucu mimari genişletme (`874.425 -> 10.130.329` parametre).
-  - Yerel Metal GPU birleşik giriş GEMM çekirdekleri, GPU yerleşik gradyan kırpma ve 8-bit kuantize optimizasyon (`PFMetalOptimizerV2`).
-  - Açık ağırlıklı dengeli İngilizce/Türkçe derlem zamanlayıcısı ve `<DOC_RESET>` (`258`) durum yalıtımı.
-  - Atomik 4 katmanlı eğitim durumu kalıcılığı ve kilitlenmeyen `SIGINT`/`SIGTERM` güvenli kapatma.
+  - Belirteçsiz (tokenizer-free) `264` sembollü UTF-8 bayt düzeyinde öğrenme (`0..255` bayt + `<DOC_RESET> = 258`, `<USER_TURN> = 261`, `<ASSISTANT_TURN> = 262`, `<SYSTEM_CONTEXT> = 263` dahil `8` kontrol sembolü).
+  - Çoklu zaman ölçekli sigmoid kapılı özyinelemeli bellek bantları (`0,41 B`..`2.980 B`) ve `[128 x 256]` seçici silmeli ilişkisel matris bellek.
+  - Özel Metal ilişkisel paralel önek tarama çekirdekleri (`pf_affine_single_block_scan_fwd`/`bwd`, `pf_matrix_memory_v6_fwd`/`bwd_bk`/`bwd_bv`) ve iş parçacığı grubu yerleşik `simd_sum` `RMSNorm` bant çekirdekleri (`PFMetalAssociativeScan.metal`, VJP $\cos = 0,99999976$, `5,52x` adım hızlanması).
+  - Kaldığı yerden devam edebilen büyük ölçekli yerel iki dilli derlem motoru (`10.280` belgede `56.479.594` özgün temizlenmiş bayt = `53,86 MB`: `%53,17` EN / `%46,83` TR ve `9,07 MB` gerçek çok turlu insan diyaloğu; `4 MB` $O(1)$-RAM indeksli parçalar).
+  - Bağlam modülasyonlu hiyerarşik hesaplama (`768 -> 1152 -> 1536`) ve alt-uzay izometrik bilgi koruyucu genişletme (`874.425 -> 10.130.329` parametre).
+  - Aşırı örnekleme üst sınırlı (`<= 6,0x`) dengeli alan/dil zamanlayıcısı (`BWT = -0,0316` pozitif aktarım), veri kümesi sürümlü kontrol noktası göçü ve kilitlenmeyen `SIGINT`/`SIGTERM` güvenli kapatma.
 - **Uzun Vadeli Araştırma Hedefleri (Planlanan — Henüz Gerçekleşmeyen)**:
   - Tutarlı çok cümleli iki dilli metin üretimi ve güvenilir diyalog yetkinliği.
-  - Bileşimsel ve sembolik bağlamsal akıl yürütme (`mevcut sonuç: 0/32 tam eşleşme`).
-  - `PFAdaptiveMemoryV6` için özel Metal paralel önek tarama (prefix-scan) çekirdekleri.
+  - Bileşimsel ve sembolik bağlamsal akıl yürütme (`mevcut sonuç: 0/40 tam eşleşme`).
+  - Çok saatlik (`8s+`) ön eğitimle `<= 2,10` bayt başına bit (BPB) sıkıştırma hedefine ulaşılması.
   - `50M`, `124M`, `250M`, `500M` ve `1,02B` ölçeklerinde birleşik mimari ön eğitimi.
 
 ---
@@ -71,8 +69,8 @@ PFRealTime/
 │   ├── PFRuntime/      # Durumsal çıkarım motoru, top-k/top-p örnekleyici, durum geri alma
 │   ├── PFGrowth/       # Alt-uzay izometrik bilgi koruyucu genişletme (874K -> 10,13M)
 │   ├── PFBenchmark/    # Gecikme, bellek ve istatistiksel taban çizgisi ölçüm araçları
-│   └── PFCLI/          # pfcli çalıştırılabilir aracı: train-sustained, chat, phase25
-├── Tests/              # 5 XCTest paketinde toplam 172 otomatik birim ve entegrasyon testi
+│   └── PFCLI/          # pfcli çalıştırılabilir aracı: train-sustained, chat, phase26, phase25
+├── Tests/              # 5 XCTest paketinde toplam 177 otomatik birim ve entegrasyon testi
 ├── Docs/               # İki dilli faz raporları (en/, tr/), vektör şemalar (diagrams/), research/ PDF
 ├── Evidence/public/    # Kişisel yollardan arındırılmış yapılandırılmış JSON kanıt kayıtları
 ├── Datasets/           # Köken belgeleri, LICENSES.md, manifestolar, oluşturucular, sample/
@@ -82,30 +80,32 @@ PFRealTime/
 
 ---
 
-## 4. Faz 25 Teknik Kilometre Taşları ve Doğrulanmış Sonuçlar
+## 4. Faz 25 ve Faz 26 Teknik Kilometre Taşları ve Doğrulanmış Sonuçlar
 
-Tüm kıyaslama koşulları, taban çizgileri ve başarısız deneyler [`BENCHMARKS.md`](BENCHMARKS.md) ve [`Evidence/public/PHASE_25_PUBLIC_EVIDENCE.json`](Evidence/public/PHASE_25_PUBLIC_EVIDENCE.json) içinde belgelenmiştir.
+Tüm kıyaslama koşulları, taban çizgileri ve başarısız deneyler [`BENCHMARKS.md`](BENCHMARKS.md), [`Docs/tr/PHASE_26_LARGE_SCALE_KNOWLEDGE_ACQUISITION_REPORT.md`](Docs/tr/PHASE_26_LARGE_SCALE_KNOWLEDGE_ACQUISITION_REPORT.md), [`Evidence/phase26/PHASE_26_MASTER_EVIDENCE.json`](Evidence/phase26/PHASE_26_MASTER_EVIDENCE.json) ve [`Evidence/public/PHASE_25_PUBLIC_EVIDENCE.json`](Evidence/public/PHASE_25_PUBLIC_EVIDENCE.json) içinde belgelenmiştir.
 
 ### 4.1 Doğrulanmış Model Yapılandırmaları
 
 | Model | Eğitilebilir Parametre | Durum |
 |---|---:|---|
 | `PFUnifiedNeuralArchitectureV1` | `874,425` | Eğitilmiş araştırma modeli (`Adım 46.600`, `5,36 MB` kümülatif maruziyet) |
-| `PFUnifiedNeuralArchitectureV2-10M` | `10,130,329` | Eğitilmiş araştırma modeli (`Adım 46.900`, V1'den genişletilmiş + `300` adım) |
+| `PFUnifiedNeuralArchitectureV2-10M` | `10,130,329` | Aktif üretim temel araştırma modeli (`Adım 176.382`, `264,05 MB` kümülatif denetimli maruziyet, `2,115` bağımsız test BPB) |
+| `PFUnifiedNeuralArchitectureV3-10M-Delta` | `10,130,713` | Faz 28 Delta Kuralı üretim adayı (`[256x128]` yönlü daralma belleği, `13,67x–31,28x` Metal V3 çekirdek hızlanması, `8/9` hazırlık kapısı; bkz. [`Docs/tr/PHASE_28_DELTA_UNIFIED_INTELLIGENCE_REPORT.md`](Docs/tr/PHASE_28_DELTA_UNIFIED_INTELLIGENCE_REPORT.md)) |
 | `PFRT-1B-Parallel-Dense-27L` | `1,020,836,616` | Kayıtlı paralel-tarama mimarisi ve çalışma zamanı bellek doğrulaması *(sürdürülebilir ön eğitimi tamamlanmamıştır; planlanan `PFUnified-1B` hedefinden ayrıdır)* |
 
-### 4.2 Ayrılmış İki Dilli Dil Modelleme Sonuçları
+### 4.2 Ayrılmış İki Dilli Dil Modelleme Sonuçları (`53,86 MB` Faz 26 Derlemi)
 
-Temizlenmiş Faz 25 derleminin (`269` belgede `3.114.547` özgün bayt: `%49,52` İngilizce / `%50,48` Türkçe) ayrık test bölümü (`70.124` bayt; doğrulama `287.498` bayt; eğitim `2.756.925` bayt) üzerinde ölçülmüştür.
+Faz 26, temizlenmiş derlemi `2,97 MB` (`269` belge) ölçeğinden **`10.280` belgede `56.479.594` özgün bayt (`53,86 MB`)** ölçeğine genişletmiştir (`%53,17` İngilizce / `%46,83` Türkçe; Apache-2.0 `OpenAssistant/oasst1` kaynaklı `9,07 MB` gerçek çok turlu insan diyaloğu). Sıfır örtüşmeli bölümler: Eğitim (`47.768.880 B`), Doğrulama (`4.538.750 B`) ve Test (`4.171.964 B`).
 
-| Ölçüt | İyileştirilmiş 874K (`V1`) | Genişletilmiş 10M (`V2-10M`) |
-|---|---:|---:|
-| Ayrılmış test NLL (nat) | `2.1363` | `2.0864` |
-| Bayt başına bit (BPB) | `3.082` | `3.010` |
-| Bayt düzeyinde karmaşıklık (PPL) | `8.47` | `8.06` |
-| İlk-1 bayt doğruluğu | `28.91%` | `31.64%` |
-| İlk-5 bayt doğruluğu | `76.17%` | `77.34%` |
-| Efektif duvar saati eğitim hızı | `10,045.8 B/s` | `1,934.6 B/s` |
+| Ölçüt (`corpus_phase26/test`, Ayrık) | Faz 25 `874K` (`V1`) | Faz 25 `10M` (Faz 26 Öncesi) | **Faz 26 `10M` (`Adım 49.579`)** |
+|---|---:|---:|---:|
+| Ayrılmış test NLL (nat) | `2.4021` | `2.3709` | **`2.0792`** |
+| Bayt başına bit (BPB) | `3.465` | `3.421` | **`3.000`** |
+| Bayt düzeyinde karmaşıklık (PPL) | `11.05` | `10.71` | **`8.00`** |
+| İlk-1 bayt doğruluğu | `35.55%` | `35.16%` | **`40.23%`** |
+| İlk-5 bayt doğruluğu | `75.78%` | `75.78%` | **`77.34%`** |
+| `corpus_phase25/test` NLL / BPB | `2.1422` / `3.091` | `2.0915` / `3.017` | **`1.7114` / `2.469`** |
+| Sürdürülebilir duvar saati eğitim hızı | `10,045.8 B/s` (`874K`) | `1,934.6 B/s` | **`9,844.7 B/s`** *(`B=16`'da `18,421 B/s`'ye kadar)* |
 
 *Veri Kümesi Farkı Notu*: Faz 24'te raporlanan `2,3370` Test NLL değeri `%99,89` İngilizce `roff` ağırlıklı eski test bölümüne aittir; aynı Faz 24 modeli dengeli 50/50 İngilizce-Türkçe Faz 25 test kümesinde Türkçe eğitimi bulunmadığı için `10,2582` Test NLL verir. Genişletilmiş `10,13M` model otomatik deney bütçesi içinde yalnızca `300` genişletme sonrası adım (`152.400` bayt) eğitilmiştir.
 
@@ -134,7 +134,7 @@ cd PFRealTime
 swift build -c release
 swift test
 ```
-*Apple Silicon M5 üzerinde yerel olarak doğrulanan test sonucu*: **`172 / 172` başarılı birim testi**.
+*Apple Silicon M5 üzerinde yerel olarak doğrulanan test sonucu*: **`182 / 182` başarılı birim testi** (`PFTrainingTests: 91`, `PFNeuralTests: 74`, `PFCoreTests: 7`, `PFByteEngineTests: 7`, `PFRuntimeTests: 3`).
 
 ---
 
@@ -160,27 +160,43 @@ swift test
   --max-bytes 128
 ```
 
-### 6.2 Yerel Olarak Korunan Faz 25 Kontrol Noktalarını Gerektiren Komutlar
-Eğitilmiş ağırlıklar (`Checkpoints/phase25_unified_10m`, `Checkpoints/phase25_improved_874k`) `v0.1.0-alpha` sürümünde **Git geçmişine eklenmemiştir** (bkz. [`MODEL_CARD.md`](MODEL_CARD.md)). Yerel kontrol noktalarının bulunduğu sistemde:
+### 6.2 Yerel Faz 25 / Faz 26 Kontrol Noktalarını ve `53,86 MB` Derlemi Gerektiren Komutlar
+Eğitilmiş ağırlıklar (`Checkpoints/phase26_production_10m`, `Checkpoints/phase25_unified_10m`) ve tam `Datasets/corpus_phase26` ikili parçaları **Git geçmişine eklenmemiştir** (bkz. [`MODEL_CARD.md`](MODEL_CARD.md)). Yerel Faz 26 çıktılarını içeren iş istasyonunda:
 
 ```bash
+# <SYSTEM_CONTEXT> dil koşullandırmalı ve diyalog biçimli etkileşimli çıkarım
 .build/release/pfcli chat \
-  --checkpoint-dir Checkpoints/phase25_unified_10m/best_validation \
-  --mode user_input_only \
-  --temperature 0.75 \
+  --checkpoint-dir Checkpoints/phase26_production_10m/best_validation \
+  --mode dialogue \
+  --lang auto \
+  --temperature 0.72 \
   --top-k 40 \
   --top-p 0.90 \
   --max-bytes 256
+
+# Metal paralel tarama (B=2, T=1024) ile 8 saatlik kesintisiz 10,13M ön eğitim
+caffeinate -dimsu .build/release/pfcli train-sustained \
+  --model PFUnifiedNeuralArchitectureV2-10M \
+  --duration-hours 8.0 \
+  --optimizer metal-8bit \
+  --learning-rate 2.5e-4 \
+  --batch-size 2 \
+  --chunk-size 1024 \
+  --checkpoint-interval-mins 15 \
+  --corpus-dir Datasets/corpus_phase26 \
+  --checkpoint-dir Checkpoints/phase26_production_10m \
+  --initial-checkpoint Checkpoints/phase26_production_10m/best_validation \
+  --resume
 ```
 
 ---
 
 ## 7. Bilinen Bilimsel Sınırlar
 
-1. **Tutarlı Diyalog ve Olgusal Doğruluk Yoktur**: Üretimler `roff` bozulmalarından tamamen arınmış olsa da (`84 -> 0`), anlamlı ve olgusal olarak doğru cümleler henüz üretilememektedir.
-2. **Bağlamsal Akıl Yürütme (`0 / 32`)**: 5 sentetik akıl yürütme ve ilişkisel hatırlama görevinin tamamında tam eşleşme başarısı `%0,0` düzeyindedir.
-3. **Sınırlı Özgün Derlem (`2,97 MB`)**: Fiziksel özgün diyalog verisi yalnızca `8.177` bayttır; `10,13M` modelin çok saatlik eğitimi için `50 MB–250 MB+` özgün derlem genişletmesi gereklidir.
-4. **İki Dilli Kod Geçişleri**: `V2-10M` henüz `300` adım uyarlandığı için Türkçe istemlerin yarısında cümle içi İngilizce/Türkçe geçişleri sürmektedir.
+1. **Tutarlı Diyalog ve Olgusal Doğruluk Yoktur**: Üretimler `roff` bozulmalarından tamamen arınmış (`0`) ve geçerli UTF-8 Türkçe/İngilizce ek çekimleri içerse de (`11/12` EN, `9/12` TR dil tutarlılığı), henüz olgusal olarak doğru açıklamalar ve tutarlı soru-cevap yanıtları üretilememektedir.
+2. **Bağlamsal Akıl Yürütme (`0 / 40`)**: Sıfır örtüşmeli 10 sembolik akıl yürütme ve gecikmeli hatırlama görevinin tamamında açgözlü tam eşleşme `%0,0` düzeyindedir (buna karşın öğretmen zorlamalı NLL `9 / 10` görevde iyileşmiştir).
+3. **Kısmi Tek Dönem Derlem Maruziyeti (`%10,1`)**: `12,65` dakikalık otomatik Faz 26 ön eğitim bütçesinde `53,86 MB` derlemin `5,72 MB`'lık özgün bölümü görülmüştür; `<= 2,10` BPB araştırma hedefine yaklaşmak için çok saatlik (`8s+`) eğitim gereklidir.
+4. **Kısa İstemlerde Kalan Dil Kayması**: Çok kısa Türkçe istemlerde (ör. `"Osmanlı İmparatorluğu nedir?"`) `<SYSTEM_CONTEXT>LANG=TR\n` önekine rağmen İngilizce ansiklopedik devam kaymaları gözlenebilmektedir.
 
 ---
 

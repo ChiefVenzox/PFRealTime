@@ -89,6 +89,20 @@ final class PFByteEngineTests: XCTestCase {
         XCTAssertEqual(validRes, "A")
     }
 
+    func testStreamingDecoderDoesNotMergeUTF8AcrossDocumentReset() {
+        let decoder = StreamingByteDecoder()
+        let decoded = decoder.feed([0xC3, ByteEncoder.resetTokenId, 0xA9])
+        XCTAssertEqual(decoded, "\u{FFFD}\u{FFFD}")
+        XCTAssertEqual(decoder.flush(), "")
+    }
+
+    func testStreamingDecoderPreservesCompleteScalarsAcrossBoundaries() {
+        let decoder = StreamingByteDecoder()
+        let tokens = [0xC3, 0xA9, ByteEncoder.resetTokenId, 0x41,
+                      0xC3, ByteEncoder.eosTokenId, 0xA9]
+        XCTAssertEqual(decoder.feed(tokens), "éA\u{FFFD}\u{FFFD}")
+    }
+
     func testByteEmbeddingShape() {
         let embedding = ByteEmbedding(embeddingDim: 64, includeTemporal: true)
         XCTAssertEqual(embedding.weight.shape, [ByteEncoder.vocabSize, 64])

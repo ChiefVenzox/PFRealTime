@@ -1,0 +1,109 @@
+{
+  "note" : "Supplementary fixed probes; literal corpus overlap not independently certified.",
+  "probeCount" : 12,
+  "random" : {
+    "conditions" : [
+      {
+        "conditionalInfoGainNats" : 0,
+        "conditionName" : "correct_question",
+        "meanFirstTokenJSDNats" : 0,
+        "meanResponseNLL" : 5.5760709999999998
+      },
+      {
+        "conditionalInfoGainNats" : 0.008740902,
+        "conditionName" : "empty_question",
+        "meanFirstTokenJSDNats" : 0.00014701450000000001,
+        "meanResponseNLL" : 5.5848117000000004
+      },
+      {
+        "conditionalInfoGainNats" : 0.0071463585,
+        "conditionName" : "random_question",
+        "meanFirstTokenJSDNats" : 0.000114676346,
+        "meanResponseNLL" : 5.5832170000000003
+      },
+      {
+        "conditionalInfoGainNats" : -0.00010061264,
+        "conditionName" : "shuffled_question_bytes",
+        "meanFirstTokenJSDNats" : 1.2208052e-05,
+        "meanResponseNLL" : 5.5759699999999999
+      },
+      {
+        "conditionalInfoGainNats" : 0.00067949294999999996,
+        "conditionName" : "contradictory_question",
+        "meanFirstTokenJSDNats" : 3.2679363000000003e-05,
+        "meanResponseNLL" : 5.5767502999999996
+      },
+      {
+        "conditionalInfoGainNats" : 3.3855439999999997e-05,
+        "conditionName" : "paraphrased_question",
+        "meanFirstTokenJSDNats" : 3.5705199999999998e-05,
+        "meanResponseNLL" : 5.5761045999999999
+      },
+      {
+        "conditionalInfoGainNats" : 0.0024857519999999999,
+        "conditionName" : "unrelated_question",
+        "meanFirstTokenJSDNats" : 7.4924756000000004e-05,
+        "meanResponseNLL" : 5.5785565000000004
+      }
+    ],
+    "correctAnswerRank1Acc" : 0.16666666999999999,
+    "correctContextNLL" : 5.5760709999999998,
+    "greedyExactMatchAcc" : 0,
+    "heldOutItemCount" : 12,
+    "modelLabel" : "random_v2_10m",
+    "paraphraseConsistencyCosine" : 0.99985725000000003
+  },
+  "seed" : 270027,
+  "trained" : {
+    "conditions" : [
+      {
+        "conditionalInfoGainNats" : 0,
+        "conditionName" : "correct_question",
+        "meanFirstTokenJSDNats" : 0,
+        "meanResponseNLL" : 2.0931877999999999
+      },
+      {
+        "conditionalInfoGainNats" : 0.28822732000000001,
+        "conditionName" : "empty_question",
+        "meanFirstTokenJSDNats" : 0.17272972,
+        "meanResponseNLL" : 2.3814150999999999
+      },
+      {
+        "conditionalInfoGainNats" : 0.42249130000000001,
+        "conditionName" : "random_question",
+        "meanFirstTokenJSDNats" : 0.14040871999999999,
+        "meanResponseNLL" : 2.5156790999999998
+      },
+      {
+        "conditionalInfoGainNats" : 0.0067782399999999996,
+        "conditionName" : "shuffled_question_bytes",
+        "meanFirstTokenJSDNats" : 0.083254069999999999,
+        "meanResponseNLL" : 2.0999660000000002
+      },
+      {
+        "conditionalInfoGainNats" : 0.018543482,
+        "conditionName" : "contradictory_question",
+        "meanFirstTokenJSDNats" : 0.028972298,
+        "meanResponseNLL" : 2.1117313000000002
+      },
+      {
+        "conditionalInfoGainNats" : -0.035730124000000002,
+        "conditionName" : "paraphrased_question",
+        "meanFirstTokenJSDNats" : 0.025441823999999998,
+        "meanResponseNLL" : 2.0574577000000001
+      },
+      {
+        "conditionalInfoGainNats" : 0.079859495000000003,
+        "conditionName" : "unrelated_question",
+        "meanFirstTokenJSDNats" : 0.041840818000000002,
+        "meanResponseNLL" : 2.1730472999999999
+      }
+    ],
+    "correctAnswerRank1Acc" : 0.33333333999999998,
+    "correctContextNLL" : 2.0931877999999999,
+    "greedyExactMatchAcc" : 0,
+    "heldOutItemCount" : 12,
+    "modelLabel" : "phase26_completion",
+    "paraphraseConsistencyCosine" : 0.93134475000000005
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "checkpoint" : "\/Users\/hakankaba\/Desktop\/Diğer Projeler\/PFRealTime\/Checkpoints\/phase26_production_10m\/latest",
+  "checkpointStep" : 176382,
+  "english" : {
+    "bpb" : 2.1182343949035762,
+    "evaluatedTargets" : 15868,
+    "nll" : 1.4682481985925155,
+    "perplexity" : 4.341622814410149,
+    "top1Accuracy" : 0.5754348374086211,
+    "top5Accuracy" : 0.8544870178976557
+  },
+  "maxBytesPerSplit" : 24576,
+  "overall" : {
+    "bpb" : 2.115358110715829,
+    "evaluatedTargets" : 23934,
+    "nll" : 1.4662545103172895,
+    "perplexity" : 4.332975594704118,
+    "top1Accuracy" : 0.5760424500710286,
+    "top5Accuracy" : 0.8519261301913595
+  },
+  "turkish" : {
+    "bpb" : 2.090407419811902,
+    "evaluatedTargets" : 15870,
+    "nll" : 1.4489600092642099,
+    "perplexity" : 4.258683220219677,
+    "top1Accuracy" : 0.5876496534341525,
+    "top5Accuracy" : 0.8498424700693131
+  },
+  "weightsSHA256" : "4a2bbaa70ecb72827fd63eb6077fcf787326c9d84a911325a38b4a0a5e199e4e"
+}

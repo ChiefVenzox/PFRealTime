@@ -1,0 +1,49 @@
+{
+  "allTestBPBWithinTolerance" : true,
+  "checkpointReportedValidationNLL" : 1.4120910167694092,
+  "freshEnglishValidationNLL" : 1.4042847156524658,
+  "freshTurkishValidationNLL" : 1.4198973178863525,
+  "freshValidationNLL" : 1.4120910167694092,
+  "sameProtocolToleranceBPB" : 0.00020000000000000001,
+  "sampleAndCompleteRuns" : [
+    {
+      "absoluteDifferenceBPB" : 0,
+      "evaluatedTargets" : 23934,
+      "label" : "source_sample",
+      "reportedBPB" : 2.115358110715829,
+      "reproducedBPB" : 2.115358110715829,
+      "reproducedNLL" : 1.4662545103172895,
+      "reproducedPerplexity" : 4.3329755947041182
+    },
+    {
+      "absoluteDifferenceBPB" : 0,
+      "evaluatedTargets" : 23934,
+      "label" : "final_sample",
+      "reportedBPB" : 2.0610866278004463,
+      "reproducedBPB" : 2.0610866278004463,
+      "reproducedNLL" : 1.4286363849496846,
+      "reproducedPerplexity" : 4.1730049380818643
+    },
+    {
+      "absoluteDifferenceBPB" : 0,
+      "evaluatedTargets" : 4172663,
+      "label" : "source_complete",
+      "reportedBPB" : 1.9135214730447943,
+      "reproducedBPB" : 1.9135214730447943,
+      "reproducedNLL" : 1.3263520139819125,
+      "reproducedPerplexity" : 3.7672753222805353
+    },
+    {
+      "absoluteDifferenceBPB" : 0,
+      "evaluatedTargets" : 4172663,
+      "label" : "final_complete",
+      "reportedBPB" : 1.8283100873116063,
+      "reproducedBPB" : 1.8283100873116063,
+      "reproducedNLL" : 1.2672879822093472,
+      "reproducedPerplexity" : 3.5512085501338877
+    }
+  ],
+  "sampleAndCompleteSeparated" : true,
+  "validationAbsoluteDifferenceNLL" : 0,
+  "validationWithinTolerance" : true
+}

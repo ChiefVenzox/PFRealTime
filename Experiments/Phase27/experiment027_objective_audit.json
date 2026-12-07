@@ -1,0 +1,33 @@
+{
+  "absoluteLossDifference" : 2.0882516160725118e-07,
+  "absoluteMaskedLossDifference" : 4.1051342325459927e-08,
+  "automaticBiasGradient" : -0.4677906334400177,
+  "auxiliaryLossUsedInProduction" : false,
+  "biasGradientIndex" : 65,
+  "causalAttentionMaskApplicable" : false,
+  "causalMechanism" : "recurrent state; sequence scan and incremental step",
+  "finiteDifferenceBiasGradient" : -0.46780110451134527,
+  "futureTokenChangedAtIndex" : 23,
+  "lossFunctionNLL" : 4.7720270156860352,
+  "manualMaskedNLL" : 3.4944786614938237,
+  "manualShiftedTargetNLL" : 4.7720268068608735,
+  "maskedFinalTargetChangeNLLDifference" : 0,
+  "maskedLossNLL" : 3.494478702545166,
+  "priorLogitsMaxAbsDifference" : 0,
+  "relativeGradientError" : 2.2383596846152622e-05,
+  "shuffledTargetManualNLL" : 6.0467134443816635,
+  "syntheticTokens" : [
+    258,
+    65,
+    66,
+    65,
+    66,
+    65,
+    66,
+    65,
+    67,
+    65,
+    66
+  ],
+  "teacherForcing" : "inputs=tokens[0..<T-1], targets=tokens[1..<T]"
+}

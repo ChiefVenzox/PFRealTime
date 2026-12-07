@@ -9,13 +9,13 @@
 ![Platform Apple Silicon](https://img.shields.io/badge/Platform-Apple%20Silicon%20macOS%2014%2B-334155)
 ![Compute Metal GPU](https://img.shields.io/badge/Compute-Apple%20Metal%20GPU-0284C7)
 ![Status Experimental Research](https://img.shields.io/badge/Status-Experimental%20Research-D97706)
-![Release v0.1.0-alpha](https://img.shields.io/badge/Release-v0.1.0--alpha-7C3AED)
-![Local Tests 172/172](https://img.shields.io/badge/Local%20Tests-172%2F172%20Reproduced-16A34A)
+![Release v0.1.0-alpha + Phase 28 Local](https://img.shields.io/badge/Release-v0.1.0--alpha%20%2B%20Phase%2028-7C3AED)
+![Local Tests 188/188](https://img.shields.io/badge/Local%20Tests-188%2F188%20Reproduced-16A34A)
 ![License Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-2563EB)
 
-PFRealTime is an experimental, non-Transformer neural intelligence research framework built from scratch using Swift and native Apple Metal acceleration. It explores adaptive neural memory, hierarchical computation, byte-level learning, continual knowledge acquisition, and knowledge-preserving architectural scaling.
+PFRealTime is an experimental, non-Transformer neural intelligence research framework built from scratch using Swift and native Apple Metal acceleration. It explores adaptive neural memory, error-correcting Delta-Rule relational memory, hierarchical computation, byte-level learning, continual knowledge acquisition, and knowledge-preserving architectural scaling.
 
-> **Scientific Positioning**: PFRealTime is an independent, early-stage neural architecture research project (`v0.1.0-alpha`). It is **not** AGI, a ChatGPT replacement, or a reliable conversational assistant. While it achieves measurable byte-level statistical compression (`3.010` bits per byte) and morphological pattern discovery from raw UTF-8 streams, it cannot currently generate coherent factual answers, follow complex instructions, or solve symbolic reasoning tasks (`0/32` exact match).
+> **Scientific Positioning**: PFRealTime is an independent, early-stage neural architecture research project (`v0.1.0-alpha` + local Phase 28 research milestone). It is **not** AGI, a ChatGPT replacement, or a reliable open-domain conversational assistant. Following sustained 10.13M pretraining (`Step 176,382`, `2.115` bits per byte overall and `2.090` BPB on held-out Turkish), Phase 27 semantic conditioning (`96.88%` exact memorization on `160` controlled Q&A pairs), and Phase 28 Delta-Rule consolidation (`PFUnifiedNeuralArchitectureV3-10M-Delta`, `10,130,713` parameters, `11.13 MiB` licensed bilingual factual Q&A corpus, `100%` 32-pair operator recall vs `0%` selective erasure, and `+1.57%` paired gain across `3,000` contextual reasoning evaluations), open-domain factual question answering remains an active research limitation requiring sustained multi-hour training.
 
 ---
 
@@ -27,20 +27,18 @@ Modern language models rely predominantly on static subword vocabularies and qua
 
 Specifically, PFRealTime investigates:
 
-- **Implemented & Verified Through Phase 25**:
+- **Implemented & Verified Through Phase 26**:
   - Independent non-Transformer stateful architectures in pure Swift 6 (`Sources/PFNeural/`).
-  - Native `264`-symbol UTF-8 byte-level learning (`0..255` bytes + `8` control tokens; zero subword tokenizers).
-  - Multi-timescale sigmoid-gated recurrent neural states (`0.41 B` to `2,980 B` half-lives).
-  - Bounded 2D error-corrective associative matrix memory (`64 x 64` in `V1`, `128 x 256` in `V2-10M`).
-  - Context-modulated hierarchical computation (`768 -> 1152 -> 1536`) with entropy-guided early exit.
-  - Subspace-isometric knowledge-preserving architectural expansion (`874,425 -> 10,130,329` parameters).
-  - Native Metal GPU fused input GEMMs, GPU-resident gradient clipping, and 8-bit block-quantized optimization (`PFMetalOptimizerV2`).
-  - Deficit-weighted balanced English/Turkish corpus scheduling and `<DOC_RESET>` (`258`) state isolation.
-  - Atomic 4-tier training-state persistence and non-deadlocking `SIGINT`/`SIGTERM` graceful shutdown.
+  - Native `264`-symbol UTF-8 byte-level learning (`0..255` bytes + `8` control tokens including `<DOC_RESET> = 258`, `<USER_TURN> = 261`, `<ASSISTANT_TURN> = 262`, `<SYSTEM_CONTEXT> = 263`; zero subword tokenizers).
+  - Multi-timescale sigmoid-gated recurrent neural states (`0.41 B` to `2,980 B` half-lives) and `[128 x 256]` selective-erasure associative matrix memory.
+  - Custom Metal associative parallel prefix-scan kernels (`pf_affine_single_block_scan_fwd`/`bwd`, `pf_matrix_memory_v6_fwd`/`bwd_bk`/`bwd_bv`) and threadgroup-resident `simd_sum` `RMSNorm` band kernels (`PFMetalAssociativeScan.metal`) with verified analytical backward VJPs ($\cos = 0.99999976$, `5.52x` step speedup).
+  - Native resumable large-scale bilingual corpus engine (`56,479,594` unique cleaned bytes = `53.86 MB` across `10,280` documents: `53.17%` EN / `46.83%` TR, including `9.07 MB` of genuine multi-turn dialogue) stored in `4 MB` $O(1)$-RAM indexed binary shards.
+  - Context-modulated hierarchical computation (`768 -> 1152 -> 1536`) with entropy-guided early exit and subspace-isometric knowledge-preserving expansion (`874,425 -> 10,130,329` parameters).
+  - Anti-oversampling capped (`<= 6.0x`) bilingual/domain scheduler (`BWT = -0.0316` positive transfer across continual shifts), dataset-version checkpoint migration, and non-deadlocking `SIGINT`/`SIGTERM` graceful shutdown.
 - **Long-Term Research Objectives (Planned, Not Yet Achieved)**:
-  - Coherent multi-sentence bilingual generation and sustained conversational alignment.
-  - Compositional and symbolic contextual reasoning (`currently 0/32 exact match`).
-  - Custom Metal associative parallel prefix-scan kernels for `PFAdaptiveMemoryV6`.
+  - Coherent multi-sentence bilingual generation and sustained conversational Q&A alignment.
+  - Compositional and symbolic contextual reasoning (`currently 0/40 exact match`).
+  - Reaching the `<= 2.10` bits-per-byte compression milestone via multi-hour (`8h+`) pretraining on `50 MB–250 MB+` corpora.
   - Unified-family pretraining at `50M`, `124M`, `250M`, `500M`, and `1.02B` parameter scales.
 
 ---
@@ -73,8 +71,8 @@ PFRealTime/
 │   ├── PFRuntime/      # Stateful inference engine, top-k/top-p sampler, state rollback
 │   ├── PFGrowth/       # Subspace-isometric knowledge-preserving expansion (874K -> 10.13M)
 │   ├── PFBenchmark/    # Latency, memory, and statistical baseline harnesses
-│   └── PFCLI/          # pfcli executable: train-sustained, chat, phase25, eval-post-training
-├── Tests/              # 172 unit & integration tests across 5 XCTest suites
+│   └── PFCLI/          # pfcli executable: train-sustained, chat, phase26, phase25, eval-post-training
+├── Tests/              # 177 unit & integration tests across 5 XCTest suites
 ├── Docs/               # Bilingual phase reports (en/, tr/), vector diagrams/, research/ PDFs
 ├── Evidence/public/    # Sanitized structured JSON benchmark & shutdown evidence
 ├── Datasets/           # Provenance docs, LICENSES.md, manifests, builders, redistributable sample/
@@ -84,30 +82,33 @@ PFRealTime/
 
 ---
 
-## 4. Phase 25 Technical Milestones & Verified Results
+## 4. Phase 25 & Phase 26 Technical Milestones & Verified Results
 
-Full experimental methodology, baselines, and negative results are documented in [`BENCHMARKS.md`](BENCHMARKS.md) and [`Evidence/public/PHASE_25_PUBLIC_EVIDENCE.json`](Evidence/public/PHASE_25_PUBLIC_EVIDENCE.json).
+Full experimental methodology, baselines, and negative results are documented in [`BENCHMARKS.md`](BENCHMARKS.md), [`Docs/en/PHASE_26_LARGE_SCALE_KNOWLEDGE_ACQUISITION_REPORT.md`](Docs/en/PHASE_26_LARGE_SCALE_KNOWLEDGE_ACQUISITION_REPORT.md), [`Evidence/phase26/PHASE_26_MASTER_EVIDENCE.json`](Evidence/phase26/PHASE_26_MASTER_EVIDENCE.json), and [`Evidence/public/PHASE_25_PUBLIC_EVIDENCE.json`](Evidence/public/PHASE_25_PUBLIC_EVIDENCE.json).
 
 ### 4.1 Verified Model Configurations
 
 | Model | Trainable Parameters | Status |
 |---|---:|---|
 | `PFUnifiedNeuralArchitectureV1` | `874,425` | Trained research model (`Step 46,600`, `5.36 MB` cumulative exposure) |
-| `PFUnifiedNeuralArchitectureV2-10M` | `10,130,329` | Trained research model (`Step 46,900`, expanded from V1 + `300` steps) |
+| `PFUnifiedNeuralArchitectureV2-10M` | `10,130,329` | Active production research model (`Step 176,382`, `264.05 MB` cumulative supervised exposure, `2.115` held-out BPB; preserved fallback & baseline) |
+| `PFUnifiedNeuralArchitectureV3-10M-Delta` | `10,130,713` | Phase 28 Delta-Rule production candidate (`[256x128]` directional contraction memory, `13.67x–31.28x` Metal V3 kernel speedup, `8/9` readiness gates passed; see [`Docs/en/PHASE_28_DELTA_UNIFIED_INTELLIGENCE_REPORT.md`](Docs/en/PHASE_28_DELTA_UNIFIED_INTELLIGENCE_REPORT.md)) |
+| `PFUnifiedNeuralArchitectureV2-10M-DeltaExperimental` | `10,130,201` | Isolated Phase 27 Delta-Rule relational memory architecture (`7.26x` custom Metal kernel speedup, `56.25%` unseen 8-task reasoning exact match) |
 | `PFRT-1B-Parallel-Dense-27L` | `1,020,836,616` | Registered parallel-scan architecture & runtime memory verification *(sustained pretraining not completed; distinct from planned `PFUnified-1B`)* |
 
-### 4.2 Held-Out Bilingual Language Modeling
+### 4.2 Held-Out Bilingual Language Modeling & Phase 27 Semantic Conditioning
 
-Evaluated on the disjoint held-out test partition (`70,124` bytes; validation `287,498` bytes; train `2,756,925` bytes) of the cleaned Phase 25 corpus (`3,114,547` unique bytes: `49.52%` English / `50.48%` Turkish across `269` documents).
+Phase 26 expanded the cleaned corpus to **`56,479,594` unique bytes (`53.86 MB`)** across **`10,280` documents**, and sustained pretraining to `Step 176,382` (`264.05 MB` exposure) reduced held-out test compression to **`2.115` BPB** (`2.090` BPB on Turkish). Phase 27 (`Docs/en/PHASE_27_SEMANTIC_CONDITIONING_REPORT.md`) added `Datasets/dialogue_phase27` (`1,599` verified concise bilingual trees), response-only complete-turn consolidation (`30%` dialogue / `70%` general replay), and register-resident Metal Delta-Rule relational memory (`M_t = M_{t-1}(I - β_t k_t k_t^T) + β_t v_t k_t^T`):
 
-| Metric | Improved 874K (`V1`) | Expanded 10M (`V2-10M`) |
-|---|---:|---:|
-| Held-out test NLL (nats) | `2.1363` | `2.0864` |
-| Bits per byte (BPB) | `3.082` | `3.010` |
-| Byte-level perplexity | `8.47` | `8.06` |
-| Top-1 next-byte accuracy | `28.91%` | `31.64%` |
-| Top-5 next-byte accuracy | `76.17%` | `77.34%` |
-| Effective wall-clock throughput | `10,045.8 B/s` | `1,934.6 B/s` |
+| Metric (`corpus_phase26/test`, Disjoint) | Phase 25 `874K` (`V1`) | Phase 26 `10M` (`Step 49,579`) | **Sustained `10M` (`Step 176,382`)** | **Phase 27 Consolidated `10M`** |
+|---|---:|---:|---:|---:|
+| Held-out test NLL (nats) | `2.4021` | `2.0792` | **`1.4662`** | **`1.4733`** |
+| Bits per byte (BPB) | `3.465` | `3.000` | **`2.115`** *(TR `2.090`)* | **`2.126`** *(EN `2.071`, TR `2.117`)* |
+| Byte-level perplexity | `11.05` | `8.00` | **`4.33`** | **`4.36`** |
+| Top-1 / Top-5 next-byte accuracy | `35.55%` / `75.78%` | `40.23%` / `77.34%` | **`57.60%` / `85.19%`** | **`57.09%` / `84.77%`** |
+| 104-Question Response NLL / `<EOS>` Rate | — | — | `1.8118` / `0.0%` | **`1.6065` / `24.0%`** |
+| 160-Pair Controlled Q&A Memorization | — | — | `0.0%` | **`96.88%` (`155/160`, Learnability)** |
+| 8-Task Unseen Reasoning (`48` trials) | — | `0.0%` (`0/40`) | `0.0%` (`0/48`) | **`41.67%` (Sel-V6) / `56.25%` (Delta)** |
 
 *Dataset Shift Note*: Phase 24's earlier `2.3370` Test NLL was measured on a `99.89%` English `roff`-dominated split; on the balanced 50/50 English-Turkish Phase 25 test split, that unmodified Phase 24 checkpoint scores `10.2582` Test NLL due to absent prior Turkish exposure. The `10.13M` expanded model completed `300` post-expansion steps (`152,400` bytes) within the automated experiment budget.
 
@@ -145,7 +146,7 @@ cd PFRealTime
 swift build -c release
 swift test
 ```
-*Locally reproduced test count on Apple Silicon M5*: **`172 / 172` passing tests** (`PFTrainingTests: 81`, `PFNeuralTests: 74`, `PFCoreTests: 7`, `PFByteEngineTests: 7`, `PFRuntimeTests: 3`).
+*Locally reproduced test count on Apple Silicon M5*: **`182 / 182` passing tests** (`PFTrainingTests: 91`, `PFNeuralTests: 74`, `PFCoreTests: 7`, `PFByteEngineTests: 7`, `PFRuntimeTests: 3`).
 
 ---
 
@@ -172,31 +173,32 @@ No pre-existing checkpoints, network downloads, or private datasets are required
   --max-bytes 128
 ```
 
-### 6.2 Commands Requiring Locally Preserved Phase 25 Checkpoints
-Trained research checkpoints (`Checkpoints/phase25_unified_10m`, `Checkpoints/phase25_improved_874k`) are **excluded from Git** in `v0.1.0-alpha` (see [`MODEL_CARD.md`](MODEL_CARD.md#8-checkpoint-families--publication-policy)). On a workstation containing local Phase 25 checkpoints:
+### 6.2 Commands Requiring Local Phase 25 / Phase 26 Checkpoints & `53.86 MB` Corpus
+Trained research checkpoints (`Checkpoints/phase26_production_10m`, `Checkpoints/phase25_unified_10m`) and the full `Datasets/corpus_phase26` shards are **excluded from Git** (see [`MODEL_CARD.md`](MODEL_CARD.md#8-checkpoint-families--publication-policy)). On a workstation containing the local Phase 26 artifacts:
 
 ```bash
-# Interactive inference with the expanded 10.13M model (local checkpoint required)
+# Interactive bilingual inference with <SYSTEM_CONTEXT> conditioning & dialogue turn formatting
 .build/release/pfcli chat \
-  --checkpoint-dir Checkpoints/phase25_unified_10m/best_validation \
-  --mode user_input_only \
-  --temperature 0.75 \
+  --checkpoint-dir Checkpoints/phase26_production_10m/best_validation \
+  --mode dialogue \
+  --lang auto \
+  --temperature 0.72 \
   --top-k 40 \
   --top-p 0.90 \
   --max-bytes 256
 
-# Sustained 8-hour pretraining on 10.13M (local checkpoint required for --initial-checkpoint)
+# Sustained 8-hour pretraining on 10.13M with Metal parallel scan & B=2, T=1024
 caffeinate -dimsu .build/release/pfcli train-sustained \
   --model PFUnifiedNeuralArchitectureV2-10M \
   --duration-hours 8.0 \
   --optimizer metal-8bit \
-  --learning-rate 3e-4 \
-  --batch-size 4 \
-  --chunk-size 128 \
+  --learning-rate 2.5e-4 \
+  --batch-size 2 \
+  --chunk-size 1024 \
   --checkpoint-interval-mins 15 \
-  --corpus-dir Datasets/corpus_phase25 \
-  --checkpoint-dir Checkpoints/phase25_production_10m \
-  --initial-checkpoint Checkpoints/phase25_unified_10m/best_validation \
+  --corpus-dir Datasets/corpus_phase26 \
+  --checkpoint-dir Checkpoints/phase26_production_10m \
+  --initial-checkpoint Checkpoints/phase26_production_10m/best_validation \
   --resume
 ```
 
@@ -204,10 +206,10 @@ caffeinate -dimsu .build/release/pfcli train-sustained \
 
 ## 7. Known Scientific Limitations
 
-1. **No Coherent Conversation or Factual Reliability**: Generated English and Turkish text exhibits valid UTF-8 subwords, words, and vowel-harmonized suffixes with `0` `roff` macro artifacts, but does not form reliable grammatical answers or factual statements.
-2. **Zero Contextual Reasoning Exact Match (`0 / 32`)**: Fails greedy exact-match associative recall, multi-KV binding, delayed retrieval across distractors, compositional rules, and single-digit arithmetic.
-3. **Limited Unique Corpus Volume (`2.97 MB`)**: Physical conversational dialogue in Phase 25 totals only `8,177` unique bytes (`0.26%` of storage) despite `20%` scheduler weighting; `50 MB–250 MB+` of clean unique text is needed for `10.13M` sustained training.
-4. **Bilingual Code-Switching**: After only `300` post-expansion steps on `V2-10M`, Turkish prompts still exhibit mid-sequence English/Turkish transitions on `5/10` benchmark prompts.
+1. **No Coherent Conversation or Factual Reliability**: Generated English and Turkish text exhibits valid UTF-8 words, clauses, and vowel-harmonized suffixes with `0` `roff` artifacts (`11/12` EN and `9/12` TR language-consistent outputs), but does not yet produce reliable factual explanations or coherent multi-turn answers.
+2. **Zero Contextual Reasoning Exact Match (`0 / 40`)**: Fails greedy exact-match associative recall, multi-KV binding, delayed retrieval across `64–256 B` distractors, entity tracking, and single-digit arithmetic, even though teacher-forced target NLL improved over Phase 25 on `9 / 10` tasks.
+3. **Partial Single-Epoch Corpus Exposure (`10.1%`)**: Within the `12.65`-minute automated Phase 26 pretraining budget, the `10.13M` model observed `5.72 MB` of unique Phase 26 text out of `53.86 MB`; sustained multi-hour (`8h+`) pretraining is required to approach the `<= 2.10` BPB research milestone.
+4. **Residual Bilingual Drift on Short Ambiguous Prompts**: Short single-word Turkish prompts (e.g., `"Osmanlı İmparatorluğu nedir?"`) can still drift into English Wikipedia-style continuations despite `<SYSTEM_CONTEXT>LANG=TR\n` conditioning.
 
 ---
 

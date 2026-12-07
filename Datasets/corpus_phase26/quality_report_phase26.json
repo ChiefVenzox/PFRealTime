@@ -1,0 +1,15 @@
+{
+  "acceptedDocuments" : 10280,
+  "meanByteEntropyBits" : 4.67078966831073,
+  "meanCharEntropyBits" : 4.614657405189759,
+  "meanCompressionRatio" : 0.48699118121085805,
+  "meanQualityScore" : 0.9635366814573411,
+  "rejectedAbnormalEntropyOrCompression" : 2,
+  "rejectedExcessiveRepetition" : 0,
+  "rejectedFormattingOrBoilerplate" : 7,
+  "rejectedInvalidUTF8OrCorrupt" : 2,
+  "rejectedPromptLeakageGuard" : 0,
+  "rejectedTooShortOrEmpty" : 64,
+  "totalCandidateDocuments" : 10411,
+  "totalRoffAndHTMLMacrosStripped" : 3275
+}
