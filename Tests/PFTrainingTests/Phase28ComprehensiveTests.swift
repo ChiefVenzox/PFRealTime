@@ -57,6 +57,14 @@ final class Phase28ComprehensiveTests: XCTestCase {
         let optReloaded = PFFP32MetalAdamW(learningRate: 1e-4)
         XCTAssertTrue(optReloaded.restoreBinaryState(try XCTUnwrap(loaded.optimizerData)))
         XCTAssertEqual(optReloaded.stepCount, 1)
+
+        // A changed payload must be rejected before any parameters are restored.
+        let weightsURL = tmpDir.appendingPathComponent("weights.bin")
+        let weightsHandle = try FileHandle(forWritingTo: weightsURL)
+        try weightsHandle.seekToEnd()
+        try weightsHandle.write(contentsOf: Data([0]))
+        try weightsHandle.close()
+        XCTAssertNil(PFUnifiedNeuralArchitectureV3_10M_Delta().loadCheckpointBundle(from: tmpDir))
     }
 
     /// 2. Verifies Section 6 spectral non-orthogonality proof (`beta != 2 / ||k||^2`), directional contraction,

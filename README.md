@@ -202,7 +202,16 @@ The CLI reports repository-QA train and held-out validation NLL before and after
 
 In the [local pilot](Evidence/public/REPOSITORY_QA_LEARNING_PILOT.json), the balanced run reduced repository validation NLL from `1.8980` to `1.5205` after `2,200` steps, but greedy exact answers remained `0/64` on training and `0/25` on validation. A more concentrated run reduced repository NLL further but worsened general validation NLL. The model does not yet answer repository questions reliably.
 
-### 6.3 Commands Requiring Local Phase 25 / Phase 26 Checkpoints & `53.86 MB` Corpus
+### 6.3 Runtime Integration: SwiftState + SwiftCryptEngine
+
+The separate [PFControlPlane](Integrations/PFControlPlane/README.md) package uses
+SwiftState to track the training process lifecycle and SwiftCryptEngine to verify
+saved checkpoint SHA-256 hashes. Its `pfcontrol` executable starts `pfcli`, relays
+stop signals, and checks `<checkpoint-dir>/latest` after a successful run. The V3
+loader also verifies the saved hash before restoring weights. Build this optional
+control layer with Swift 6.4; the core package remains Swift 6.0 / macOS 14.
+
+### 6.4 Commands Requiring Local Phase 25 / Phase 26 Checkpoints & `53.86 MB` Corpus
 Trained research checkpoints (`Checkpoints/phase26_production_10m`, `Checkpoints/phase25_unified_10m`) and the full `Datasets/corpus_phase26` shards are **excluded from Git** (see [`MODEL_CARD.md`](MODEL_CARD.md#8-checkpoint-families--publication-policy)). On a workstation containing the local Phase 26 artifacts:
 
 ```bash

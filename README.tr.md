@@ -189,7 +189,17 @@ CLI, eğitim öncesi ve sonrasında depo soru-cevaplarının eğitim ve ayrılm�
 
 [Yerel denemede](Evidence/public/REPOSITORY_QA_LEARNING_PILOT.json) dengeli eğitim `2.200` adımda depo doğrulama NLL değerini `1,8980`'dan `1,5205`'e indirdi; buna rağmen açılmış yanıtların tam eşleşmesi eğitimde `0/64`, doğrulamada `0/25` kaldı. Daha yoğun depo eğitimi depo NLL değerini düşürdü, ancak genel doğrulama NLL değerini kötüleştirdi. Model henüz depo sorularını güvenilir biçimde yanıtlayamıyor.
 
-### 6.3 Yerel Faz 25 / Faz 26 Kontrol Noktalarını ve `53,86 MB` Derlemi Gerektiren Komutlar
+### 6.3 Çalışma Zamanı Entegrasyonu: SwiftState + SwiftCryptEngine
+
+Ayrı derlenen [PFControlPlane](Integrations/PFControlPlane/README.md) paketi,
+SwiftState ile eğitim sürecinin durumunu tutar; SwiftCryptEngine ile kaydedilen
+kontrol noktasının SHA-256 özetini doğrular. `pfcontrol`, `pfcli` sürecini başlatır,
+durdurma sinyallerini iletir ve başarılı çalışmadan sonra
+`<checkpoint-dir>/latest` dizinini kontrol eder. V3 yükleyici de ağırlıkları
+yüklemeden önce kayıtlı özeti doğrular. Bu kontrol katmanı Swift 6.4 ister;
+ana paket Swift 6.0 ve macOS 14 gereksinimini korur.
+
+### 6.4 Yerel Faz 25 / Faz 26 Kontrol Noktalarını ve `53,86 MB` Derlemi Gerektiren Komutlar
 Eğitilmiş ağırlıklar (`Checkpoints/phase26_production_10m`, `Checkpoints/phase25_unified_10m`) ve tam `Datasets/corpus_phase26` ikili parçaları **Git geçmişine eklenmemiştir** (bkz. [`MODEL_CARD.md`](MODEL_CARD.md)). Yerel Faz 26 çıktılarını içeren iş istasyonunda:
 
 ```bash

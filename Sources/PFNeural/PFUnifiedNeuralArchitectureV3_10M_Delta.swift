@@ -1080,8 +1080,20 @@ public final class PFUnifiedNeuralArchitectureV3_10M_Delta: PFUnifiedArchitectur
     public func loadCheckpointBundle(from dir: URL) -> (step: Int, cumulativeBytes: Int, weightsSHA256: String, optimizerData: Data?)? {
         let wURL = dir.appendingPathComponent("weights.bin")
         let sURL = dir.appendingPathComponent("shapes.json")
+        let mURL = dir.appendingPathComponent("metadata.json")
         guard let wData = try? Data(contentsOf: wURL),
               let sData = try? Data(contentsOf: sURL),
+              let mData = try? Data(contentsOf: mURL),
+              let meta = (try? JSONSerialization.jsonObject(with: mData)) as? [String: Any],
+              let expectedSHA = meta["weightsSHA256"] as? String,
+              let architecture = meta["architecture"] as? String,
+              architecture == architectureIdentifier,
+              expectedSHA.count == 64,
+              expectedSHA.allSatisfy({ $0.isHexDigit }) else {
+            return nil
+        }
+        let sha = SHA256.hash(data: wData).map { String(format: "%02x", $0) }.joined()
+        guard sha.caseInsensitiveCompare(expectedSHA) == .orderedSame,
               let pDict = (try? PropertyListSerialization.propertyList(from: wData, options: [], format: nil)) as? [String: [Float]],
               let sDict = (try? JSONSerialization.jsonObject(with: sData)) as? [String: [Int]] else {
             return nil
@@ -1095,14 +1107,8 @@ public final class PFUnifiedNeuralArchitectureV3_10M_Delta: PFUnifiedArchitectur
         self.parameters = loaded
         eval(Array(self.parameters.values))
 
-        let sha = SHA256.hash(data: wData).map { String(format: "%02x", $0) }.joined()
-        var step = 0
-        var cumBytes = 0
-        if let mData = try? Data(contentsOf: dir.appendingPathComponent("metadata.json")),
-           let meta = (try? JSONSerialization.jsonObject(with: mData)) as? [String: Any] {
-            step = (meta["globalStep"] as? Int) ?? 0
-            cumBytes = (meta["cumulativeSupervisedBytes"] as? Int) ?? 0
-        }
+        let step = (meta["globalStep"] as? Int) ?? 0
+        let cumBytes = (meta["cumulativeSupervisedBytes"] as? Int) ?? 0
         let optData = try? Data(contentsOf: dir.appendingPathComponent("optimizer_state.bin"))
         return (step, cumBytes, sha, optData)
     }

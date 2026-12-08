@@ -1,0 +1,14 @@
+{
+  "originHash" : "12e0a1e929bed2ec871302e310cebe0d744ba03f996fbb3f7563acee51ff4809",
+  "pins" : [
+    {
+      "identity" : "swiftstate",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ChiefVenzox/SwiftState.git",
+      "state" : {
+        "revision" : "54de81b6d75037e333958fca98a508298bc9c37b"
+      }
+    }
+  ],
+  "version" : 3
+}
