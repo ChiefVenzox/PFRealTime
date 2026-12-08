@@ -118,6 +118,10 @@ public final class PFPhase28TrainingAndCurriculumEngine: @unchecked Sendable {
     public let trainQARecordsEN: [Phase28FactualQARecord]
     public let trainQARecordsTR: [Phase28FactualQARecord]
     public let valQARecords: [Phase28FactualQARecord]
+    public let trainRepositoryQARecords: [Phase28FactualQARecord]
+    public let valRepositoryQARecords: [Phase28FactualQARecord]
+    public let repositoryQAShare: Double
+    private let repositoryQAPools: [[Phase28FactualQARecord]]
     public let trainDialoguesEN: [Phase27DialogueConversation]
     public let trainDialoguesTR: [Phase27DialogueConversation]
     public let valDialogues: [Phase27DialogueConversation]
@@ -130,7 +134,9 @@ public final class PFPhase28TrainingAndCurriculumEngine: @unchecked Sendable {
         phase26CorpusDir: URL = URL(fileURLWithPath: "Datasets/corpus_phase26"),
         generalRecords: [Phase26DocumentRecord],
         qaRecords: [Phase28FactualQARecord],
-        dialogues: [Phase27DialogueConversation]
+        dialogues: [Phase27DialogueConversation],
+        repositoryQARecords: [Phase28FactualQARecord] = [],
+        repositoryQAShare: Double = 0
     ) {
         self.generalScheduler = PFPhase26CorpusScheduler(
             baseDirectory: phase26CorpusDir,
@@ -142,6 +148,11 @@ public final class PFPhase28TrainingAndCurriculumEngine: @unchecked Sendable {
         self.trainQARecordsEN = qaRecords.filter { $0.partition == .train && $0.language == "en" }
         self.trainQARecordsTR = qaRecords.filter { $0.partition == .train && $0.language == "tr" }
         self.valQARecords = qaRecords.filter { $0.partition == .validation }
+        self.trainRepositoryQARecords = repositoryQARecords.filter { $0.partition == .train }
+        self.valRepositoryQARecords = repositoryQARecords.filter { $0.partition == .validation }
+        self.repositoryQAShare = min(1, max(0, repositoryQAShare))
+        let repositoryGroups = Dictionary(grouping: self.trainRepositoryQARecords, by: \.sourceID)
+        self.repositoryQAPools = repositoryGroups.keys.sorted().compactMap { repositoryGroups[$0] }
         self.trainDialoguesEN = dialogues.filter { $0.partition == .train && $0.language == "en" }
         self.trainDialoguesTR = dialogues.filter { $0.partition == .train && $0.language == "tr" }
         self.valDialogues = dialogues.filter { $0.partition == .validation }
@@ -750,8 +761,11 @@ public final class PFPhase28TrainingAndCurriculumEngine: @unchecked Sendable {
             if u < lmRatio {
                 lmRows += 1
             } else if u < lmRatio + qaRatio {
+                let useRepository = !repositoryQAPools.isEmpty
+                    && Double(rng.next() % 10_000) / 10_000.0 < repositoryQAShare
                 let pickTR = ((rowIdx + Int(rng.next() % 2)) % 2 == 1) && !trainQARecordsTR.isEmpty
-                let pool = pickTR ? trainQARecordsTR : (trainQARecordsEN.isEmpty ? trainQARecordsTR : trainQARecordsEN)
+                let pool = useRepository ? repositoryQAPools[Int(rng.next() % UInt64(repositoryQAPools.count))]
+                    : (pickTR ? trainQARecordsTR : (trainQARecordsEN.isEmpty ? trainQARecordsTR : trainQARecordsEN))
                 let packed = packTurnPool(reqLen: reqLen, rng: &rng) { r in
                     guard !pool.isEmpty else { return nil }
                     let item = pool[Int(r.next() % UInt64(pool.count))]

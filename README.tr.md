@@ -10,7 +10,7 @@
 ![Compute Metal GPU](https://img.shields.io/badge/Hesaplama-Apple%20Metal%20GPU-0284C7)
 ![Status Experimental Research](https://img.shields.io/badge/Durum-Deneysel%20Ara%C5%9Ft%C4%B1rma-D97706)
 ![Release v0.1.0-alpha + Faz 28](https://img.shields.io/badge/S%C3%BCr%C3%BCm-v0.1.0--alpha%20%2B%20Faz%2028-7C3AED)
-![Local Tests 188/188](https://img.shields.io/badge/Yerel%20Testler-188%2F188%20Do%C4%9Fruland%C4%B1-16A34A)
+![Local Tests 192/192](https://img.shields.io/badge/Yerel%20Testler-192%2F192%20Do%C4%9Fruland%C4%B1-16A34A)
 ![License Apache 2.0](https://img.shields.io/badge/Lisans-Apache%202.0-2563EB)
 
 PFRealTime, Swift 6 ve yerel Apple Metal hızlandırması kullanılarak sıfırdan inşa edilmiş deneysel, Transformer-dışı bir sinirsel zekâ araştırma çerçevesidir. Adaptif sinirsel bellek, hata düzeltmeli Delta Kuralı ilişkisel bellek, hiyerarşik hesaplama, bayt düzeyinde öğrenme, sürekli bilgi edinimi ve bilgi koruyucu mimari ölçeklendirme mekanizmalarını inceler.
@@ -70,7 +70,7 @@ PFRealTime/
 │   ├── PFGrowth/       # Alt-uzay izometrik bilgi koruyucu genişletme (874K -> 10,13M)
 │   ├── PFBenchmark/    # Gecikme, bellek ve istatistiksel taban çizgisi ölçüm araçları
 │   └── PFCLI/          # pfcli çalıştırılabilir aracı: train-sustained, chat, phase26, phase25
-├── Tests/              # 5 XCTest paketinde toplam 177 otomatik birim ve entegrasyon testi
+├── Tests/              # 5 XCTest paketinde toplam 192 otomatik birim ve entegrasyon testi
 ├── Docs/               # İki dilli faz raporları (en/, tr/), vektör şemalar (diagrams/), research/ PDF
 ├── Evidence/public/    # Kişisel yollardan arındırılmış yapılandırılmış JSON kanıt kayıtları
 ├── Datasets/           # Köken belgeleri, LICENSES.md, manifestolar, oluşturucular, sample/
@@ -134,7 +134,7 @@ cd PFRealTime
 swift build -c release
 swift test
 ```
-*Apple Silicon M5 üzerinde yerel olarak doğrulanan test sonucu*: **`182 / 182` başarılı birim testi** (`PFTrainingTests: 91`, `PFNeuralTests: 74`, `PFCoreTests: 7`, `PFByteEngineTests: 7`, `PFRuntimeTests: 3`).
+*Apple Silicon M5 üzerinde yerel olarak doğrulanan test sonucu*: **`192 / 192` başarılı birim testi** (`PFTrainingTests: 97`, `PFNeuralTests: 76`, `PFCoreTests: 7`, `PFByteEngineTests: 9`, `PFRuntimeTests: 3`).
 
 ---
 
@@ -160,7 +160,36 @@ swift test
   --max-bytes 128
 ```
 
-### 6.2 Yerel Faz 25 / Faz 26 Kontrol Noktalarını ve `53,86 MB` Derlemi Gerektiren Komutlar
+### 6.2 Depo Kaynaklı Öğrenme Deneyi
+
+[`Datasets/repository_qa/`](Datasets/repository_qa/) içinde [SwiftCryptEngine](https://github.com/ChiefVenzox/SwiftCryptEngine) ve [SwiftState](https://github.com/ChiefVenzox/SwiftState) depolarının belgelenmiş Swift tür ve metotlarından türetilmiş 97 kısa programlama soru-cevap kaydı bulunur. Her kayıt belirli bir commit ve kaynak dosyasına bağlıdır, MIT atfını içerir ve sembol düzeyinde eğitim, doğrulama veya test bölümüne ayrılır (64/25/8). [Oluşturucu](Scripts/build_repository_qa.py), temiz yerel klonlardan kayıtları yeniden üretebilir. Bu küçük bir kontrollü öğrenme deneyidir; genel Swift programlama yetkinliği kanıtı değildir.
+
+Yerel Faz 26 derlemi, Faz 28 soru-cevap derlemi ve uyumlu bir V3 kontrol noktası varsa genel dil tekrarını koruyarak ayrı bir kontrol noktasında eğitimi sürdürebilirsiniz:
+
+```bash
+.build/release/pfcli train-sustained \
+  --model PFUnifiedNeuralArchitectureV3-10M-Delta \
+  --offline \
+  --repo-qa-index Datasets/repository_qa/qa_records_phase28.json \
+  --repo-qa-share 0.75 \
+  --replay-ratio 0.50 \
+  --factual-qa-ratio 0.40 \
+  --dialogue-ratio 0.05 \
+  --context-task-ratio 0.05 \
+  --learning-rate 0.00002 \
+  --min-lr 0.000004 \
+  --warmup-steps 10 \
+  --initial-checkpoint Checkpoints/phase28_production_delta_10m/best_combined_validation \
+  --checkpoint-dir Checkpoints/repository_qa_experiment \
+  --max-steps 200 \
+  --duration-seconds 600
+```
+
+CLI, eğitim öncesi ve sonrasında depo soru-cevaplarının eğitim ve ayrılmış doğrulama NLL değerlerini raporlar. Depo örnekleri iki kaynak arasında dengelenerek olgusal soru-cevap satırlarının belirtilen payını kullanır; genel dil tekrarı, diyalog ve bağlamsal satırlar Faz 28 karışımında kalır. Araştırma kontrol noktaları ve tam derlemler yereldir; Git indirmesine dahil değildir.
+
+[Yerel denemede](Evidence/public/REPOSITORY_QA_LEARNING_PILOT.json) dengeli eğitim `2.200` adımda depo doğrulama NLL değerini `1,8980`'dan `1,5205`'e indirdi; buna rağmen açılmış yanıtların tam eşleşmesi eğitimde `0/64`, doğrulamada `0/25` kaldı. Daha yoğun depo eğitimi depo NLL değerini düşürdü, ancak genel doğrulama NLL değerini kötüleştirdi. Model henüz depo sorularını güvenilir biçimde yanıtlayamıyor.
+
+### 6.3 Yerel Faz 25 / Faz 26 Kontrol Noktalarını ve `53,86 MB` Derlemi Gerektiren Komutlar
 Eğitilmiş ağırlıklar (`Checkpoints/phase26_production_10m`, `Checkpoints/phase25_unified_10m`) ve tam `Datasets/corpus_phase26` ikili parçaları **Git geçmişine eklenmemiştir** (bkz. [`MODEL_CARD.md`](MODEL_CARD.md)). Yerel Faz 26 çıktılarını içeren iş istasyonunda:
 
 ```bash

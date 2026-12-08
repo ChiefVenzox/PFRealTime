@@ -40,6 +40,9 @@ jobs:
           test -f BENCHMARKS.md
           ! git ls-files | grep -E '^Checkpoints/|^backups/|\.safetensors$|\.ckpt$|\.bin$'
 
+      - name: Verify source-linked repository learning corpus
+        run: python3 Scripts/verify_repository_qa.py
+
       - name: Build PFRealTime targets (Debug)
         run: swift build
 

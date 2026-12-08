@@ -10,7 +10,7 @@
 ![Compute Metal GPU](https://img.shields.io/badge/Compute-Apple%20Metal%20GPU-0284C7)
 ![Status Experimental Research](https://img.shields.io/badge/Status-Experimental%20Research-D97706)
 ![Release v0.1.0-alpha + Phase 28 Local](https://img.shields.io/badge/Release-v0.1.0--alpha%20%2B%20Phase%2028-7C3AED)
-![Local Tests 188/188](https://img.shields.io/badge/Local%20Tests-188%2F188%20Reproduced-16A34A)
+![Local Tests 192/192](https://img.shields.io/badge/Local%20Tests-192%2F192%20Reproduced-16A34A)
 ![License Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-2563EB)
 
 PFRealTime is an experimental, non-Transformer neural intelligence research framework built from scratch using Swift and native Apple Metal acceleration. It explores adaptive neural memory, error-correcting Delta-Rule relational memory, hierarchical computation, byte-level learning, continual knowledge acquisition, and knowledge-preserving architectural scaling.
@@ -72,7 +72,7 @@ PFRealTime/
 │   ├── PFGrowth/       # Subspace-isometric knowledge-preserving expansion (874K -> 10.13M)
 │   ├── PFBenchmark/    # Latency, memory, and statistical baseline harnesses
 │   └── PFCLI/          # pfcli executable: train-sustained, chat, phase26, phase25, eval-post-training
-├── Tests/              # 177 unit & integration tests across 5 XCTest suites
+├── Tests/              # 192 unit & integration tests across 5 XCTest suites
 ├── Docs/               # Bilingual phase reports (en/, tr/), vector diagrams/, research/ PDFs
 ├── Evidence/public/    # Sanitized structured JSON benchmark & shutdown evidence
 ├── Datasets/           # Provenance docs, LICENSES.md, manifests, builders, redistributable sample/
@@ -146,7 +146,7 @@ cd PFRealTime
 swift build -c release
 swift test
 ```
-*Locally reproduced test count on Apple Silicon M5*: **`182 / 182` passing tests** (`PFTrainingTests: 91`, `PFNeuralTests: 74`, `PFCoreTests: 7`, `PFByteEngineTests: 7`, `PFRuntimeTests: 3`).
+*Locally reproduced test count on Apple Silicon M5*: **`192 / 192` passing tests** (`PFTrainingTests: 97`, `PFNeuralTests: 76`, `PFCoreTests: 7`, `PFByteEngineTests: 9`, `PFRuntimeTests: 3`).
 
 ---
 
@@ -173,7 +173,36 @@ No pre-existing checkpoints, network downloads, or private datasets are required
   --max-bytes 128
 ```
 
-### 6.2 Commands Requiring Local Phase 25 / Phase 26 Checkpoints & `53.86 MB` Corpus
+### 6.2 Repository-Grounded Learning Experiment
+
+[`Datasets/repository_qa/`](Datasets/repository_qa/) contains 97 short programming Q&A records derived from documented public Swift types and methods in [SwiftCryptEngine](https://github.com/ChiefVenzox/SwiftCryptEngine) and [SwiftState](https://github.com/ChiefVenzox/SwiftState). Each record links to an exact source commit and file, carries MIT attribution, and belongs to a symbol-level train, validation, or test split (64/25/8). The [builder](Scripts/build_repository_qa.py) can regenerate the index from clean local checkouts. This is a small controlled learning experiment, not evidence of general Swift programming ability.
+
+With the local Phase 26 corpus, Phase 28 QA corpus, and a compatible V3 checkpoint already present, continue training in a separate local checkpoint directory while retaining general-language replay:
+
+```bash
+.build/release/pfcli train-sustained \
+  --model PFUnifiedNeuralArchitectureV3-10M-Delta \
+  --offline \
+  --repo-qa-index Datasets/repository_qa/qa_records_phase28.json \
+  --repo-qa-share 0.75 \
+  --replay-ratio 0.50 \
+  --factual-qa-ratio 0.40 \
+  --dialogue-ratio 0.05 \
+  --context-task-ratio 0.05 \
+  --learning-rate 0.00002 \
+  --min-lr 0.000004 \
+  --warmup-steps 10 \
+  --initial-checkpoint Checkpoints/phase28_production_delta_10m/best_combined_validation \
+  --checkpoint-dir Checkpoints/repository_qa_experiment \
+  --max-steps 200 \
+  --duration-seconds 600
+```
+
+The CLI reports repository-QA train and held-out validation NLL before and after training. Repository QA consumes the specified share of the factual-QA rows, balanced across the two source repositories; the general replay, dialogue, and contextual rows remain in the Phase 28 mixture. Research checkpoints and full corpora are local and are not part of the Git download.
+
+In the [local pilot](Evidence/public/REPOSITORY_QA_LEARNING_PILOT.json), the balanced run reduced repository validation NLL from `1.8980` to `1.5205` after `2,200` steps, but greedy exact answers remained `0/64` on training and `0/25` on validation. A more concentrated run reduced repository NLL further but worsened general validation NLL. The model does not yet answer repository questions reliably.
+
+### 6.3 Commands Requiring Local Phase 25 / Phase 26 Checkpoints & `53.86 MB` Corpus
 Trained research checkpoints (`Checkpoints/phase26_production_10m`, `Checkpoints/phase25_unified_10m`) and the full `Datasets/corpus_phase26` shards are **excluded from Git** (see [`MODEL_CARD.md`](MODEL_CARD.md#8-checkpoint-families--publication-policy)). On a workstation containing the local Phase 26 artifacts:
 
 ```bash

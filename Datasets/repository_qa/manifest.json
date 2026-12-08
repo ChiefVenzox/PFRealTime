@@ -1,0 +1,26 @@
+{
+  "datasetVersion": "repository_qa_v1",
+  "sources": [
+    {
+      "repository": "ChiefVenzox/SwiftCryptEngine",
+      "commit": "7c050df20687df70038f5d522c0ddaa4f21029ce",
+      "license": "MIT",
+      "sourceFiles": 13,
+      "qaRecords": 69
+    },
+    {
+      "repository": "ChiefVenzox/SwiftState",
+      "commit": "54de81b6d75037e333958fca98a508298bc9c37b",
+      "license": "MIT",
+      "sourceFiles": 25,
+      "qaRecords": 28
+    }
+  ],
+  "partitionCounts": {
+    "train": 64,
+    "validation": 25,
+    "test": 8
+  },
+  "totalQARecords": 97,
+  "indexSHA256": "1f6dd309e02396c86dfe606ba922ae820d2201153da33a6ccffe96086ab01f54"
+}

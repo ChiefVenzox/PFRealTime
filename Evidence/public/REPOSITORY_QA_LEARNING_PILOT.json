@@ -1,0 +1,73 @@
+{
+  "title": "SwiftCryptEngine and SwiftState repository QA learning pilot",
+  "date": "2026-12-08",
+  "platform": "Apple Silicon M5, 24 GiB, macOS 26, Swift 6.4.3, MLX-Swift 0.31.6",
+  "architecture": "PFUnifiedNeuralArchitectureV3-10M-Delta",
+  "sourceRepositories": [
+    {
+      "repository": "ChiefVenzox/SwiftCryptEngine",
+      "commit": "7c050df20687df70038f5d522c0ddaa4f21029ce",
+      "license": "MIT"
+    },
+    {
+      "repository": "ChiefVenzox/SwiftState",
+      "commit": "54de81b6d75037e333958fca98a508298bc9c37b",
+      "license": "MIT"
+    }
+  ],
+  "dataset": {
+    "path": "Datasets/repository_qa/qa_records_phase28.json",
+    "sha256": "1f6dd309e02396c86dfe606ba922ae820d2201153da33a6ccffe96086ab01f54",
+    "records": 97,
+    "train": 64,
+    "validation": 25,
+    "test": 8,
+    "splitUnit": "repository and symbol; test partition not used for tuning",
+    "scope": "Short source documentation descriptions of public types and methods, not full source code"
+  },
+  "method": {
+    "repositoryQANLL": "Response-only, teacher-forced mean NLL on up to 24 records per partition",
+    "greedyExactMatch": "160-byte maximum, dialogue QA mode, English prefix, temperature 0; normalized by removing non-word characters and lowercasing",
+    "generalValidationNLL": "Phase 26 general validation stream NLL logged by the sustained training CLI"
+  },
+  "initialCheckpoint": {
+    "step": 176882,
+    "weightsSHA256": "dac3d207259b74609fc5fe4e626aea4d3336791cfa17459334dd5618ce5d295d",
+    "repositoryTrainNLL": 2.0524,
+    "repositoryValidationNLL": 1.8980
+  },
+  "runs": [
+    {
+      "sessionSteps": 200,
+      "endStep": 177082,
+      "mixture": {"generalReplay": 0.50, "factualQA": 0.40, "dialogue": 0.05, "context": 0.05, "repositoryShareWithinFactualQA": 0.75},
+      "repositoryTrainNLL": 1.9043,
+      "repositoryValidationNLL": 1.7978,
+      "generalValidationNLL": 1.6574
+    },
+    {
+      "sessionSteps": 2000,
+      "endStep": 179082,
+      "mixture": {"generalReplay": 0.50, "factualQA": 0.40, "dialogue": 0.05, "context": 0.05, "repositoryShareWithinFactualQA": 0.75},
+      "repositoryTrainNLL": 1.3929,
+      "repositoryValidationNLL": 1.5205,
+      "generalValidationNLL": 1.5959,
+      "greedyExactMatch": {"train": "0/64", "validation": "0/25"},
+      "weightsSHA256": "cafe3a2a79f543b5314021a992762537e3b097b981756506fb81a10a631d8b52",
+      "status": "Best general validation checkpoint; retained locally"
+    },
+    {
+      "sessionSteps": 1662,
+      "endStep": 180744,
+      "termination": "Graceful SIGINT after general validation regression",
+      "mixture": {"generalReplay": 0.25, "factualQA": 0.70, "dialogue": 0.025, "context": 0.025, "repositoryShareWithinFactualQA": 0.95},
+      "repositoryTrainNLL": 0.7515,
+      "repositoryValidationNLL": 1.2579,
+      "generalValidationNLL": 1.6329,
+      "greedyExactMatch": {"train": "0/64", "validation": "0/25"},
+      "weightsSHA256": "eac8ca4a3b5a9b89c47aa78ee2780e4dc5349d98eb8aefdc85717226c3e0c078",
+      "status": "Exploratory focus checkpoint; general validation regressed"
+    }
+  ],
+  "conclusion": "Repository QA likelihood improved, but exact answer generation did not. The focused mixture reduced general validation quality relative to the balanced checkpoint. No conversational or coding competence is claimed; trained weights remain local."
+}

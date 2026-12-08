@@ -148,6 +148,7 @@ func printUsage() {
           Run extended foundation model sustained pretraining on Apple Silicon Metal GPU.
           For V2-10M, fp32 uses a normalized-step cap of 20; fp32-uncapped is diagnostic only.
           V3-10M-Delta defaults to FP32 AdamW; V1/V2 retain their existing optimizer defaults.
+          V3 repository learning: --repo-qa-index <Phase 28 QA JSON> [--repo-qa-share <0..1>].
 
       pfcli help
           Show this help message.

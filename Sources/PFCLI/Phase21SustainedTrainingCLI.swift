@@ -45,6 +45,8 @@ public func runSustainedTrainingCLI(args: [String]) {
     var executionMode = "metal-parallel"
     var langPrefixProb: Double = 0.85
     var knowledgeCorpusDir: String? = nil
+    var repositoryQAIndex: String? = nil
+    var repositoryQAShare: Double = 0.50
     var factualQARatioOpt: Double? = nil
     var contextTaskRatioOpt: Double? = nil
     var dialogueCorpusDir: String? = nil
@@ -65,6 +67,10 @@ public func runSustainedTrainingCLI(args: [String]) {
             corpusDir = args[idx + 1]; idx += 2
         } else if arg == "--knowledge-corpus-dir" && idx + 1 < args.count {
             knowledgeCorpusDir = args[idx + 1]; idx += 2
+        } else if arg == "--repo-qa-index" && idx + 1 < args.count {
+            repositoryQAIndex = args[idx + 1]; idx += 2
+        } else if arg == "--repo-qa-share" && idx + 1 < args.count {
+            repositoryQAShare = Double(args[idx + 1]) ?? -1; idx += 2
         } else if arg == "--factual-qa-ratio" && idx + 1 < args.count {
             factualQARatioOpt = Double(args[idx + 1]); idx += 2
         } else if arg == "--context-task-ratio" && idx + 1 < args.count {
@@ -139,6 +145,41 @@ public func runSustainedTrainingCLI(args: [String]) {
     // PHASE 28 SUSTAINED DELTA-RULE UNIFIED PRODUCTION PATH (`PFUnifiedNeuralArchitectureV3-10M-Delta`)
     // -------------------------------------------------------------------------
     if isV3Delta {
+        if repositoryQAIndex != nil && !(0...1).contains(repositoryQAShare) {
+            print("FATAL ERROR: --repo-qa-share must be between 0 and 1.")
+            exit(1)
+        }
+        var repositoryQARecords: [Phase28FactualQARecord] = []
+        if let index = repositoryQAIndex {
+            let indexURL = URL(fileURLWithPath: index)
+            guard let data = try? Data(contentsOf: indexURL),
+                  let records = try? JSONDecoder().decode([Phase28FactualQARecord].self, from: data),
+                  !records.isEmpty,
+                  records.contains(where: { $0.partition == .train }),
+                  records.contains(where: { $0.partition == .validation }) else {
+                print("FATAL ERROR: --repo-qa-index must contain train and validation Phase 28 QA records.")
+                exit(1)
+            }
+            let manifestURL = indexURL.deletingLastPathComponent().appendingPathComponent("manifest.json")
+            if FileManager.default.fileExists(atPath: manifestURL.path) {
+                let expectedSHA = (try? Data(contentsOf: manifestURL))
+                    .flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: Any] }?["indexSHA256"] as? String
+                let actualSHA = SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+                guard expectedSHA == actualSHA else {
+                    print("FATAL ERROR: Repository QA index does not match its manifest SHA-256.")
+                    exit(1)
+                }
+            }
+            let trainEntities = Set(records.filter { $0.partition == .train }.map { "\($0.sourceID)::\($0.entityKey)" })
+            let heldOutEntities = Set(records.filter { $0.partition != .train }.map { "\($0.sourceID)::\($0.entityKey)" })
+            guard trainEntities.isDisjoint(with: heldOutEntities),
+                  Set(records.map(\.id)).count == records.count else {
+                print("FATAL ERROR: Repository QA index has duplicate IDs or entity leakage across partitions.")
+                exit(1)
+            }
+            repositoryQARecords = records
+            print("   ✓ Loaded \(records.count) source-linked repository QA records (\(records.filter { $0.partition == .train }.count) train, \(records.filter { $0.partition == .validation }.count) validation)")
+        }
         let acq = PFLargeScaleCorpusAcquisitionEngine(outputDirectory: corpusURL)
         _ = acq.loadExistingIfSatisfied(minRequiredBytes: 10_000) ?? acq.acquirePhase26Corpus(enableNetwork: !offline)
 
@@ -163,7 +204,9 @@ public func runSustainedTrainingCLI(args: [String]) {
             phase26CorpusDir: corpusURL,
             generalRecords: acq.records,
             qaRecords: corpora.qaRecords,
-            dialogues: corpora.dialogueConversations
+            dialogues: corpora.dialogueConversations,
+            repositoryQARecords: repositoryQARecords,
+            repositoryQAShare: repositoryQAIndex == nil ? 0 : repositoryQAShare
         )
 
         let model = PFUnifiedNeuralArchitectureV3_10M_Delta()
@@ -272,10 +315,19 @@ public func runSustainedTrainingCLI(args: [String]) {
         print("   • Optimizer:         \(opt.identifier) | LR: \(lr) -> \(resolvedMinLR) | Anchor λ: \(anchorLambda)")
         print(String(format: "   • Mixture Ratios:    Replay %.0f%% | Factual QA %.0f%% | Dialogue %.0f%% | Context %.0f%%",
                      nLM * 100, nQA * 100, nDlg * 100, nCtx * 100))
+        if !repositoryQARecords.isEmpty {
+            print(String(format: "   • Repository QA:     %.0f%% of factual QA rows", repositoryQAShare * 100))
+        }
         print("   • Batch x Chunk:     \(resolvedBatch) x \(chunkSize) | Target Duration: \(String(format: "%.1f", totalDurationSec))s")
         print("   • Checkpoint Root:   \(ckptRootURL.path)")
         print("   • Live Telemetry:    \(telemetryURL.path)\n")
         fflush(stdout)
+
+        let repositoryTrainNLLBefore = evaluateRepositoryQANLL(model: model, records: trainEngine.trainRepositoryQARecords)
+        let repositoryValNLLBefore = evaluateRepositoryQANLL(model: model, records: trainEngine.valRepositoryQARecords)
+        if let trainNLL = repositoryTrainNLLBefore, let valNLL = repositoryValNLLBefore {
+            print(String(format: "   • Repository QA baseline: train %.4f | held-out %.4f NLL", trainNLL, valNLL))
+        }
 
         var rng = SplitMix64(seed: 2825 ^ UInt64(globalStep))
         let tStart = DispatchTime.now()
@@ -373,6 +425,12 @@ public func runSustainedTrainingCLI(args: [String]) {
         }
 
         let finalVal = PFHighPrecisionOptimizerResearch.evalStreamNLL(model: model, tokens: valToks)
+        let repositoryTrainNLLAfter = evaluateRepositoryQANLL(model: model, records: trainEngine.trainRepositoryQARecords)
+        let repositoryValNLLAfter = evaluateRepositoryQANLL(model: model, records: trainEngine.valRepositoryQARecords)
+        if let trainBefore = repositoryTrainNLLBefore, let valBefore = repositoryValNLLBefore,
+           let trainAfter = repositoryTrainNLLAfter, let valAfter = repositoryValNLLAfter {
+            print(String(format: "   • Repository QA NLL: train %.4f -> %.4f | held-out %.4f -> %.4f", trainBefore, trainAfter, valBefore, valAfter))
+        }
         let optStateData = opt.exportBinaryState()
         if shutdown.isShutdownRequested {
             _ = model.saveCheckpointBundle(
@@ -778,4 +836,26 @@ public func runSustainedTrainingCLI(args: [String]) {
     )
 
     print("\nSession Finished (\(report.terminationSignal)): Steps \(report.startStep)->\(report.endStep) | Val NLL \(String(format: "%.4f", report.finalValNLL)) | \(String(format: "%.1f B/s", report.effectiveThroughputBytesPerSec)) | Corpus \(manifest.cleanedUniqueBytes) B")
+}
+
+private func evaluateRepositoryQANLL(
+    model: PFUnifiedNeuralArchitectureV3_10M_Delta,
+    records: [Phase28FactualQARecord]
+) -> Float? {
+    guard !records.isEmpty else { return nil }
+    var total: Float = 0
+    var count = 0
+    for item in records.prefix(24) {
+        let encoded = PFPhase27DialogueFormatter.encodeSupervisedConversation(
+            turns: [DialogueTurnPair(userText: item.question, assistantText: item.answer)],
+            language: item.language
+        )
+        let tokens = MLXArray(encoded.tokens).reshaped([1, encoded.tokens.count])
+        let mask = MLXArray(encoded.lossMask).reshaped([1, encoded.lossMask.count])
+        let loss = model.loss(tokens: tokens, lossMask: mask, isDocumentStart: true).loss
+        eval(loss)
+        let value = loss.item(Float.self)
+        if value.isFinite { total += value; count += 1 }
+    }
+    return count > 0 ? total / Float(count) : nil
 }
