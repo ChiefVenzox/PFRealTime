@@ -199,6 +199,8 @@ durdurma sinyallerini iletir ve başarılı çalışmadan sonra
 yüklemeden önce kayıtlı özeti doğrular. Bu kontrol katmanı Swift 6.4 ister;
 ana paket Swift 6.0 ve macOS 14 gereksinimini korur.
 
+Ölçümler, sınırlar ve geliştirme sırası [Faz 28 sonrası gelişim raporunda](Docs/tr/PHASE_28_REPOSITORY_LEARNING_AND_RUNTIME_INTEGRATION_REPORT.md) açıklanır.
+
 ### 6.4 Yerel Faz 25 / Faz 26 Kontrol Noktalarını ve `53,86 MB` Derlemi Gerektiren Komutlar
 Eğitilmiş ağırlıklar (`Checkpoints/phase26_production_10m`, `Checkpoints/phase25_unified_10m`) ve tam `Datasets/corpus_phase26` ikili parçaları **Git geçmişine eklenmemiştir** (bkz. [`MODEL_CARD.md`](MODEL_CARD.md)). Yerel Faz 26 çıktılarını içeren iş istasyonunda:
 

@@ -210,6 +210,8 @@ saved checkpoint SHA-256 hashes. Its `pfcontrol` executable starts `pfcli`, rela
 stop signals, and checks `<checkpoint-dir>/latest` after a successful run. The V3
 loader also verifies the saved hash before restoring weights. Build this optional
 control layer with Swift 6.4; the core package remains Swift 6.0 / macOS 14.
+The [Phase 28 post-integration report](Docs/tr/PHASE_28_REPOSITORY_LEARNING_AND_RUNTIME_INTEGRATION_REPORT.md)
+records the measured learning result, runtime checks, and remaining acceptance limits.
 
 ### 6.4 Commands Requiring Local Phase 25 / Phase 26 Checkpoints & `53.86 MB` Corpus
 Trained research checkpoints (`Checkpoints/phase26_production_10m`, `Checkpoints/phase25_unified_10m`) and the full `Datasets/corpus_phase26` shards are **excluded from Git** (see [`MODEL_CARD.md`](MODEL_CARD.md#8-checkpoint-families--publication-policy)). On a workstation containing the local Phase 26 artifacts:
