@@ -1,0 +1,131 @@
+{
+  "arm" : "D",
+  "checkpoint" : {
+    "directory" : "Checkpoints\/phase29_research\/D\/latest",
+    "optimizerBytes" : 81048341,
+    "weightsBytes" : 131690982,
+    "weightsSHA256" : "1098903a6b02bbbe1e105b3781891be29528001f79fdb7ef2d3e5095703e9ee6"
+  },
+  "clipNorm" : 1,
+  "developmentSummary" : [
+    {
+      "basicCorrect" : 5,
+      "basicN" : 20,
+      "bothCorrectPairs" : 0,
+      "language" : "tr",
+      "pairN" : 10,
+      "revisionCount" : 0
+    },
+    {
+      "basicCorrect" : 6,
+      "basicN" : 20,
+      "bothCorrectPairs" : 0,
+      "language" : "en",
+      "pairN" : 10,
+      "revisionCount" : 0
+    }
+  ],
+  "effectiveAnswerBytesPerSecond" : 136.0438522885749,
+  "generatedDeviationSteps" : 85,
+  "history" : [
+    {
+      "elapsedSeconds" : 0.13281905651092529,
+      "gradientNorm" : 29.793708801269531,
+      "loss" : 5.3356437683105469,
+      "peakRSSBytes" : 1198538752,
+      "step" : 1,
+      "supervisedAnswerBytes" : 17
+    },
+    {
+      "elapsedSeconds" : 1.2986940145492554,
+      "gradientNorm" : 14.884971618652344,
+      "loss" : 2.936485767364502,
+      "peakRSSBytes" : 1202208768,
+      "step" : 10,
+      "supervisedAnswerBytes" : 183
+    },
+    {
+      "elapsedSeconds" : 2.7642570734024048,
+      "gradientNorm" : 31.785633087158203,
+      "loss" : 5.6458120346069336,
+      "peakRSSBytes" : 1202831360,
+      "step" : 20,
+      "supervisedAnswerBytes" : 361
+    },
+    {
+      "elapsedSeconds" : 4.029352068901062,
+      "gradientNorm" : 8.6783056259155273,
+      "loss" : 1.8640872240066528,
+      "peakRSSBytes" : 1203027968,
+      "step" : 30,
+      "supervisedAnswerBytes" : 540
+    },
+    {
+      "elapsedSeconds" : 5.4246729612350464,
+      "gradientNorm" : 6.7980780601501465,
+      "loss" : 1.4447015523910522,
+      "peakRSSBytes" : 1203290112,
+      "step" : 40,
+      "supervisedAnswerBytes" : 736
+    },
+    {
+      "elapsedSeconds" : 6.7982230186462402,
+      "gradientNorm" : 8.6544265747070312,
+      "loss" : 1.6776371002197266,
+      "peakRSSBytes" : 1203322880,
+      "step" : 50,
+      "supervisedAnswerBytes" : 926
+    },
+    {
+      "elapsedSeconds" : 8.0769259929656982,
+      "gradientNorm" : 6.1665515899658203,
+      "loss" : 1.2141940593719482,
+      "peakRSSBytes" : 1203421184,
+      "step" : 60,
+      "supervisedAnswerBytes" : 1113
+    },
+    {
+      "elapsedSeconds" : 9.5136870145797729,
+      "gradientNorm" : 9.6963586807250977,
+      "loss" : 1.5381069183349609,
+      "peakRSSBytes" : 1203503104,
+      "step" : 70,
+      "supervisedAnswerBytes" : 1297
+    },
+    {
+      "elapsedSeconds" : 10.865414977073669,
+      "gradientNorm" : 5.254399299621582,
+      "loss" : 0.88825690746307373,
+      "peakRSSBytes" : 1203585024,
+      "step" : 80,
+      "supervisedAnswerBytes" : 1474
+    },
+    {
+      "elapsedSeconds" : 12.172370076179504,
+      "gradientNorm" : 4.0834269523620605,
+      "loss" : 0.80130475759506226,
+      "peakRSSBytes" : 1203650560,
+      "step" : 90,
+      "supervisedAnswerBytes" : 1673
+    },
+    {
+      "elapsedSeconds" : 13.708216071128845,
+      "gradientNorm" : 6.5474786758422852,
+      "loss" : 1.0204989910125732,
+      "peakRSSBytes" : 1203650560,
+      "step" : 100,
+      "supervisedAnswerBytes" : 1865
+    }
+  ],
+  "lambdaContext" : 0.29999999999999999,
+  "lambdaRetention" : 0,
+  "lambdaRobustness" : 0.29999999999999999,
+  "learningRate" : 0.0001,
+  "nonfinite" : false,
+  "optimizer" : "2_fp32_metal_adamw",
+  "peakRSSBytes" : 2799386624,
+  "seed" : 290151,
+  "steps" : 100,
+  "supervisedAnswerBytes" : 1865,
+  "trainingSeconds" : 13.708814978599548
+}

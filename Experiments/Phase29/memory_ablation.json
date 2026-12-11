@@ -1,0 +1,123 @@
+{
+  "checkpointStep" : 179082,
+  "DeltaReadDisabled" : {
+    "exact" : 0,
+    "nll" : 1.5119901879070685,
+    "nllIncrease" : 0.0049432487397524927
+  },
+  "interpretation" : "Prompt state contributes substantially to likelihood; the isolated Delta read pathway contributes little on this validation set. Neither control fixes generation.",
+  "normal" : {
+    "exact" : 0,
+    "nll" : 1.507046939167316
+  },
+  "syntheticContextProbe" : {
+    "checkpointStep" : 179082,
+    "distanceSummaries" : [
+      {
+        "bothCorrect" : false,
+        "distractorBytes" : 16,
+        "language" : "en",
+        "meanAdvantageVsFree" : 0.032243154447813449,
+        "meanAdvantageVsReordered" : 0.0076522519911397247,
+        "meanDeltaDisabledNLLIncrease" : 0.038777531591826175
+      },
+      {
+        "bothCorrect" : false,
+        "distractorBytes" : 64,
+        "language" : "en",
+        "meanAdvantageVsFree" : 0.021184843929836994,
+        "meanAdvantageVsReordered" : -0.0036115958301119466,
+        "meanDeltaDisabledNLLIncrease" : 0.014741146939824423
+      },
+      {
+        "bothCorrect" : false,
+        "distractorBytes" : 128,
+        "language" : "en",
+        "meanAdvantageVsFree" : 0.024949150220562544,
+        "meanAdvantageVsReordered" : -0.0050178376523901669,
+        "meanDeltaDisabledNLLIncrease" : 0.019873219346429272
+      },
+      {
+        "bothCorrect" : false,
+        "distractorBytes" : 256,
+        "language" : "en",
+        "meanAdvantageVsFree" : 0.017881234705776627,
+        "meanAdvantageVsReordered" : -0.010238328508667793,
+        "meanDeltaDisabledNLLIncrease" : 0.021967705626248613
+      },
+      {
+        "bothCorrect" : false,
+        "distractorBytes" : 512,
+        "language" : "en",
+        "meanAdvantageVsFree" : 0.0076325673675257111,
+        "meanAdvantageVsReordered" : -0.0036436185199515414,
+        "meanDeltaDisabledNLLIncrease" : 0.037035332673604371
+      },
+      {
+        "bothCorrect" : false,
+        "distractorBytes" : 1024,
+        "language" : "en",
+        "meanAdvantageVsFree" : 0.0025183380220241691,
+        "meanAdvantageVsReordered" : -0.0015753446189357145,
+        "meanDeltaDisabledNLLIncrease" : 0.047455639055260956
+      },
+      {
+        "bothCorrect" : false,
+        "distractorBytes" : 16,
+        "language" : "tr",
+        "meanAdvantageVsFree" : 0.099926764428798442,
+        "meanAdvantageVsReordered" : -0.038927147544145058,
+        "meanDeltaDisabledNLLIncrease" : -0.073776802303511246
+      },
+      {
+        "bothCorrect" : false,
+        "distractorBytes" : 64,
+        "language" : "tr",
+        "meanAdvantageVsFree" : 0.0094501134396820508,
+        "meanAdvantageVsReordered" : -0.0015213946073164841,
+        "meanDeltaDisabledNLLIncrease" : -0.039139406067776772
+      },
+      {
+        "bothCorrect" : false,
+        "distractorBytes" : 128,
+        "language" : "tr",
+        "meanAdvantageVsFree" : 0.011909707077117915,
+        "meanAdvantageVsReordered" : 0.00060390479507321793,
+        "meanDeltaDisabledNLLIncrease" : -0.048563380531998268
+      },
+      {
+        "bothCorrect" : false,
+        "distractorBytes" : 256,
+        "language" : "tr",
+        "meanAdvantageVsFree" : -0.010049315510697543,
+        "meanAdvantageVsReordered" : 0.0027005981831753623,
+        "meanDeltaDisabledNLLIncrease" : -0.015791699071653564
+      },
+      {
+        "bothCorrect" : false,
+        "distractorBytes" : 512,
+        "language" : "tr",
+        "meanAdvantageVsFree" : -0.0025448607808440382,
+        "meanAdvantageVsReordered" : 0.0030378932882613174,
+        "meanDeltaDisabledNLLIncrease" : -0.0082326234885752303
+      },
+      {
+        "bothCorrect" : false,
+        "distractorBytes" : 1024,
+        "language" : "tr",
+        "meanAdvantageVsFree" : -0.0012370699504617999,
+        "meanAdvantageVsReordered" : 0.0027198163207313719,
+        "meanDeltaDisabledNLLIncrease" : -0.0059418330545322195
+      }
+    ],
+    "individualCorrect" : 0,
+    "individualTotal" : 24,
+    "rawFile" : "contextual_memory_probe.json"
+  },
+  "validationRecords" : 25,
+  "zeroPromptState" : {
+    "exact" : 0,
+    "nll" : 1.9709558513945893,
+    "nllIncrease" : 0.46390891222727326
+  }
+}

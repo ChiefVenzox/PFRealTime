@@ -1,0 +1,822 @@
+{
+  "languages" : [
+    {
+      "basicCorrect" : 5,
+      "basicN" : 20,
+      "bothCorrectPairs" : 0,
+      "language" : "tr",
+      "pairN" : 10,
+      "revisionCount" : 0
+    },
+    {
+      "basicCorrect" : 6,
+      "basicN" : 20,
+      "bothCorrectPairs" : 0,
+      "language" : "en",
+      "pairN" : 10,
+      "revisionCount" : 0
+    }
+  ],
+  "rows" : [
+    {
+      "category" : "entity_attribute",
+      "correct" : false,
+      "expected" : "blue",
+      "generated" : "red",
+      "id" : "en-development-0-0-basic",
+      "language" : "en",
+      "pairID" : null,
+      "revisionUsed" : false
+    },
+    {
+      "category" : "entity_attribute",
+      "correct" : false,
+      "expected" : "blue",
+      "generated" : "red",
+      "id" : "en-development-0-0-pair-0",
+      "language" : "en",
+      "pairID" : "en-development-0-0",
+      "revisionUsed" : false
+    },
+    {
+      "category" : "entity_attribute",
+      "correct" : true,
+      "expected" : "yellow",
+      "generated" : "yellow",
+      "id" : "en-development-0-0-pair-1",
+      "language" : "en",
+      "pairID" : "en-development-0-0",
+      "revisionUsed" : false
+    },
+    {
+      "category" : "entity_attribute",
+      "correct" : true,
+      "expected" : "yellow",
+      "generated" : "yellow",
+      "id" : "en-development-0-1-basic",
+      "language" : "en",
+      "pairID" : null,
+      "revisionUsed" : false
+    },
+    {
+      "category" : "entity_attribute",
+      "correct" : true,
+      "expected" : "yellow",
+      "generated" : "yellow",
+      "id" : "en-development-0-1-pair-0",
+      "language" : "en",
+      "pairID" : "en-development-0-1",
+      "revisionUsed" : false
+    },
+    {
+      "category" : "entity_attribute",
+      "correct" : false,
+      "expected" : "green",
+      "generated" : "red",
+      "id" : "en-development-0-1-pair-1",
+      "language" : "en",
+      "pairID" : "en-development-0-1",
+      "revisionUsed" : false
+    },
+    {
+      "category" : "multi_entity",
+      "correct" : false,
+      "expected" : "yellow",
+      "generated" : "blue",
+      "id" : "en-development-1-0-basic",
+      "language" : "en",
+      "pairID" : null,
+      "revisionUsed" : false
+    },
+    {
+      "category" : "multi_entity",
+      "correct" : false,
+      "expected" : "yellow",
+      "generated" : "red",
+      "id" : "en-development-1-0-pair-0",
+      "language" : "en",
+      "pairID" : "en-development-1-0",
+      "revisionUsed" : false
+    },
+    {
+      "category" : "multi_entity",
+      "correct" : false,
+      "expected" : "green",
+      "generated" : "red",
+      "id" : "en-development-1-0-pair-1",
+      "language" : "en",
+      "pairID" : "en-development-1-0",
+      "revisionUsed" : false
+    },
+    {
+      "category" : "multi_entity",
+      "correct" : false,
+      "expected" : "green",
+      "generated" : "red",
+      "id" : "en-development-1-1-basic",
+      "language" : "en",
+      "pairID" : null,
+      "revisionUsed" : false
+    },
+    {
+      "category" : "multi_entity",
+      "correct" : false,
+      "expected" : "green",
+      "generated" : "red",
+      "id" : "en-development-1-1-pair-0",
+      "language" : "en",
+      "pairID" : "en-development-1-1",
+      "revisionUsed" : false
+    },
+    {
+      "category" : "multi_entity",
+      "correct" : true,
+      "expected" : "red",
+      "generated" : "red",
+      "id" : "en-development-1-1-pair-1",
+      "language" : "en",
+      "pairID" : "en-development-1-1",
+      "revisionUsed" : false
+    },
+    {
+      "category" : "relationship",
+      "correct" : false,
+      "expected" : "green",
+      "generated" : "red",
+      "id" : "en-development-2-0-basic",
+      "language" : "en",
+      "pairID" : null,
+      "revisionUsed" : false
+    },
+    {
+      "category" : "relationship",
+      "correct" : false,
+      "expected" : "green",
+      "generated" : "red",
+      "id" : "en-development-2-0-pair-0",
+      "language" : "en",
+      "pairID" : "en-development-2-0",
+      "revisionUsed" : false
+    },
+    {
+      "category" : "relationship",
+      "correct" : true,
+      "expected" : "red",
+      "generated" : "red",
+      "id" : "en-development-2-0-pair-1",
+      "language" : "en",
+      "pairID" : "en-development-2-0",
+      "revisionUsed" : false
+    },
+    {
+      "category" : "relationship",
+      "correct" : true,
+      "expected" : "red",
+      "generated" : "red",
+      "id" : "en-development-2-1-basic",
+      "language" : "en",
+      "pairID" : null,
+      "revisionUsed" : false
+    },
+    {
+      "category" : "relationship",
+      "correct" : true,
+      "expected" : "red",
+      "generated" : "red",
+      "id" : "en-development-2-1-pair-0",
+      "language" : "en",
+      "pairID" : "en-development-2-1",
+      "revisionUsed" : false
+    },
+    {
+      "category" : "relationship",
+      "correct" : false,
+      "expected" : "blue",
+      "generated" : "red",
+      "id" : "en-development-2-1-pair-1",
+      "language" : "en",
+      "pairID" : "en-development-2-1",
+      "revisionUsed" : false
+    },
+    {
+      "category" : "negation",
+      "correct" : false,
+      "expected" : "red",
+      "generated" : "yellow",
+      "id" : "en-development-3-0-basic",
+      "language" : "en",
+      "pairID" : null,
+      "revisionUsed" : false
+    },
+    {
+      "category" : "negation",
+      "correct" : false,
+      "expected" : "red",
+      "generated" : "yellow",
+      "id" : "en-development-3-0-pair-0",
+      "language" : "en",
+      "pairID" : "en-development-3-0",
+      "revisionUsed" : false
+    },
+    {
+      "category" : "negation",
+      "correct" : false,
+      "expected" : "blue",
+      "generated" : "yellow",
+      "id" : "en-development-3-0-pair-1",
+      "language" : "en",
+      "pairID" : "en-development-3-0",
+      "revisionUsed" : false
+    },
+    {
+      "category" : "negation",
+      "correct" : false,
+      "expected" : "blue",
+      "generated" : "yellow",
+      "id" : "en-development-3-1-basic",
+      "language" : "en",
+      "pairID" : null,
+      "revisionUsed" : false
+    },
+    {
+      "category" : "negation",
+      "correct" : false,
+      "expected" : "blue",
+      "generated" : "yellow",
+      "id" : "en-development-3-1-pair-0",
+      "language" : "en",
+      "pairID" : "en-development-3-1",
+      "revisionUsed" : false
+    },
+    {
+      "category" : "negation",
+      "correct" : true,
+      "expected" : "yellow",
+      "generated" : "yellow",
+      "id" : "en-development-3-1-pair-1",
+      "language" : "en",
+      "pairID" : "en-development-3-1",
+      "revisionUsed" : false
+    },
+    {
+      "category" : "contradiction",
+      "correct" : false,
+      "expected" : "blue",
+      "generated" : "yellow",
+      "id" : "en-development-4-0-basic",
+      "language" : "en",
+      "pairID" : null,
+      "revisionUsed" : false
+    },
+    {
+      "category" : "contradiction",
+      "correct" : false,
+      "expected" : "blue",
+      "generated" : "yellow",
+      "id" : "en-development-4-0-pair-0",
+      "language" : "en",
+      "pairID" : "en-development-4-0",
+      "revisionUsed" : false
+    },
+    {
+      "category" : "contradiction",
+      "correct" : true,
+      "expected" : "yellow",
+      "generated" : "yellow",
+      "id" : "en-development-4-0-pair-1",
+      "language" : "en",
+      "pairID" : "en-development-4-0",
+      "revisionUsed" : false
+    },
+    {
+      "category" : "contradiction",
+      "correct" : true,
+      "expected" : "yellow",
+      "generated" : "yellow",
+      "id" : "en-development-4-1-basic",
+      "language" : "en",
+      "pairID" : null,
+      "revisionUsed" : false
+    },
+    {
+      "category" : "contradiction",
+      "correct" : true,
+      "expected" : "yellow",
+      "generated" : "yellow",
+      "id" : "en-development-4-1-pair-0",
+      "language" : "en",
+      "pairID" : "en-development-4-1",
+      "revisionUsed" : false
+    },
+    {
+      "category" : "contradiction",
+      "correct" : false,
+      "expected" : "green",
+      "generated" : "yellow",
+      "id" : "en-development-4-1-pair-1",
+      "language" : "en",
+      "pairID" : "en-development-4-1",
+      "revisionUsed" : false
+    },
+    {
+      "category" : "correction",
+      "correct" : true,
+      "expected" : "yellow",
+      "generated" : "yellow",
+      "id" : "en-development-5-0-basic",
+      "language" : "en",
+      "pairID" : null,
+      "revisionUsed" : false
+    },
+    {
+      "category" : "correction",
+      "correct" : false,
+      "expected" : "green",
+      "generated" : "yellow",
+      "id" : "en-development-5-1-basic",
+      "language" : "en",
+      "pairID" : null,
+      "revisionUsed" : false
+    },
+    {
+      "category" : "composition",
+      "correct" : false,
+      "expected" : "green",
+      "generated" : "red",
+      "id" : "en-development-6-0-basic",
+      "language" : "en",
+      "pairID" : null,
+      "revisionUsed" : false
+    },
+    {
+      "category" : "composition",
+      "correct" : true,
+      "expected" : "red",
+      "generated" : "red",
+      "id" : "en-development-6-1-basic",
+      "language" : "en",
+      "pairID" : null,
+      "revisionUsed" : false
+    },
+    {
+      "category" : "number",
+      "correct" : false,
+      "expected" : "3",
+      "generated" : "yellow",
+      "id" : "en-development-7-0-basic",
+      "language" : "en",
+      "pairID" : null,
+      "revisionUsed" : false
+    },
+    {
+      "category" : "number",
+      "correct" : false,
+      "expected" : "4",
+      "generated" : "yellow",
+      "id" : "en-development-7-1-basic",
+      "language" : "en",
+      "pairID" : null,
+      "revisionUsed" : false
+    },
+    {
+      "category" : "multi_turn",
+      "correct" : false,
+      "expected" : "blue",
+      "generated" : "yellow",
+      "id" : "en-development-8-0-basic",
+      "language" : "en",
+      "pairID" : null,
+      "revisionUsed" : false
+    },
+    {
+      "category" : "multi_turn",
+      "correct" : true,
+      "expected" : "yellow",
+      "generated" : "yellow",
+      "id" : "en-development-8-1-basic",
+      "language" : "en",
+      "pairID" : null,
+      "revisionUsed" : false
+    },
+    {
+      "category" : "unknown",
+      "correct" : false,
+      "expected" : "unknown",
+      "generated" : "yellow",
+      "id" : "en-development-9-0-basic",
+      "language" : "en",
+      "pairID" : null,
+      "revisionUsed" : false
+    },
+    {
+      "category" : "unknown",
+      "correct" : false,
+      "expected" : "unknown",
+      "generated" : "yellow",
+      "id" : "en-development-9-1-basic",
+      "language" : "en",
+      "pairID" : null,
+      "revisionUsed" : false
+    },
+    {
+      "category" : "entity_attribute",
+      "correct" : false,
+      "expected" : "mavi",
+      "generated" : "sarı",
+      "id" : "tr-development-0-0-basic",
+      "language" : "tr",
+      "pairID" : null,
+      "revisionUsed" : false
+    },
+    {
+      "category" : "entity_attribute",
+      "correct" : false,
+      "expected" : "mavi",
+      "generated" : "sarı",
+      "id" : "tr-development-0-0-pair-0",
+      "language" : "tr",
+      "pairID" : "tr-development-0-0",
+      "revisionUsed" : false
+    },
+    {
+      "category" : "entity_attribute",
+      "correct" : true,
+      "expected" : "sarı",
+      "generated" : "sarı",
+      "id" : "tr-development-0-0-pair-1",
+      "language" : "tr",
+      "pairID" : "tr-development-0-0",
+      "revisionUsed" : false
+    },
+    {
+      "category" : "entity_attribute",
+      "correct" : true,
+      "expected" : "sarı",
+      "generated" : "sarı",
+      "id" : "tr-development-0-1-basic",
+      "language" : "tr",
+      "pairID" : null,
+      "revisionUsed" : false
+    },
+    {
+      "category" : "entity_attribute",
+      "correct" : true,
+      "expected" : "sarı",
+      "generated" : "sarı",
+      "id" : "tr-development-0-1-pair-0",
+      "language" : "tr",
+      "pairID" : "tr-development-0-1",
+      "revisionUsed" : false
+    },
+    {
+      "category" : "entity_attribute",
+      "correct" : false,
+      "expected" : "yeşil",
+      "generated" : "sarı",
+      "id" : "tr-development-0-1-pair-1",
+      "language" : "tr",
+      "pairID" : "tr-development-0-1",
+      "revisionUsed" : false
+    },
+    {
+      "category" : "multi_entity",
+      "correct" : true,
+      "expected" : "sarı",
+      "generated" : "sarı",
+      "id" : "tr-development-1-0-basic",
+      "language" : "tr",
+      "pairID" : null,
+      "revisionUsed" : false
+    },
+    {
+      "category" : "multi_entity",
+      "correct" : true,
+      "expected" : "sarı",
+      "generated" : "sarı",
+      "id" : "tr-development-1-0-pair-0",
+      "language" : "tr",
+      "pairID" : "tr-development-1-0",
+      "revisionUsed" : false
+    },
+    {
+      "category" : "multi_entity",
+      "correct" : false,
+      "expected" : "yeşil",
+      "generated" : "sarı",
+      "id" : "tr-development-1-0-pair-1",
+      "language" : "tr",
+      "pairID" : "tr-development-1-0",
+      "revisionUsed" : false
+    },
+    {
+      "category" : "multi_entity",
+      "correct" : false,
+      "expected" : "yeşil",
+      "generated" : "sarı",
+      "id" : "tr-development-1-1-basic",
+      "language" : "tr",
+      "pairID" : null,
+      "revisionUsed" : false
+    },
+    {
+      "category" : "multi_entity",
+      "correct" : false,
+      "expected" : "yeşil",
+      "generated" : "sarı",
+      "id" : "tr-development-1-1-pair-0",
+      "language" : "tr",
+      "pairID" : "tr-development-1-1",
+      "revisionUsed" : false
+    },
+    {
+      "category" : "multi_entity",
+      "correct" : false,
+      "expected" : "kırmızı",
+      "generated" : "sarı",
+      "id" : "tr-development-1-1-pair-1",
+      "language" : "tr",
+      "pairID" : "tr-development-1-1",
+      "revisionUsed" : false
+    },
+    {
+      "category" : "relationship",
+      "correct" : false,
+      "expected" : "yeşil",
+      "generated" : "sarı",
+      "id" : "tr-development-2-0-basic",
+      "language" : "tr",
+      "pairID" : null,
+      "revisionUsed" : false
+    },
+    {
+      "category" : "relationship",
+      "correct" : false,
+      "expected" : "yeşil",
+      "generated" : "sarı",
+      "id" : "tr-development-2-0-pair-0",
+      "language" : "tr",
+      "pairID" : "tr-development-2-0",
+      "revisionUsed" : false
+    },
+    {
+      "category" : "relationship",
+      "correct" : false,
+      "expected" : "kırmızı",
+      "generated" : "sarı",
+      "id" : "tr-development-2-0-pair-1",
+      "language" : "tr",
+      "pairID" : "tr-development-2-0",
+      "revisionUsed" : false
+    },
+    {
+      "category" : "relationship",
+      "correct" : false,
+      "expected" : "kırmızı",
+      "generated" : "sarı",
+      "id" : "tr-development-2-1-basic",
+      "language" : "tr",
+      "pairID" : null,
+      "revisionUsed" : false
+    },
+    {
+      "category" : "relationship",
+      "correct" : false,
+      "expected" : "kırmızı",
+      "generated" : "sarı",
+      "id" : "tr-development-2-1-pair-0",
+      "language" : "tr",
+      "pairID" : "tr-development-2-1",
+      "revisionUsed" : false
+    },
+    {
+      "category" : "relationship",
+      "correct" : false,
+      "expected" : "mavi",
+      "generated" : "sarı",
+      "id" : "tr-development-2-1-pair-1",
+      "language" : "tr",
+      "pairID" : "tr-development-2-1",
+      "revisionUsed" : false
+    },
+    {
+      "category" : "negation",
+      "correct" : false,
+      "expected" : "kırmızı",
+      "generated" : "sarı",
+      "id" : "tr-development-3-0-basic",
+      "language" : "tr",
+      "pairID" : null,
+      "revisionUsed" : false
+    },
+    {
+      "category" : "negation",
+      "correct" : false,
+      "expected" : "kırmızı",
+      "generated" : "sarı",
+      "id" : "tr-development-3-0-pair-0",
+      "language" : "tr",
+      "pairID" : "tr-development-3-0",
+      "revisionUsed" : false
+    },
+    {
+      "category" : "negation",
+      "correct" : false,
+      "expected" : "mavi",
+      "generated" : "sarı",
+      "id" : "tr-development-3-0-pair-1",
+      "language" : "tr",
+      "pairID" : "tr-development-3-0",
+      "revisionUsed" : false
+    },
+    {
+      "category" : "negation",
+      "correct" : false,
+      "expected" : "mavi",
+      "generated" : "sarı",
+      "id" : "tr-development-3-1-basic",
+      "language" : "tr",
+      "pairID" : null,
+      "revisionUsed" : false
+    },
+    {
+      "category" : "negation",
+      "correct" : false,
+      "expected" : "mavi",
+      "generated" : "sarı",
+      "id" : "tr-development-3-1-pair-0",
+      "language" : "tr",
+      "pairID" : "tr-development-3-1",
+      "revisionUsed" : false
+    },
+    {
+      "category" : "negation",
+      "correct" : true,
+      "expected" : "sarı",
+      "generated" : "sarı",
+      "id" : "tr-development-3-1-pair-1",
+      "language" : "tr",
+      "pairID" : "tr-development-3-1",
+      "revisionUsed" : false
+    },
+    {
+      "category" : "contradiction",
+      "correct" : false,
+      "expected" : "mavi",
+      "generated" : "sarı",
+      "id" : "tr-development-4-0-basic",
+      "language" : "tr",
+      "pairID" : null,
+      "revisionUsed" : false
+    },
+    {
+      "category" : "contradiction",
+      "correct" : false,
+      "expected" : "mavi",
+      "generated" : "sarı",
+      "id" : "tr-development-4-0-pair-0",
+      "language" : "tr",
+      "pairID" : "tr-development-4-0",
+      "revisionUsed" : false
+    },
+    {
+      "category" : "contradiction",
+      "correct" : true,
+      "expected" : "sarı",
+      "generated" : "sarı",
+      "id" : "tr-development-4-0-pair-1",
+      "language" : "tr",
+      "pairID" : "tr-development-4-0",
+      "revisionUsed" : false
+    },
+    {
+      "category" : "contradiction",
+      "correct" : true,
+      "expected" : "sarı",
+      "generated" : "sarı",
+      "id" : "tr-development-4-1-basic",
+      "language" : "tr",
+      "pairID" : null,
+      "revisionUsed" : false
+    },
+    {
+      "category" : "contradiction",
+      "correct" : true,
+      "expected" : "sarı",
+      "generated" : "sarı",
+      "id" : "tr-development-4-1-pair-0",
+      "language" : "tr",
+      "pairID" : "tr-development-4-1",
+      "revisionUsed" : false
+    },
+    {
+      "category" : "contradiction",
+      "correct" : false,
+      "expected" : "yeşil",
+      "generated" : "sarı",
+      "id" : "tr-development-4-1-pair-1",
+      "language" : "tr",
+      "pairID" : "tr-development-4-1",
+      "revisionUsed" : false
+    },
+    {
+      "category" : "correction",
+      "correct" : true,
+      "expected" : "sarı",
+      "generated" : "sarı",
+      "id" : "tr-development-5-0-basic",
+      "language" : "tr",
+      "pairID" : null,
+      "revisionUsed" : false
+    },
+    {
+      "category" : "correction",
+      "correct" : false,
+      "expected" : "yeşil",
+      "generated" : "sarı",
+      "id" : "tr-development-5-1-basic",
+      "language" : "tr",
+      "pairID" : null,
+      "revisionUsed" : false
+    },
+    {
+      "category" : "composition",
+      "correct" : false,
+      "expected" : "yeşil",
+      "generated" : "sarı",
+      "id" : "tr-development-6-0-basic",
+      "language" : "tr",
+      "pairID" : null,
+      "revisionUsed" : false
+    },
+    {
+      "category" : "composition",
+      "correct" : false,
+      "expected" : "kırmızı",
+      "generated" : "sarı",
+      "id" : "tr-development-6-1-basic",
+      "language" : "tr",
+      "pairID" : null,
+      "revisionUsed" : false
+    },
+    {
+      "category" : "number",
+      "correct" : false,
+      "expected" : "3",
+      "generated" : "sarı",
+      "id" : "tr-development-7-0-basic",
+      "language" : "tr",
+      "pairID" : null,
+      "revisionUsed" : false
+    },
+    {
+      "category" : "number",
+      "correct" : false,
+      "expected" : "4",
+      "generated" : "sarı",
+      "id" : "tr-development-7-1-basic",
+      "language" : "tr",
+      "pairID" : null,
+      "revisionUsed" : false
+    },
+    {
+      "category" : "multi_turn",
+      "correct" : false,
+      "expected" : "mavi",
+      "generated" : "sarı",
+      "id" : "tr-development-8-0-basic",
+      "language" : "tr",
+      "pairID" : null,
+      "revisionUsed" : false
+    },
+    {
+      "category" : "multi_turn",
+      "correct" : true,
+      "expected" : "sarı",
+      "generated" : "sarı",
+      "id" : "tr-development-8-1-basic",
+      "language" : "tr",
+      "pairID" : null,
+      "revisionUsed" : false
+    },
+    {
+      "category" : "unknown",
+      "correct" : false,
+      "expected" : "bilinmiyor",
+      "generated" : "sarı",
+      "id" : "tr-development-9-0-basic",
+      "language" : "tr",
+      "pairID" : null,
+      "revisionUsed" : false
+    },
+    {
+      "category" : "unknown",
+      "correct" : false,
+      "expected" : "bilinmiyor",
+      "generated" : "sarı",
+      "id" : "tr-development-9-1-basic",
+      "language" : "tr",
+      "pairID" : null,
+      "revisionUsed" : false
+    }
+  ]
+}

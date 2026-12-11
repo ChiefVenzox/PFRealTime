@@ -1,0 +1,17 @@
+{
+  "architecture" : "PFUnifiedNeuralArchitectureV2-10M",
+  "hasOptimizerState" : true,
+  "hasRecurrentState" : false,
+  "manifestVersion" : 1,
+  "step" : 100,
+  "verifiedFiles" : [
+    "dataset_manifest.json",
+    "experiment_config.json",
+    "metadata.json",
+    "optimizer_state.bin",
+    "shapes.json",
+    "weights.bin"
+  ],
+  "weightsBytes" : 131690982,
+  "weightsSHA256" : "1098903a6b02bbbe1e105b3781891be29528001f79fdb7ef2d3e5095703e9ee6"
+}

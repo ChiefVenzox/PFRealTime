@@ -104,6 +104,85 @@ public struct SHA256: Sendable {
 
     // MARK: - Core Compression Function
 
+    /// Incremental SHA-256 for file verification with bounded memory.
+    public struct Incremental: Sendable {
+        private var h = SHA256.initialHashValues
+        private var pending: [UInt8] = []
+        private var bytesSeen: UInt64 = 0
+
+        public init() {}
+
+        public mutating func update(_ data: Data) {
+            let bytes = [UInt8](data)
+            bytesSeen &+= UInt64(bytes.count)
+            var offset = 0
+            if !pending.isEmpty {
+                let take = min(64 - pending.count, bytes.count)
+                pending.append(contentsOf: bytes.prefix(take))
+                offset = take
+                if pending.count == 64 {
+                    compress(pending, at: 0)
+                    pending.removeAll(keepingCapacity: true)
+                }
+            }
+            while offset + 64 <= bytes.count {
+                compress(bytes, at: offset)
+                offset += 64
+            }
+            if offset < bytes.count { pending.append(contentsOf: bytes[offset...]) }
+        }
+
+        public mutating func finalizeHex() -> String {
+            let bitLength = bytesSeen &* 8
+            var tail = pending
+            tail.append(0x80)
+            while tail.count % 64 != 56 { tail.append(0) }
+            for shift in stride(from: 56, through: 0, by: -8) {
+                tail.append(UInt8(truncatingIfNeeded: bitLength >> shift))
+            }
+            for offset in stride(from: 0, to: tail.count, by: 64) { compress(tail, at: offset) }
+            pending.removeAll()
+            var digest: [UInt8] = []
+            digest.reserveCapacity(32)
+            for word in h {
+                digest.append(UInt8(truncatingIfNeeded: word >> 24))
+                digest.append(UInt8(truncatingIfNeeded: word >> 16))
+                digest.append(UInt8(truncatingIfNeeded: word >> 8))
+                digest.append(UInt8(truncatingIfNeeded: word))
+            }
+            return SHA256.bytesToHex(digest)
+        }
+
+        private mutating func compress(_ bytes: [UInt8], at start: Int) {
+            var w = [UInt32](repeating: 0, count: 64)
+            for i in 0..<16 {
+                let p = start + i * 4
+                w[i] = (UInt32(bytes[p]) << 24) | (UInt32(bytes[p + 1]) << 16)
+                    | (UInt32(bytes[p + 2]) << 8) | UInt32(bytes[p + 3])
+            }
+            for i in 16..<64 {
+                let s0 = SHA256.rightRotate(w[i - 15], by: 7) ^ SHA256.rightRotate(w[i - 15], by: 18) ^ (w[i - 15] >> 3)
+                let s1 = SHA256.rightRotate(w[i - 2], by: 17) ^ SHA256.rightRotate(w[i - 2], by: 19) ^ (w[i - 2] >> 10)
+                w[i] = w[i - 16] &+ s0 &+ w[i - 7] &+ s1
+            }
+            var a = h[0], b = h[1], c = h[2], d = h[3]
+            var e = h[4], f = h[5], g = h[6], hh = h[7]
+            for i in 0..<64 {
+                let s1 = SHA256.rightRotate(e, by: 6) ^ SHA256.rightRotate(e, by: 11) ^ SHA256.rightRotate(e, by: 25)
+                let ch = (e & f) ^ ((~e) & g)
+                let t1 = hh &+ s1 &+ ch &+ SHA256.roundConstants[i] &+ w[i]
+                let s0 = SHA256.rightRotate(a, by: 2) ^ SHA256.rightRotate(a, by: 13) ^ SHA256.rightRotate(a, by: 22)
+                let t2 = s0 &+ ((a & b) ^ (a & c) ^ (b & c))
+                hh = g; g = f; f = e; e = d &+ t1
+                d = c; c = b; b = a; a = t1 &+ t2
+            }
+            h[0] = h[0] &+ a; h[1] = h[1] &+ b
+            h[2] = h[2] &+ c; h[3] = h[3] &+ d
+            h[4] = h[4] &+ e; h[5] = h[5] &+ f
+            h[6] = h[6] &+ g; h[7] = h[7] &+ hh
+        }
+    }
+
     private static func hashBytes(_ message: [UInt8]) -> [UInt8] {
         let bitLength = UInt64(message.count) &* 8
 

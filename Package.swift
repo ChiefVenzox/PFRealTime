@@ -18,6 +18,7 @@ let package = Package(
         .executable(name: "pfphase27audit", targets: ["PFPhase27AuditCLI"]),
         .executable(name: "pfphase28math", targets: ["PFPhase28MathCLI"]),
         .executable(name: "pfphase28ar1", targets: ["PFPhase28AR1CLI"]),
+        .executable(name: "pfphase29", targets: ["PFPhase29CLI"]),
     ],
     dependencies: [
         .package(url: "https://github.com/ml-explore/mlx-swift", "0.31.1"..."0.31.6"),
@@ -152,6 +153,14 @@ let package = Package(
                 .product(name: "MLXRandom", package: "mlx-swift"),
             ],
             path: "Experiments/Phase28AR1/Sources"
+        ),
+
+        .executableTarget(
+            name: "PFPhase29CLI",
+            dependencies: ["PFCore", "PFByteEngine", "PFNeural", "PFTraining",
+                           .product(name: "MLX", package: "mlx-swift"),
+                           .product(name: "MLXRandom", package: "mlx-swift")],
+            path: "Experiments/Phase29/Sources"
         ),
 
         // Unit & Integration Tests

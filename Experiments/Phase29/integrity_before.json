@@ -1,0 +1,56 @@
+{
+  "allReferenceWeightsMatch" : true,
+  "hashAlgorithm" : "SHA-256",
+  "references" : [
+    {
+      "actualWeightsSHA256" : "2b952911f9f0f11890875f4bebc89452ef66d7b4737596b265cd3f863af26ade",
+      "expectedWeightsSHA256" : "2b952911f9f0f11890875f4bebc89452ef66d7b4737596b265cd3f863af26ade",
+      "metadataSHA256" : "6b8d84bab1bbfd4cf974cd201c59bd45feac5c2a25980938e4fc4f06d77de4ed",
+      "optimizerSHA256" : "3e8f010b112955ca2f907e5070fba3fe1590aa33d1ec27344142ebb753da4518",
+      "path" : "Checkpoints\/phase26_fp32_completion_20261207\/latest",
+      "recurrentSHA256" : "225295de5539cbccdbcb6ad29ea976456be7a34b6a53eb7e07951463728a8b0d",
+      "shapesSHA256" : "29fe9cbed6b56730b0706d89cab7b891d9f55f107e60d43cf0048a60ef43a101",
+      "weightsMatch" : true
+    },
+    {
+      "actualWeightsSHA256" : "dac3d207259b74609fc5fe4e626aea4d3336791cfa17459334dd5618ce5d295d",
+      "expectedWeightsSHA256" : "dac3d207259b74609fc5fe4e626aea4d3336791cfa17459334dd5618ce5d295d",
+      "metadataSHA256" : "e8bfe81c4a8f258a569cfefeb5a8dd5f636a5f52de82c57274fab7b808cba719",
+      "optimizerSHA256" : "04d1d4c81d30662ac1bdaa25017c1c7b7f16e72c63387067f858e0581a167abe",
+      "path" : "Checkpoints\/phase28_production_delta_10m\/latest",
+      "recurrentSHA256" : "0ba84536314d4c129bc281e80b82f82413637e4725bcff362de2362a4462d6d3",
+      "shapesSHA256" : "2fd28a1bb95d871520ef551720ae2ceae5304c0975636422b2e0c28662c8d747",
+      "weightsMatch" : true
+    },
+    {
+      "actualWeightsSHA256" : "cafe3a2a79f543b5314021a992762537e3b097b981756506fb81a10a631d8b52",
+      "expectedWeightsSHA256" : "cafe3a2a79f543b5314021a992762537e3b097b981756506fb81a10a631d8b52",
+      "metadataSHA256" : "b5c64f5edf1f023740dafb33b9a3a936d45ee224a169364fed53c161173e402a",
+      "optimizerSHA256" : "fe062de4522cb5bf834f51c8520c3eb4969172603268d6687587105a77839350",
+      "path" : "Checkpoints\/repository_qa_experiment\/best_combined_validation",
+      "recurrentSHA256" : "5ca8227d38fc0f092ef14be1036e648524b8c1fe4f095a35136411b550cf2230",
+      "shapesSHA256" : "2fd28a1bb95d871520ef551720ae2ceae5304c0975636422b2e0c28662c8d747",
+      "weightsMatch" : true
+    },
+    {
+      "actualWeightsSHA256" : "eac8ca4a3b5a9b89c47aa78ee2780e4dc5349d98eb8aefdc85717226c3e0c078",
+      "expectedWeightsSHA256" : "eac8ca4a3b5a9b89c47aa78ee2780e4dc5349d98eb8aefdc85717226c3e0c078",
+      "metadataSHA256" : "e67ddab0c6b09e256246f8a80b7e7ff5d4e7de29d97871c7f36a7fd8c6c8c438",
+      "optimizerSHA256" : "63527f2a8c9e362b452b0e72d0ed442c71308c2fa538665f6c0318772d6dcff0",
+      "path" : "Checkpoints\/repository_qa_experiment\/latest",
+      "recurrentSHA256" : "c52fe55ba195e4a8e522c0fa0d50c64c46690ba0ac1fea4ddaccec07a5a58964",
+      "shapesSHA256" : "2fd28a1bb95d871520ef551720ae2ceae5304c0975636422b2e0c28662c8d747",
+      "weightsMatch" : true
+    },
+    {
+      "actualWeightsSHA256" : "22896dce8ca21d4c83edd536036859e37c7ea9f7501b8c020e3c94ff74c66b43",
+      "expectedWeightsSHA256" : "22896dce8ca21d4c83edd536036859e37c7ea9f7501b8c020e3c94ff74c66b43",
+      "metadataSHA256" : "84d027d7616b2a2a653003fcf193d9ab76ea61d75f4c7af26dd8fb18565ebb16",
+      "optimizerSHA256" : "1c0028903f687069c967c5c92eb1e1d95337f79cf6eaa80e33659066817d6361",
+      "path" : "Checkpoints\/phase28ar1_semantic_research\/masked\/latest",
+      "shapesSHA256" : "29fe9cbed6b56730b0706d89cab7b891d9f55f107e60d43cf0048a60ef43a101",
+      "weightsMatch" : true
+    }
+  ],
+  "schemaVersion" : 1
+}

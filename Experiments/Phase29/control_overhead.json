@@ -1,0 +1,7 @@
+{
+  "elapsedSeconds" : 0.75224150000000001,
+  "finalStep" : 100000,
+  "microsecondsPerTransition" : 7.5224149999999996,
+  "scope" : "control-state only; no neural byte execution",
+  "transitions" : 100000
+}

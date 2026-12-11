@@ -1,0 +1,11 @@
+{
+  "architecture" : "PFUnifiedNeuralArchitectureV1",
+  "hasOptimizerState" : true,
+  "hasRecurrentState" : true,
+  "step" : 2,
+  "verifiedFiles" : [
+    "weights.bin"
+  ],
+  "weightsBytes" : 11361488,
+  "weightsSHA256" : "7bb2ff8a61613bd0b5267886f89d0d8c06fe09cc75effa5a5b13621434a673cd"
+}

@@ -1,0 +1,23 @@
+{
+  "bestDevelopmentBothCorrect" : 0,
+  "blockingGates" : [
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J"
+  ],
+  "controlTestsPassed" : true,
+  "newArmsExpandedTo400Steps" : false,
+  "numericalPass" : true,
+  "objectiveGradientPass" : true,
+  "officialPhase29Started" : false,
+  "phase29AReadinessRecovery" : "PARTIAL",
+  "referenceIntegrityUnchanged" : true,
+  "repositoryFreeGenerationImproved" : false,
+  "rootTestsPassed" : true,
+  "verdict" : "BLOCKED"
+}

@@ -1,0 +1,156 @@
+{
+  "arms" : [
+    {
+      "answerBytesPerSecond" : 156.12254981662522,
+      "arm" : "A",
+      "basicCorrect" : 8,
+      "basicTotal" : 40,
+      "basicWilson95" : {
+        "lower" : 0.10499989725437704,
+        "upper" : 0.34757306346399502
+      },
+      "bothCorrectExpansionEligible" : false,
+      "bothCorrectPairs" : 0,
+      "checkpoint" : {
+        "directory" : "Checkpoints\/phase29_research\/A\/latest",
+        "optimizerBytes" : 81048341,
+        "weightsBytes" : 131690982,
+        "weightsSHA256" : "6d8dcaef28f89d544044ff8e8b154541492b3270544034062cfd705f7a37baa1"
+      },
+      "cumulativeSupervisedAnswerBytes" : 1865,
+      "generatedDeviationSteps" : 79,
+      "lambdaContext" : 0,
+      "lambdaRetention" : 0,
+      "lambdaRobustness" : 0,
+      "optimizer" : "2_fp32_metal_adamw",
+      "pairTotal" : 20,
+      "pairWilson95" : {
+        "lower" : 0,
+        "upper" : 0.16112515805281938
+      },
+      "peakRSSBytes" : 2720694272,
+      "steps" : 100,
+      "trainingSeconds" : 11.945743918418884
+    },
+    {
+      "answerBytesPerSecond" : 151.3774497347118,
+      "arm" : "B",
+      "basicCorrect" : 11,
+      "basicTotal" : 40,
+      "basicWilson95" : {
+        "lower" : 0.16108016247667337,
+        "upper" : 0.42834955806210573
+      },
+      "bothCorrectExpansionEligible" : false,
+      "bothCorrectPairs" : 0,
+      "checkpoint" : {
+        "directory" : "Checkpoints\/phase29_research\/B\/latest",
+        "optimizerBytes" : 81048341,
+        "weightsBytes" : 131690982,
+        "weightsSHA256" : "36b72ae2df4cf9a89d11b8b1b5160a2a591b3a3e8666ae237c81be68608b9031"
+      },
+      "cumulativeSupervisedAnswerBytes" : 1865,
+      "generatedDeviationSteps" : 86,
+      "lambdaContext" : 0,
+      "lambdaRetention" : 0,
+      "lambdaRobustness" : 0.29999999999999999,
+      "optimizer" : "2_fp32_metal_adamw",
+      "pairTotal" : 20,
+      "pairWilson95" : {
+        "lower" : 0,
+        "upper" : 0.16112515805281938
+      },
+      "peakRSSBytes" : 2853781504,
+      "steps" : 100,
+      "trainingSeconds" : 12.320196986198425
+    },
+    {
+      "answerBytesPerSecond" : 143.94707183956081,
+      "arm" : "C",
+      "basicCorrect" : 8,
+      "basicTotal" : 40,
+      "basicWilson95" : {
+        "lower" : 0.10499989725437704,
+        "upper" : 0.34757306346399502
+      },
+      "bothCorrectExpansionEligible" : false,
+      "bothCorrectPairs" : 0,
+      "checkpoint" : {
+        "directory" : "Checkpoints\/phase29_research\/C\/latest",
+        "optimizerBytes" : 81048341,
+        "weightsBytes" : 131690982,
+        "weightsSHA256" : "366fc25006d492bacbf3406a855054122edb928ac9c6caddb7ccae937382993b"
+      },
+      "cumulativeSupervisedAnswerBytes" : 1865,
+      "generatedDeviationSteps" : 77,
+      "lambdaContext" : 0.29999999999999999,
+      "lambdaRetention" : 0,
+      "lambdaRobustness" : 0,
+      "optimizer" : "2_fp32_metal_adamw",
+      "pairTotal" : 20,
+      "pairWilson95" : {
+        "lower" : 0,
+        "upper" : 0.16112515805281938
+      },
+      "peakRSSBytes" : 2813067264,
+      "steps" : 100,
+      "trainingSeconds" : 12.956151008605957
+    },
+    {
+      "answerBytesPerSecond" : 136.0438522885749,
+      "arm" : "D",
+      "basicCorrect" : 11,
+      "basicTotal" : 40,
+      "basicWilson95" : {
+        "lower" : 0.16108016247667337,
+        "upper" : 0.42834955806210573
+      },
+      "bothCorrectExpansionEligible" : false,
+      "bothCorrectPairs" : 0,
+      "checkpoint" : {
+        "directory" : "Checkpoints\/phase29_research\/D\/latest",
+        "optimizerBytes" : 81048341,
+        "weightsBytes" : 131690982,
+        "weightsSHA256" : "1098903a6b02bbbe1e105b3781891be29528001f79fdb7ef2d3e5095703e9ee6"
+      },
+      "cumulativeSupervisedAnswerBytes" : 1865,
+      "generatedDeviationSteps" : 85,
+      "lambdaContext" : 0.29999999999999999,
+      "lambdaRetention" : 0,
+      "lambdaRobustness" : 0.29999999999999999,
+      "optimizer" : "2_fp32_metal_adamw",
+      "pairTotal" : 20,
+      "pairWilson95" : {
+        "lower" : 0,
+        "upper" : 0.16112515805281938
+      },
+      "peakRSSBytes" : 2799386624,
+      "steps" : 100,
+      "trainingSeconds" : 13.708814978599548
+    }
+  ],
+  "baseline" : [
+    {
+      "basicCorrect" : 0,
+      "basicN" : 20,
+      "bothCorrectPairs" : 0,
+      "language" : "tr",
+      "pairN" : 10,
+      "revisionCount" : 0
+    },
+    {
+      "basicCorrect" : 0,
+      "basicN" : 20,
+      "bothCorrectPairs" : 0,
+      "language" : "en",
+      "pairN" : 10,
+      "revisionCount" : 0
+    }
+  ],
+  "limitation" : "Unique answer bytes and total forward graph count were not independently instrumented; objective arms differ in compute cost.",
+  "lineage" : "V2 semantic readiness adaptation",
+  "matchedAnswerByteBudget" : true,
+  "sourceParameterCount" : 10130329,
+  "sourceStep" : 294860,
+  "uniqueSupervisedAnswerBytes" : null
+}

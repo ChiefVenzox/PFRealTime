@@ -1,0 +1,14 @@
+{
+  "automaticGradient" : -3.3310310840606689,
+  "finiteDifferenceGradient" : -3.3309937267972618,
+  "futureLeakage" : 0,
+  "gradientRelativeError" : 1.1215050663894207e-05,
+  "gradientWeightFlatIndex" : 407945,
+  "manualMaskedNLL" : 3.4988024977350136,
+  "manualShiftedNLL" : 4.775666880306396,
+  "maskedNLL" : 3.4988021850585938,
+  "maskedNLLError" : 3.1267641986687522e-07,
+  "pass" : true,
+  "shiftedNLL" : 4.7756671905517578,
+  "shiftedNLLError" : 3.1024536184531826e-07
+}

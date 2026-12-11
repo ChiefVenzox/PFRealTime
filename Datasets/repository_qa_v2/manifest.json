@@ -1,0 +1,16 @@
+{
+  "datasetVersion" : "repository_qa_phase29_v2_additions",
+  "lockedTestUsedForTrainingOrSelection" : false,
+  "note" : "Source-linked additions only; historical 97 records and their partitions remain unchanged. No learning result is claimed for this new set.",
+  "parentDataset" : "repository_qa_v1",
+  "parentIndexSHA256" : "1f6dd309e02396c86dfe606ba922ae820d2201153da33a6ccffe96086ab01f54",
+  "partitionCounts" : {
+    "test" : 2,
+    "train" : 8,
+    "validation" : 2
+  },
+  "recordCount" : 12,
+  "recordsSHA256" : "6bb65c4bfa3457a6a3d8974c8f61049a536235c1aeeef51a8f552bbb7cc2eb83",
+  "sourceFilePartitionLeakage" : false,
+  "symbolFamilyPartitionLeakage" : false
+}

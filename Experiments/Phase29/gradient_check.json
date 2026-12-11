@@ -1,0 +1,49 @@
+{
+  "arms" : [
+    {
+      "arm" : "A",
+      "automaticGradient" : -0.59721106290817261,
+      "finite" : true,
+      "finiteDifferenceGradient" : -0.59721471214029298,
+      "loss" : 2.8797969818115234,
+      "pass" : true,
+      "relativeError" : 6.1104189936896387e-06,
+      "weightFlatIndex" : 267178
+    },
+    {
+      "arm" : "B",
+      "automaticGradient" : -0.78966784477233887,
+      "finite" : true,
+      "finiteDifferenceGradient" : -0.78969003535114313,
+      "loss" : 5.0987710952758789,
+      "pass" : true,
+      "relativeError" : 2.810036572690516e-05,
+      "weightFlatIndex" : 267178
+    },
+    {
+      "arm" : "C",
+      "automaticGradient" : -0.59785938262939453,
+      "finite" : true,
+      "finiteDifferenceGradient" : -0.59785844231825569,
+      "loss" : 3.1166698932647705,
+      "pass" : true,
+      "relativeError" : 1.5727989642424262e-06,
+      "weightFlatIndex" : 267178
+    },
+    {
+      "arm" : "D",
+      "automaticGradient" : -0.79031610488891602,
+      "finite" : true,
+      "finiteDifferenceGradient" : -0.79030992367066277,
+      "loss" : 5.3356437683105469,
+      "pass" : true,
+      "relativeError" : 7.8212585570653116e-06,
+      "weightFlatIndex" : 267178
+    }
+  ],
+  "datasetSHA256" : "cada177daae2c53d4b07f4c8b7daa0558bff863354274cdf7339e5712822ab21",
+  "epsilon" : 0.0099999997764825821,
+  "generatedPrefixDeviated" : true,
+  "pass" : true,
+  "tf32Enabled" : false
+}

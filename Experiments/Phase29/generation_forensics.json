@@ -1,0 +1,72 @@
+{
+  "hypothesisAssessment" : {
+    "autoregressiveAccumulation" : "present after first wrong byte, but most answers fail at byte zero",
+    "DeltaMemoryContribution" : "tested separately in memory_ablation.json",
+    "outputDecoding" : "not sufficient: generated UTF-8 is valid, and errors precede decoding",
+    "promptFramingMismatch" : "not supported: all prompts match supervised prefixes",
+    "trainingInferenceDivergence" : "not supported at prompt end: all raw differences below 0.0002",
+    "weakAnswerSelection" : "supported by first-byte errors and low correct-byte rank"
+  },
+  "lineage" : "V3 repository validation",
+  "rawFiles" : [
+    "generation_forensics_initial.json",
+    "generation_forensics_preferred.json",
+    "generation_forensics_focused.json"
+  ],
+  "summary" : [
+    {
+      "checkpoint" : "initial",
+      "eosTerminated" : 0,
+      "firstByteIncorrect" : 23,
+      "firstByteIncorrectWilson95" : {
+        "lower" : 0.75033891049604684,
+        "upper" : 0.97777959871515241
+      },
+      "freeGenerationExact" : 0,
+      "maximumPromptFullVsStepRawLogitDifference" : 9.1552734375e-05,
+      "meanTeacherForcedNLL" : 1.8765726439578998,
+      "step" : 176882,
+      "validationRecords" : 25,
+      "wilson95" : {
+        "lower" : 1.3877787807814457e-17,
+        "upper" : 0.13319225093904846
+      }
+    },
+    {
+      "checkpoint" : "preferred",
+      "eosTerminated" : 11,
+      "firstByteIncorrect" : 20,
+      "firstByteIncorrectWilson95" : {
+        "lower" : 0.60869049630459671,
+        "upper" : 0.91139415313197425
+      },
+      "freeGenerationExact" : 0,
+      "maximumPromptFullVsStepRawLogitDifference" : 0.0001068115234375,
+      "meanTeacherForcedNLL" : 1.507046939167316,
+      "step" : 179082,
+      "validationRecords" : 25,
+      "wilson95" : {
+        "lower" : 1.3877787807814457e-17,
+        "upper" : 0.13319225093904846
+      }
+    },
+    {
+      "checkpoint" : "focused",
+      "eosTerminated" : 22,
+      "firstByteIncorrect" : 19,
+      "firstByteIncorrectWilson95" : {
+        "lower" : 0.56570316644570928,
+        "upper" : 0.8850368630659855
+      },
+      "freeGenerationExact" : 0,
+      "maximumPromptFullVsStepRawLogitDifference" : 0.000152587890625,
+      "meanTeacherForcedNLL" : 1.2522267198120673,
+      "step" : 180744,
+      "validationRecords" : 25,
+      "wilson95" : {
+        "lower" : 1.3877787807814457e-17,
+        "upper" : 0.13319225093904846
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "controlOverhead" : {
+    "elapsedSeconds" : 0.75224150000000001,
+    "finalStep" : 100000,
+    "microsecondsPerTransition" : 7.5224149999999996,
+    "scope" : "control-state only; no neural byte execution",
+    "transitions" : 100000
+  },
+  "controlTestsPassed" : true,
+  "latestUpstreamChecked" : "6347227d695c5f0be752d078ed492bb461737fab",
+  "latestUpstreamMacOS14Build" : "failed: Span iteration requires macOS 27; other API requires macOS 15",
+  "researchManifestFilesPerCheckpoint" : 6,
+  "SwiftCryptEngineVendoredRevision" : "7c050df20687df70038f5d522c0ddaa4f21029ce",
+  "SwiftStateRevision" : "54de81b6d75037e333958fca98a508298bc9c37b"
+}

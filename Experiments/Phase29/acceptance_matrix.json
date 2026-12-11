@@ -1,0 +1,71 @@
+{
+  "criteriaChanged" : false,
+  "gates" : [
+    {
+      "evidence" : "numerical_correctness.json",
+      "gate" : "A",
+      "status" : "PASS"
+    },
+    {
+      "evidence" : "integrity_after.json",
+      "gate" : "B",
+      "status" : "PASS"
+    },
+    {
+      "evidence" : "historical V2 locked TR 8\/40 generation, 21\/40 ranking",
+      "gate" : "C",
+      "status" : "FAIL"
+    },
+    {
+      "evidence" : "historical V2 locked EN 9\/40 generation, 22\/40 ranking",
+      "gate" : "D",
+      "status" : "FAIL"
+    },
+    {
+      "evidence" : "historical V2 locked both-correct TR 0\/20, EN 1\/20; new development all arms 0\/20",
+      "gate" : "E",
+      "status" : "FAIL"
+    },
+    {
+      "evidence" : "historical V2 unseen generation TR 20%, EN 22.5%",
+      "gate" : "F",
+      "status" : "FAIL"
+    },
+    {
+      "evidence" : "historical reordered-context advantage TR 0.001523, EN -0.006562 nats\/byte",
+      "gate" : "G",
+      "status" : "FAIL"
+    },
+    {
+      "evidence" : "historical masked arm BPB 2.484339 failed; new arms lack matching independent BPB",
+      "gate" : "H",
+      "status" : "UNVERIFIED"
+    },
+    {
+      "evidence" : "historical V3 vs V2 general NLL regression +0.1101 exceeds +0.05",
+      "gate" : "I",
+      "status" : "FAIL"
+    },
+    {
+      "evidence" : "V3 repository validation free generation 0\/25 at all three checkpoints; locked test untouched",
+      "gate" : "J",
+      "status" : "FAIL"
+    },
+    {
+      "evidence" : "control-plane lifecycle and graceful stop tests",
+      "gate" : "K",
+      "status" : "PASS"
+    },
+    {
+      "evidence" : "control-plane streaming and integrity tests",
+      "gate" : "L",
+      "status" : "PASS"
+    },
+    {
+      "evidence" : "full root and control-plane test logs",
+      "gate" : "M",
+      "status" : "PASS"
+    }
+  ],
+  "officialPhase29Started" : false
+}

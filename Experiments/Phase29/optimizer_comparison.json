@@ -1,0 +1,4 @@
+{
+  "reason" : "All four arms hold FP32 Metal AdamW fixed; changing the optimizer would confound the objective ablation.",
+  "status" : "not performed"
+}
