@@ -18,7 +18,10 @@ final class Phase20LearningTests: XCTestCase {
         XCTAssertTrue(initialStats.turkishBytes > 0)
 
         // Test exact deduplication
-        let duplicateText = "Benzersiz özel test metni: Faz 23 deduplication testi için üretilmiş özgün cümle."
+        // Use a deterministic payload with distinct five-character shingles so the
+        // near-duplicate filter does not reject it before exact deduplication runs.
+        let payload = Data((0..<64).map { UInt8(($0 * 73 + 19) % 256) }).base64EncodedString()
+        let duplicateText = "Özgün tam kopya denetim belgesi: \(payload)"
         let didIngest1 = engine.ingest(title: "Dup 1", language: "tr", domain: .literature, text: duplicateText)
         let didIngest2 = engine.ingest(title: "Dup 2", language: "tr", domain: .literature, text: duplicateText)
 

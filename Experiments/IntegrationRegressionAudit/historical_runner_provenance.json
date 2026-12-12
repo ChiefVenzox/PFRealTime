@@ -1,0 +1,7 @@
+{
+  "originalSnapshot": "/tmp/pfr_integration_snapshots/pre",
+  "buildCopy": "/tmp/pfr_audit_exec_pre",
+  "originalPackageSHA256": "eb8fa98b115ce3fa498c5899116b2d36ffd67239c931a8a227a84589d2fe3995",
+  "originalV3SHA256": "afe1ce10c4dbf6957840681dbf9a397fe1f5f6e9d07d0d1721ed185b204d142c",
+  "modifiedOnly": "Disposable package manifest and added research inference harness; original source snapshot untouched"
+}

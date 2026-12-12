@@ -1,0 +1,233 @@
+{
+  "interpretation": "Wrapper and SHA time are process overhead; all neural worker calls use the same operation sequence.",
+  "repeatedCheckpointVerification": {
+    "allAccepted": true,
+    "noFileMutation": true,
+    "runs": [
+      {
+        "command": [
+          "/Users/hakankaba/Desktop/Diğer Projeler/PFRealTime/Integrations/PFControlPlane/.build/release/pfcontrol",
+          "verify-checkpoint",
+          "/Users/hakankaba/Desktop/Diğer Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/checkpoint_copies/source_v3"
+        ],
+        "exitCode": 0,
+        "filesUnchanged": true,
+        "index": 1,
+        "maxResidentSetBytes": 143245312,
+        "timeOutput": "0.45 real         0.43 user         0.01 sys\n           143245312  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                8953  page reclaims\n                  12  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   0  voluntary context switches\n                  63  involuntary context switches\n         11511705057  instructions retired\n          1938930660  cycles elapsed\n           135676480  peak memory footprint",
+        "verifiedFileCount": 1,
+        "wallSeconds": 0.537045042
+      },
+      {
+        "command": [
+          "/Users/hakankaba/Desktop/Diğer Projeler/PFRealTime/Integrations/PFControlPlane/.build/release/pfcontrol",
+          "verify-checkpoint",
+          "/Users/hakankaba/Desktop/Diğer Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/checkpoint_copies/source_v3"
+        ],
+        "exitCode": 0,
+        "filesUnchanged": true,
+        "index": 2,
+        "maxResidentSetBytes": 143245312,
+        "timeOutput": "0.46 real         0.44 user         0.02 sys\n           143245312  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                8964  page reclaims\n                   1  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   0  voluntary context switches\n                 751  involuntary context switches\n         11520891649  instructions retired\n          1950607743  cycles elapsed\n           135676480  peak memory footprint",
+        "verifiedFileCount": 1,
+        "wallSeconds": 0.554945667
+      },
+      {
+        "command": [
+          "/Users/hakankaba/Desktop/Diğer Projeler/PFRealTime/Integrations/PFControlPlane/.build/release/pfcontrol",
+          "verify-checkpoint",
+          "/Users/hakankaba/Desktop/Diğer Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/checkpoint_copies/source_v3"
+        ],
+        "exitCode": 0,
+        "filesUnchanged": true,
+        "index": 3,
+        "maxResidentSetBytes": 143245312,
+        "timeOutput": "0.45 real         0.43 user         0.01 sys\n           143245312  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                8964  page reclaims\n                   1  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   0  voluntary context switches\n                  66  involuntary context switches\n         11511097471  instructions retired\n          1927095065  cycles elapsed\n           135676480  peak memory footprint",
+        "verifiedFileCount": 1,
+        "wallSeconds": 0.536307417
+      },
+      {
+        "command": [
+          "/Users/hakankaba/Desktop/Diğer Projeler/PFRealTime/Integrations/PFControlPlane/.build/release/pfcontrol",
+          "verify-checkpoint",
+          "/Users/hakankaba/Desktop/Diğer Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/checkpoint_copies/source_v3"
+        ],
+        "exitCode": 0,
+        "filesUnchanged": true,
+        "index": 4,
+        "maxResidentSetBytes": 143228928,
+        "timeOutput": "0.45 real         0.43 user         0.01 sys\n           143228928  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                8963  page reclaims\n                   1  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   0  voluntary context switches\n                  95  involuntary context switches\n         11517468560  instructions retired\n          1937218154  cycles elapsed\n           135660096  peak memory footprint",
+        "verifiedFileCount": 1,
+        "wallSeconds": 0.5408349170000002
+      },
+      {
+        "command": [
+          "/Users/hakankaba/Desktop/Diğer Projeler/PFRealTime/Integrations/PFControlPlane/.build/release/pfcontrol",
+          "verify-checkpoint",
+          "/Users/hakankaba/Desktop/Diğer Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/checkpoint_copies/source_v3"
+        ],
+        "exitCode": 0,
+        "filesUnchanged": true,
+        "index": 5,
+        "maxResidentSetBytes": 144326656,
+        "timeOutput": "0.45 real         0.43 user         0.01 sys\n           144326656  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                9030  page reclaims\n                   1  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   0  voluntary context switches\n                 247  involuntary context switches\n         11513023006  instructions retired\n          1932808486  cycles elapsed\n           136757824  peak memory footprint",
+        "verifiedFileCount": 1,
+        "wallSeconds": 0.540749667
+      }
+    ],
+    "source": "/Users/hakankaba/Desktop/Diğer Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/checkpoint_copies/source_v3",
+    "sourceDigestsAfter": {
+      "metadata.json": "e8bfe81c4a8f258a569cfefeb5a8dd5f636a5f52de82c57274fab7b808cba719",
+      "optimizer_state.bin": "04d1d4c81d30662ac1bdaa25017c1c7b7f16e72c63387067f858e0581a167abe",
+      "recurrent_state.bin": "0ba84536314d4c129bc281e80b82f82413637e4725bcff362de2362a4462d6d3",
+      "shapes.json": "2fd28a1bb95d871520ef551720ae2ceae5304c0975636422b2e0c28662c8d747",
+      "weights.bin": "dac3d207259b74609fc5fe4e626aea4d3336791cfa17459334dd5618ce5d295d"
+    },
+    "sourceDigestsBefore": {
+      "metadata.json": "e8bfe81c4a8f258a569cfefeb5a8dd5f636a5f52de82c57274fab7b808cba719",
+      "optimizer_state.bin": "04d1d4c81d30662ac1bdaa25017c1c7b7f16e72c63387067f858e0581a167abe",
+      "recurrent_state.bin": "0ba84536314d4c129bc281e80b82f82413637e4725bcff362de2362a4462d6d3",
+      "shapes.json": "2fd28a1bb95d871520ef551720ae2ceae5304c0975636422b2e0c28662c8d747",
+      "weights.bin": "dac3d207259b74609fc5fe4e626aea4d3336791cfa17459334dd5618ce5d295d"
+    }
+  },
+  "runs": [
+    {
+      "arm": "A",
+      "metalAllocatedBytes": 392380416,
+      "peakRSSBytes": 3498459136,
+      "seed": 290501,
+      "supervisedBytesPerSecond": 819.8947601525065,
+      "workerSeconds": 7.683912992477417
+    },
+    {
+      "arm": "W",
+      "metalAllocatedBytes": 395067392,
+      "peakRSSBytes": 3498442752,
+      "seed": 290501,
+      "supervisedBytesPerSecond": 821.9792638716912,
+      "workerSeconds": 7.664426922798157
+    },
+    {
+      "arm": "B",
+      "metalAllocatedBytes": 389808128,
+      "peakRSSBytes": 3489775616,
+      "seed": 290501,
+      "supervisedBytesPerSecond": 834.9662655223807,
+      "workerSeconds": 7.545215010643005
+    },
+    {
+      "arm": "C",
+      "metalAllocatedBytes": 393953280,
+      "peakRSSBytes": 3516399616,
+      "seed": 290501,
+      "supervisedBytesPerSecond": 832.9992487308867,
+      "workerSeconds": 7.563032031059265
+    },
+    {
+      "arm": "D",
+      "metalAllocatedBytes": 392249344,
+      "peakRSSBytes": 3504930816,
+      "seed": 290501,
+      "supervisedBytesPerSecond": 835.0211606345362,
+      "workerSeconds": 7.544718980789185
+    },
+    {
+      "arm": "A",
+      "metalAllocatedBytes": 392298496,
+      "peakRSSBytes": 3511222272,
+      "seed": 290502,
+      "supervisedBytesPerSecond": 820.761140819466,
+      "workerSeconds": 7.675801992416382
+    },
+    {
+      "arm": "W",
+      "metalAllocatedBytes": 395493376,
+      "peakRSSBytes": 3505635328,
+      "postVerificationSeconds": 0,
+      "seed": 290502,
+      "supervisedBytesPerSecond": 841.1843782389568,
+      "workerSeconds": 7.489440083503723,
+      "wrapperWallSeconds": 7.585039019584656
+    },
+    {
+      "arm": "B",
+      "metalAllocatedBytes": 394805248,
+      "peakRSSBytes": 3498721280,
+      "postVerificationSeconds": 0,
+      "seed": 290502,
+      "supervisedBytesPerSecond": 835.8899938893368,
+      "workerSeconds": 7.536876916885376,
+      "wrapperWallSeconds": 7.638853907585144
+    },
+    {
+      "arm": "C",
+      "metalAllocatedBytes": 392019968,
+      "peakRSSBytes": 3492560896,
+      "postVerificationSeconds": 0.4492069482803345,
+      "seed": 290502,
+      "supervisedBytesPerSecond": 827.7020105327942,
+      "workerSeconds": 7.6114349365234375,
+      "wrapperWallSeconds": 8.606104969978333
+    },
+    {
+      "arm": "D",
+      "metalAllocatedBytes": 392839168,
+      "peakRSSBytes": 3579314176,
+      "seed": 290502,
+      "supervisedBytesPerSecond": 806.4219890761486,
+      "workerSeconds": 7.812286972999573
+    },
+    {
+      "arm": "A",
+      "metalAllocatedBytes": 394444800,
+      "peakRSSBytes": 3510091776,
+      "seed": 290503,
+      "supervisedBytesPerSecond": 832.2282054023734,
+      "workerSeconds": 7.5700390338897705
+    },
+    {
+      "arm": "W",
+      "metalAllocatedBytes": 390742016,
+      "peakRSSBytes": 3506470912,
+      "postVerificationSeconds": 0,
+      "seed": 290503,
+      "supervisedBytesPerSecond": 820.9914264031574,
+      "workerSeconds": 7.673648953437805,
+      "wrapperWallSeconds": 7.7857019901275635
+    },
+    {
+      "arm": "B",
+      "metalAllocatedBytes": 396656640,
+      "peakRSSBytes": 3498196992,
+      "postVerificationSeconds": 0,
+      "seed": 290503,
+      "supervisedBytesPerSecond": 831.3327520363615,
+      "workerSeconds": 7.578192949295044,
+      "wrapperWallSeconds": 7.680552005767822
+    },
+    {
+      "arm": "C",
+      "metalAllocatedBytes": 393756672,
+      "peakRSSBytes": 3528720384,
+      "postVerificationSeconds": 0.45018601417541504,
+      "seed": 290503,
+      "supervisedBytesPerSecond": 813.749836301464,
+      "workerSeconds": 7.741937041282654,
+      "wrapperWallSeconds": 8.757354021072388
+    },
+    {
+      "arm": "D",
+      "metalAllocatedBytes": 390709248,
+      "peakRSSBytes": 3512156160,
+      "seed": 290503,
+      "supervisedBytesPerSecond": 828.7655931547723,
+      "workerSeconds": 7.6016669273376465
+    }
+  ],
+  "systemPressureSnapshot": {
+    "command": "memory_pressure -Q",
+    "freePercent": 65,
+    "scope": "post-training test period, not contemporaneous with every training run"
+  }
+}

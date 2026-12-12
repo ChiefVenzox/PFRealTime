@@ -1,0 +1,16 @@
+{
+  "architecture" : "PFUnifiedNeuralArchitectureV3-10M-Delta",
+  "category" : "integration_audit",
+  "cumulativeSupervisedBytes" : 418710,
+  "currentLearningRate" : 9.9999997473787516e-05,
+  "globalStep" : 176932,
+  "hasOptimizerState" : true,
+  "hasRecurrentState" : true,
+  "hasSchedulerState" : true,
+  "latestValidationNLL" : 1.9877539873123169,
+  "optimizerFormat" : "2_fp32_metal_adamw",
+  "parameterCount" : 10130713,
+  "schemaVersion" : 28,
+  "timestamp" : "2026-12-12T22:04:29Z",
+  "weightsSHA256" : "b4a55ac32a08f6d1cdac4bfa5bca89dd4753b0cfff7b45baf7122fedbe9ff009"
+}

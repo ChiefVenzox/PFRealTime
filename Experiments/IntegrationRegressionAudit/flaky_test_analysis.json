@@ -1,0 +1,196 @@
+{
+  "controlTest": [
+    {
+      "command": [
+        "swift",
+        "test",
+        "--package-path",
+        "Integrations/PFControlPlane"
+      ],
+      "exitCode": 0,
+      "log": "/Users/hakankaba/Desktop/Diğer Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/control_test.log",
+      "name": "control_test"
+    }
+  ],
+  "currentFullFailures": 0,
+  "currentFullRuns": [
+    {
+      "command": [
+        "swift",
+        "test"
+      ],
+      "exitCode": 0,
+      "log": "/Users/hakankaba/Desktop/Diğer Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/root_full_test_1.log",
+      "name": "root_full_test_1"
+    },
+    {
+      "command": [
+        "swift",
+        "test"
+      ],
+      "exitCode": 0,
+      "log": "/Users/hakankaba/Desktop/Diğer Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/root_full_test_2.log",
+      "name": "root_full_test_2"
+    },
+    {
+      "command": [
+        "swift",
+        "test"
+      ],
+      "exitCode": 0,
+      "log": "/Users/hakankaba/Desktop/Diğer Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/root_full_test_3.log",
+      "name": "root_full_test_3"
+    }
+  ],
+  "currentTargetedFailures": 0,
+  "currentTargetedRuns": [
+    {
+      "command": [
+        "swift",
+        "test",
+        "--filter",
+        "LanguageLearningTests.testFunctionPreservingDepthExpansionEquivalence"
+      ],
+      "exitCode": 0,
+      "log": "/Users/hakankaba/Desktop/Diğer Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/depth_equivalence_1.log",
+      "name": "depth_equivalence_1"
+    },
+    {
+      "command": [
+        "swift",
+        "test",
+        "--filter",
+        "LanguageLearningTests.testFunctionPreservingDepthExpansionEquivalence"
+      ],
+      "exitCode": 0,
+      "log": "/Users/hakankaba/Desktop/Diğer Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/depth_equivalence_2.log",
+      "name": "depth_equivalence_2"
+    },
+    {
+      "command": [
+        "swift",
+        "test",
+        "--filter",
+        "LanguageLearningTests.testFunctionPreservingDepthExpansionEquivalence"
+      ],
+      "exitCode": 0,
+      "log": "/Users/hakankaba/Desktop/Diğer Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/depth_equivalence_3.log",
+      "name": "depth_equivalence_3"
+    },
+    {
+      "command": [
+        "swift",
+        "test",
+        "--filter",
+        "LanguageLearningTests.testFunctionPreservingDepthExpansionEquivalence"
+      ],
+      "exitCode": 0,
+      "log": "/Users/hakankaba/Desktop/Diğer Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/depth_equivalence_4.log",
+      "name": "depth_equivalence_4"
+    },
+    {
+      "command": [
+        "swift",
+        "test",
+        "--filter",
+        "LanguageLearningTests.testFunctionPreservingDepthExpansionEquivalence"
+      ],
+      "exitCode": 0,
+      "log": "/Users/hakankaba/Desktop/Diğer Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/depth_equivalence_5.log",
+      "name": "depth_equivalence_5"
+    },
+    {
+      "command": [
+        "swift",
+        "test",
+        "--filter",
+        "LanguageLearningTests.testFunctionPreservingDepthExpansionEquivalence"
+      ],
+      "exitCode": 0,
+      "log": "/Users/hakankaba/Desktop/Diğer Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/depth_equivalence_6.log",
+      "name": "depth_equivalence_6"
+    },
+    {
+      "command": [
+        "swift",
+        "test",
+        "--filter",
+        "LanguageLearningTests.testFunctionPreservingDepthExpansionEquivalence"
+      ],
+      "exitCode": 0,
+      "log": "/Users/hakankaba/Desktop/Diğer Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/depth_equivalence_7.log",
+      "name": "depth_equivalence_7"
+    },
+    {
+      "command": [
+        "swift",
+        "test",
+        "--filter",
+        "LanguageLearningTests.testFunctionPreservingDepthExpansionEquivalence"
+      ],
+      "exitCode": 0,
+      "log": "/Users/hakankaba/Desktop/Diğer Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/depth_equivalence_8.log",
+      "name": "depth_equivalence_8"
+    },
+    {
+      "command": [
+        "swift",
+        "test",
+        "--filter",
+        "LanguageLearningTests.testFunctionPreservingDepthExpansionEquivalence"
+      ],
+      "exitCode": 0,
+      "log": "/Users/hakankaba/Desktop/Diğer Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/depth_equivalence_9.log",
+      "name": "depth_equivalence_9"
+    },
+    {
+      "command": [
+        "swift",
+        "test",
+        "--filter",
+        "LanguageLearningTests.testFunctionPreservingDepthExpansionEquivalence"
+      ],
+      "exitCode": 0,
+      "log": "/Users/hakankaba/Desktop/Diğer Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/depth_equivalence_10.log",
+      "name": "depth_equivalence_10"
+    },
+    {
+      "command": [
+        "swift",
+        "test",
+        "--filter",
+        "LanguageLearningTests.testFunctionPreservingDepthExpansionEquivalence"
+      ],
+      "exitCode": 0,
+      "log": "/Users/hakankaba/Desktop/Diğer Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/depth_equivalence_11.log",
+      "name": "depth_equivalence_11"
+    },
+    {
+      "command": [
+        "swift",
+        "test",
+        "--filter",
+        "LanguageLearningTests.testFunctionPreservingDepthExpansionEquivalence"
+      ],
+      "exitCode": 0,
+      "log": "/Users/hakankaba/Desktop/Diğer Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/depth_equivalence_12.log",
+      "name": "depth_equivalence_12"
+    }
+  ],
+  "existingTestUnseeded": true,
+  "interpretation": "A prior complete-suite failure remains real even if focused retests pass. Precise random/Metal/test-order root cause remains unresolved.",
+  "priorR4": {
+    "assessment": "Existing unseeded depth-expansion test is nonrepeatable across these runs; root test gate is conservatively failed. No historical threshold or test was changed.",
+    "failedFullRunObservedMaxLogitDifference": 0.00020861626,
+    "finalFullRootSwiftTestPassed": false,
+    "initialFullRootSwiftTestPassed": true,
+    "logs": [
+      "root_test.log",
+      "root_test_final.log",
+      "depth_equivalence_retest_1.log"
+    ],
+    "targetedExistingDepthTestRetestPassed": true,
+    "unchangedTestStrictTolerance": 0.0001
+  },
+  "stabilityVerdict": "FAIL"
+}

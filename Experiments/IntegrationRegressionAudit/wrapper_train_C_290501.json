@@ -1,0 +1,25 @@
+{
+  "kind" : "swiftcrypt-only",
+  "lastObservedStep" : 100,
+  "outputLineCount" : 101,
+  "outputVerifiedSHA256" : "d8d5253bc0339b3af774524c9f3ba4083a012ecbbfcefbde38edc1f0dff98e39",
+  "postVerificationSeconds" : 0.45417201519012451,
+  "signal" : null,
+  "source" : "\/Users\/hakankaba\/Desktop\/Diğer Projeler\/PFRealTime\/Experiments\/IntegrationRegressionAudit\/checkpoint_copies\/source_v3",
+  "sourceVerifiedSHA256" : "dac3d207259b74609fc5fe4e626aea4d3336791cfa17459334dd5618ce5d295d",
+  "wallSeconds" : 8.5561490058898926,
+  "workerCommand" : [
+    ".build\/release\/pfregressionaudit",
+    "train",
+    "Experiments\/IntegrationRegressionAudit\/checkpoint_copies\/source_v3",
+    "Experiments\/IntegrationRegressionAudit\/tapes\/general_290501.json",
+    "290501",
+    "C_290501_continuous",
+    "0",
+    "100",
+    "Experiments\/IntegrationRegressionAudit\/checkpoint_copies\/runs\/train_C_290501_continuous",
+    "--checkpoint-dir",
+    "Experiments\/IntegrationRegressionAudit\/checkpoint_copies\/runs\/train_C_290501_continuous"
+  ],
+  "workerExit" : 0
+}

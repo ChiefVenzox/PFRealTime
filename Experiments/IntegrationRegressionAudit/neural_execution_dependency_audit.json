@@ -1,0 +1,58 @@
+{
+  "dependencies": {
+    "PFControlPlane": {
+      "backward": false,
+      "canAffectTimingAndInterruption": true,
+      "checkpointVerification": true,
+      "datasetSelection": false,
+      "forward": false,
+      "gradients": false,
+      "optimizerUpdate": false,
+      "parameterMutation": false,
+      "processLifecycle": true,
+      "recurrentMutation": false,
+      "rng": false,
+      "sampling": false
+    },
+    "SwiftCryptEngine": {
+      "backward": false,
+      "canAffectTimingAndInterruption": true,
+      "checkpointVerification": true,
+      "datasetSelection": false,
+      "forward": false,
+      "gradients": false,
+      "optimizerUpdate": false,
+      "parameterMutation": false,
+      "recurrentMutation": false,
+      "rng": false,
+      "sampling": false
+    },
+    "SwiftState": {
+      "backward": false,
+      "canAffectTimingAndInterruption": true,
+      "datasetSelection": false,
+      "forward": false,
+      "gradients": false,
+      "optimizerUpdate": false,
+      "parameterMutation": false,
+      "processLifecycle": true,
+      "recurrentMutation": false,
+      "rng": false,
+      "sampling": false
+    }
+  },
+  "integrationCommitDirectNeuralSourceEdit": "V3 loadCheckpointBundle now checks metadata architecture and weight SHA-256 before assigning parameters; forward and gradient paths are byte-identical to repository-QA commit",
+  "possibleIndirectPaths": [
+    "wrapper process timing",
+    "signal forwarding",
+    "checkpoint rejection/selection",
+    "dataset mixture when repository QA is enabled"
+  ],
+  "repoQAChangesTrainingDataSelection": true,
+  "rootNeuralImportScan": {
+    "PFControlPlane": [],
+    "SwiftCryptEngine": [],
+    "SwiftState": []
+  },
+  "sourceDiffEvidence": "source_changes.json"
+}

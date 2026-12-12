@@ -1,0 +1,826 @@
+{
+  "backboneFrozen" : true,
+  "backboneParameters" : 10130329,
+  "checkpoint" : {
+    "directory" : "Checkpoints\/phase29ar4_research\/standalone_memory_seed291401_steps100\/latest",
+    "manifestVerified" : true,
+    "weightsRewritten" : false,
+    "weightsSHA256" : "9e3374e26471dba7fb22946401f27c825ec6d7fac8fbdaa3509ff8dfb9518bcc"
+  },
+  "completedSteps" : 100,
+  "evaluationRecoverySeconds" : 0.50792098045349121,
+  "evaluations" : {
+    "composition" : {
+      "bothCorrectPairs" : 2,
+      "bothCorrectWilson95" : {
+        "lower" : 0.017310567031640967,
+        "upper" : 0.2014712314415458
+      },
+      "evaluationSeconds" : 0.17690300941467285,
+      "generation" : "independent unrestricted greedy; max 12 bytes; exact one-byte answer",
+      "identicalOutputPairs" : 28,
+      "individualCorrect" : 17,
+      "pairCount" : 32,
+      "rows" : [
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "c",
+          "generatedRight" : "d",
+          "language" : "en",
+          "pairID" : "r4-composition-en-L1-291502-0"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-composition-tr-L1-291502-1"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "en",
+          "pairID" : "r4-composition-en-L1-291502-2"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "c",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-composition-tr-L1-291502-3"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "d",
+          "generatedRight" : "c",
+          "language" : "en",
+          "pairID" : "r4-composition-en-L1-291502-4"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-composition-tr-L1-291502-5"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "c",
+          "generatedRight" : "c",
+          "language" : "en",
+          "pairID" : "r4-composition-en-L1-291502-6"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-composition-tr-L1-291502-7"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "en",
+          "pairID" : "r4-composition-en-L1-291502-8"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-composition-tr-L1-291502-9"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "c",
+          "generatedRight" : "c",
+          "language" : "en",
+          "pairID" : "r4-composition-en-L1-291502-10"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "c",
+          "generatedRight" : "c",
+          "language" : "tr",
+          "pairID" : "r4-composition-tr-L1-291502-11"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "en",
+          "pairID" : "r4-composition-en-L1-291502-12"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-composition-tr-L1-291502-13"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "c",
+          "generatedRight" : "c",
+          "language" : "en",
+          "pairID" : "r4-composition-en-L1-291502-14"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-composition-tr-L1-291502-15"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "c",
+          "generatedRight" : "c",
+          "language" : "en",
+          "pairID" : "r4-composition-en-L1-291502-16"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-composition-tr-L1-291502-17"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "en",
+          "pairID" : "r4-composition-en-L1-291502-18"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-composition-tr-L1-291502-19"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "c",
+          "generatedRight" : "d",
+          "language" : "en",
+          "pairID" : "r4-composition-en-L1-291502-20"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-composition-tr-L1-291502-21"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "en",
+          "pairID" : "r4-composition-en-L1-291502-22"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-composition-tr-L1-291502-23"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "en",
+          "pairID" : "r4-composition-en-L1-291502-24"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-composition-tr-L1-291502-25"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "en",
+          "pairID" : "r4-composition-en-L1-291502-26"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "c",
+          "generatedRight" : "c",
+          "language" : "tr",
+          "pairID" : "r4-composition-tr-L1-291502-27"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "en",
+          "pairID" : "r4-composition-en-L1-291502-28"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-composition-tr-L1-291502-29"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "c",
+          "generatedRight" : "c",
+          "language" : "en",
+          "pairID" : "r4-composition-en-L1-291502-30"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-composition-tr-L1-291502-31"
+        }
+      ],
+      "validOneByteVariants" : 64
+    },
+    "iid" : {
+      "bothCorrectPairs" : 5,
+      "bothCorrectWilson95" : {
+        "lower" : 0.068644202825057093,
+        "upper" : 0.3175414959753039
+      },
+      "evaluationSeconds" : 0.18976497650146484,
+      "generation" : "independent unrestricted greedy; max 12 bytes; exact one-byte answer",
+      "identicalOutputPairs" : 22,
+      "individualCorrect" : 21,
+      "pairCount" : 32,
+      "rows" : [
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "c",
+          "generatedRight" : "d",
+          "language" : "en",
+          "pairID" : "r4-iid-en-L1-291501-0"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-iid-tr-L1-291501-1"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "b",
+          "expectedRight" : "a",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "en",
+          "pairID" : "r4-iid-en-L1-291501-2"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "b",
+          "expectedRight" : "a",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-iid-tr-L1-291501-3"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "d",
+          "expectedRight" : "c",
+          "generatedLeft" : "c",
+          "generatedRight" : "c",
+          "language" : "en",
+          "pairID" : "r4-iid-en-L1-291501-4"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "d",
+          "expectedRight" : "c",
+          "generatedLeft" : "d",
+          "generatedRight" : "c",
+          "language" : "tr",
+          "pairID" : "r4-iid-tr-L1-291501-5"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "d",
+          "generatedRight" : "c",
+          "language" : "en",
+          "pairID" : "r4-iid-en-L1-291501-6"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "b",
+          "expectedRight" : "a",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-iid-tr-L1-291501-7"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "d",
+          "expectedRight" : "c",
+          "generatedLeft" : "c",
+          "generatedRight" : "c",
+          "language" : "en",
+          "pairID" : "r4-iid-en-L1-291501-8"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "c",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-iid-tr-L1-291501-9"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "c",
+          "generatedRight" : "c",
+          "language" : "en",
+          "pairID" : "r4-iid-en-L1-291501-10"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "b",
+          "expectedRight" : "a",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-iid-tr-L1-291501-11"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "c",
+          "generatedRight" : "c",
+          "language" : "en",
+          "pairID" : "r4-iid-en-L1-291501-12"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "c",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-iid-tr-L1-291501-13"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "b",
+          "expectedRight" : "a",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "en",
+          "pairID" : "r4-iid-en-L1-291501-14"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-iid-tr-L1-291501-15"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "d",
+          "expectedRight" : "c",
+          "generatedLeft" : "c",
+          "generatedRight" : "c",
+          "language" : "en",
+          "pairID" : "r4-iid-en-L1-291501-16"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "d",
+          "expectedRight" : "c",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-iid-tr-L1-291501-17"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "c",
+          "generatedRight" : "d",
+          "language" : "en",
+          "pairID" : "r4-iid-en-L1-291501-18"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "d",
+          "generatedRight" : "c",
+          "language" : "tr",
+          "pairID" : "r4-iid-tr-L1-291501-19"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "en",
+          "pairID" : "r4-iid-en-L1-291501-20"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "c",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-iid-tr-L1-291501-21"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "b",
+          "expectedRight" : "a",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "en",
+          "pairID" : "r4-iid-en-L1-291501-22"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-iid-tr-L1-291501-23"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "c",
+          "generatedRight" : "c",
+          "language" : "en",
+          "pairID" : "r4-iid-en-L1-291501-24"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "d",
+          "expectedRight" : "c",
+          "generatedLeft" : "c",
+          "generatedRight" : "c",
+          "language" : "tr",
+          "pairID" : "r4-iid-tr-L1-291501-25"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "b",
+          "expectedRight" : "a",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "en",
+          "pairID" : "r4-iid-en-L1-291501-26"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "b",
+          "expectedRight" : "a",
+          "generatedLeft" : "d",
+          "generatedRight" : "c",
+          "language" : "tr",
+          "pairID" : "r4-iid-tr-L1-291501-27"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "c",
+          "generatedRight" : "c",
+          "language" : "en",
+          "pairID" : "r4-iid-en-L1-291501-28"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "d",
+          "expectedRight" : "c",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-iid-tr-L1-291501-29"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "d",
+          "generatedRight" : "c",
+          "language" : "en",
+          "pairID" : "r4-iid-en-L1-291501-30"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "b",
+          "expectedRight" : "a",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-iid-tr-L1-291501-31"
+        }
+      ],
+      "validOneByteVariants" : 64
+    },
+    "train" : {
+      "bothCorrectPairs" : 1,
+      "bothCorrectWilson95" : {
+        "lower" : 0.011119344764642519,
+        "upper" : 0.28328737570298945
+      },
+      "evaluationSeconds" : 0.14044904708862305,
+      "generation" : "independent unrestricted greedy; max 12 bytes; exact one-byte answer",
+      "identicalOutputPairs" : 12,
+      "individualCorrect" : 9,
+      "pairCount" : 16,
+      "rows" : [
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "d",
+          "expectedRight" : "c",
+          "generatedLeft" : "c",
+          "generatedRight" : "c",
+          "language" : "en",
+          "pairID" : "r4-train-en-L1-291401-0"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-train-tr-L1-291401-1"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "en",
+          "pairID" : "r4-train-en-L1-291401-2"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "c",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-train-tr-L1-291401-3"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "c",
+          "generatedRight" : "c",
+          "language" : "en",
+          "pairID" : "r4-train-en-L1-291401-4"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-train-tr-L1-291401-5"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "en",
+          "pairID" : "r4-train-en-L1-291401-6"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "b",
+          "expectedRight" : "a",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-train-tr-L1-291401-7"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "c",
+          "generatedRight" : "c",
+          "language" : "en",
+          "pairID" : "r4-train-en-L1-291401-8"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "d",
+          "expectedRight" : "c",
+          "generatedLeft" : "d",
+          "generatedRight" : "c",
+          "language" : "tr",
+          "pairID" : "r4-train-tr-L1-291401-9"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "c",
+          "generatedRight" : "d",
+          "language" : "en",
+          "pairID" : "r4-train-en-L1-291401-10"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "b",
+          "expectedRight" : "a",
+          "generatedLeft" : "c",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-train-tr-L1-291401-11"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "d",
+          "expectedRight" : "c",
+          "generatedLeft" : "c",
+          "generatedRight" : "c",
+          "language" : "en",
+          "pairID" : "r4-train-en-L1-291401-12"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "c",
+          "generatedRight" : "c",
+          "language" : "tr",
+          "pairID" : "r4-train-tr-L1-291401-13"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "b",
+          "expectedRight" : "a",
+          "generatedLeft" : "c",
+          "generatedRight" : "c",
+          "language" : "en",
+          "pairID" : "r4-train-en-L1-291401-14"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-train-tr-L1-291401-15"
+        }
+      ],
+      "validOneByteVariants" : 32
+    }
+  },
+  "forwardTokenPositions" : 8600,
+  "generalLanguageReplayTargets" : 0,
+  "history" : [
+    {
+      "gradientNorm" : 3.530888557434082,
+      "loss" : 5.2536592483520508,
+      "seconds" : 0.031647920608520508,
+      "step" : 1
+    },
+    {
+      "gradientNorm" : 2.9492835998535156,
+      "loss" : 2.7579350471496582,
+      "seconds" : 0.39579999446868896,
+      "step" : 25
+    },
+    {
+      "gradientNorm" : 1.6963504552841187,
+      "loss" : 0.92209351062774658,
+      "seconds" : 0.80481100082397461,
+      "step" : 50
+    },
+    {
+      "gradientNorm" : 2.1375260353088379,
+      "loss" : 0.81001412868499756,
+      "seconds" : 1.1843229532241821,
+      "step" : 75
+    },
+    {
+      "gradientNorm" : 2.2096505165100098,
+      "loss" : 0.79781520366668701,
+      "seconds" : 1.5612969398498535,
+      "step" : 100
+    }
+  ],
+  "mainAnswerTargets" : 400,
+  "mode" : "memory",
+  "nonfinite" : false,
+  "optimizerStateBytes" : 317898,
+  "parameterCount" : 39626,
+  "recoveredAfterManifestFailure" : true,
+  "requestedSteps" : 100,
+  "resourceLimit" : "Original training peak was not captured after the post-save manifest failure; recovery process memory is not a training peak",
+  "seed" : 291401,
+  "stopReason" : "budget",
+  "trainingPeakRSSBytes" : null,
+  "trainingSeconds" : 1.5612969398498535,
+  "uniqueSemanticTasks" : 16
+}

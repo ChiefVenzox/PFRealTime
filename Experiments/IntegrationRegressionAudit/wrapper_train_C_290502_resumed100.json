@@ -1,0 +1,25 @@
+{
+  "kind" : "swiftcrypt-only",
+  "lastObservedStep" : 100,
+  "outputLineCount" : 51,
+  "outputVerifiedSHA256" : "32f39587563e4f8742a23ea6708e2120e546d4f709f1b2359623a9d3761fb307",
+  "postVerificationSeconds" : 0.46416807174682617,
+  "signal" : null,
+  "source" : "\/Users\/hakankaba\/Desktop\/Diğer Projeler\/PFRealTime\/Experiments\/IntegrationRegressionAudit\/checkpoint_copies\/runs\/train_C_290502_split50\/latest",
+  "sourceVerifiedSHA256" : "1191bd57bce9e09ddd2b66e3872e41706417037326e1d01abc9fa9845761f708",
+  "wallSeconds" : 5.8443520069122314,
+  "workerCommand" : [
+    "\/Users\/hakankaba\/Desktop\/Diğer Projeler\/PFRealTime\/.build\/release\/pfregressionaudit",
+    "train",
+    "\/Users\/hakankaba\/Desktop\/Diğer Projeler\/PFRealTime\/Experiments\/IntegrationRegressionAudit\/checkpoint_copies\/runs\/train_C_290502_split50\/latest",
+    "\/Users\/hakankaba\/Desktop\/Diğer Projeler\/PFRealTime\/Experiments\/IntegrationRegressionAudit\/tapes\/general_290502.json",
+    "290502",
+    "C_290502_resumed100",
+    "50",
+    "100",
+    "\/Users\/hakankaba\/Desktop\/Diğer Projeler\/PFRealTime\/Experiments\/IntegrationRegressionAudit\/checkpoint_copies\/runs\/train_C_290502_resumed100",
+    "--checkpoint-dir",
+    "\/Users\/hakankaba\/Desktop\/Diğer Projeler\/PFRealTime\/Experiments\/IntegrationRegressionAudit\/checkpoint_copies\/runs\/train_C_290502_resumed100"
+  ],
+  "workerExit" : 0
+}

@@ -1,0 +1,42 @@
+{
+  "interpretationLimit": "Geometry is a diagnostic; transfer and causal generation decide capability",
+  "learnedEventObservation": "Write gate remains active on ordinary bytes and at questions; sparse event boundaries were not learned",
+  "memoryCollisionObservation": "Same-address dot minus unrelated-entity dot is small; high absolute unrelated alignment indicates interference risk",
+  "oracleKeysUsedByNeuralInference": false,
+  "results": {
+    "memory": {
+      "alignmentGap": 0.029674643643432752,
+      "allByteWriteGateMean": 0.7493301815966101,
+      "differentRelationAddressQueryMeanDot": 0.25333012478080574,
+      "finalMemoryFrobeniusMean": 16.08541610615219,
+      "interpretation": "Geometric similarity alone does not prove semantic binding; neural free generation and ablation are separate",
+      "mode": "memory",
+      "probePairs": 100,
+      "readGateAtQuestionMean": 0.9586221903562546,
+      "sameAddressWriteQueryMeanDot": 0.8053326278176884,
+      "seed": 291401,
+      "steps": 2000,
+      "unrelatedAddressQueryMeanDot": 0.7756579841742557,
+      "writeGateAtFactMean": 0.84756392583251,
+      "writeGateAtQuestionMean": 0.7638563948124647,
+      "writeResidualAtFactMeanL2": 3.4808324359459624
+    },
+    "recurrent": {
+      "alignmentGap": 0.17244838888101527,
+      "allByteWriteGateMean": 0.5195245449214583,
+      "differentRelationAddressQueryMeanDot": 0.40525498116004405,
+      "finalMemoryFrobeniusMean": 0,
+      "interpretation": "Geometric similarity alone does not prove semantic binding; neural free generation and ablation are separate",
+      "mode": "recurrent",
+      "probePairs": 100,
+      "readGateAtQuestionMean": 0.875306726694107,
+      "sameAddressWriteQueryMeanDot": 0.27910516029774757,
+      "seed": 291401,
+      "steps": 2000,
+      "unrelatedAddressQueryMeanDot": 0.10665677141673229,
+      "writeGateAtFactMean": 0.7688867682963609,
+      "writeGateAtQuestionMean": 0.6411692623607814,
+      "writeResidualAtFactMeanL2": 4.198693229183387
+    }
+  }
+}

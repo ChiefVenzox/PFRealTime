@@ -1,0 +1,33 @@
+{
+  "checkpointStep" : 179082,
+  "historicalRawFullStepThreshold" : 0.02,
+  "independentFinalStateDifferences" : {
+    "deltaMem" : 0,
+    "sFast" : 0,
+    "sMid" : 0,
+    "sPhrase" : 0,
+    "sSlow" : 0,
+    "sUltra" : 0
+  },
+  "independentStepMax" : 0,
+  "label" : "postQA",
+  "modes" : [
+    {
+      "crossLengthRawLogitMax" : 0.000152587890625,
+      "mode" : "nativeMetal",
+      "sameLengthDifferentPriorMax" : 0,
+      "splitAfterPriorMax" : 0,
+      "strictCrossLengthPass" : false
+    },
+    {
+      "crossLengthRawLogitMax" : 0.00018310546875,
+      "mode" : "sequentialReference",
+      "sameLengthDifferentPriorMax" : 0,
+      "splitAfterPriorMax" : 0,
+      "strictCrossLengthPass" : false
+    }
+  ],
+  "strictCrossLengthPass" : false,
+  "strictIndependentResetPass" : true,
+  "strictThreshold" : 0.0001
+}

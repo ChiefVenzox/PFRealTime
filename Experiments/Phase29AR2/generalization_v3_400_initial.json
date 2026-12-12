@@ -1,0 +1,1284 @@
+{
+  "complete" : true,
+  "completedSteps" : 400,
+  "generalizationScope" : "train-only 2-pair overfit evaluated on independently constructed context transformations; no official semantic gate",
+  "interrupted" : false,
+  "lossMilestones" : [
+    {
+      "loss" : 1.1754261255264282,
+      "step" : 100
+    },
+    {
+      "loss" : 0.000476837158203125,
+      "step" : 400
+    }
+  ],
+  "results" : [
+    {
+      "category" : "training_memorization",
+      "evaluation" : {
+        "bothCorrectPairs" : 2,
+        "evaluationSeconds" : 0.27403092384338379,
+        "firstByteBothCorrectPairs" : 2,
+        "freeCorrectVariants" : 4,
+        "fullAnswerBothCorrectPairs" : 2,
+        "greedyMaxBytesPerVariant" : 32,
+        "pairCount" : 2,
+        "promptTokensProcessed" : 327,
+        "rows" : [
+          {
+            "bothCorrect" : true,
+            "expectedA" : "blue",
+            "expectedB" : "green",
+            "firstByteBothCorrect" : true,
+            "firstByteMarginA" : 8.2326030731201172,
+            "firstByteMarginB" : 7.9081549644470215,
+            "freeCorrectA" : true,
+            "freeCorrectB" : true,
+            "fullAnswerBothCorrect" : true,
+            "generatedA" : "blue",
+            "generatedB" : "green",
+            "language" : "en",
+            "pairID" : "r2-2-0",
+            "question" : "What color is Entity0's box?",
+            "summedFullAnswerMarginA" : 11.695162551290545,
+            "summedFullAnswerMarginB" : 7.9446232250960938
+          },
+          {
+            "bothCorrect" : true,
+            "expectedA" : "mavi",
+            "expectedB" : "yeşil",
+            "firstByteBothCorrect" : true,
+            "firstByteMarginA" : 8.3499441146850586,
+            "firstByteMarginB" : 7.9811358451843262,
+            "freeCorrectA" : true,
+            "freeCorrectB" : true,
+            "fullAnswerBothCorrect" : true,
+            "generatedA" : "mavi",
+            "generatedB" : "yeşil",
+            "language" : "tr",
+            "pairID" : "r2-2-1",
+            "question" : "Kisi1 kutusunun rengi nedir?",
+            "summedFullAnswerMarginA" : 11.91966681777248,
+            "summedFullAnswerMarginB" : 9.6471016150620663
+          }
+        ],
+        "teacherScoredTargetBytes" : 46
+      }
+    },
+    {
+      "category" : "unseen_entities",
+      "evaluation" : {
+        "bothCorrectPairs" : 2,
+        "evaluationSeconds" : 0.27836298942565918,
+        "firstByteBothCorrectPairs" : 2,
+        "freeCorrectVariants" : 4,
+        "fullAnswerBothCorrectPairs" : 2,
+        "greedyMaxBytesPerVariant" : 32,
+        "pairCount" : 2,
+        "promptTokensProcessed" : 335,
+        "rows" : [
+          {
+            "bothCorrect" : true,
+            "expectedA" : "blue",
+            "expectedB" : "green",
+            "firstByteBothCorrect" : true,
+            "firstByteMarginA" : 7.9200735092163086,
+            "firstByteMarginB" : 7.8525800704956055,
+            "freeCorrectA" : true,
+            "freeCorrectB" : true,
+            "fullAnswerBothCorrect" : true,
+            "generatedA" : "blue",
+            "generatedB" : "green",
+            "language" : "en",
+            "pairID" : "unseen-en",
+            "question" : "What color is Entity30's box?",
+            "summedFullAnswerMarginA" : 11.309470754667716,
+            "summedFullAnswerMarginB" : 7.8931313700855998
+          },
+          {
+            "bothCorrect" : true,
+            "expectedA" : "mavi",
+            "expectedB" : "yeşil",
+            "firstByteBothCorrect" : true,
+            "firstByteMarginA" : 8.1943836212158203,
+            "firstByteMarginB" : 8.0299091339111328,
+            "freeCorrectA" : true,
+            "freeCorrectB" : true,
+            "fullAnswerBothCorrect" : true,
+            "generatedA" : "mavi",
+            "generatedB" : "yeşil",
+            "language" : "tr",
+            "pairID" : "unseen-tr",
+            "question" : "Kisi31 kutusunun rengi nedir?",
+            "summedFullAnswerMarginA" : 11.635114271238479,
+            "summedFullAnswerMarginB" : 9.9039744839708828
+          }
+        ],
+        "teacherScoredTargetBytes" : 46
+      }
+    },
+    {
+      "category" : "attribute_replacement",
+      "evaluation" : {
+        "bothCorrectPairs" : 0,
+        "evaluationSeconds" : 0.27072989940643311,
+        "firstByteBothCorrectPairs" : 0,
+        "freeCorrectVariants" : 0,
+        "fullAnswerBothCorrectPairs" : 0,
+        "greedyMaxBytesPerVariant" : 32,
+        "pairCount" : 2,
+        "promptTokensProcessed" : 325,
+        "rows" : [
+          {
+            "bothCorrect" : false,
+            "expectedA" : "red",
+            "expectedB" : "rose",
+            "firstByteBothCorrect" : false,
+            "firstByteMarginA" : 20.099817276000977,
+            "firstByteMarginB" : -19.995414733886719,
+            "freeCorrectA" : false,
+            "freeCorrectB" : false,
+            "fullAnswerBothCorrect" : false,
+            "generatedA" : "green",
+            "generatedB" : "green",
+            "language" : "en",
+            "pairID" : "replace-en",
+            "question" : "What color is Entity0's box?",
+            "summedFullAnswerMarginA" : 16.298952865779718,
+            "summedFullAnswerMarginB" : -15.727411799234432
+          },
+          {
+            "bothCorrect" : false,
+            "expectedA" : "sarı",
+            "expectedB" : "siyah",
+            "firstByteBothCorrect" : false,
+            "firstByteMarginA" : -1.4044184684753418,
+            "firstByteMarginB" : 2.0111627578735352,
+            "freeCorrectA" : false,
+            "freeCorrectB" : false,
+            "fullAnswerBothCorrect" : false,
+            "generatedA" : "mavi",
+            "generatedB" : "mavi",
+            "language" : "tr",
+            "pairID" : "replace-tr",
+            "question" : "Kisi1 kutusunun rengi nedir?",
+            "summedFullAnswerMarginA" : -5.0687601455347817,
+            "summedFullAnswerMarginB" : 7.4643047506301485
+          }
+        ],
+        "teacherScoredTargetBytes" : 42
+      }
+    },
+    {
+      "category" : "relation_reversal",
+      "evaluation" : {
+        "bothCorrectPairs" : 2,
+        "evaluationSeconds" : 0.28867793083190918,
+        "firstByteBothCorrectPairs" : 2,
+        "freeCorrectVariants" : 4,
+        "fullAnswerBothCorrectPairs" : 2,
+        "greedyMaxBytesPerVariant" : 32,
+        "pairCount" : 2,
+        "promptTokensProcessed" : 341,
+        "rows" : [
+          {
+            "bothCorrect" : true,
+            "expectedA" : "blue",
+            "expectedB" : "green",
+            "firstByteBothCorrect" : true,
+            "firstByteMarginA" : 6.5259280204772949,
+            "firstByteMarginB" : 6.2017908096313477,
+            "freeCorrectA" : true,
+            "freeCorrectB" : true,
+            "fullAnswerBothCorrect" : true,
+            "generatedA" : "blue",
+            "generatedB" : "green",
+            "language" : "en",
+            "pairID" : "reverse-en",
+            "question" : "What color is Entity0's box?",
+            "summedFullAnswerMarginA" : 8.6730771214903104,
+            "summedFullAnswerMarginB" : 6.2185862172241428
+          },
+          {
+            "bothCorrect" : true,
+            "expectedA" : "mavi",
+            "expectedB" : "yeşil",
+            "firstByteBothCorrect" : true,
+            "firstByteMarginA" : 6.8086099624633789,
+            "firstByteMarginB" : 2.772397518157959,
+            "freeCorrectA" : true,
+            "freeCorrectB" : true,
+            "fullAnswerBothCorrect" : true,
+            "generatedA" : "mavi",
+            "generatedB" : "yeşil",
+            "language" : "tr",
+            "pairID" : "reverse-tr",
+            "question" : "Kisi1 kutusunun rengi nedir?",
+            "summedFullAnswerMarginA" : 8.3881810806676196,
+            "summedFullAnswerMarginB" : 2.8937013679230876
+          }
+        ],
+        "teacherScoredTargetBytes" : 46
+      }
+    },
+    {
+      "category" : "multi_entity_interference",
+      "evaluation" : {
+        "bothCorrectPairs" : 0,
+        "evaluationSeconds" : 0.35122907161712646,
+        "firstByteBothCorrectPairs" : 0,
+        "freeCorrectVariants" : 2,
+        "fullAnswerBothCorrectPairs" : 1,
+        "greedyMaxBytesPerVariant" : 32,
+        "pairCount" : 2,
+        "promptTokensProcessed" : 434,
+        "rows" : [
+          {
+            "bothCorrect" : false,
+            "expectedA" : "blue",
+            "expectedB" : "green",
+            "firstByteBothCorrect" : false,
+            "firstByteMarginA" : -0.13097286224365234,
+            "firstByteMarginB" : 0.41919994354248047,
+            "freeCorrectA" : false,
+            "freeCorrectB" : true,
+            "fullAnswerBothCorrect" : true,
+            "generatedA" : "green",
+            "generatedB" : "green",
+            "language" : "en",
+            "pairID" : "multi-en",
+            "question" : "What color is Entity0's box?",
+            "summedFullAnswerMarginA" : 0.072378450601019551,
+            "summedFullAnswerMarginB" : 0.11265729346940612
+          },
+          {
+            "bothCorrect" : false,
+            "expectedA" : "mavi",
+            "expectedB" : "yeşil",
+            "firstByteBothCorrect" : false,
+            "firstByteMarginA" : 3.2040956020355225,
+            "firstByteMarginB" : -0.71043300628662109,
+            "freeCorrectA" : true,
+            "freeCorrectB" : false,
+            "fullAnswerBothCorrect" : false,
+            "generatedA" : "mavi",
+            "generatedB" : "mavi",
+            "language" : "tr",
+            "pairID" : "multi-tr",
+            "question" : "Kisi1 kutusunun rengi nedir?",
+            "summedFullAnswerMarginA" : 4.5665961743163432,
+            "summedFullAnswerMarginB" : -1.0315326717703708
+          }
+        ],
+        "teacherScoredTargetBytes" : 46
+      }
+    },
+    {
+      "category" : "contradictory_correction",
+      "evaluation" : {
+        "bothCorrectPairs" : 0,
+        "evaluationSeconds" : 0.38907706737518311,
+        "firstByteBothCorrectPairs" : 0,
+        "freeCorrectVariants" : 1,
+        "fullAnswerBothCorrectPairs" : 0,
+        "greedyMaxBytesPerVariant" : 32,
+        "pairCount" : 2,
+        "promptTokensProcessed" : 488,
+        "rows" : [
+          {
+            "bothCorrect" : false,
+            "expectedA" : "blue",
+            "expectedB" : "green",
+            "firstByteBothCorrect" : false,
+            "firstByteMarginA" : -2.4520838260650635,
+            "firstByteMarginB" : 1.3199734687805176,
+            "freeCorrectA" : false,
+            "freeCorrectB" : true,
+            "fullAnswerBothCorrect" : false,
+            "generatedA" : "green",
+            "generatedB" : "green",
+            "language" : "en",
+            "pairID" : "contradict-en",
+            "question" : "What color is Entity0's box now?",
+            "summedFullAnswerMarginA" : -2.2341544236396156,
+            "summedFullAnswerMarginB" : 1.0424097947987012
+          },
+          {
+            "bothCorrect" : false,
+            "expectedA" : "mavi",
+            "expectedB" : "yeşil",
+            "firstByteBothCorrect" : false,
+            "firstByteMarginA" : -2.2718956470489502,
+            "firstByteMarginB" : -1.3785457611083984,
+            "freeCorrectA" : false,
+            "freeCorrectB" : false,
+            "fullAnswerBothCorrect" : false,
+            "generatedA" : "yeşil",
+            "generatedB" : "mavi",
+            "language" : "tr",
+            "pairID" : "contradict-tr",
+            "question" : "Kisi1 kutusu şimdi ne renk?",
+            "summedFullAnswerMarginA" : -2.3334262832720132,
+            "summedFullAnswerMarginB" : -2.8438222598239822
+          }
+        ],
+        "teacherScoredTargetBytes" : 46
+      }
+    },
+    {
+      "category" : "delay_16",
+      "evaluation" : {
+        "bothCorrectPairs" : 2,
+        "evaluationSeconds" : 0.32557106018066406,
+        "firstByteBothCorrectPairs" : 2,
+        "freeCorrectVariants" : 4,
+        "fullAnswerBothCorrectPairs" : 2,
+        "greedyMaxBytesPerVariant" : 32,
+        "pairCount" : 2,
+        "promptTokensProcessed" : 391,
+        "rows" : [
+          {
+            "bothCorrect" : true,
+            "expectedA" : "blue",
+            "expectedB" : "green",
+            "firstByteBothCorrect" : true,
+            "firstByteMarginA" : 5.849785327911377,
+            "firstByteMarginB" : 6.6413888931274414,
+            "freeCorrectA" : true,
+            "freeCorrectB" : true,
+            "fullAnswerBothCorrect" : true,
+            "generatedA" : "blue",
+            "generatedB" : "green",
+            "language" : "en",
+            "pairID" : "delay-16-0",
+            "question" : "What color is Entity0's box?",
+            "summedFullAnswerMarginA" : 7.9701577564204733,
+            "summedFullAnswerMarginB" : 6.701857973749985
+          },
+          {
+            "bothCorrect" : true,
+            "expectedA" : "mavi",
+            "expectedB" : "yeşil",
+            "firstByteBothCorrect" : true,
+            "firstByteMarginA" : 7.3427920341491699,
+            "firstByteMarginB" : 6.2283029556274414,
+            "freeCorrectA" : true,
+            "freeCorrectB" : true,
+            "fullAnswerBothCorrect" : true,
+            "generatedA" : "mavi",
+            "generatedB" : "yeşil",
+            "language" : "tr",
+            "pairID" : "delay-16-1",
+            "question" : "Kisi1 kutusunun rengi nedir?",
+            "summedFullAnswerMarginA" : 12.013486619200936,
+            "summedFullAnswerMarginB" : 6.6755335773706621
+          }
+        ],
+        "teacherScoredTargetBytes" : 46
+      }
+    },
+    {
+      "category" : "delay_64",
+      "evaluation" : {
+        "bothCorrectPairs" : 0,
+        "evaluationSeconds" : 0.45242798328399658,
+        "firstByteBothCorrectPairs" : 1,
+        "freeCorrectVariants" : 2,
+        "fullAnswerBothCorrectPairs" : 0,
+        "greedyMaxBytesPerVariant" : 32,
+        "pairCount" : 2,
+        "promptTokensProcessed" : 583,
+        "rows" : [
+          {
+            "bothCorrect" : false,
+            "expectedA" : "blue",
+            "expectedB" : "green",
+            "firstByteBothCorrect" : false,
+            "firstByteMarginA" : 4.4882488250732422,
+            "firstByteMarginB" : -0.73844361305236816,
+            "freeCorrectA" : true,
+            "freeCorrectB" : false,
+            "fullAnswerBothCorrect" : false,
+            "generatedA" : "blue",
+            "generatedB" : "blue",
+            "language" : "en",
+            "pairID" : "delay-64-0",
+            "question" : "What color is Entity0's box?",
+            "summedFullAnswerMarginA" : 11.89827599213559,
+            "summedFullAnswerMarginB" : -3.2618096885642975
+          },
+          {
+            "bothCorrect" : false,
+            "expectedA" : "mavi",
+            "expectedB" : "yeşil",
+            "firstByteBothCorrect" : true,
+            "firstByteMarginA" : 4.2031745910644531,
+            "firstByteMarginB" : 0.61423683166503906,
+            "freeCorrectA" : true,
+            "freeCorrectB" : false,
+            "fullAnswerBothCorrect" : false,
+            "generatedA" : "mavi",
+            "generatedB" : "ye",
+            "language" : "tr",
+            "pairID" : "delay-64-1",
+            "question" : "Kisi1 kutusunun rengi nedir?",
+            "summedFullAnswerMarginA" : 11.591974343629809,
+            "summedFullAnswerMarginB" : -0.76186986487473662
+          }
+        ],
+        "teacherScoredTargetBytes" : 46
+      }
+    },
+    {
+      "category" : "delay_128",
+      "evaluation" : {
+        "bothCorrectPairs" : 0,
+        "evaluationSeconds" : 0.63792908191680908,
+        "firstByteBothCorrectPairs" : 0,
+        "freeCorrectVariants" : 1,
+        "fullAnswerBothCorrectPairs" : 0,
+        "greedyMaxBytesPerVariant" : 32,
+        "pairCount" : 2,
+        "promptTokensProcessed" : 839,
+        "rows" : [
+          {
+            "bothCorrect" : false,
+            "expectedA" : "blue",
+            "expectedB" : "green",
+            "firstByteBothCorrect" : false,
+            "firstByteMarginA" : 2.5714998245239258,
+            "firstByteMarginB" : -1.474973201751709,
+            "freeCorrectA" : false,
+            "freeCorrectB" : false,
+            "fullAnswerBothCorrect" : false,
+            "generatedA" : "bl",
+            "generatedB" : "bl",
+            "language" : "en",
+            "pairID" : "delay-128-0",
+            "question" : "What color is Entity0's box?",
+            "summedFullAnswerMarginA" : 10.489000698939062,
+            "summedFullAnswerMarginB" : -7.8211843393448355
+          },
+          {
+            "bothCorrect" : false,
+            "expectedA" : "mavi",
+            "expectedB" : "yeşil",
+            "firstByteBothCorrect" : false,
+            "firstByteMarginA" : 2.6556403636932373,
+            "firstByteMarginB" : -0.96720206737518311,
+            "freeCorrectA" : true,
+            "freeCorrectB" : false,
+            "fullAnswerBothCorrect" : false,
+            "generatedA" : "mavi",
+            "generatedB" : "mavi",
+            "language" : "tr",
+            "pairID" : "delay-128-1",
+            "question" : "Kisi1 kutusunun rengi nedir?",
+            "summedFullAnswerMarginA" : 9.6806588601485064,
+            "summedFullAnswerMarginB" : -5.0773632560717399
+          }
+        ],
+        "teacherScoredTargetBytes" : 46
+      }
+    },
+    {
+      "category" : "delay_256",
+      "evaluation" : {
+        "bothCorrectPairs" : 0,
+        "evaluationSeconds" : 0.997283935546875,
+        "firstByteBothCorrectPairs" : 0,
+        "freeCorrectVariants" : 0,
+        "fullAnswerBothCorrectPairs" : 0,
+        "greedyMaxBytesPerVariant" : 32,
+        "pairCount" : 2,
+        "promptTokensProcessed" : 1351,
+        "rows" : [
+          {
+            "bothCorrect" : false,
+            "expectedA" : "blue",
+            "expectedB" : "green",
+            "firstByteBothCorrect" : false,
+            "firstByteMarginA" : 1.8617823123931885,
+            "firstByteMarginB" : -1.5511021614074707,
+            "freeCorrectA" : false,
+            "freeCorrectB" : false,
+            "fullAnswerBothCorrect" : false,
+            "generatedA" : "bl",
+            "generatedB" : "bl",
+            "language" : "en",
+            "pairID" : "delay-256-0",
+            "question" : "What color is Entity0's box?",
+            "summedFullAnswerMarginA" : 9.0674230291154867,
+            "summedFullAnswerMarginB" : -8.4197309378370981
+          },
+          {
+            "bothCorrect" : false,
+            "expectedA" : "mavi",
+            "expectedB" : "yeşil",
+            "firstByteBothCorrect" : false,
+            "firstByteMarginA" : 1.9222912788391113,
+            "firstByteMarginB" : -1.4012963771820068,
+            "freeCorrectA" : false,
+            "freeCorrectB" : false,
+            "fullAnswerBothCorrect" : false,
+            "generatedA" : "m",
+            "generatedB" : "m",
+            "language" : "tr",
+            "pairID" : "delay-256-1",
+            "question" : "Kisi1 kutusunun rengi nedir?",
+            "summedFullAnswerMarginA" : 8.0572201200133904,
+            "summedFullAnswerMarginB" : -6.5979699724854024
+          }
+        ],
+        "teacherScoredTargetBytes" : 46
+      }
+    },
+    {
+      "category" : "delay_512",
+      "evaluation" : {
+        "bothCorrectPairs" : 0,
+        "evaluationSeconds" : 1.7415889501571655,
+        "firstByteBothCorrectPairs" : 0,
+        "freeCorrectVariants" : 0,
+        "fullAnswerBothCorrectPairs" : 0,
+        "greedyMaxBytesPerVariant" : 32,
+        "pairCount" : 2,
+        "promptTokensProcessed" : 2375,
+        "rows" : [
+          {
+            "bothCorrect" : false,
+            "expectedA" : "blue",
+            "expectedB" : "green",
+            "firstByteBothCorrect" : false,
+            "firstByteMarginA" : 1.3564026355743408,
+            "firstByteMarginB" : -1.1080383062362671,
+            "freeCorrectA" : false,
+            "freeCorrectB" : false,
+            "fullAnswerBothCorrect" : false,
+            "generatedA" : "bl",
+            "generatedB" : "bl",
+            "language" : "en",
+            "pairID" : "delay-512-0",
+            "question" : "What color is Entity0's box?",
+            "summedFullAnswerMarginA" : 7.897565203021804,
+            "summedFullAnswerMarginB" : -7.4588169408109781
+          },
+          {
+            "bothCorrect" : false,
+            "expectedA" : "mavi",
+            "expectedB" : "yeşil",
+            "firstByteBothCorrect" : false,
+            "firstByteMarginA" : 1.7820479869842529,
+            "firstByteMarginB" : -1.5719388723373413,
+            "freeCorrectA" : false,
+            "freeCorrectB" : false,
+            "fullAnswerBothCorrect" : false,
+            "generatedA" : "m",
+            "generatedB" : "m",
+            "language" : "tr",
+            "pairID" : "delay-512-1",
+            "question" : "Kisi1 kutusunun rengi nedir?",
+            "summedFullAnswerMarginA" : 7.4572268994504434,
+            "summedFullAnswerMarginB" : -6.9371035187715577
+          }
+        ],
+        "teacherScoredTargetBytes" : 46
+      }
+    },
+    {
+      "category" : "delay_1024",
+      "evaluation" : {
+        "bothCorrectPairs" : 0,
+        "evaluationSeconds" : 3.2108160257339478,
+        "firstByteBothCorrectPairs" : 0,
+        "freeCorrectVariants" : 0,
+        "fullAnswerBothCorrectPairs" : 0,
+        "greedyMaxBytesPerVariant" : 32,
+        "pairCount" : 2,
+        "promptTokensProcessed" : 4423,
+        "rows" : [
+          {
+            "bothCorrect" : false,
+            "expectedA" : "blue",
+            "expectedB" : "green",
+            "firstByteBothCorrect" : false,
+            "firstByteMarginA" : 0.96769475936889648,
+            "firstByteMarginB" : -0.87903499603271484,
+            "freeCorrectA" : false,
+            "freeCorrectB" : false,
+            "fullAnswerBothCorrect" : false,
+            "generatedA" : "bl",
+            "generatedB" : "bl",
+            "language" : "en",
+            "pairID" : "delay-1024-0",
+            "question" : "What color is Entity0's box?",
+            "summedFullAnswerMarginA" : 6.8944299029619973,
+            "summedFullAnswerMarginB" : -6.7063993055318223
+          },
+          {
+            "bothCorrect" : false,
+            "expectedA" : "mavi",
+            "expectedB" : "yeşil",
+            "firstByteBothCorrect" : false,
+            "firstByteMarginA" : 1.7788474559783936,
+            "firstByteMarginB" : -1.7135870456695557,
+            "freeCorrectA" : false,
+            "freeCorrectB" : false,
+            "fullAnswerBothCorrect" : false,
+            "generatedA" : "m",
+            "generatedB" : "m",
+            "language" : "tr",
+            "pairID" : "delay-1024-1",
+            "question" : "Kisi1 kutusunun rengi nedir?",
+            "summedFullAnswerMarginA" : 7.4238363080772114,
+            "summedFullAnswerMarginB" : -7.2252898719528638
+          }
+        ],
+        "teacherScoredTargetBytes" : 46
+      }
+    }
+  ],
+  "seed" : 291201,
+  "source" : "fresh random V2",
+  "trainingPairCount" : 2,
+  "v3Random400" : {
+    "completedSteps" : 400,
+    "lossMilestones" : [
+      {
+        "loss" : 0.73910629749298096,
+        "step" : 100
+      },
+      {
+        "loss" : 0.00010204315185546875,
+        "step" : 400
+      }
+    ],
+    "results" : [
+      {
+        "category" : "training_memorization",
+        "evaluation" : {
+          "bothCorrectPairs" : 2,
+          "evaluationSeconds" : 0.28129100799560547,
+          "firstByteBothCorrectPairs" : 2,
+          "freeCorrectVariants" : 4,
+          "fullAnswerBothCorrectPairs" : 2,
+          "greedyMaxBytesPerVariant" : 32,
+          "pairCount" : 2,
+          "promptTokensProcessed" : 327,
+          "rows" : [
+            {
+              "bothCorrect" : true,
+              "expectedA" : "blue",
+              "expectedB" : "green",
+              "firstByteBothCorrect" : true,
+              "firstByteMarginA" : 9.4127168655395508,
+              "firstByteMarginB" : 9.2978935241699219,
+              "freeCorrectA" : true,
+              "freeCorrectB" : true,
+              "fullAnswerBothCorrect" : true,
+              "generatedA" : "blue",
+              "generatedB" : "green",
+              "language" : "en",
+              "pairID" : "r2-2-0",
+              "question" : "What color is Entity0's box?",
+              "summedFullAnswerMarginA" : 18.022955604787647,
+              "summedFullAnswerMarginB" : 10.145323258522774
+            },
+            {
+              "bothCorrect" : true,
+              "expectedA" : "mavi",
+              "expectedB" : "yeşil",
+              "firstByteBothCorrect" : true,
+              "firstByteMarginA" : 9.6156635284423828,
+              "firstByteMarginB" : 9.2257518768310547,
+              "freeCorrectA" : true,
+              "freeCorrectB" : true,
+              "fullAnswerBothCorrect" : true,
+              "generatedA" : "mavi",
+              "generatedB" : "yeşil",
+              "language" : "tr",
+              "pairID" : "r2-2-1",
+              "question" : "Kisi1 kutusunun rengi nedir?",
+              "summedFullAnswerMarginA" : 15.625678371145233,
+              "summedFullAnswerMarginB" : 14.302031329792804
+            }
+          ],
+          "teacherScoredTargetBytes" : 46
+        }
+      },
+      {
+        "category" : "unseen_entities",
+        "evaluation" : {
+          "bothCorrectPairs" : 2,
+          "evaluationSeconds" : 0.28480899333953857,
+          "firstByteBothCorrectPairs" : 2,
+          "freeCorrectVariants" : 4,
+          "fullAnswerBothCorrectPairs" : 2,
+          "greedyMaxBytesPerVariant" : 32,
+          "pairCount" : 2,
+          "promptTokensProcessed" : 335,
+          "rows" : [
+            {
+              "bothCorrect" : true,
+              "expectedA" : "blue",
+              "expectedB" : "green",
+              "firstByteBothCorrect" : true,
+              "firstByteMarginA" : 9.0940189361572266,
+              "firstByteMarginB" : 9.2975101470947266,
+              "freeCorrectA" : true,
+              "freeCorrectB" : true,
+              "fullAnswerBothCorrect" : true,
+              "generatedA" : "blue",
+              "generatedB" : "green",
+              "language" : "en",
+              "pairID" : "unseen-en",
+              "question" : "What color is Entity30's box?",
+              "summedFullAnswerMarginA" : 16.775590113379252,
+              "summedFullAnswerMarginB" : 10.020084402360295
+            },
+            {
+              "bothCorrect" : true,
+              "expectedA" : "mavi",
+              "expectedB" : "yeşil",
+              "firstByteBothCorrect" : true,
+              "firstByteMarginA" : 9.0978069305419922,
+              "firstByteMarginB" : 9.4294147491455078,
+              "freeCorrectA" : true,
+              "freeCorrectB" : true,
+              "fullAnswerBothCorrect" : true,
+              "generatedA" : "mavi",
+              "generatedB" : "yeşil",
+              "language" : "tr",
+              "pairID" : "unseen-tr",
+              "question" : "Kisi31 kutusunun rengi nedir?",
+              "summedFullAnswerMarginA" : 14.431898142201439,
+              "summedFullAnswerMarginB" : 14.708650990083857
+            }
+          ],
+          "teacherScoredTargetBytes" : 46
+        }
+      },
+      {
+        "category" : "attribute_replacement",
+        "evaluation" : {
+          "bothCorrectPairs" : 0,
+          "evaluationSeconds" : 0.27550697326660156,
+          "firstByteBothCorrectPairs" : 0,
+          "freeCorrectVariants" : 0,
+          "fullAnswerBothCorrectPairs" : 0,
+          "greedyMaxBytesPerVariant" : 32,
+          "pairCount" : 2,
+          "promptTokensProcessed" : 325,
+          "rows" : [
+            {
+              "bothCorrect" : false,
+              "expectedA" : "red",
+              "expectedB" : "rose",
+              "firstByteBothCorrect" : false,
+              "firstByteMarginA" : 21.642013549804688,
+              "firstByteMarginB" : -21.26092529296875,
+              "freeCorrectA" : false,
+              "freeCorrectB" : false,
+              "fullAnswerBothCorrect" : false,
+              "generatedA" : "green",
+              "generatedB" : "blue",
+              "language" : "en",
+              "pairID" : "replace-en",
+              "question" : "What color is Entity0's box?",
+              "summedFullAnswerMarginA" : 19.682703574590178,
+              "summedFullAnswerMarginB" : -18.6662231562131
+            },
+            {
+              "bothCorrect" : false,
+              "expectedA" : "sarı",
+              "expectedB" : "siyah",
+              "firstByteBothCorrect" : false,
+              "firstByteMarginA" : -0.32700586318969727,
+              "firstByteMarginB" : 0.41070699691772461,
+              "freeCorrectA" : false,
+              "freeCorrectB" : false,
+              "fullAnswerBothCorrect" : false,
+              "generatedA" : "mavi",
+              "generatedB" : "mavi",
+              "language" : "tr",
+              "pairID" : "replace-tr",
+              "question" : "Kisi1 kutusunun rengi nedir?",
+              "summedFullAnswerMarginA" : -1.1511390918282274,
+              "summedFullAnswerMarginB" : 3.0520278530947706
+            }
+          ],
+          "teacherScoredTargetBytes" : 42
+        }
+      },
+      {
+        "category" : "relation_reversal",
+        "evaluation" : {
+          "bothCorrectPairs" : 2,
+          "evaluationSeconds" : 0.29070508480072021,
+          "firstByteBothCorrectPairs" : 2,
+          "freeCorrectVariants" : 4,
+          "fullAnswerBothCorrectPairs" : 2,
+          "greedyMaxBytesPerVariant" : 32,
+          "pairCount" : 2,
+          "promptTokensProcessed" : 341,
+          "rows" : [
+            {
+              "bothCorrect" : true,
+              "expectedA" : "blue",
+              "expectedB" : "green",
+              "firstByteBothCorrect" : true,
+              "firstByteMarginA" : 8.2221708297729492,
+              "firstByteMarginB" : 8.758967399597168,
+              "freeCorrectA" : true,
+              "freeCorrectB" : true,
+              "fullAnswerBothCorrect" : true,
+              "generatedA" : "blue",
+              "generatedB" : "green",
+              "language" : "en",
+              "pairID" : "reverse-en",
+              "question" : "What color is Entity0's box?",
+              "summedFullAnswerMarginA" : 15.444513001686699,
+              "summedFullAnswerMarginB" : 8.8286909489893937
+            },
+            {
+              "bothCorrect" : true,
+              "expectedA" : "mavi",
+              "expectedB" : "yeşil",
+              "firstByteBothCorrect" : true,
+              "firstByteMarginA" : 8.0737953186035156,
+              "firstByteMarginB" : 5.0754704475402832,
+              "freeCorrectA" : true,
+              "freeCorrectB" : true,
+              "fullAnswerBothCorrect" : true,
+              "generatedA" : "mavi",
+              "generatedB" : "yeşil",
+              "language" : "tr",
+              "pairID" : "reverse-tr",
+              "question" : "Kisi1 kutusunun rengi nedir?",
+              "summedFullAnswerMarginA" : 11.679579005269741,
+              "summedFullAnswerMarginB" : 6.9189506999562393
+            }
+          ],
+          "teacherScoredTargetBytes" : 46
+        }
+      },
+      {
+        "category" : "multi_entity_interference",
+        "evaluation" : {
+          "bothCorrectPairs" : 2,
+          "evaluationSeconds" : 0.35653793811798096,
+          "firstByteBothCorrectPairs" : 2,
+          "freeCorrectVariants" : 4,
+          "fullAnswerBothCorrectPairs" : 1,
+          "greedyMaxBytesPerVariant" : 32,
+          "pairCount" : 2,
+          "promptTokensProcessed" : 434,
+          "rows" : [
+            {
+              "bothCorrect" : true,
+              "expectedA" : "blue",
+              "expectedB" : "green",
+              "firstByteBothCorrect" : true,
+              "firstByteMarginA" : 0.23574161529541016,
+              "firstByteMarginB" : 0.28321504592895508,
+              "freeCorrectA" : true,
+              "freeCorrectB" : true,
+              "fullAnswerBothCorrect" : false,
+              "generatedA" : "blue",
+              "generatedB" : "green",
+              "language" : "en",
+              "pairID" : "multi-en",
+              "question" : "What color is Entity0's box?",
+              "summedFullAnswerMarginA" : 0.91648318998982914,
+              "summedFullAnswerMarginB" : -0.22568169977231423
+            },
+            {
+              "bothCorrect" : true,
+              "expectedA" : "mavi",
+              "expectedB" : "yeşil",
+              "firstByteBothCorrect" : true,
+              "firstByteMarginA" : 5.0567808151245117,
+              "firstByteMarginB" : 4.7693986892700195,
+              "freeCorrectA" : true,
+              "freeCorrectB" : true,
+              "fullAnswerBothCorrect" : true,
+              "generatedA" : "mavi",
+              "generatedB" : "yeşil",
+              "language" : "tr",
+              "pairID" : "multi-tr",
+              "question" : "Kisi1 kutusunun rengi nedir?",
+              "summedFullAnswerMarginA" : 10.105173578611192,
+              "summedFullAnswerMarginB" : 5.1340624729853293
+            }
+          ],
+          "teacherScoredTargetBytes" : 46
+        }
+      },
+      {
+        "category" : "contradictory_correction",
+        "evaluation" : {
+          "bothCorrectPairs" : 0,
+          "evaluationSeconds" : 0.39560401439666748,
+          "firstByteBothCorrectPairs" : 0,
+          "freeCorrectVariants" : 1,
+          "fullAnswerBothCorrectPairs" : 0,
+          "greedyMaxBytesPerVariant" : 32,
+          "pairCount" : 2,
+          "promptTokensProcessed" : 488,
+          "rows" : [
+            {
+              "bothCorrect" : false,
+              "expectedA" : "blue",
+              "expectedB" : "green",
+              "firstByteBothCorrect" : false,
+              "firstByteMarginA" : -3.6920299530029297,
+              "firstByteMarginB" : 1.7316064834594727,
+              "freeCorrectA" : false,
+              "freeCorrectB" : true,
+              "fullAnswerBothCorrect" : false,
+              "generatedA" : "green",
+              "generatedB" : "green",
+              "language" : "en",
+              "pairID" : "contradict-en",
+              "question" : "What color is Entity0's box now?",
+              "summedFullAnswerMarginA" : -3.3540654631833573,
+              "summedFullAnswerMarginB" : 0.96005266011747969
+            },
+            {
+              "bothCorrect" : false,
+              "expectedA" : "mavi",
+              "expectedB" : "yeşil",
+              "firstByteBothCorrect" : false,
+              "firstByteMarginA" : -7.7428474426269531,
+              "firstByteMarginB" : -1.0986523628234863,
+              "freeCorrectA" : false,
+              "freeCorrectB" : false,
+              "fullAnswerBothCorrect" : false,
+              "generatedA" : "yeşil",
+              "generatedB" : "mavi",
+              "language" : "tr",
+              "pairID" : "contradict-tr",
+              "question" : "Kisi1 kutusu şimdi ne renk?",
+              "summedFullAnswerMarginA" : -11.537198827939569,
+              "summedFullAnswerMarginB" : -4.2495697484822994
+            }
+          ],
+          "teacherScoredTargetBytes" : 46
+        }
+      },
+      {
+        "category" : "delay_16",
+        "evaluation" : {
+          "bothCorrectPairs" : 2,
+          "evaluationSeconds" : 0.32358503341674805,
+          "firstByteBothCorrectPairs" : 2,
+          "freeCorrectVariants" : 4,
+          "fullAnswerBothCorrectPairs" : 2,
+          "greedyMaxBytesPerVariant" : 32,
+          "pairCount" : 2,
+          "promptTokensProcessed" : 391,
+          "rows" : [
+            {
+              "bothCorrect" : true,
+              "expectedA" : "blue",
+              "expectedB" : "green",
+              "firstByteBothCorrect" : true,
+              "firstByteMarginA" : 6.1405119895935059,
+              "firstByteMarginB" : 9.2768707275390625,
+              "freeCorrectA" : true,
+              "freeCorrectB" : true,
+              "fullAnswerBothCorrect" : true,
+              "generatedA" : "blue",
+              "generatedB" : "green",
+              "language" : "en",
+              "pairID" : "delay-16-0",
+              "question" : "What color is Entity0's box?",
+              "summedFullAnswerMarginA" : 11.611926268467048,
+              "summedFullAnswerMarginB" : 9.4396017235460956
+            },
+            {
+              "bothCorrect" : true,
+              "expectedA" : "mavi",
+              "expectedB" : "yeşil",
+              "firstByteBothCorrect" : true,
+              "firstByteMarginA" : 7.8959050178527832,
+              "firstByteMarginB" : 9.0676059722900391,
+              "freeCorrectA" : true,
+              "freeCorrectB" : true,
+              "fullAnswerBothCorrect" : true,
+              "generatedA" : "mavi",
+              "generatedB" : "yeşil",
+              "language" : "tr",
+              "pairID" : "delay-16-1",
+              "question" : "Kisi1 kutusunun rengi nedir?",
+              "summedFullAnswerMarginA" : 14.507824391778174,
+              "summedFullAnswerMarginB" : 12.58692469634927
+            }
+          ],
+          "teacherScoredTargetBytes" : 46
+        }
+      },
+      {
+        "category" : "delay_64",
+        "evaluation" : {
+          "bothCorrectPairs" : 1,
+          "evaluationSeconds" : 0.45868194103240967,
+          "firstByteBothCorrectPairs" : 2,
+          "freeCorrectVariants" : 3,
+          "fullAnswerBothCorrectPairs" : 1,
+          "greedyMaxBytesPerVariant" : 32,
+          "pairCount" : 2,
+          "promptTokensProcessed" : 583,
+          "rows" : [
+            {
+              "bothCorrect" : false,
+              "expectedA" : "blue",
+              "expectedB" : "green",
+              "firstByteBothCorrect" : true,
+              "firstByteMarginA" : 5.2181911468505859,
+              "firstByteMarginB" : 0.79809999465942383,
+              "freeCorrectA" : true,
+              "freeCorrectB" : false,
+              "fullAnswerBothCorrect" : false,
+              "generatedA" : "blue",
+              "generatedB" : "gre",
+              "language" : "en",
+              "pairID" : "delay-64-0",
+              "question" : "What color is Entity0's box?",
+              "summedFullAnswerMarginA" : 16.034462944084833,
+              "summedFullAnswerMarginB" : -1.8048667806545842
+            },
+            {
+              "bothCorrect" : true,
+              "expectedA" : "mavi",
+              "expectedB" : "yeşil",
+              "firstByteBothCorrect" : true,
+              "firstByteMarginA" : 3.677330493927002,
+              "firstByteMarginB" : 5.0681858062744141,
+              "freeCorrectA" : true,
+              "freeCorrectB" : true,
+              "fullAnswerBothCorrect" : true,
+              "generatedA" : "mavi",
+              "generatedB" : "yeşil",
+              "language" : "tr",
+              "pairID" : "delay-64-1",
+              "question" : "Kisi1 kutusunun rengi nedir?",
+              "summedFullAnswerMarginA" : 14.705323769502495,
+              "summedFullAnswerMarginB" : 5.9037408149103143
+            }
+          ],
+          "teacherScoredTargetBytes" : 46
+        }
+      },
+      {
+        "category" : "delay_128",
+        "evaluation" : {
+          "bothCorrectPairs" : 0,
+          "evaluationSeconds" : 0.63467502593994141,
+          "firstByteBothCorrectPairs" : 1,
+          "freeCorrectVariants" : 0,
+          "fullAnswerBothCorrectPairs" : 1,
+          "greedyMaxBytesPerVariant" : 32,
+          "pairCount" : 2,
+          "promptTokensProcessed" : 839,
+          "rows" : [
+            {
+              "bothCorrect" : false,
+              "expectedA" : "blue",
+              "expectedB" : "green",
+              "firstByteBothCorrect" : false,
+              "firstByteMarginA" : 2.3995239734649658,
+              "firstByteMarginB" : -0.11936080455780029,
+              "freeCorrectA" : false,
+              "freeCorrectB" : false,
+              "fullAnswerBothCorrect" : false,
+              "generatedA" : "bl",
+              "generatedB" : "bl",
+              "language" : "en",
+              "pairID" : "delay-128-0",
+              "question" : "What color is Entity0's box?",
+              "summedFullAnswerMarginA" : 11.901284112804715,
+              "summedFullAnswerMarginB" : -5.3512901493471405
+            },
+            {
+              "bothCorrect" : false,
+              "expectedA" : "mavi",
+              "expectedB" : "yeşil",
+              "firstByteBothCorrect" : true,
+              "firstByteMarginA" : 0.89379143714904785,
+              "firstByteMarginB" : 2.4786272048950195,
+              "freeCorrectA" : false,
+              "freeCorrectB" : false,
+              "fullAnswerBothCorrect" : true,
+              "generatedA" : "",
+              "generatedB" : "ye",
+              "language" : "tr",
+              "pairID" : "delay-128-1",
+              "question" : "Kisi1 kutusunun rengi nedir?",
+              "summedFullAnswerMarginA" : 9.2225375941326817,
+              "summedFullAnswerMarginB" : 1.47382924785623
+            }
+          ],
+          "teacherScoredTargetBytes" : 46
+        }
+      },
+      {
+        "category" : "delay_256",
+        "evaluation" : {
+          "bothCorrectPairs" : 0,
+          "evaluationSeconds" : 1.0035930871963501,
+          "firstByteBothCorrectPairs" : 0,
+          "freeCorrectVariants" : 0,
+          "fullAnswerBothCorrectPairs" : 0,
+          "greedyMaxBytesPerVariant" : 32,
+          "pairCount" : 2,
+          "promptTokensProcessed" : 1351,
+          "rows" : [
+            {
+              "bothCorrect" : false,
+              "expectedA" : "blue",
+              "expectedB" : "green",
+              "firstByteBothCorrect" : false,
+              "firstByteMarginA" : 1.1857421398162842,
+              "firstByteMarginB" : -0.53339409828186035,
+              "freeCorrectA" : false,
+              "freeCorrectB" : false,
+              "fullAnswerBothCorrect" : false,
+              "generatedA" : "bl",
+              "generatedB" : "bl",
+              "language" : "en",
+              "pairID" : "delay-256-0",
+              "question" : "What color is Entity0's box?",
+              "summedFullAnswerMarginA" : 8.8722198019770513,
+              "summedFullAnswerMarginB" : -6.2242873378947534
+            },
+            {
+              "bothCorrect" : false,
+              "expectedA" : "mavi",
+              "expectedB" : "yeşil",
+              "firstByteBothCorrect" : false,
+              "firstByteMarginA" : -0.3637157678604126,
+              "firstByteMarginB" : 1.0134227275848389,
+              "freeCorrectA" : false,
+              "freeCorrectB" : false,
+              "fullAnswerBothCorrect" : false,
+              "generatedA" : "",
+              "generatedB" : "ye",
+              "language" : "tr",
+              "pairID" : "delay-256-1",
+              "question" : "Kisi1 kutusunun rengi nedir?",
+              "summedFullAnswerMarginA" : 5.6150687231796068,
+              "summedFullAnswerMarginB" : -3.6321163304658466
+            }
+          ],
+          "teacherScoredTargetBytes" : 46
+        }
+      },
+      {
+        "category" : "delay_512",
+        "evaluation" : {
+          "bothCorrectPairs" : 0,
+          "evaluationSeconds" : 1.7347450256347656,
+          "firstByteBothCorrectPairs" : 0,
+          "freeCorrectVariants" : 0,
+          "fullAnswerBothCorrectPairs" : 0,
+          "greedyMaxBytesPerVariant" : 32,
+          "pairCount" : 2,
+          "promptTokensProcessed" : 2375,
+          "rows" : [
+            {
+              "bothCorrect" : false,
+              "expectedA" : "blue",
+              "expectedB" : "green",
+              "firstByteBothCorrect" : false,
+              "firstByteMarginA" : 0.79642534255981445,
+              "firstByteMarginB" : -0.63944745063781738,
+              "freeCorrectA" : false,
+              "freeCorrectB" : false,
+              "fullAnswerBothCorrect" : false,
+              "generatedA" : "bl",
+              "generatedB" : "bl",
+              "language" : "en",
+              "pairID" : "delay-512-0",
+              "question" : "What color is Entity0's box?",
+              "summedFullAnswerMarginA" : 8.1792852185075144,
+              "summedFullAnswerMarginB" : -6.8691956577724556
+            },
+            {
+              "bothCorrect" : false,
+              "expectedA" : "mavi",
+              "expectedB" : "yeşil",
+              "firstByteBothCorrect" : false,
+              "firstByteMarginA" : -0.47330880165100098,
+              "firstByteMarginB" : 0.64679217338562012,
+              "freeCorrectA" : false,
+              "freeCorrectB" : false,
+              "fullAnswerBothCorrect" : false,
+              "generatedA" : "",
+              "generatedB" : "",
+              "language" : "tr",
+              "pairID" : "delay-512-1",
+              "question" : "Kisi1 kutusunun rengi nedir?",
+              "summedFullAnswerMarginA" : 4.9930973157586358,
+              "summedFullAnswerMarginB" : -4.5611007440034257
+            }
+          ],
+          "teacherScoredTargetBytes" : 46
+        }
+      },
+      {
+        "category" : "delay_1024",
+        "evaluation" : {
+          "bothCorrectPairs" : 0,
+          "evaluationSeconds" : 3.2296860218048096,
+          "firstByteBothCorrectPairs" : 0,
+          "freeCorrectVariants" : 0,
+          "fullAnswerBothCorrectPairs" : 0,
+          "greedyMaxBytesPerVariant" : 32,
+          "pairCount" : 2,
+          "promptTokensProcessed" : 4423,
+          "rows" : [
+            {
+              "bothCorrect" : false,
+              "expectedA" : "blue",
+              "expectedB" : "green",
+              "firstByteBothCorrect" : false,
+              "firstByteMarginA" : 0.85240554809570312,
+              "firstByteMarginB" : -0.82832121849060059,
+              "freeCorrectA" : false,
+              "freeCorrectB" : false,
+              "fullAnswerBothCorrect" : false,
+              "generatedA" : "bl",
+              "generatedB" : "bl",
+              "language" : "en",
+              "pairID" : "delay-1024-0",
+              "question" : "What color is Entity0's box?",
+              "summedFullAnswerMarginA" : 8.3691937218033949,
+              "summedFullAnswerMarginB" : -7.5301948363436226
+            },
+            {
+              "bothCorrect" : false,
+              "expectedA" : "mavi",
+              "expectedB" : "yeşil",
+              "firstByteBothCorrect" : false,
+              "firstByteMarginA" : -0.43633747100830078,
+              "firstByteMarginB" : 0.47442448139190674,
+              "freeCorrectA" : false,
+              "freeCorrectB" : false,
+              "fullAnswerBothCorrect" : false,
+              "generatedA" : "",
+              "generatedB" : "",
+              "language" : "tr",
+              "pairID" : "delay-1024-1",
+              "question" : "Kisi1 kutusunun rengi nedir?",
+              "summedFullAnswerMarginA" : 5.0395057608476446,
+              "summedFullAnswerMarginB" : -4.870716145172878
+            }
+          ],
+          "teacherScoredTargetBytes" : 46
+        }
+      }
+    ]
+  }
+}

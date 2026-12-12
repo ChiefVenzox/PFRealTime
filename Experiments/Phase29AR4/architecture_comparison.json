@@ -1,0 +1,62 @@
+{
+  "armA": {
+    "status": "frozen_source_reference",
+    "testBPB": 2.06127
+  },
+  "armB": {
+    "control": "39626-parameter recurrent pathway; 39890 including zero-initialized residual scale",
+    "status": "not_run_integrated"
+  },
+  "armC": {
+    "reason": "Separate V3 checkpoint lineage; standalone transfer gate failed",
+    "status": "not_run_integrated"
+  },
+  "armD": {
+    "reason": "Standalone held-out combination and selective-update criteria failed",
+    "status": "not_run_integrated"
+  },
+  "claimOfSuperiorityOverMatchedAdapter": false,
+  "lockedTestEvaluated": false,
+  "stage": "standalone matched control completed; integrated architecture comparison not eligible",
+  "standalonePairwiseDiscordance": {
+    "composition": {
+      "memoryOnlyCorrect": 0,
+      "recurrentOnlyCorrect": 0
+    },
+    "iid": {
+      "memoryOnlyCorrect": 0,
+      "recurrentOnlyCorrect": 0
+    },
+    "selective": {
+      "memoryOnlyCorrect": 0,
+      "recurrentOnlyCorrect": 5
+    },
+    "template": {
+      "memoryOnlyCorrect": 19,
+      "recurrentOnlyCorrect": 4
+    },
+    "train": {
+      "memoryOnlyCorrect": 0,
+      "recurrentOnlyCorrect": 0
+    },
+    "unseen": {
+      "memoryOnlyCorrect": 0,
+      "recurrentOnlyCorrect": 19
+    }
+  },
+  "structuralIntegratedWrapper": {
+    "backboneOptimizerParameters": 0,
+    "baseParametersFrozen": 10130329,
+    "bindingNewParameters": 39890,
+    "conventionalRecurrentAdapterNewParameters": 39890,
+    "gate": "sigmoid of causal learned pathway logits; no task flag",
+    "gradientIntoZeroInitializedOutputScaleL2": 0.1256684511899948,
+    "initialCombinedMinusBaseLogitL2": 0,
+    "initialOutputScaleIsExactlyZero": true,
+    "integratedTrainingStatus": "not_eligible_until_standalone_targets_pass",
+    "pass": true,
+    "productionSelectionChanged": false,
+    "researchOnly": true,
+    "withinOnePercent": true
+  }
+}

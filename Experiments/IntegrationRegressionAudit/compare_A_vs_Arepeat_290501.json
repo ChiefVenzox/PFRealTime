@@ -1,0 +1,1509 @@
+{
+  "comparison": {
+    "optimizer": {
+      "firstMoment": {
+        "elements": 10130713,
+        "maxAbs": 0.009233649005182087,
+        "mismatchElementCount": 7489093,
+        "perTensor": {
+          "bExitStage1": {
+            "count": 264,
+            "maxAbs": 0.0,
+            "meanAbs": 0.0,
+            "mismatchCount": 0,
+            "shapeMatch": true
+          },
+          "bExitStage2": {
+            "count": 264,
+            "maxAbs": 0.0,
+            "meanAbs": 0.0,
+            "mismatchCount": 0,
+            "shapeMatch": true
+          },
+          "bFinalOut": {
+            "count": 264,
+            "maxAbs": 9.779399260878563e-05,
+            "meanAbs": 3.544617801142125e-06,
+            "mismatchCount": 263,
+            "shapeMatch": true
+          },
+          "bStage1": {
+            "count": 768,
+            "maxAbs": 0.0004694070667028427,
+            "meanAbs": 2.5018706185358803e-05,
+            "mismatchCount": 478,
+            "shapeMatch": true
+          },
+          "bStage1To2": {
+            "count": 1152,
+            "maxAbs": 0.0005607885541394353,
+            "meanAbs": 3.737256345054165e-05,
+            "mismatchCount": 980,
+            "shapeMatch": true
+          },
+          "bStage2To3": {
+            "count": 1536,
+            "maxAbs": 0.0001565613583807135,
+            "meanAbs": 9.601590498945407e-06,
+            "mismatchCount": 1358,
+            "shapeMatch": true
+          },
+          "embedding": {
+            "count": 135168,
+            "maxAbs": 0.005179969943128526,
+            "meanAbs": 1.2020005991349832e-05,
+            "mismatchCount": 50367,
+            "shapeMatch": true
+          },
+          "gateStage1": {
+            "count": 768,
+            "maxAbs": 0.0004694070667028427,
+            "meanAbs": 2.1637450541993565e-05,
+            "mismatchCount": 476,
+            "shapeMatch": true
+          },
+          "gateStage2": {
+            "count": 1152,
+            "maxAbs": 0.0005437522777356207,
+            "meanAbs": 3.537549722383185e-05,
+            "mismatchCount": 980,
+            "shapeMatch": true
+          },
+          "gateStage3": {
+            "count": 1536,
+            "maxAbs": 0.0005594115646090358,
+            "meanAbs": 2.1654220538559548e-05,
+            "mismatchCount": 1358,
+            "shapeMatch": true
+          },
+          "lnBeta": {
+            "count": 2816,
+            "maxAbs": 0.00011680833995342255,
+            "meanAbs": 1.5363579907450902e-05,
+            "mismatchCount": 2816,
+            "shapeMatch": true
+          },
+          "lnGamma": {
+            "count": 2816,
+            "maxAbs": 0.00014599738642573357,
+            "meanAbs": 5.876499494946024e-06,
+            "mismatchCount": 2816,
+            "shapeMatch": true
+          },
+          "mem_bB_fast": {
+            "count": 256,
+            "maxAbs": 0.0013590008311439306,
+            "meanAbs": 0.00010459218783953617,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_bB_mid": {
+            "count": 256,
+            "maxAbs": 0.0014625561016146094,
+            "meanAbs": 0.00018243745775414766,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_bB_phrase": {
+            "count": 256,
+            "maxAbs": 0.0031412008684128523,
+            "meanAbs": 0.000399749008650474,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_bB_slow": {
+            "count": 256,
+            "maxAbs": 0.0008724068757146597,
+            "meanAbs": 6.370537899691442e-05,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_bB_ultra": {
+            "count": 256,
+            "maxAbs": 0.0006383607542375103,
+            "meanAbs": 9.724376485920061e-05,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_bBetaGate": {
+            "count": 1,
+            "maxAbs": 2.3342324766417732e-06,
+            "meanAbs": 2.3342324766417732e-06,
+            "mismatchCount": 1,
+            "shapeMatch": true
+          },
+          "mem_bG_fast": {
+            "count": 256,
+            "maxAbs": 0.00019114270980935544,
+            "meanAbs": 4.371328480168302e-05,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_bG_mid": {
+            "count": 256,
+            "maxAbs": 0.00029873084713472053,
+            "meanAbs": 5.4645368295247465e-05,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_bG_phrase": {
+            "count": 256,
+            "maxAbs": 0.0007068530539982021,
+            "meanAbs": 7.908132257661293e-05,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_bG_slow": {
+            "count": 256,
+            "maxAbs": 0.00022589072978007607,
+            "meanAbs": 2.8574223421173883e-05,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_bG_ultra": {
+            "count": 256,
+            "maxAbs": 0.00015920426812954247,
+            "meanAbs": 2.498510340753768e-05,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_bKey": {
+            "count": 128,
+            "maxAbs": 3.946021024603397e-06,
+            "meanAbs": 1.5432428663864073e-06,
+            "mismatchCount": 128,
+            "shapeMatch": true
+          },
+          "mem_bQuery": {
+            "count": 128,
+            "maxAbs": 5.253486961009912e-06,
+            "meanAbs": 1.9096748284930243e-06,
+            "mismatchCount": 128,
+            "shapeMatch": true
+          },
+          "mem_bR_fast": {
+            "count": 256,
+            "maxAbs": 0.0002953947987407446,
+            "meanAbs": 3.307520785611473e-05,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_bR_mid": {
+            "count": 256,
+            "maxAbs": 0.00038606987800449133,
+            "meanAbs": 3.203430339038249e-05,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_bR_phrase": {
+            "count": 256,
+            "maxAbs": 0.0004909240524284542,
+            "meanAbs": 3.54779901410307e-05,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_bR_slow": {
+            "count": 256,
+            "maxAbs": 0.0006605050439247862,
+            "meanAbs": 2.2059512766237077e-05,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_bR_ultra": {
+            "count": 256,
+            "maxAbs": 0.00010253910659230314,
+            "meanAbs": 9.612463298142027e-06,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_deltaPathwayGate": {
+            "count": 256,
+            "maxAbs": 6.922295142430812e-05,
+            "meanAbs": 1.6018776059611994e-05,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_highwayBeta": {
+            "count": 1280,
+            "maxAbs": 0.00034774874802678823,
+            "meanAbs": 4.223096734019549e-05,
+            "mismatchCount": 1024,
+            "shapeMatch": true
+          },
+          "mem_normGammaState": {
+            "count": 1280,
+            "maxAbs": 0.00036065147287445143,
+            "meanAbs": 4.052714868229002e-05,
+            "mismatchCount": 1280,
+            "shapeMatch": true
+          },
+          "mem_wB_fast": {
+            "count": 131072,
+            "maxAbs": 0.00032914705661823973,
+            "meanAbs": 6.679774636096365e-06,
+            "mismatchCount": 131072,
+            "shapeMatch": true
+          },
+          "mem_wB_mid": {
+            "count": 131072,
+            "maxAbs": 0.00035464226675685495,
+            "meanAbs": 1.0719297136413365e-05,
+            "mismatchCount": 131072,
+            "shapeMatch": true
+          },
+          "mem_wB_phrase": {
+            "count": 131072,
+            "maxAbs": 0.000756383640691638,
+            "meanAbs": 2.3383972369196205e-05,
+            "mismatchCount": 131072,
+            "shapeMatch": true
+          },
+          "mem_wB_slow": {
+            "count": 131072,
+            "maxAbs": 0.00021043181186541915,
+            "meanAbs": 3.957981939339135e-06,
+            "mismatchCount": 131072,
+            "shapeMatch": true
+          },
+          "mem_wB_ultra": {
+            "count": 131072,
+            "maxAbs": 0.00014972182907513343,
+            "meanAbs": 5.727448323245943e-06,
+            "mismatchCount": 131072,
+            "shapeMatch": true
+          },
+          "mem_wBetaGate": {
+            "count": 512,
+            "maxAbs": 1.8336195353185758e-06,
+            "meanAbs": 3.7695793556231927e-07,
+            "mismatchCount": 512,
+            "shapeMatch": true
+          },
+          "mem_wCtxKey": {
+            "count": 32768,
+            "maxAbs": 2.6231220545014367e-05,
+            "meanAbs": 1.0234318029804772e-06,
+            "mismatchCount": 32768,
+            "shapeMatch": true
+          },
+          "mem_wCtxQuery": {
+            "count": 32768,
+            "maxAbs": 2.854434023902286e-05,
+            "meanAbs": 8.762243924155067e-07,
+            "mismatchCount": 32768,
+            "shapeMatch": true
+          },
+          "mem_wFastToMid": {
+            "count": 65536,
+            "maxAbs": 0.0011628612992353737,
+            "meanAbs": 2.2704900388780154e-05,
+            "mismatchCount": 65536,
+            "shapeMatch": true
+          },
+          "mem_wG_fast": {
+            "count": 131072,
+            "maxAbs": 8.477062510792166e-05,
+            "meanAbs": 5.07405617633501e-06,
+            "mismatchCount": 131072,
+            "shapeMatch": true
+          },
+          "mem_wG_mid": {
+            "count": 131072,
+            "maxAbs": 0.0001595017092768103,
+            "meanAbs": 6.006898097696719e-06,
+            "mismatchCount": 131072,
+            "shapeMatch": true
+          },
+          "mem_wG_phrase": {
+            "count": 131072,
+            "maxAbs": 0.0001783704137778841,
+            "meanAbs": 6.961056144805551e-06,
+            "mismatchCount": 131072,
+            "shapeMatch": true
+          },
+          "mem_wG_slow": {
+            "count": 131072,
+            "maxAbs": 6.462118471972644e-05,
+            "meanAbs": 3.2049857303813447e-06,
+            "mismatchCount": 131072,
+            "shapeMatch": true
+          },
+          "mem_wG_ultra": {
+            "count": 131072,
+            "maxAbs": 4.7801895561860874e-05,
+            "meanAbs": 2.014428070885146e-06,
+            "mismatchCount": 131072,
+            "shapeMatch": true
+          },
+          "mem_wKey": {
+            "count": 65536,
+            "maxAbs": 1.8207806533609983e-06,
+            "meanAbs": 2.7039707082880707e-07,
+            "mismatchCount": 65536,
+            "shapeMatch": true
+          },
+          "mem_wMidToPhrase": {
+            "count": 65536,
+            "maxAbs": 0.0016334040556102991,
+            "meanAbs": 2.4192302800731647e-05,
+            "mismatchCount": 65536,
+            "shapeMatch": true
+          },
+          "mem_wMidToSlow": {
+            "count": 65536,
+            "maxAbs": 0.0020418696803972125,
+            "meanAbs": 1.565695055698031e-05,
+            "mismatchCount": 65536,
+            "shapeMatch": true
+          },
+          "mem_wPhraseOut": {
+            "count": 327680,
+            "maxAbs": 0.005329183302819729,
+            "meanAbs": 2.6293492479277452e-05,
+            "mismatchCount": 327680,
+            "shapeMatch": true
+          },
+          "mem_wPhraseToSlow": {
+            "count": 65536,
+            "maxAbs": 0.009233649005182087,
+            "meanAbs": 7.3625986553066136e-06,
+            "mismatchCount": 65536,
+            "shapeMatch": true
+          },
+          "mem_wQuery": {
+            "count": 65536,
+            "maxAbs": 2.1180454155000916e-06,
+            "meanAbs": 2.2872887250228942e-07,
+            "mismatchCount": 65536,
+            "shapeMatch": true
+          },
+          "mem_wR_fast": {
+            "count": 131072,
+            "maxAbs": 0.00013687682439922355,
+            "meanAbs": 3.018367615365758e-06,
+            "mismatchCount": 131072,
+            "shapeMatch": true
+          },
+          "mem_wR_mid": {
+            "count": 131072,
+            "maxAbs": 0.0001394350256305188,
+            "meanAbs": 2.842636609857404e-06,
+            "mismatchCount": 131072,
+            "shapeMatch": true
+          },
+          "mem_wR_phrase": {
+            "count": 131072,
+            "maxAbs": 0.00020417307678144425,
+            "meanAbs": 2.90886839178124e-06,
+            "mismatchCount": 131072,
+            "shapeMatch": true
+          },
+          "mem_wR_slow": {
+            "count": 131072,
+            "maxAbs": 0.00017904216656461358,
+            "meanAbs": 1.8885228668846356e-06,
+            "mismatchCount": 131072,
+            "shapeMatch": true
+          },
+          "mem_wR_ultra": {
+            "count": 131072,
+            "maxAbs": 3.384373849257827e-05,
+            "meanAbs": 8.18043341487852e-07,
+            "mismatchCount": 131072,
+            "shapeMatch": true
+          },
+          "mem_wSlowToUltra": {
+            "count": 65536,
+            "maxAbs": 0.0006003093003528193,
+            "meanAbs": 5.83142136778359e-06,
+            "mismatchCount": 65536,
+            "shapeMatch": true
+          },
+          "mem_wVal": {
+            "count": 131072,
+            "maxAbs": 1.8674590478440223e-06,
+            "meanAbs": 8.510674120855691e-08,
+            "mismatchCount": 131072,
+            "shapeMatch": true
+          },
+          "wCtxToStage3": {
+            "count": 147456,
+            "maxAbs": 0.00010813302651513368,
+            "meanAbs": 1.5904766291188138e-06,
+            "mismatchCount": 130353,
+            "shapeMatch": true
+          },
+          "wExitStage1": {
+            "count": 202752,
+            "maxAbs": 0.0,
+            "meanAbs": 0.0,
+            "mismatchCount": 0,
+            "shapeMatch": true
+          },
+          "wExitStage2": {
+            "count": 304128,
+            "maxAbs": 0.0,
+            "meanAbs": 0.0,
+            "mismatchCount": 0,
+            "shapeMatch": true
+          },
+          "wFinalOut": {
+            "count": 743424,
+            "maxAbs": 0.0015608938410878181,
+            "meanAbs": 8.593799024632896e-07,
+            "mismatchCount": 738285,
+            "shapeMatch": true
+          },
+          "wMemCtxBottleneck": {
+            "count": 122880,
+            "maxAbs": 0.0008917157538235188,
+            "meanAbs": 6.9120156090292805e-06,
+            "mismatchCount": 122880,
+            "shapeMatch": true
+          },
+          "wMemToStage1": {
+            "count": 983040,
+            "maxAbs": 0.007776031270623207,
+            "meanAbs": 3.679660356698172e-06,
+            "mismatchCount": 538992,
+            "shapeMatch": true
+          },
+          "wMemToStage2": {
+            "count": 1474560,
+            "maxAbs": 0.00526955584064126,
+            "meanAbs": 5.480697273418853e-06,
+            "mismatchCount": 1198263,
+            "shapeMatch": true
+          },
+          "wStage1": {
+            "count": 393216,
+            "maxAbs": 0.0004586901304719504,
+            "meanAbs": 2.6045521142827686e-06,
+            "mismatchCount": 243925,
+            "shapeMatch": true
+          },
+          "wStage1To2": {
+            "count": 884736,
+            "maxAbs": 0.0008547933539375663,
+            "meanAbs": 1.5901121853446826e-06,
+            "mismatchCount": 259339,
+            "shapeMatch": true
+          },
+          "wStage2To3": {
+            "count": 1769472,
+            "maxAbs": 0.00019023693857889157,
+            "meanAbs": 1.0536776328348384e-06,
+            "mismatchCount": 1238875,
+            "shapeMatch": true
+          }
+        },
+        "sameNames": true,
+        "tensorCount": 70
+      },
+      "secondMoment": {
+        "elements": 10130713,
+        "maxAbs": 0.00011287489905953407,
+        "mismatchElementCount": 7142514,
+        "perTensor": {
+          "bExitStage1": {
+            "count": 264,
+            "maxAbs": 0.0,
+            "meanAbs": 0.0,
+            "mismatchCount": 0,
+            "shapeMatch": true
+          },
+          "bExitStage2": {
+            "count": 264,
+            "maxAbs": 0.0,
+            "meanAbs": 0.0,
+            "mismatchCount": 0,
+            "shapeMatch": true
+          },
+          "bFinalOut": {
+            "count": 264,
+            "maxAbs": 1.7732691048877314e-07,
+            "meanAbs": 4.251726440602686e-09,
+            "mismatchCount": 219,
+            "shapeMatch": true
+          },
+          "bStage1": {
+            "count": 768,
+            "maxAbs": 5.96107383898925e-07,
+            "meanAbs": 1.2562562536529617e-08,
+            "mismatchCount": 470,
+            "shapeMatch": true
+          },
+          "bStage1To2": {
+            "count": 1152,
+            "maxAbs": 5.374749889597297e-07,
+            "meanAbs": 1.4242864697058513e-08,
+            "mismatchCount": 976,
+            "shapeMatch": true
+          },
+          "bStage2To3": {
+            "count": 1536,
+            "maxAbs": 2.9284848324095947e-08,
+            "meanAbs": 1.0921589400816455e-09,
+            "mismatchCount": 1356,
+            "shapeMatch": true
+          },
+          "embedding": {
+            "count": 135168,
+            "maxAbs": 2.0976091036573052e-05,
+            "meanAbs": 1.7450129753877606e-08,
+            "mismatchCount": 49819,
+            "shapeMatch": true
+          },
+          "gateStage1": {
+            "count": 768,
+            "maxAbs": 4.2942110667354427e-07,
+            "meanAbs": 1.0842503881993334e-08,
+            "mismatchCount": 466,
+            "shapeMatch": true
+          },
+          "gateStage2": {
+            "count": 1152,
+            "maxAbs": 1.8606128833198454e-06,
+            "meanAbs": 1.2979599262669733e-08,
+            "mismatchCount": 975,
+            "shapeMatch": true
+          },
+          "gateStage3": {
+            "count": 1536,
+            "maxAbs": 7.12141627445817e-07,
+            "meanAbs": 8.945449631976693e-09,
+            "mismatchCount": 1355,
+            "shapeMatch": true
+          },
+          "lnBeta": {
+            "count": 2816,
+            "maxAbs": 5.431938916444778e-07,
+            "meanAbs": 1.0759278832140794e-08,
+            "mismatchCount": 2816,
+            "shapeMatch": true
+          },
+          "lnGamma": {
+            "count": 2816,
+            "maxAbs": 1.4598481357097626e-06,
+            "meanAbs": 2.0647971149313645e-09,
+            "mismatchCount": 2816,
+            "shapeMatch": true
+          },
+          "mem_bB_fast": {
+            "count": 256,
+            "maxAbs": 7.810430133758928e-07,
+            "meanAbs": 6.485542911049968e-08,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_bB_mid": {
+            "count": 256,
+            "maxAbs": 2.618161033751676e-06,
+            "meanAbs": 1.891506954954103e-07,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_bB_phrase": {
+            "count": 256,
+            "maxAbs": 8.74183388077654e-06,
+            "meanAbs": 1.182287473255883e-06,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_bB_slow": {
+            "count": 256,
+            "maxAbs": 1.9347789930179715e-06,
+            "meanAbs": 3.233805752692054e-08,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_bB_ultra": {
+            "count": 256,
+            "maxAbs": 6.249192665563896e-07,
+            "meanAbs": 6.214522865755079e-08,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_bBetaGate": {
+            "count": 1,
+            "maxAbs": 2.53586041054632e-12,
+            "meanAbs": 2.53586041054632e-12,
+            "mismatchCount": 1,
+            "shapeMatch": true
+          },
+          "mem_bG_fast": {
+            "count": 256,
+            "maxAbs": 7.083571063049021e-08,
+            "meanAbs": 7.528522576183416e-09,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_bG_mid": {
+            "count": 256,
+            "maxAbs": 1.4469890174950706e-07,
+            "meanAbs": 1.1569231017638515e-08,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_bG_phrase": {
+            "count": 256,
+            "maxAbs": 1.2173100003565196e-06,
+            "meanAbs": 4.4535478117835314e-08,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_bG_slow": {
+            "count": 256,
+            "maxAbs": 1.0317307896912098e-07,
+            "meanAbs": 4.115217569489182e-09,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_bG_ultra": {
+            "count": 256,
+            "maxAbs": 1.0113330972671974e-07,
+            "meanAbs": 4.064332426167994e-09,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_bKey": {
+            "count": 128,
+            "maxAbs": 8.356426661748628e-11,
+            "meanAbs": 2.164711639107697e-11,
+            "mismatchCount": 128,
+            "shapeMatch": true
+          },
+          "mem_bQuery": {
+            "count": 128,
+            "maxAbs": 5.872768937820183e-11,
+            "meanAbs": 1.4732191595118183e-11,
+            "mismatchCount": 128,
+            "shapeMatch": true
+          },
+          "mem_bR_fast": {
+            "count": 256,
+            "maxAbs": 2.0054358174093068e-07,
+            "meanAbs": 9.34342167177582e-09,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_bR_mid": {
+            "count": 256,
+            "maxAbs": 1.1417341738706455e-07,
+            "meanAbs": 6.359780271858462e-09,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_bR_phrase": {
+            "count": 256,
+            "maxAbs": 5.126850624037615e-07,
+            "meanAbs": 1.237035605070394e-08,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_bR_slow": {
+            "count": 256,
+            "maxAbs": 5.091687853564508e-07,
+            "meanAbs": 6.319051865100178e-09,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_bR_ultra": {
+            "count": 256,
+            "maxAbs": 2.286877531787468e-08,
+            "meanAbs": 9.37384797171023e-10,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_deltaPathwayGate": {
+            "count": 256,
+            "maxAbs": 3.4457627862138906e-09,
+            "meanAbs": 5.969397788574415e-10,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_highwayBeta": {
+            "count": 1280,
+            "maxAbs": 2.1436244423966855e-07,
+            "meanAbs": 9.744161558189467e-09,
+            "mismatchCount": 1024,
+            "shapeMatch": true
+          },
+          "mem_normGammaState": {
+            "count": 1280,
+            "maxAbs": 1.899854851217242e-07,
+            "meanAbs": 9.714841415348064e-09,
+            "mismatchCount": 1280,
+            "shapeMatch": true
+          },
+          "mem_wB_fast": {
+            "count": 131072,
+            "maxAbs": 3.906107437501305e-08,
+            "meanAbs": 3.4241055490634077e-10,
+            "mismatchCount": 131072,
+            "shapeMatch": true
+          },
+          "mem_wB_mid": {
+            "count": 131072,
+            "maxAbs": 1.5529138863712433e-07,
+            "meanAbs": 9.478999331400606e-10,
+            "mismatchCount": 131072,
+            "shapeMatch": true
+          },
+          "mem_wB_phrase": {
+            "count": 131072,
+            "maxAbs": 4.77530193165876e-07,
+            "meanAbs": 5.919199817456352e-09,
+            "mismatchCount": 131072,
+            "shapeMatch": true
+          },
+          "mem_wB_slow": {
+            "count": 131072,
+            "maxAbs": 1.0523899618419819e-07,
+            "meanAbs": 1.6255584041577363e-10,
+            "mismatchCount": 131072,
+            "shapeMatch": true
+          },
+          "mem_wB_ultra": {
+            "count": 131072,
+            "maxAbs": 3.82998450731975e-08,
+            "meanAbs": 2.9142147979226164e-10,
+            "mismatchCount": 131072,
+            "shapeMatch": true
+          },
+          "mem_wBetaGate": {
+            "count": 512,
+            "maxAbs": 1.5541429254639638e-11,
+            "meanAbs": 1.7890594791080327e-12,
+            "mismatchCount": 512,
+            "shapeMatch": true
+          },
+          "mem_wCtxKey": {
+            "count": 32768,
+            "maxAbs": 2.3053132736094994e-09,
+            "meanAbs": 6.703854069530478e-12,
+            "mismatchCount": 32768,
+            "shapeMatch": true
+          },
+          "mem_wCtxQuery": {
+            "count": 32768,
+            "maxAbs": 1.320511699987037e-09,
+            "meanAbs": 5.185082783456622e-12,
+            "mismatchCount": 32766,
+            "shapeMatch": true
+          },
+          "mem_wFastToMid": {
+            "count": 65536,
+            "maxAbs": 2.5884942260745447e-06,
+            "meanAbs": 6.8142249934684425e-09,
+            "mismatchCount": 65536,
+            "shapeMatch": true
+          },
+          "mem_wG_fast": {
+            "count": 131072,
+            "maxAbs": 1.2762754408868204e-08,
+            "meanAbs": 1.4991732344792318e-10,
+            "mismatchCount": 131072,
+            "shapeMatch": true
+          },
+          "mem_wG_mid": {
+            "count": 131072,
+            "maxAbs": 2.3807686488908075e-08,
+            "meanAbs": 1.772476463953645e-10,
+            "mismatchCount": 131072,
+            "shapeMatch": true
+          },
+          "mem_wG_phrase": {
+            "count": 131072,
+            "maxAbs": 5.370830535866844e-08,
+            "meanAbs": 3.569014211025548e-10,
+            "mismatchCount": 131070,
+            "shapeMatch": true
+          },
+          "mem_wG_slow": {
+            "count": 131072,
+            "maxAbs": 1.2999777254663059e-08,
+            "meanAbs": 5.947715973852619e-11,
+            "mismatchCount": 131071,
+            "shapeMatch": true
+          },
+          "mem_wG_ultra": {
+            "count": 131072,
+            "maxAbs": 6.24579143959636e-09,
+            "meanAbs": 3.395113317562179e-11,
+            "mismatchCount": 131071,
+            "shapeMatch": true
+          },
+          "mem_wKey": {
+            "count": 65536,
+            "maxAbs": 7.69051489157846e-12,
+            "meanAbs": 3.213254575601913e-13,
+            "mismatchCount": 65534,
+            "shapeMatch": true
+          },
+          "mem_wMidToPhrase": {
+            "count": 65536,
+            "maxAbs": 4.967248969478533e-06,
+            "meanAbs": 1.0096615434136593e-08,
+            "mismatchCount": 65534,
+            "shapeMatch": true
+          },
+          "mem_wMidToSlow": {
+            "count": 65536,
+            "maxAbs": 3.5827906685881317e-06,
+            "meanAbs": 4.792381180433833e-09,
+            "mismatchCount": 65536,
+            "shapeMatch": true
+          },
+          "mem_wPhraseOut": {
+            "count": 327680,
+            "maxAbs": 1.9291910575702786e-05,
+            "meanAbs": 1.3163573354312733e-08,
+            "mismatchCount": 327680,
+            "shapeMatch": true
+          },
+          "mem_wPhraseToSlow": {
+            "count": 65536,
+            "maxAbs": 0.0001092033926397562,
+            "meanAbs": 6.47525995646968e-09,
+            "mismatchCount": 65535,
+            "shapeMatch": true
+          },
+          "mem_wQuery": {
+            "count": 65536,
+            "maxAbs": 7.777611887860303e-12,
+            "meanAbs": 2.2830212106809083e-13,
+            "mismatchCount": 65536,
+            "shapeMatch": true
+          },
+          "mem_wR_fast": {
+            "count": 131072,
+            "maxAbs": 2.9469219953170978e-08,
+            "meanAbs": 9.250694028385751e-11,
+            "mismatchCount": 131072,
+            "shapeMatch": true
+          },
+          "mem_wR_mid": {
+            "count": 131072,
+            "maxAbs": 1.3634000595175166e-08,
+            "meanAbs": 8.633786200160411e-11,
+            "mismatchCount": 131072,
+            "shapeMatch": true
+          },
+          "mem_wR_phrase": {
+            "count": 131072,
+            "maxAbs": 8.238414039851705e-08,
+            "meanAbs": 1.4134379402320795e-10,
+            "mismatchCount": 131071,
+            "shapeMatch": true
+          },
+          "mem_wR_slow": {
+            "count": 131072,
+            "maxAbs": 7.15317582944408e-08,
+            "meanAbs": 5.677994796840168e-11,
+            "mismatchCount": 131072,
+            "shapeMatch": true
+          },
+          "mem_wR_ultra": {
+            "count": 131072,
+            "maxAbs": 2.8495108495008026e-09,
+            "meanAbs": 1.1504031154016965e-11,
+            "mismatchCount": 131061,
+            "shapeMatch": true
+          },
+          "mem_wSlowToUltra": {
+            "count": 65536,
+            "maxAbs": 1.4507932064589113e-06,
+            "meanAbs": 7.661976456368632e-10,
+            "mismatchCount": 65525,
+            "shapeMatch": true
+          },
+          "mem_wVal": {
+            "count": 131072,
+            "maxAbs": 1.470101818057401e-12,
+            "meanAbs": 2.671364064446457e-14,
+            "mismatchCount": 131069,
+            "shapeMatch": true
+          },
+          "wCtxToStage3": {
+            "count": 147456,
+            "maxAbs": 2.767063733699615e-08,
+            "meanAbs": 4.5252128842463336e-11,
+            "mismatchCount": 130061,
+            "shapeMatch": true
+          },
+          "wExitStage1": {
+            "count": 202752,
+            "maxAbs": 0.0,
+            "meanAbs": 0.0,
+            "mismatchCount": 0,
+            "shapeMatch": true
+          },
+          "wExitStage2": {
+            "count": 304128,
+            "maxAbs": 0.0,
+            "meanAbs": 0.0,
+            "mismatchCount": 0,
+            "shapeMatch": true
+          },
+          "wFinalOut": {
+            "count": 743424,
+            "maxAbs": 3.311969339847565e-05,
+            "meanAbs": 5.7580901816784e-10,
+            "mismatchCount": 590565,
+            "shapeMatch": true
+          },
+          "wMemCtxBottleneck": {
+            "count": 122880,
+            "maxAbs": 4.130568413529545e-06,
+            "meanAbs": 1.3966937170131667e-09,
+            "mismatchCount": 122880,
+            "shapeMatch": true
+          },
+          "wMemToStage1": {
+            "count": 983040,
+            "maxAbs": 0.00011287489905953407,
+            "meanAbs": 1.9228963189355838e-09,
+            "mismatchCount": 443389,
+            "shapeMatch": true
+          },
+          "wMemToStage2": {
+            "count": 1474560,
+            "maxAbs": 9.1910595074296e-05,
+            "meanAbs": 1.6366522065742681e-09,
+            "mismatchCount": 1128181,
+            "shapeMatch": true
+          },
+          "wStage1": {
+            "count": 393216,
+            "maxAbs": 3.073727157243411e-07,
+            "meanAbs": 2.317849770727762e-10,
+            "mismatchCount": 238598,
+            "shapeMatch": true
+          },
+          "wStage1To2": {
+            "count": 884736,
+            "maxAbs": 1.6147779433595133e-06,
+            "meanAbs": 2.773251458896511e-10,
+            "mismatchCount": 250520,
+            "shapeMatch": true
+          },
+          "wStage2To3": {
+            "count": 1769472,
+            "maxAbs": 7.614175956405234e-08,
+            "meanAbs": 4.756587055107812e-11,
+            "mismatchCount": 1220800,
+            "shapeMatch": true
+          }
+        },
+        "sameNames": true,
+        "tensorCount": 70
+      }
+    },
+    "optimizerStepLeft": 130382,
+    "optimizerStepRight": 130382,
+    "parameters": {
+      "weights": {
+        "elements": 10130713,
+        "maxAbs": 0.0023882389068603516,
+        "mismatchElementCount": 7134765,
+        "perTensor": {
+          "bExitStage1": {
+            "count": 264,
+            "maxAbs": 0.0,
+            "meanAbs": 0.0,
+            "mismatchCount": 0,
+            "shapeMatch": true
+          },
+          "bExitStage2": {
+            "count": 264,
+            "maxAbs": 0.0,
+            "meanAbs": 0.0,
+            "mismatchCount": 0,
+            "shapeMatch": true
+          },
+          "bFinalOut": {
+            "count": 264,
+            "maxAbs": 4.184246063232422e-05,
+            "meanAbs": 3.2223240740484362e-06,
+            "mismatchCount": 211,
+            "shapeMatch": true
+          },
+          "bStage1": {
+            "count": 768,
+            "maxAbs": 0.0005721002817153931,
+            "meanAbs": 3.309353875617186e-05,
+            "mismatchCount": 455,
+            "shapeMatch": true
+          },
+          "bStage1To2": {
+            "count": 1152,
+            "maxAbs": 0.0007079952629283071,
+            "meanAbs": 5.065428859375566e-05,
+            "mismatchCount": 972,
+            "shapeMatch": true
+          },
+          "bStage2To3": {
+            "count": 1536,
+            "maxAbs": 0.0003497079014778137,
+            "meanAbs": 3.70475650542564e-05,
+            "mismatchCount": 1355,
+            "shapeMatch": true
+          },
+          "embedding": {
+            "count": 135168,
+            "maxAbs": 0.0020010918378829956,
+            "meanAbs": 1.8753839846814287e-05,
+            "mismatchCount": 47206,
+            "shapeMatch": true
+          },
+          "gateStage1": {
+            "count": 768,
+            "maxAbs": 0.0004768967628479004,
+            "meanAbs": 3.399574006834882e-05,
+            "mismatchCount": 460,
+            "shapeMatch": true
+          },
+          "gateStage2": {
+            "count": 1152,
+            "maxAbs": 0.0004584789276123047,
+            "meanAbs": 4.327948472927624e-05,
+            "mismatchCount": 972,
+            "shapeMatch": true
+          },
+          "gateStage3": {
+            "count": 1536,
+            "maxAbs": 0.00046765804290771484,
+            "meanAbs": 3.082158867565946e-05,
+            "mismatchCount": 1357,
+            "shapeMatch": true
+          },
+          "lnBeta": {
+            "count": 2816,
+            "maxAbs": 5.872664041817188e-05,
+            "meanAbs": 9.63399359560862e-06,
+            "mismatchCount": 2815,
+            "shapeMatch": true
+          },
+          "lnGamma": {
+            "count": 2816,
+            "maxAbs": 0.00015079975128173828,
+            "meanAbs": 1.4632557312407615e-05,
+            "mismatchCount": 2810,
+            "shapeMatch": true
+          },
+          "mem_bB_fast": {
+            "count": 256,
+            "maxAbs": 0.0007687490433454514,
+            "meanAbs": 0.00016080335535662016,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_bB_mid": {
+            "count": 256,
+            "maxAbs": 0.0013276264071464539,
+            "meanAbs": 0.00018606932786724428,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_bB_phrase": {
+            "count": 256,
+            "maxAbs": 0.0007276805117726326,
+            "meanAbs": 0.00020165563788054897,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_bB_slow": {
+            "count": 256,
+            "maxAbs": 0.0010681037383619696,
+            "meanAbs": 0.00020938495794098344,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_bB_ultra": {
+            "count": 256,
+            "maxAbs": 0.0007775425910949707,
+            "meanAbs": 0.00015893689209178774,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_bBetaGate": {
+            "count": 1,
+            "maxAbs": 0.00031769275665283203,
+            "meanAbs": 0.00031769275665283203,
+            "mismatchCount": 1,
+            "shapeMatch": true
+          },
+          "mem_bG_fast": {
+            "count": 256,
+            "maxAbs": 0.0005560740828514099,
+            "meanAbs": 0.0001010910664263065,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_bG_mid": {
+            "count": 256,
+            "maxAbs": 0.00048041343688964844,
+            "meanAbs": 0.00010601993626835338,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_bG_phrase": {
+            "count": 256,
+            "maxAbs": 0.0006556510925292969,
+            "meanAbs": 0.00010877617751248181,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_bG_slow": {
+            "count": 256,
+            "maxAbs": 0.0004973709583282471,
+            "meanAbs": 9.215850570853945e-05,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_bG_ultra": {
+            "count": 256,
+            "maxAbs": 0.00047694146633148193,
+            "meanAbs": 7.702515176788438e-05,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_bKey": {
+            "count": 128,
+            "maxAbs": 0.00013187993317842484,
+            "meanAbs": 4.638472933038429e-05,
+            "mismatchCount": 128,
+            "shapeMatch": true
+          },
+          "mem_bQuery": {
+            "count": 128,
+            "maxAbs": 0.0003054938279092312,
+            "meanAbs": 7.703286809146448e-05,
+            "mismatchCount": 128,
+            "shapeMatch": true
+          },
+          "mem_bR_fast": {
+            "count": 256,
+            "maxAbs": 0.00034165382385253906,
+            "meanAbs": 8.50306823849678e-05,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_bR_mid": {
+            "count": 256,
+            "maxAbs": 0.00046899914741516113,
+            "meanAbs": 8.982925555756083e-05,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_bR_phrase": {
+            "count": 256,
+            "maxAbs": 0.0006844997406005859,
+            "meanAbs": 0.00010399986058473587,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_bR_slow": {
+            "count": 256,
+            "maxAbs": 0.0004687309265136719,
+            "meanAbs": 7.461896166205406e-05,
+            "mismatchCount": 255,
+            "shapeMatch": true
+          },
+          "mem_bR_ultra": {
+            "count": 256,
+            "maxAbs": 0.0005064010620117188,
+            "meanAbs": 5.4074451327323914e-05,
+            "mismatchCount": 250,
+            "shapeMatch": true
+          },
+          "mem_deltaPathwayGate": {
+            "count": 256,
+            "maxAbs": 0.00023876875638961792,
+            "meanAbs": 6.520285387523472e-05,
+            "mismatchCount": 256,
+            "shapeMatch": true
+          },
+          "mem_highwayBeta": {
+            "count": 1280,
+            "maxAbs": 0.0005557239055633545,
+            "meanAbs": 7.340647839555458e-05,
+            "mismatchCount": 1024,
+            "shapeMatch": true
+          },
+          "mem_normGammaState": {
+            "count": 1280,
+            "maxAbs": 0.0006325244903564453,
+            "meanAbs": 7.429344113916159e-05,
+            "mismatchCount": 1280,
+            "shapeMatch": true
+          },
+          "mem_wB_fast": {
+            "count": 131072,
+            "maxAbs": 0.001095987856388092,
+            "meanAbs": 0.00013206034208378473,
+            "mismatchCount": 131069,
+            "shapeMatch": true
+          },
+          "mem_wB_mid": {
+            "count": 131072,
+            "maxAbs": 0.0015251794829964638,
+            "meanAbs": 0.00015738752896241395,
+            "mismatchCount": 131069,
+            "shapeMatch": true
+          },
+          "mem_wB_phrase": {
+            "count": 131072,
+            "maxAbs": 0.0008320510387420654,
+            "meanAbs": 0.00017871605026298885,
+            "mismatchCount": 131071,
+            "shapeMatch": true
+          },
+          "mem_wB_slow": {
+            "count": 131072,
+            "maxAbs": 0.0012520849704742432,
+            "meanAbs": 0.00017068759800353654,
+            "mismatchCount": 131068,
+            "shapeMatch": true
+          },
+          "mem_wB_ultra": {
+            "count": 131072,
+            "maxAbs": 0.000929705798625946,
+            "meanAbs": 0.00014337365883480661,
+            "mismatchCount": 131069,
+            "shapeMatch": true
+          },
+          "mem_wBetaGate": {
+            "count": 512,
+            "maxAbs": 0.0003508608788251877,
+            "meanAbs": 0.00012539209991047073,
+            "mismatchCount": 512,
+            "shapeMatch": true
+          },
+          "mem_wCtxKey": {
+            "count": 32768,
+            "maxAbs": 0.000360982958227396,
+            "meanAbs": 5.92598331763082e-05,
+            "mismatchCount": 32768,
+            "shapeMatch": true
+          },
+          "mem_wCtxQuery": {
+            "count": 32768,
+            "maxAbs": 0.0004986682906746864,
+            "meanAbs": 6.308689673891442e-05,
+            "mismatchCount": 32768,
+            "shapeMatch": true
+          },
+          "mem_wFastToMid": {
+            "count": 65536,
+            "maxAbs": 0.0011479854583740234,
+            "meanAbs": 8.408621902954161e-05,
+            "mismatchCount": 65534,
+            "shapeMatch": true
+          },
+          "mem_wG_fast": {
+            "count": 131072,
+            "maxAbs": 0.0009438320994377136,
+            "meanAbs": 9.10164625269709e-05,
+            "mismatchCount": 131068,
+            "shapeMatch": true
+          },
+          "mem_wG_mid": {
+            "count": 131072,
+            "maxAbs": 0.0008720699697732925,
+            "meanAbs": 9.048163009315983e-05,
+            "mismatchCount": 131067,
+            "shapeMatch": true
+          },
+          "mem_wG_phrase": {
+            "count": 131072,
+            "maxAbs": 0.0007726475596427917,
+            "meanAbs": 8.391214648068024e-05,
+            "mismatchCount": 131070,
+            "shapeMatch": true
+          },
+          "mem_wG_slow": {
+            "count": 131072,
+            "maxAbs": 0.0007093995809555054,
+            "meanAbs": 8.402760681589655e-05,
+            "mismatchCount": 131065,
+            "shapeMatch": true
+          },
+          "mem_wG_ultra": {
+            "count": 131072,
+            "maxAbs": 0.0007182881236076355,
+            "meanAbs": 6.457787065709125e-05,
+            "mismatchCount": 131061,
+            "shapeMatch": true
+          },
+          "mem_wKey": {
+            "count": 65536,
+            "maxAbs": 0.00014677643775939941,
+            "meanAbs": 2.1912559759459938e-05,
+            "mismatchCount": 65532,
+            "shapeMatch": true
+          },
+          "mem_wMidToPhrase": {
+            "count": 65536,
+            "maxAbs": 0.0020381019567139447,
+            "meanAbs": 0.00010878567639703574,
+            "mismatchCount": 65534,
+            "shapeMatch": true
+          },
+          "mem_wMidToSlow": {
+            "count": 65536,
+            "maxAbs": 0.001894332468509674,
+            "meanAbs": 7.363888632861294e-05,
+            "mismatchCount": 65534,
+            "shapeMatch": true
+          },
+          "mem_wPhraseOut": {
+            "count": 327680,
+            "maxAbs": 0.002091437578201294,
+            "meanAbs": 0.00015710468050544185,
+            "mismatchCount": 327676,
+            "shapeMatch": true
+          },
+          "mem_wPhraseToSlow": {
+            "count": 65536,
+            "maxAbs": 0.0019697844982147217,
+            "meanAbs": 0.00011566561106815185,
+            "mismatchCount": 65531,
+            "shapeMatch": true
+          },
+          "mem_wQuery": {
+            "count": 65536,
+            "maxAbs": 0.00015611201524734497,
+            "meanAbs": 1.963742351745318e-05,
+            "mismatchCount": 65527,
+            "shapeMatch": true
+          },
+          "mem_wR_fast": {
+            "count": 131072,
+            "maxAbs": 0.0010731443762779236,
+            "meanAbs": 8.420682211244049e-05,
+            "mismatchCount": 131068,
+            "shapeMatch": true
+          },
+          "mem_wR_mid": {
+            "count": 131072,
+            "maxAbs": 0.0011585652828216553,
+            "meanAbs": 8.422051759592042e-05,
+            "mismatchCount": 131063,
+            "shapeMatch": true
+          },
+          "mem_wR_phrase": {
+            "count": 131072,
+            "maxAbs": 0.0011798739433288574,
+            "meanAbs": 0.0001046246418580192,
+            "mismatchCount": 131065,
+            "shapeMatch": true
+          },
+          "mem_wR_slow": {
+            "count": 131072,
+            "maxAbs": 0.0010926946997642517,
+            "meanAbs": 7.419942384555116e-05,
+            "mismatchCount": 131060,
+            "shapeMatch": true
+          },
+          "mem_wR_ultra": {
+            "count": 131072,
+            "maxAbs": 0.001063220202922821,
+            "meanAbs": 5.8763727488642115e-05,
+            "mismatchCount": 131041,
+            "shapeMatch": true
+          },
+          "mem_wSlowToUltra": {
+            "count": 65536,
+            "maxAbs": 0.0014276579022407532,
+            "meanAbs": 5.9490300453553246e-05,
+            "mismatchCount": 65531,
+            "shapeMatch": true
+          },
+          "mem_wVal": {
+            "count": 131072,
+            "maxAbs": 0.00020085275173187256,
+            "meanAbs": 2.1101508387778856e-05,
+            "mismatchCount": 131061,
+            "shapeMatch": true
+          },
+          "wCtxToStage3": {
+            "count": 147456,
+            "maxAbs": 0.0004429370164871216,
+            "meanAbs": 3.363983788992608e-05,
+            "mismatchCount": 130053,
+            "shapeMatch": true
+          },
+          "wExitStage1": {
+            "count": 202752,
+            "maxAbs": 0.0,
+            "meanAbs": 0.0,
+            "mismatchCount": 0,
+            "shapeMatch": true
+          },
+          "wExitStage2": {
+            "count": 304128,
+            "maxAbs": 0.0,
+            "meanAbs": 0.0,
+            "mismatchCount": 0,
+            "shapeMatch": true
+          },
+          "wFinalOut": {
+            "count": 743424,
+            "maxAbs": 0.0008411183953285217,
+            "meanAbs": 3.297128202140821e-06,
+            "mismatchCount": 640697,
+            "shapeMatch": true
+          },
+          "wMemCtxBottleneck": {
+            "count": 122880,
+            "maxAbs": 0.0009305160492658615,
+            "meanAbs": 5.3668818263187996e-05,
+            "mismatchCount": 122865,
+            "shapeMatch": true
+          },
+          "wMemToStage1": {
+            "count": 983040,
+            "maxAbs": 0.0019645392894744873,
+            "meanAbs": 2.881100585640257e-05,
+            "mismatchCount": 443820,
+            "shapeMatch": true
+          },
+          "wMemToStage2": {
+            "count": 1474560,
+            "maxAbs": 0.0023882389068603516,
+            "meanAbs": 5.498163386348214e-05,
+            "mismatchCount": 1106839,
+            "shapeMatch": true
+          },
+          "wStage1": {
+            "count": 393216,
+            "maxAbs": 0.0012279078364372253,
+            "meanAbs": 3.0754854445651627e-05,
+            "mismatchCount": 235799,
+            "shapeMatch": true
+          },
+          "wStage1To2": {
+            "count": 884736,
+            "maxAbs": 0.0019255280494689941,
+            "meanAbs": 1.122533738911285e-05,
+            "mismatchCount": 236674,
+            "shapeMatch": true
+          },
+          "wStage2To3": {
+            "count": 1769472,
+            "maxAbs": 0.002210899256169796,
+            "meanAbs": 2.01756799758023e-05,
+            "mismatchCount": 1203273,
+            "shapeMatch": true
+          }
+        },
+        "sameNames": true,
+        "tensorCount": 70
+      }
+    }
+  },
+  "left": "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/checkpoint_copies/runs/train_A_290501_continuous/latest",
+  "right": "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/checkpoint_copies/runs/train_A_290501_repeat2/latest"
+}

@@ -1,0 +1,17 @@
+{
+  "checkpointArrayRoundTrip" : true,
+  "crossLengthFusedMaxLogit" : 0,
+  "crossLengthStrictPass" : true,
+  "fullIncrementalMaxLogit" : 1.7881393432617188e-07,
+  "fullMetalReferenceMaxLogit" : 0,
+  "fullMetalReferenceMaxMemory" : 0,
+  "futureLeakBound" : 0.0001,
+  "futurePrefixMaxLogit" : 0,
+  "historicalRawLogitBound" : 0.02,
+  "independentResetMaxHidden" : 0,
+  "independentResetMaxMemory" : 0,
+  "interpretation" : "New module checks are distinct from the unresolved R3 trained-V3 fused cross-length discrepancy",
+  "passForStandalone" : true,
+  "r3OriginalCrossLengthStillFailed" : true,
+  "strictResetBound" : 0.0001
+}

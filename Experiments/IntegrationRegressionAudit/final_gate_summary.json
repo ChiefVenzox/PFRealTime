@@ -1,0 +1,22 @@
+{
+  "PFControlPlaneInteraction": "NO REGRESSION DETECTED",
+  "SwiftCryptEngine": "NO REGRESSION DETECTED",
+  "SwiftState": "NO REGRESSION DETECTED",
+  "checkpointRestoration": "FAIL",
+  "limits": [
+    "Historical paired executable unavailable under no-Git restriction",
+    "Production V3 scheduler/recurrent restoration incomplete",
+    "Strict post-QA cross-length reset comparison fails",
+    "Existing root depth equivalence test unstable",
+    "Diagnostic data tape uses pad token 256 at position 0 and isDocumentStart true; it is not DOC_RESET 258",
+    "Full tensor-level gradient numerical differences and concurrent SwiftState stress not measured"
+  ],
+  "numericalReset": "FAIL",
+  "officialPhase29": "BLOCKED",
+  "overallAudit": "BLOCKED",
+  "phase29AR5Started": false,
+  "repositoryQADiagnosticDistributionEffect": "REGRESSION DETECTED",
+  "repositoryQATraining": "INCONCLUSIVE",
+  "rootTestStability": "FAIL",
+  "runtimeIsolationScope": "Three seeds, 100 fixed steps, matching preverified V3 checkpoint, four requested arms plus neutral wrapper. No integration-specific inference difference. Training numerical differences also occur in same-arm repeats."
+}

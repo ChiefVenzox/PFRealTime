@@ -235,6 +235,7 @@ final class PFNeuralTests: XCTestCase {
     }
 
     func testPFParallelStateForwardEquivalence() {
+        MLXRandom.seed(291011)
         let model = PFParallelState(vocabSize: 264, embeddingDim: 32, stateDim: 48)
         let B = 2
         let T = 16

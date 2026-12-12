@@ -1,0 +1,115 @@
+{
+  "neuralRecurrentControl": "parameter-matched standalone recurrent arm in standalone_binding_results.json",
+  "neuralRecurrentControlResults": {
+    "composition": {
+      "bothCorrectPairs": 0,
+      "bothCorrectWilson95": {
+        "lower": 1.734723475976807e-18,
+        "upper": 0.018845326377266575
+      },
+      "evaluationSeconds": 0.4851340055465698,
+      "generation": "independent unrestricted greedy; max 12 bytes; exact one-byte answer",
+      "identicalOutputPairs": 59,
+      "individualCorrect": 41,
+      "pairCount": 200,
+      "validOneByteVariants": 400
+    },
+    "iid": {
+      "bothCorrectPairs": 200,
+      "bothCorrectWilson95": {
+        "lower": 0.9811546736227335,
+        "upper": 1
+      },
+      "evaluationSeconds": 0.5026370286941528,
+      "generation": "independent unrestricted greedy; max 12 bytes; exact one-byte answer",
+      "identicalOutputPairs": 0,
+      "individualCorrect": 400,
+      "pairCount": 200,
+      "validOneByteVariants": 400
+    },
+    "selective": {
+      "bothCorrectPairs": 5,
+      "bothCorrectWilson95": {
+        "lower": 0.010724719651761264,
+        "upper": 0.05717834040664198
+      },
+      "evaluationSeconds": 0.6723909378051758,
+      "generation": "independent unrestricted greedy; max 12 bytes; exact one-byte answer",
+      "identicalOutputPairs": 137,
+      "individualCorrect": 94,
+      "pairCount": 200,
+      "validOneByteVariants": 400
+    },
+    "template": {
+      "bothCorrectPairs": 6,
+      "bothCorrectWilson95": {
+        "lower": 0.013820314340111346,
+        "upper": 0.06389429245451925
+      },
+      "evaluationSeconds": 0.5106979608535767,
+      "generation": "independent unrestricted greedy; max 12 bytes; exact one-byte answer",
+      "identicalOutputPairs": 117,
+      "individualCorrect": 112,
+      "pairCount": 200,
+      "validOneByteVariants": 400
+    },
+    "train": {
+      "bothCorrectPairs": 200,
+      "bothCorrectWilson95": {
+        "lower": 0.9811546736227335,
+        "upper": 1
+      },
+      "evaluationSeconds": 0.49515795707702637,
+      "generation": "independent unrestricted greedy; max 12 bytes; exact one-byte answer",
+      "identicalOutputPairs": 0,
+      "individualCorrect": 400,
+      "pairCount": 200,
+      "validOneByteVariants": 400
+    },
+    "unseen": {
+      "bothCorrectPairs": 25,
+      "bothCorrectWilson95": {
+        "lower": 0.08611974475712644,
+        "upper": 0.17801425002582347
+      },
+      "evaluationSeconds": 0.4923419952392578,
+      "generation": "independent unrestricted greedy; max 12 bytes; exact one-byte answer",
+      "identicalOutputPairs": 51,
+      "individualCorrect": 128,
+      "pairCount": 200,
+      "validOneByteVariants": 400
+    }
+  },
+  "oracleKeyControl": "see operator_correctness.json; never used by neural inference",
+  "oracleMathematicalControlPass": true,
+  "referenceSolver": "dataset_audit.json only; never used by neural inference",
+  "rows": [
+    {
+      "entityOnlyBothCorrect": 0,
+      "lastMentionedValueBothCorrect": 113,
+      "lexicalBagBothCorrect": 0,
+      "majorityBothCorrect": 0,
+      "pairCount": 200,
+      "partition": "iid",
+      "questionOnlyBothCorrect": 0
+    },
+    {
+      "entityOnlyBothCorrect": 0,
+      "lastMentionedValueBothCorrect": 86,
+      "lexicalBagBothCorrect": 0,
+      "majorityBothCorrect": 0,
+      "pairCount": 200,
+      "partition": "composition",
+      "questionOnlyBothCorrect": 0
+    },
+    {
+      "entityOnlyBothCorrect": 0,
+      "lastMentionedValueBothCorrect": 0,
+      "lexicalBagBothCorrect": 0,
+      "majorityBothCorrect": 0,
+      "pairCount": 200,
+      "partition": "selective",
+      "questionOnlyBothCorrect": 0
+    }
+  ]
+}

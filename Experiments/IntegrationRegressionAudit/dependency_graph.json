@@ -1,0 +1,37 @@
+{
+  "controlPackage": {
+    "external": {
+      "SwiftCryptEngine": "vendored source snapshot",
+      "SwiftState": "54de81b6d75037e333958fca98a508298bc9c37b"
+    },
+    "path": "Integrations/PFControlPlane",
+    "targets": {
+      "PFControlCLI": [
+        "PFControlPlane"
+      ],
+      "PFControlPlane": [
+        "SwiftState",
+        "SwiftCryptEngine"
+      ]
+    }
+  },
+  "processEdges": [
+    "pfcontrol run -> pfcli subprocess",
+    "pfcontrol verify-checkpoint -> CheckpointVerifier",
+    "pfcontrol write-manifest -> CheckpointVerifier"
+  ],
+  "researchTargetAdditionExcludedFromOriginalGraph": true,
+  "rootPackage": {
+    "directSwiftStateOrCryptDependency": false,
+    "external": {
+      "mlx-swift": "0.31.6"
+    },
+    "neuralTargets": [
+      "PFByteEngine",
+      "PFNeural",
+      "PFTraining",
+      "PFRuntime",
+      "PFGrowth"
+    ]
+  }
+}

@@ -1,0 +1,1045 @@
+{
+  "backboneFrozen" : true,
+  "backboneParameters" : 10130329,
+  "checkpoint" : {
+    "directory" : "Checkpoints\/phase29ar4_research\/standalone_recurrent_seed291401_steps1000\/latest",
+    "optimizerStateBytes" : 317899,
+    "weightsBytes" : 436280,
+    "weightsSHA256" : "6b1a24625b7317ae657049c4ee3e57aa8bbaaaa08ae63ca172a531f8a4951a6a"
+  },
+  "completedSteps" : 1000,
+  "evaluations" : {
+    "composition" : {
+      "bothCorrectPairs" : 0,
+      "bothCorrectWilson95" : {
+        "lower" : 0,
+        "upper" : 0.10717919825507061
+      },
+      "evaluationSeconds" : 0.080398917198181152,
+      "generation" : "independent unrestricted greedy; max 12 bytes; exact one-byte answer",
+      "identicalOutputPairs" : 16,
+      "individualCorrect" : 2,
+      "pairCount" : 32,
+      "rows" : [
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "b",
+          "generatedRight" : "b",
+          "language" : "en",
+          "pairID" : "r4-composition-en-L1-291502-0"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "b",
+          "generatedRight" : "b",
+          "language" : "tr",
+          "pairID" : "r4-composition-tr-L1-291502-1"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "d",
+          "generatedRight" : "c",
+          "language" : "en",
+          "pairID" : "r4-composition-en-L1-291502-2"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-composition-tr-L1-291502-3"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "d",
+          "generatedRight" : "b",
+          "language" : "en",
+          "pairID" : "r4-composition-en-L1-291502-4"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "a",
+          "generatedRight" : "b",
+          "language" : "tr",
+          "pairID" : "r4-composition-tr-L1-291502-5"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "d",
+          "generatedRight" : "c",
+          "language" : "en",
+          "pairID" : "r4-composition-en-L1-291502-6"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "a",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-composition-tr-L1-291502-7"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "b",
+          "generatedRight" : "b",
+          "language" : "en",
+          "pairID" : "r4-composition-en-L1-291502-8"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "d",
+          "generatedRight" : "b",
+          "language" : "tr",
+          "pairID" : "r4-composition-tr-L1-291502-9"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "en",
+          "pairID" : "r4-composition-en-L1-291502-10"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-composition-tr-L1-291502-11"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "d",
+          "generatedRight" : "a",
+          "language" : "en",
+          "pairID" : "r4-composition-en-L1-291502-12"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "b",
+          "generatedRight" : "b",
+          "language" : "tr",
+          "pairID" : "r4-composition-tr-L1-291502-13"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "a",
+          "generatedRight" : "d",
+          "language" : "en",
+          "pairID" : "r4-composition-en-L1-291502-14"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "c",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-composition-tr-L1-291502-15"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "b",
+          "generatedRight" : "b",
+          "language" : "en",
+          "pairID" : "r4-composition-en-L1-291502-16"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "a",
+          "generatedRight" : "b",
+          "language" : "tr",
+          "pairID" : "r4-composition-tr-L1-291502-17"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "d",
+          "generatedRight" : "c",
+          "language" : "en",
+          "pairID" : "r4-composition-en-L1-291502-18"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-composition-tr-L1-291502-19"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "b",
+          "generatedRight" : "b",
+          "language" : "en",
+          "pairID" : "r4-composition-en-L1-291502-20"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "b",
+          "generatedRight" : "b",
+          "language" : "tr",
+          "pairID" : "r4-composition-tr-L1-291502-21"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "en",
+          "pairID" : "r4-composition-en-L1-291502-22"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "d",
+          "generatedRight" : "c",
+          "language" : "tr",
+          "pairID" : "r4-composition-tr-L1-291502-23"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "d",
+          "generatedRight" : "b",
+          "language" : "en",
+          "pairID" : "r4-composition-en-L1-291502-24"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "d",
+          "generatedRight" : "b",
+          "language" : "tr",
+          "pairID" : "r4-composition-tr-L1-291502-25"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "c",
+          "generatedRight" : "d",
+          "language" : "en",
+          "pairID" : "r4-composition-en-L1-291502-26"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-composition-tr-L1-291502-27"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "a",
+          "generatedRight" : "b",
+          "language" : "en",
+          "pairID" : "r4-composition-en-L1-291502-28"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "b",
+          "generatedRight" : "b",
+          "language" : "tr",
+          "pairID" : "r4-composition-tr-L1-291502-29"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "en",
+          "pairID" : "r4-composition-en-L1-291502-30"
+        },
+        {
+          "bothCorrect" : false,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "d",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-composition-tr-L1-291502-31"
+        }
+      ],
+      "validOneByteVariants" : 64
+    },
+    "iid" : {
+      "bothCorrectPairs" : 32,
+      "bothCorrectWilson95" : {
+        "lower" : 0.89282080174492928,
+        "upper" : 1
+      },
+      "evaluationSeconds" : 0.091849088668823242,
+      "generation" : "independent unrestricted greedy; max 12 bytes; exact one-byte answer",
+      "identicalOutputPairs" : 0,
+      "individualCorrect" : 64,
+      "pairCount" : 32,
+      "rows" : [
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "c",
+          "generatedRight" : "d",
+          "language" : "en",
+          "pairID" : "r4-iid-en-L1-291501-0"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "c",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-iid-tr-L1-291501-1"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "b",
+          "expectedRight" : "a",
+          "generatedLeft" : "b",
+          "generatedRight" : "a",
+          "language" : "en",
+          "pairID" : "r4-iid-en-L1-291501-2"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "b",
+          "expectedRight" : "a",
+          "generatedLeft" : "b",
+          "generatedRight" : "a",
+          "language" : "tr",
+          "pairID" : "r4-iid-tr-L1-291501-3"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "d",
+          "expectedRight" : "c",
+          "generatedLeft" : "d",
+          "generatedRight" : "c",
+          "language" : "en",
+          "pairID" : "r4-iid-en-L1-291501-4"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "d",
+          "expectedRight" : "c",
+          "generatedLeft" : "d",
+          "generatedRight" : "c",
+          "language" : "tr",
+          "pairID" : "r4-iid-tr-L1-291501-5"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "a",
+          "generatedRight" : "b",
+          "language" : "en",
+          "pairID" : "r4-iid-en-L1-291501-6"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "b",
+          "expectedRight" : "a",
+          "generatedLeft" : "b",
+          "generatedRight" : "a",
+          "language" : "tr",
+          "pairID" : "r4-iid-tr-L1-291501-7"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "d",
+          "expectedRight" : "c",
+          "generatedLeft" : "d",
+          "generatedRight" : "c",
+          "language" : "en",
+          "pairID" : "r4-iid-en-L1-291501-8"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "c",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-iid-tr-L1-291501-9"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "a",
+          "generatedRight" : "b",
+          "language" : "en",
+          "pairID" : "r4-iid-en-L1-291501-10"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "b",
+          "expectedRight" : "a",
+          "generatedLeft" : "b",
+          "generatedRight" : "a",
+          "language" : "tr",
+          "pairID" : "r4-iid-tr-L1-291501-11"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "c",
+          "generatedRight" : "d",
+          "language" : "en",
+          "pairID" : "r4-iid-en-L1-291501-12"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "c",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-iid-tr-L1-291501-13"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "b",
+          "expectedRight" : "a",
+          "generatedLeft" : "b",
+          "generatedRight" : "a",
+          "language" : "en",
+          "pairID" : "r4-iid-en-L1-291501-14"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "a",
+          "generatedRight" : "b",
+          "language" : "tr",
+          "pairID" : "r4-iid-tr-L1-291501-15"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "d",
+          "expectedRight" : "c",
+          "generatedLeft" : "d",
+          "generatedRight" : "c",
+          "language" : "en",
+          "pairID" : "r4-iid-en-L1-291501-16"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "d",
+          "expectedRight" : "c",
+          "generatedLeft" : "d",
+          "generatedRight" : "c",
+          "language" : "tr",
+          "pairID" : "r4-iid-tr-L1-291501-17"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "a",
+          "generatedRight" : "b",
+          "language" : "en",
+          "pairID" : "r4-iid-en-L1-291501-18"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "a",
+          "generatedRight" : "b",
+          "language" : "tr",
+          "pairID" : "r4-iid-tr-L1-291501-19"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "c",
+          "generatedRight" : "d",
+          "language" : "en",
+          "pairID" : "r4-iid-en-L1-291501-20"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "c",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-iid-tr-L1-291501-21"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "b",
+          "expectedRight" : "a",
+          "generatedLeft" : "b",
+          "generatedRight" : "a",
+          "language" : "en",
+          "pairID" : "r4-iid-en-L1-291501-22"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "a",
+          "generatedRight" : "b",
+          "language" : "tr",
+          "pairID" : "r4-iid-tr-L1-291501-23"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "c",
+          "generatedRight" : "d",
+          "language" : "en",
+          "pairID" : "r4-iid-en-L1-291501-24"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "d",
+          "expectedRight" : "c",
+          "generatedLeft" : "d",
+          "generatedRight" : "c",
+          "language" : "tr",
+          "pairID" : "r4-iid-tr-L1-291501-25"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "b",
+          "expectedRight" : "a",
+          "generatedLeft" : "b",
+          "generatedRight" : "a",
+          "language" : "en",
+          "pairID" : "r4-iid-en-L1-291501-26"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "b",
+          "expectedRight" : "a",
+          "generatedLeft" : "b",
+          "generatedRight" : "a",
+          "language" : "tr",
+          "pairID" : "r4-iid-tr-L1-291501-27"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "c",
+          "generatedRight" : "d",
+          "language" : "en",
+          "pairID" : "r4-iid-en-L1-291501-28"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "d",
+          "expectedRight" : "c",
+          "generatedLeft" : "d",
+          "generatedRight" : "c",
+          "language" : "tr",
+          "pairID" : "r4-iid-tr-L1-291501-29"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "a",
+          "generatedRight" : "b",
+          "language" : "en",
+          "pairID" : "r4-iid-en-L1-291501-30"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "b",
+          "expectedRight" : "a",
+          "generatedLeft" : "b",
+          "generatedRight" : "a",
+          "language" : "tr",
+          "pairID" : "r4-iid-tr-L1-291501-31"
+        }
+      ],
+      "validOneByteVariants" : 64
+    },
+    "train" : {
+      "bothCorrectPairs" : 16,
+      "bothCorrectWilson95" : {
+        "lower" : 0.80639231946556367,
+        "upper" : 1
+      },
+      "evaluationSeconds" : 0.047129988670349121,
+      "generation" : "independent unrestricted greedy; max 12 bytes; exact one-byte answer",
+      "identicalOutputPairs" : 0,
+      "individualCorrect" : 32,
+      "pairCount" : 16,
+      "rows" : [
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "d",
+          "expectedRight" : "c",
+          "generatedLeft" : "d",
+          "generatedRight" : "c",
+          "language" : "en",
+          "pairID" : "r4-train-en-L1-291401-0"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "c",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-train-tr-L1-291401-1"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "a",
+          "generatedRight" : "b",
+          "language" : "en",
+          "pairID" : "r4-train-en-L1-291401-2"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "a",
+          "generatedRight" : "b",
+          "language" : "tr",
+          "pairID" : "r4-train-tr-L1-291401-3"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "c",
+          "generatedRight" : "d",
+          "language" : "en",
+          "pairID" : "r4-train-en-L1-291401-4"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "c",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-train-tr-L1-291401-5"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "a",
+          "generatedRight" : "b",
+          "language" : "en",
+          "pairID" : "r4-train-en-L1-291401-6"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "b",
+          "expectedRight" : "a",
+          "generatedLeft" : "b",
+          "generatedRight" : "a",
+          "language" : "tr",
+          "pairID" : "r4-train-tr-L1-291401-7"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "c",
+          "generatedRight" : "d",
+          "language" : "en",
+          "pairID" : "r4-train-en-L1-291401-8"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "d",
+          "expectedRight" : "c",
+          "generatedLeft" : "d",
+          "generatedRight" : "c",
+          "language" : "tr",
+          "pairID" : "r4-train-tr-L1-291401-9"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "a",
+          "generatedRight" : "b",
+          "language" : "en",
+          "pairID" : "r4-train-en-L1-291401-10"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "b",
+          "expectedRight" : "a",
+          "generatedLeft" : "b",
+          "generatedRight" : "a",
+          "language" : "tr",
+          "pairID" : "r4-train-tr-L1-291401-11"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "d",
+          "expectedRight" : "c",
+          "generatedLeft" : "d",
+          "generatedRight" : "c",
+          "language" : "en",
+          "pairID" : "r4-train-en-L1-291401-12"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "c",
+          "expectedRight" : "d",
+          "generatedLeft" : "c",
+          "generatedRight" : "d",
+          "language" : "tr",
+          "pairID" : "r4-train-tr-L1-291401-13"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "b",
+          "expectedRight" : "a",
+          "generatedLeft" : "b",
+          "generatedRight" : "a",
+          "language" : "en",
+          "pairID" : "r4-train-en-L1-291401-14"
+        },
+        {
+          "bothCorrect" : true,
+          "expectedLeft" : "a",
+          "expectedRight" : "b",
+          "generatedLeft" : "a",
+          "generatedRight" : "b",
+          "language" : "tr",
+          "pairID" : "r4-train-tr-L1-291401-15"
+        }
+      ],
+      "validOneByteVariants" : 32
+    }
+  },
+  "forwardTokenPositions" : 86000,
+  "generalLanguageReplayTargets" : 0,
+  "history" : [
+    {
+      "gradientNorm" : 3.4971261024475098,
+      "loss" : 5.2614164352416992,
+      "seconds" : 0.016490936279296875,
+      "step" : 1
+    },
+    {
+      "gradientNorm" : 2.8900909423828125,
+      "loss" : 3.0847649574279785,
+      "seconds" : 0.16608595848083496,
+      "step" : 25
+    },
+    {
+      "gradientNorm" : 2.0025367736816406,
+      "loss" : 1.0916339159011841,
+      "seconds" : 0.31686699390411377,
+      "step" : 50
+    },
+    {
+      "gradientNorm" : 2.0231361389160156,
+      "loss" : 0.79781270027160645,
+      "seconds" : 0.46804296970367432,
+      "step" : 75
+    },
+    {
+      "gradientNorm" : 2.3065557479858398,
+      "loss" : 0.76583302021026611,
+      "seconds" : 0.6209409236907959,
+      "step" : 100
+    },
+    {
+      "gradientNorm" : 1.9897974729537964,
+      "loss" : 0.63721871376037598,
+      "seconds" : 0.77521789073944092,
+      "step" : 125
+    },
+    {
+      "gradientNorm" : 0.86535871028900146,
+      "loss" : 0.51168143749237061,
+      "seconds" : 0.92592096328735352,
+      "step" : 150
+    },
+    {
+      "gradientNorm" : 0.76912510395050049,
+      "loss" : 0.44353747367858887,
+      "seconds" : 1.0793379545211792,
+      "step" : 175
+    },
+    {
+      "gradientNorm" : 0.44069752097129822,
+      "loss" : 0.40026509761810303,
+      "seconds" : 1.2327269315719604,
+      "step" : 200
+    },
+    {
+      "gradientNorm" : 0.2256738543510437,
+      "loss" : 0.376708984375,
+      "seconds" : 1.3839339017868042,
+      "step" : 225
+    },
+    {
+      "gradientNorm" : 0.12813076376914978,
+      "loss" : 0.36643445491790771,
+      "seconds" : 1.5357218980789185,
+      "step" : 250
+    },
+    {
+      "gradientNorm" : 1.0755482912063599,
+      "loss" : 0.36188626289367676,
+      "seconds" : 1.6860789060592651,
+      "step" : 275
+    },
+    {
+      "gradientNorm" : 7.1185450553894043,
+      "loss" : 0.32280242443084717,
+      "seconds" : 1.8385839462280273,
+      "step" : 300
+    },
+    {
+      "gradientNorm" : 0.16328777372837067,
+      "loss" : 0.358298659324646,
+      "seconds" : 1.9897189140319824,
+      "step" : 325
+    },
+    {
+      "gradientNorm" : 0.38507193326950073,
+      "loss" : 0.36186671257019043,
+      "seconds" : 2.1518329381942749,
+      "step" : 350
+    },
+    {
+      "gradientNorm" : 0.74624979496002197,
+      "loss" : 0.14729988574981689,
+      "seconds" : 2.3090479373931885,
+      "step" : 375
+    },
+    {
+      "gradientNorm" : 5.1224684715270996,
+      "loss" : 0.16938912868499756,
+      "seconds" : 2.4606159925460815,
+      "step" : 400
+    },
+    {
+      "gradientNorm" : 0.8997504711151123,
+      "loss" : 0.37281548976898193,
+      "seconds" : 2.6143729686737061,
+      "step" : 425
+    },
+    {
+      "gradientNorm" : 68.014045715332031,
+      "loss" : 0.61144721508026123,
+      "seconds" : 2.7656559944152832,
+      "step" : 450
+    },
+    {
+      "gradientNorm" : 2.0739166736602783,
+      "loss" : 0.090875744819641113,
+      "seconds" : 2.917557954788208,
+      "step" : 475
+    },
+    {
+      "gradientNorm" : 0.54019111394882202,
+      "loss" : 0.039034366607666016,
+      "seconds" : 3.069350004196167,
+      "step" : 500
+    },
+    {
+      "gradientNorm" : 1.1754777431488037,
+      "loss" : 0.12630891799926758,
+      "seconds" : 3.2261099815368652,
+      "step" : 525
+    },
+    {
+      "gradientNorm" : 5.3938117027282715,
+      "loss" : 0.17429447174072266,
+      "seconds" : 3.3837299346923828,
+      "step" : 550
+    },
+    {
+      "gradientNorm" : 84.154998779296875,
+      "loss" : 1.4538280963897705,
+      "seconds" : 3.536890983581543,
+      "step" : 575
+    },
+    {
+      "gradientNorm" : 0.090883947908878326,
+      "loss" : 0.016732692718505859,
+      "seconds" : 3.6919819116592407,
+      "step" : 600
+    },
+    {
+      "gradientNorm" : 0.13945481181144714,
+      "loss" : 0.02644956111907959,
+      "seconds" : 3.846248984336853,
+      "step" : 625
+    },
+    {
+      "gradientNorm" : 0.23555997014045715,
+      "loss" : 0.021685123443603516,
+      "seconds" : 3.9997999668121338,
+      "step" : 650
+    },
+    {
+      "gradientNorm" : 0.15477268397808075,
+      "loss" : 0.010287761688232422,
+      "seconds" : 4.1540579795837402,
+      "step" : 675
+    },
+    {
+      "gradientNorm" : 0.052560191601514816,
+      "loss" : 0.0071737766265869141,
+      "seconds" : 4.3091169595718384,
+      "step" : 700
+    },
+    {
+      "gradientNorm" : 0.064867392182350159,
+      "loss" : 0.01034855842590332,
+      "seconds" : 4.4619059562683105,
+      "step" : 725
+    },
+    {
+      "gradientNorm" : 0.091903753578662872,
+      "loss" : 0.0095591545104980469,
+      "seconds" : 4.617845892906189,
+      "step" : 750
+    },
+    {
+      "gradientNorm" : 0.052802283316850662,
+      "loss" : 0.0047068595886230469,
+      "seconds" : 4.7729779481887817,
+      "step" : 775
+    },
+    {
+      "gradientNorm" : 0.07939031720161438,
+      "loss" : 0.0048191547393798828,
+      "seconds" : 4.9291709661483765,
+      "step" : 800
+    },
+    {
+      "gradientNorm" : 0.034821946173906326,
+      "loss" : 0.0050015449523925781,
+      "seconds" : 5.0850119590759277,
+      "step" : 825
+    },
+    {
+      "gradientNorm" : 0.033177297562360764,
+      "loss" : 0.0043072700500488281,
+      "seconds" : 5.2485669851303101,
+      "step" : 850
+    },
+    {
+      "gradientNorm" : 0.022637536749243736,
+      "loss" : 0.0028858184814453125,
+      "seconds" : 5.4032939672470093,
+      "step" : 875
+    },
+    {
+      "gradientNorm" : 0.028803203254938126,
+      "loss" : 0.0026769638061523438,
+      "seconds" : 5.5536849498748779,
+      "step" : 900
+    },
+    {
+      "gradientNorm" : 0.053240414708852768,
+      "loss" : 0.0032122135162353516,
+      "seconds" : 5.7024669647216797,
+      "step" : 925
+    },
+    {
+      "gradientNorm" : 0.018730552867054939,
+      "loss" : 0.0027022361755371094,
+      "seconds" : 5.851754903793335,
+      "step" : 950
+    },
+    {
+      "gradientNorm" : 0.01161598227918148,
+      "loss" : 0.0018105506896972656,
+      "seconds" : 5.9995659589767456,
+      "step" : 975
+    },
+    {
+      "gradientNorm" : 0.011716126464307308,
+      "loss" : 0.0017533302307128906,
+      "seconds" : 6.1525689363479614,
+      "step" : 1000
+    }
+  ],
+  "mainAnswerTargets" : 4000,
+  "memory" : {
+    "metalCurrentAllocatedBytes" : 7880704,
+    "metalRecommendedWorkingSetBytes" : 19069665280,
+    "peakRSSBytes" : 50216960,
+    "physicalMemoryBytes" : 25769803776
+  },
+  "mode" : "recurrent",
+  "nonfinite" : false,
+  "optimizerStateBytes" : 317008,
+  "parameterCount" : 39626,
+  "requestedSteps" : 1000,
+  "seed" : 291401,
+  "stopReason" : "budget",
+  "trainingSeconds" : 6.1531959772109985,
+  "uniqueSemanticTasks" : 16,
+  "wallSecondsIncludingEvaluation" : 6.4540249109268188
+}

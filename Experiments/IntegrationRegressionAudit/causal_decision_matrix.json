@@ -1,0 +1,12 @@
+{
+  "caseA_SwiftStateOnlyDiverges": false,
+  "caseB_SwiftCryptOnlyDiverges": false,
+  "caseC_CompleteOnlyDiverges": false,
+  "caseD_DataEffect": true,
+  "caseE_SharedSemanticFailures": true,
+  "caseF_HistoricalDynamicComparisonIncomplete": true,
+  "dataEffect": "Repository QA diagnostic tape increases paired general-language test BPB in all three seeds; matched non-repository QA also increases BPB.",
+  "historicalCausality": "INCONCLUSIVE",
+  "runtimeInferenceExact": true,
+  "trainingNonexactWithSameArmVariation": true
+}

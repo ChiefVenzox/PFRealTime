@@ -1,0 +1,25 @@
+{
+  "adamMomentBytesFP32": 317008,
+  "backbone": {
+    "frozenParameters": 10130329,
+    "name": "V2"
+  },
+  "integratedAdamMomentBytesFP32": 319120,
+  "integratedComputeCost": "not measured: frozen-backbone integration not eligible",
+  "integratedNewTrainableParameters": 39890,
+  "integratedV2TotalParameters": 10170219,
+  "integratedV3TheoreticalTotalParameters": 10170603,
+  "matrixStateElements": 576,
+  "neuralStateElements": 624,
+  "newComponentOnly": true,
+  "newTrainableParameters": 39626,
+  "onePercentLimit": 101303,
+  "parameterMatchedRecurrentControl": 39626,
+  "parameterMatchedRecurrentResidual": 39890,
+  "residualScaleParameters": 264,
+  "standaloneTrainableParameters": 39626,
+  "stateBytesFP32": 2496,
+  "totalIfIntegrated": 10169955,
+  "v3OnePercentLimit": 101307,
+  "withinLimit": true
+}

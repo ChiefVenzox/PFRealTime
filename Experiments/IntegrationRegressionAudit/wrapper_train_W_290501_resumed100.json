@@ -1,0 +1,25 @@
+{
+  "kind" : "neutral",
+  "lastObservedStep" : 100,
+  "outputLineCount" : 51,
+  "outputVerifiedSHA256" : null,
+  "postVerificationSeconds" : 0,
+  "signal" : null,
+  "source" : "\/Users\/hakankaba\/Desktop\/Diğer Projeler\/PFRealTime\/Experiments\/IntegrationRegressionAudit\/checkpoint_copies\/runs\/train_W_290501_split50\/latest",
+  "sourceVerifiedSHA256" : null,
+  "wallSeconds" : 4.7474619150161743,
+  "workerCommand" : [
+    "\/Users\/hakankaba\/Desktop\/Diğer Projeler\/PFRealTime\/.build\/release\/pfregressionaudit",
+    "train",
+    "\/Users\/hakankaba\/Desktop\/Diğer Projeler\/PFRealTime\/Experiments\/IntegrationRegressionAudit\/checkpoint_copies\/runs\/train_W_290501_split50\/latest",
+    "\/Users\/hakankaba\/Desktop\/Diğer Projeler\/PFRealTime\/Experiments\/IntegrationRegressionAudit\/tapes\/general_290501.json",
+    "290501",
+    "W_290501_resumed100",
+    "50",
+    "100",
+    "\/Users\/hakankaba\/Desktop\/Diğer Projeler\/PFRealTime\/Experiments\/IntegrationRegressionAudit\/checkpoint_copies\/runs\/train_W_290501_resumed100",
+    "--checkpoint-dir",
+    "\/Users\/hakankaba\/Desktop\/Diğer Projeler\/PFRealTime\/Experiments\/IntegrationRegressionAudit\/checkpoint_copies\/runs\/train_W_290501_resumed100"
+  ],
+  "workerExit" : 0
+}

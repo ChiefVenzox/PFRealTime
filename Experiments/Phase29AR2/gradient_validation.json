@@ -1,0 +1,74 @@
+{
+  "allChecksPass" : true,
+  "checks" : [
+    {
+      "automaticGradient" : 0.16989360749721527,
+      "epsilon" : 0.0099999997764825821,
+      "finiteDifferenceGradient" : 0.16981363676071845,
+      "flatIndex" : 55583,
+      "parameter" : "embedding",
+      "pass" : true,
+      "relativeError" : 0.00047071068579276193
+    },
+    {
+      "automaticGradient" : 0.0011687447549775243,
+      "epsilon" : 0.0099999997764825821,
+      "finiteDifferenceGradient" : 0.0011920929221531657,
+      "flatIndex" : 33805,
+      "parameter" : "mem_wKey",
+      "pass" : true,
+      "relativeError" : 0.0195858617577142
+    },
+    {
+      "automaticGradient" : 0.00082546129124239087,
+      "epsilon" : 0.0099999997764825821,
+      "finiteDifferenceGradient" : 0.0008583069039502793,
+      "flatIndex" : 39081,
+      "parameter" : "mem_wQuery",
+      "pass" : true,
+      "relativeError" : 0.038267911578853078
+    },
+    {
+      "automaticGradient" : -0.00045920728007331491,
+      "epsilon" : 0.0099999997764825821,
+      "finiteDifferenceGradient" : -0.00045299531041820295,
+      "flatIndex" : 57040,
+      "parameter" : "mem_wVal",
+      "pass" : true,
+      "relativeError" : 0.013527594018370483
+    },
+    {
+      "automaticGradient" : -0.025905095040798187,
+      "epsilon" : 0.0099999997764825821,
+      "finiteDifferenceGradient" : -0.025844574552280633,
+      "flatIndex" : 215,
+      "parameter" : "mem_deltaPathwayGate",
+      "pass" : true,
+      "relativeError" : 0.0023362388141112741
+    },
+    {
+      "automaticGradient" : 1.2575539350509644,
+      "epsilon" : 0.0099999997764825821,
+      "finiteDifferenceGradient" : 1.199698474996503,
+      "flatIndex" : 68048,
+      "parameter" : "wMemCtxBottleneck",
+      "pass" : true,
+      "relativeError" : 0.046006344890580558
+    },
+    {
+      "automaticGradient" : -1.7172212600708008,
+      "epsilon" : 0.0099999997764825821,
+      "finiteDifferenceGradient" : -1.7172217752908567,
+      "flatIndex" : 607738,
+      "parameter" : "wFinalOut",
+      "pass" : true,
+      "relativeError" : 3.000311685803682e-07
+    }
+  ],
+  "lineage" : "V3 preferred, step 179082",
+  "loss" : 3.6125209331512451,
+  "newComputationalPath" : false,
+  "objective" : "response-masked answer NLL",
+  "r1V2GradientReference" : "Experiments\/Phase29AR1\/gradient_flow.json",
+  "threshold" : 0.050000000000000003
+}

@@ -1,0 +1,68 @@
+{
+  "arms": {
+    "A": {
+      "bpb": 2.640374168432773,
+      "evaluation": "fixed 4096-byte test sample; diagnostic, not original 24576-byte Gate H",
+      "lineage": "V2",
+      "nll": 1.8301679104724866,
+      "sampleBytes": 4096,
+      "sampleSHA256": "7cfa7c4eb35201d914a6bb80510d4372e17f5f0d401956fd5fad40678598db37",
+      "targets": 3778
+    },
+    "B": {
+      "bpb": 2.569596758216219,
+      "evaluation": "fixed 4096-byte test sample; diagnostic, not original 24576-byte Gate H",
+      "lineage": "V2",
+      "nll": 1.7811087481335477,
+      "sampleBytes": 4096,
+      "sampleSHA256": "7cfa7c4eb35201d914a6bb80510d4372e17f5f0d401956fd5fad40678598db37",
+      "targets": 3778
+    },
+    "C": {
+      "bpb": 2.5992625504444526,
+      "evaluation": "fixed 4096-byte test sample; diagnostic, not original 24576-byte Gate H",
+      "lineage": "V2",
+      "nll": 1.801671508375625,
+      "sampleBytes": 4096,
+      "sampleSHA256": "7cfa7c4eb35201d914a6bb80510d4372e17f5f0d401956fd5fad40678598db37",
+      "targets": 3778
+    },
+    "D": {
+      "bpb": 2.5875451595853094,
+      "evaluation": "fixed 4096-byte test sample; diagnostic, not original 24576-byte Gate H",
+      "lineage": "V2",
+      "nll": 1.7935496319380908,
+      "sampleBytes": 4096,
+      "sampleSHA256": "7cfa7c4eb35201d914a6bb80510d4372e17f5f0d401956fd5fad40678598db37",
+      "targets": 3778
+    }
+  },
+  "baseline": {
+    "bpb": 2.0493229301192546,
+    "evaluation": "fixed 4096-byte test sample; diagnostic, not original 24576-byte Gate H",
+    "lineage": "V2 baseline",
+    "nll": 1.420482411069007,
+    "sampleBytes": 4096,
+    "sampleSHA256": "7cfa7c4eb35201d914a6bb80510d4372e17f5f0d401956fd5fad40678598db37",
+    "targets": 3778
+  },
+  "deltaBPBFromV2Baseline": {
+    "A": 0.5910512383135185,
+    "B": 0.5202738280969643,
+    "C": 0.549939620325198,
+    "D": 0.5382222294660548
+  },
+  "gateIStatus": "diagnostic only; V2/V3 checkpoints are not a matched training lineage",
+  "historicalGateH": "Unverified by this 4096-byte diagnostic; original historical criterion retained.",
+  "historicalGateI": "FAIL: prior matched evaluation found V3 NLL regression +0.1101 > +0.05. Current V2/V3 cross-lineage sample does not replace it.",
+  "matchedSample": true,
+  "v3Preferred": {
+    "bpb": 2.086612136823483,
+    "evaluation": "fixed 4096-byte test sample; diagnostic, not original 24576-byte Gate H",
+    "lineage": "V3 preferred",
+    "nll": 1.44632931956136,
+    "sampleBytes": 4096,
+    "sampleSHA256": "7cfa7c4eb35201d914a6bb80510d4372e17f5f0d401956fd5fad40678598db37",
+    "targets": 3778
+  }
+}

@@ -1,0 +1,309 @@
+{
+  "candidate": "baseline",
+  "historicalGateStatus": "Diagnostic unless exact original Gate H/I evaluator and matched checkpoint lineage are verified",
+  "metrics": {
+    "test_all": {
+      "bpb": 2.0612725454837117,
+      "evaluation": "fixed historical validation/test partition sample; diagnostic R2 evaluator, not a substitute for the original Gate H/I",
+      "lineage": "baseline",
+      "nll": 1.4287652532676565,
+      "sampleBytes": 24576,
+      "sampleSHA256": "30ec0bf69f09f2ed5650a12235b27d8a78c5a15bd0cc8af0d003e2ac2c4cb8ca",
+      "targets": 23934
+    },
+    "test_en": {
+      "bpb": 2.0431087564048673,
+      "evaluation": "fixed historical validation/test partition sample; diagnostic R2 evaluator, not a substitute for the original Gate H/I",
+      "lineage": "baseline",
+      "nll": 1.4161750740793697,
+      "sampleBytes": 16384,
+      "sampleSHA256": "f5bb7b4716ad5282377df7551966a60ea13b7a8494975bb079738221afa1c1dd",
+      "targets": 15868
+    },
+    "test_tr": {
+      "bpb": 2.032610079777846,
+      "evaluation": "fixed historical validation/test partition sample; diagnostic R2 evaluator, not a substitute for the original Gate H/I",
+      "lineage": "baseline",
+      "nll": 1.4088979459757394,
+      "sampleBytes": 16384,
+      "sampleSHA256": "90c5b5ff9867d34a99a72dd9c819fb703bc2e17e0c9796a3e35db44aee89ffdb",
+      "targets": 15870
+    },
+    "validation_all": {
+      "bpb": 2.184136420382893,
+      "evaluation": "fixed historical validation/test partition sample; diagnostic R2 evaluator, not a substitute for the original Gate H/I",
+      "lineage": "baseline",
+      "nll": 1.5139280017466938,
+      "sampleBytes": 6149,
+      "sampleSHA256": "204fa67cb91bb2c5f67e2a8e9f05133cf012a3a150fa56b566883e8183d0638b",
+      "targets": 6045
+    },
+    "validation_en": {
+      "bpb": 2.233915213240562,
+      "evaluation": "fixed historical validation/test partition sample; diagnostic R2 evaluator, not a substitute for the original Gate H/I",
+      "lineage": "baseline",
+      "nll": 1.5484320316676645,
+      "sampleBytes": 4096,
+      "sampleSHA256": "59af12ca4985a56753ebfd2ac688b7316d265d16e3a3dcf6d9bd446dfb217796",
+      "targets": 3778
+    },
+    "validation_tr": {
+      "bpb": 2.260981704242452,
+      "evaluation": "fixed historical validation/test partition sample; diagnostic R2 evaluator, not a substitute for the original Gate H/I",
+      "lineage": "baseline",
+      "nll": 1.5671930935932756,
+      "sampleBytes": 4096,
+      "sampleSHA256": "419096cfc9fc762f678b37d2a66228cb6c994310d0b8ca70486303065496dcaf",
+      "targets": 3778
+    }
+  },
+  "repositoryQA": {
+    "interpretation": "Held-out symbols are not a valid memorization test; locked test excluded",
+    "rows": [
+      {
+        "category": "seen_train",
+        "exact": false,
+        "expected": "Decompresses an array of LZW integer codes back to a validated UTF-8 String with Swift 6 typed throws.",
+        "generated": "The standard is a complex and server that is the same time to the state of the strategy of the state. The standard is a complex and the statement is the same ti",
+        "id": "029b06663cbae955d25d"
+      },
+      {
+        "category": "seen_train",
+        "exact": false,
+        "expected": "Result of executing a language model action.",
+        "generated": "The standard is a complex and server that is the same time to the state of the state of the state of the state. The statement is a single start to the same time",
+        "id": "049b81969758380b2763"
+      },
+      {
+        "category": "seen_train",
+        "exact": false,
+        "expected": "Represents the reactive state of a language model prompt or streaming operation.",
+        "generated": "Sure! Here are some states that the start is a single computer system in the computer system in the computer system in the computer system. The computer is a si",
+        "id": "05915b1f3c11625453fc"
+      },
+      {
+        "category": "seen_train",
+        "exact": false,
+        "expected": "Encrypts text with key via XOR and encodes the resulting bytes as Base64.",
+        "generated": "The standard for the context of the standard in the same time, which is the same time to the same time to the same that is the same time to the same that is the",
+        "id": "07b74b0787e8eae63be8"
+      },
+      {
+        "category": "seen_train",
+        "exact": false,
+        "expected": "Errors that can occur during language model interactions.",
+        "generated": "The standard is a complex and server that is the same time to the state of the strategic program in the color and the state of the state of the state. The state",
+        "id": "0e749adbb97cd165bc11"
+      },
+      {
+        "category": "seen_train",
+        "exact": false,
+        "expected": "Encrypts text by shifting ASCII alphabetic characters forward by shift positions.",
+        "generated": "The company with the story of the story is the same thing of the state of the company that is a strong and the state of the state of the state. The company will",
+        "id": "14f819de5aaecba2e6e3"
+      },
+      {
+        "category": "seen_train",
+        "exact": false,
+        "expected": "RFC 5869 §2.2 HKDF-Extract(salt, IKM) -> PRK (32-byte pseudorandom key).",
+        "generated": "The first stage of the standard is a complex and the state of the strategy of the state of the state. The complex structure is a complex and the statement is th",
+        "id": "162218ce91204c03cd26"
+      },
+      {
+        "category": "seen_train",
+        "exact": false,
+        "expected": "Namespace and metadata for the SwiftCryptEngine library.",
+        "generated": "The first stage of the standard is a complex and server that is the same time to the state of the state of the state. The complex structure is a significant com",
+        "id": "1b94f8efb0ba0b92ae6f"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "Encrypts text dynamically using ASCII alphabetic shift offsets derived from keyword.",
+        "generated": "The company will be a significant company that is a strong and control over the same time to the state of the state. The company will be a significant company t",
+        "id": "000101e62dd275c9567b"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "Authenticates and decrypts an SCE1 binary envelope sealed with a 256-bit SymmetricKey.",
+        "generated": "The standard is a complex and control the statement in the context of the state of the state of the state. The complex structure is a simple system of the strat",
+        "id": "0cc10b7c8754748fc09a"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "Streams generated tokens incrementally as an asynchronous sequence.",
+        "generated": "Sure, here are some of the state of the start is a single computer to the same time. The complex structure is a simple system in the same time to the same time,",
+        "id": "11abc471d993f381f8bd"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "Encrypts plaintext into (ciphertext, tag) according to NIST SP 800-232 Ascon-AEAD128.enc.",
+        "generated": "The AI to the other hand, the strategy of the strategy of the strategy of the strategy of the state of the state. The statement is a strong and the string proce",
+        "id": "29c6d6572a453672f011"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "Decompresses an array of LZW integer codes into raw bytes, throwing a typed SwiftCryptError if corrupted.",
+        "generated": "The screen state of the strategy of the state of the start is the same time, and the strategy of the start is the same time. The standard is a complex and the s",
+        "id": "5619bbe2d008438fe972"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "Returns the active character-to-bit-code lookup table.",
+        "generated": "The first stage of the standard is a complex and control the state of the strategy of the state of the state. The complex structure is a complex and server that",
+        "id": "5c7fac95046c042605dd"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "Represents an intent to modify the state of the application.",
+        "generated": "The standard is a complex system is that the start of the strategy of the strategy of the state of the start of the color and the state of the start is the same",
+        "id": "5cedaf187e1cc44a65f0"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "Generation configuration options passed to language model requests.",
+        "generated": "The standard of the context of a single computer system is that the start of the code is a single programming and starting the state of the state of the state o",
+        "id": "629b2f7baf99a1fa28af"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "Computes bit-level and byte-level compression metrics for text.",
+        "generated": "The first stage of the company with the standard of the context of the state of the state of the state of the state. The company will be a significant and the s",
+        "id": "62d0482c0083a34da2d0"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "A structured response returned by a language model client.",
+        "generated": "The standard in the context of the state of the state of the start in the same time, and the strategy of the start is a single start of the start of the star. T",
+        "id": "662af259c185f2551b2c"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "A premium, glassmorphic floating debugger panel for TimeTravelStore.",
+        "generated": "The code is a complex and string the strategy of the statement in the standard device that is the same time to the state of the state. The start is a simple sta",
+        "id": "6f3ef4ecc2116637167d"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "Authenticates and decrypts a SealedBox in constant time, releasing plaintext only if valid.",
+        "generated": "The standard is a complex and server that is the study of the strategy of the state of the state of the state. The statement is a strong and the state of the st",
+        "id": "7b6f7bca8a2b045d42ea"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "RFC 8018 Password-Based Key Derivation Function 2 (PBKDF2-HMAC-SHA256)",
+        "generated": "It is important to note that the strategy of the strategy of the process of the process of the strategy of the code and the strategy of the strategy of the stra",
+        "id": "82eeb0395f8e125629e3"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "Seals raw plaintext bytes under a 256-bit SymmetricKey into an authenticated SCE1 binary envelope.",
+        "generated": "The standard is a complex and control the statement in the context of the state of the state of the state. The complex structure is a simple system of the strat",
+        "id": "9a0bbb74d204190c4b22"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "Pure-Swift implementation of NIST SP 800-232 Ascon-AEAD128 Authenticated Encryption",
+        "generated": "The AI to the other hand, the strategy of the strategy of the strategy of the state of the state of the state. The statement is a strong and the state of the st",
+        "id": "a50ded9009bb6cff2e7d"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "Decrypts a hexadecimal XOR payload using key, returning nil if hex or UTF-8 decoding fails.",
+        "generated": "Here is a simple context of the specific components of the code in the same time, which is the same as a single process in the same time. The computer is a simp",
+        "id": "a54e9d052eb4baa762f4"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "Jumps to a specific index in the state history.",
+        "generated": "Sure, here are some of the state of the start is a single start to the state of the state. The start is a single start to the start of the start of the start of",
+        "id": "ab6b3d942a501cd5f8ba"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "Symmetric repeating-key bitwise XOR (^) cipher with Base64, Hex, and Swift 6.4 Span<UInt8> support.",
+        "generated": "The computer is a single computer to the computer system of the computer system of the computer system of the computer system. The computer is a simple computer",
+        "id": "ac46075d06e6aa4ca4ef"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "Encrypts text with key via XOR and encodes the resulting bytes as lowercase hexadecimal.",
+        "generated": "Here is a strong string context of the strategic code and the strategy of the strategy of the strength of the strength of the strength of the color and the stri",
+        "id": "b5538a122f6056854afd"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "Authenticates and decrypts a Base64-encoded SCE1 envelope back into a validated UTF-8 String.",
+        "generated": "The first stage of the standard in the color of the start is a single computer that is a single program is the same time to the same time. The complex structure",
+        "id": "b6fd183cab800a058f39"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "Computes the 32-byte SHA-256 digest for any byte sequence.",
+        "generated": "The standard in the context of the standard deviation of the state of the state of the state of the state of the state. The standard is a complex and the state ",
+        "id": "cb253ac0ea544e484cad"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "Constant-time comparison and memory hygiene primitives for side-channel defense.",
+        "generated": "The standard is a complex and server that is the same time to the state of the state of the state of the state. The standard is a complex and the statement is t",
+        "id": "cd50d7c6290875515b4a"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "Generates count cryptographically strong random bytes using SystemRandomNumberGenerator",
+        "generated": "The standard is a complex and server that is the same time to the state of the strategic process of the strategic process. The complex structure is a simple com",
+        "id": "d14bf42aea66367a172f"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "Classical polyalphabetic Vigenère substitution cipher operating on ASCII Latin letters (A–Z, a–z).",
+        "generated": "The company will be a significant company that is a strong and the state of the state of the state of the state of the state. The company will be a significant ",
+        "id": "d653d1fcd1014bde3704"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "Token usage statistics for a generation request.",
+        "generated": "The standard is a complex and string the state of the state of the state of the state of the state of the state. The statement is a standard of the state of the",
+        "id": "e643b9daa0023a05f85d"
+      }
+    ],
+    "summaries": [
+      {
+        "category": "seen_train",
+        "count": 8,
+        "exact": 0
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "count": 25,
+        "exact": 0
+      }
+    ]
+  },
+  "samplePolicy": "Historical Phase 26 validation/test partitions with fixed byte caps; identical across candidates; no locked repository test"
+}

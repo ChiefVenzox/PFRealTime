@@ -1,0 +1,522 @@
+{
+  "allGeneratedBytesEqual": true,
+  "allRuntimeFullLogitsExactlyEqual": true,
+  "allRuntimeIncrementalLogitsExactlyEqual": true,
+  "arms": [
+    "A",
+    "W",
+    "B",
+    "C",
+    "D"
+  ],
+  "maxCrossLengthPrefixDifference": 0.0001220703125,
+  "maxFullStepDifference": 0.00030517578125,
+  "maxFuturePrefixDifference": 0,
+  "seeds": [
+    290501,
+    290502,
+    290503
+  ],
+  "versusControl": [
+    {
+      "arm": "W",
+      "rows": [
+        {
+          "category": "english",
+          "finalStateDifferencesEqual": true,
+          "generatedBytesEqual": true,
+          "incrementalLogitsEqual": true,
+          "maxAbs": 0.0,
+          "meanAbs": 0.0,
+          "positions": 71
+        },
+        {
+          "category": "turkish",
+          "finalStateDifferencesEqual": true,
+          "generatedBytesEqual": true,
+          "incrementalLogitsEqual": true,
+          "maxAbs": 0.0,
+          "meanAbs": 0.0,
+          "positions": 77
+        },
+        {
+          "category": "ordinary",
+          "finalStateDifferencesEqual": true,
+          "generatedBytesEqual": true,
+          "incrementalLogitsEqual": true,
+          "maxAbs": 0.0,
+          "meanAbs": 0.0,
+          "positions": 77
+        }
+      ],
+      "sameCheckpoint": true,
+      "seed": 290501
+    },
+    {
+      "arm": "B",
+      "rows": [
+        {
+          "category": "english",
+          "finalStateDifferencesEqual": true,
+          "generatedBytesEqual": true,
+          "incrementalLogitsEqual": true,
+          "maxAbs": 0.0,
+          "meanAbs": 0.0,
+          "positions": 71
+        },
+        {
+          "category": "turkish",
+          "finalStateDifferencesEqual": true,
+          "generatedBytesEqual": true,
+          "incrementalLogitsEqual": true,
+          "maxAbs": 0.0,
+          "meanAbs": 0.0,
+          "positions": 77
+        },
+        {
+          "category": "ordinary",
+          "finalStateDifferencesEqual": true,
+          "generatedBytesEqual": true,
+          "incrementalLogitsEqual": true,
+          "maxAbs": 0.0,
+          "meanAbs": 0.0,
+          "positions": 77
+        }
+      ],
+      "sameCheckpoint": true,
+      "seed": 290501
+    },
+    {
+      "arm": "C",
+      "rows": [
+        {
+          "category": "english",
+          "finalStateDifferencesEqual": true,
+          "generatedBytesEqual": true,
+          "incrementalLogitsEqual": true,
+          "maxAbs": 0.0,
+          "meanAbs": 0.0,
+          "positions": 71
+        },
+        {
+          "category": "turkish",
+          "finalStateDifferencesEqual": true,
+          "generatedBytesEqual": true,
+          "incrementalLogitsEqual": true,
+          "maxAbs": 0.0,
+          "meanAbs": 0.0,
+          "positions": 77
+        },
+        {
+          "category": "ordinary",
+          "finalStateDifferencesEqual": true,
+          "generatedBytesEqual": true,
+          "incrementalLogitsEqual": true,
+          "maxAbs": 0.0,
+          "meanAbs": 0.0,
+          "positions": 77
+        }
+      ],
+      "sameCheckpoint": true,
+      "seed": 290501
+    },
+    {
+      "arm": "D",
+      "rows": [
+        {
+          "category": "english",
+          "finalStateDifferencesEqual": true,
+          "generatedBytesEqual": true,
+          "incrementalLogitsEqual": true,
+          "maxAbs": 0.0,
+          "meanAbs": 0.0,
+          "positions": 71
+        },
+        {
+          "category": "turkish",
+          "finalStateDifferencesEqual": true,
+          "generatedBytesEqual": true,
+          "incrementalLogitsEqual": true,
+          "maxAbs": 0.0,
+          "meanAbs": 0.0,
+          "positions": 77
+        },
+        {
+          "category": "ordinary",
+          "finalStateDifferencesEqual": true,
+          "generatedBytesEqual": true,
+          "incrementalLogitsEqual": true,
+          "maxAbs": 0.0,
+          "meanAbs": 0.0,
+          "positions": 77
+        }
+      ],
+      "sameCheckpoint": true,
+      "seed": 290501
+    },
+    {
+      "arm": "W",
+      "rows": [
+        {
+          "category": "english",
+          "finalStateDifferencesEqual": true,
+          "generatedBytesEqual": true,
+          "incrementalLogitsEqual": true,
+          "maxAbs": 0.0,
+          "meanAbs": 0.0,
+          "positions": 71
+        },
+        {
+          "category": "turkish",
+          "finalStateDifferencesEqual": true,
+          "generatedBytesEqual": true,
+          "incrementalLogitsEqual": true,
+          "maxAbs": 0.0,
+          "meanAbs": 0.0,
+          "positions": 77
+        },
+        {
+          "category": "ordinary",
+          "finalStateDifferencesEqual": true,
+          "generatedBytesEqual": true,
+          "incrementalLogitsEqual": true,
+          "maxAbs": 0.0,
+          "meanAbs": 0.0,
+          "positions": 77
+        }
+      ],
+      "sameCheckpoint": true,
+      "seed": 290502
+    },
+    {
+      "arm": "B",
+      "rows": [
+        {
+          "category": "english",
+          "finalStateDifferencesEqual": true,
+          "generatedBytesEqual": true,
+          "incrementalLogitsEqual": true,
+          "maxAbs": 0.0,
+          "meanAbs": 0.0,
+          "positions": 71
+        },
+        {
+          "category": "turkish",
+          "finalStateDifferencesEqual": true,
+          "generatedBytesEqual": true,
+          "incrementalLogitsEqual": true,
+          "maxAbs": 0.0,
+          "meanAbs": 0.0,
+          "positions": 77
+        },
+        {
+          "category": "ordinary",
+          "finalStateDifferencesEqual": true,
+          "generatedBytesEqual": true,
+          "incrementalLogitsEqual": true,
+          "maxAbs": 0.0,
+          "meanAbs": 0.0,
+          "positions": 77
+        }
+      ],
+      "sameCheckpoint": true,
+      "seed": 290502
+    },
+    {
+      "arm": "C",
+      "rows": [
+        {
+          "category": "english",
+          "finalStateDifferencesEqual": true,
+          "generatedBytesEqual": true,
+          "incrementalLogitsEqual": true,
+          "maxAbs": 0.0,
+          "meanAbs": 0.0,
+          "positions": 71
+        },
+        {
+          "category": "turkish",
+          "finalStateDifferencesEqual": true,
+          "generatedBytesEqual": true,
+          "incrementalLogitsEqual": true,
+          "maxAbs": 0.0,
+          "meanAbs": 0.0,
+          "positions": 77
+        },
+        {
+          "category": "ordinary",
+          "finalStateDifferencesEqual": true,
+          "generatedBytesEqual": true,
+          "incrementalLogitsEqual": true,
+          "maxAbs": 0.0,
+          "meanAbs": 0.0,
+          "positions": 77
+        }
+      ],
+      "sameCheckpoint": true,
+      "seed": 290502
+    },
+    {
+      "arm": "D",
+      "rows": [
+        {
+          "category": "english",
+          "finalStateDifferencesEqual": true,
+          "generatedBytesEqual": true,
+          "incrementalLogitsEqual": true,
+          "maxAbs": 0.0,
+          "meanAbs": 0.0,
+          "positions": 71
+        },
+        {
+          "category": "turkish",
+          "finalStateDifferencesEqual": true,
+          "generatedBytesEqual": true,
+          "incrementalLogitsEqual": true,
+          "maxAbs": 0.0,
+          "meanAbs": 0.0,
+          "positions": 77
+        },
+        {
+          "category": "ordinary",
+          "finalStateDifferencesEqual": true,
+          "generatedBytesEqual": true,
+          "incrementalLogitsEqual": true,
+          "maxAbs": 0.0,
+          "meanAbs": 0.0,
+          "positions": 77
+        }
+      ],
+      "sameCheckpoint": true,
+      "seed": 290502
+    },
+    {
+      "arm": "W",
+      "rows": [
+        {
+          "category": "english",
+          "finalStateDifferencesEqual": true,
+          "generatedBytesEqual": true,
+          "incrementalLogitsEqual": true,
+          "maxAbs": 0.0,
+          "meanAbs": 0.0,
+          "positions": 71
+        },
+        {
+          "category": "turkish",
+          "finalStateDifferencesEqual": true,
+          "generatedBytesEqual": true,
+          "incrementalLogitsEqual": true,
+          "maxAbs": 0.0,
+          "meanAbs": 0.0,
+          "positions": 77
+        },
+        {
+          "category": "ordinary",
+          "finalStateDifferencesEqual": true,
+          "generatedBytesEqual": true,
+          "incrementalLogitsEqual": true,
+          "maxAbs": 0.0,
+          "meanAbs": 0.0,
+          "positions": 77
+        }
+      ],
+      "sameCheckpoint": true,
+      "seed": 290503
+    },
+    {
+      "arm": "B",
+      "rows": [
+        {
+          "category": "english",
+          "finalStateDifferencesEqual": true,
+          "generatedBytesEqual": true,
+          "incrementalLogitsEqual": true,
+          "maxAbs": 0.0,
+          "meanAbs": 0.0,
+          "positions": 71
+        },
+        {
+          "category": "turkish",
+          "finalStateDifferencesEqual": true,
+          "generatedBytesEqual": true,
+          "incrementalLogitsEqual": true,
+          "maxAbs": 0.0,
+          "meanAbs": 0.0,
+          "positions": 77
+        },
+        {
+          "category": "ordinary",
+          "finalStateDifferencesEqual": true,
+          "generatedBytesEqual": true,
+          "incrementalLogitsEqual": true,
+          "maxAbs": 0.0,
+          "meanAbs": 0.0,
+          "positions": 77
+        }
+      ],
+      "sameCheckpoint": true,
+      "seed": 290503
+    },
+    {
+      "arm": "C",
+      "rows": [
+        {
+          "category": "english",
+          "finalStateDifferencesEqual": true,
+          "generatedBytesEqual": true,
+          "incrementalLogitsEqual": true,
+          "maxAbs": 0.0,
+          "meanAbs": 0.0,
+          "positions": 71
+        },
+        {
+          "category": "turkish",
+          "finalStateDifferencesEqual": true,
+          "generatedBytesEqual": true,
+          "incrementalLogitsEqual": true,
+          "maxAbs": 0.0,
+          "meanAbs": 0.0,
+          "positions": 77
+        },
+        {
+          "category": "ordinary",
+          "finalStateDifferencesEqual": true,
+          "generatedBytesEqual": true,
+          "incrementalLogitsEqual": true,
+          "maxAbs": 0.0,
+          "meanAbs": 0.0,
+          "positions": 77
+        }
+      ],
+      "sameCheckpoint": true,
+      "seed": 290503
+    },
+    {
+      "arm": "D",
+      "rows": [
+        {
+          "category": "english",
+          "finalStateDifferencesEqual": true,
+          "generatedBytesEqual": true,
+          "incrementalLogitsEqual": true,
+          "maxAbs": 0.0,
+          "meanAbs": 0.0,
+          "positions": 71
+        },
+        {
+          "category": "turkish",
+          "finalStateDifferencesEqual": true,
+          "generatedBytesEqual": true,
+          "incrementalLogitsEqual": true,
+          "maxAbs": 0.0,
+          "meanAbs": 0.0,
+          "positions": 77
+        },
+        {
+          "category": "ordinary",
+          "finalStateDifferencesEqual": true,
+          "generatedBytesEqual": true,
+          "incrementalLogitsEqual": true,
+          "maxAbs": 0.0,
+          "meanAbs": 0.0,
+          "positions": 77
+        }
+      ],
+      "sameCheckpoint": true,
+      "seed": 290503
+    }
+  ],
+  "withinControl": [
+    {
+      "category": "english",
+      "crossLengthPrefixMax": 0.0001220703125,
+      "fullStepArgmaxDisagreementCount": 0,
+      "fullStepMaxAbs": 0.00030517578125,
+      "fullStepMeanAbs": 4.8372913406374005e-06,
+      "futurePrefixMax": 0,
+      "seed": 290501,
+      "stateTensorMax": 2.86102294921875e-06
+    },
+    {
+      "category": "turkish",
+      "crossLengthPrefixMax": 0,
+      "fullStepArgmaxDisagreementCount": 0,
+      "fullStepMaxAbs": 0.000244140625,
+      "fullStepMeanAbs": 4.6226017313449695e-06,
+      "futurePrefixMax": 0,
+      "seed": 290501,
+      "stateTensorMax": 4.291534423828125e-06
+    },
+    {
+      "category": "ordinary",
+      "crossLengthPrefixMax": 0,
+      "fullStepArgmaxDisagreementCount": 0,
+      "fullStepMaxAbs": 0.000244140625,
+      "fullStepMeanAbs": 5.048550504110592e-06,
+      "futurePrefixMax": 0,
+      "seed": 290501,
+      "stateTensorMax": 3.0994415283203125e-06
+    },
+    {
+      "category": "english",
+      "crossLengthPrefixMax": 0.0001220703125,
+      "fullStepArgmaxDisagreementCount": 0,
+      "fullStepMaxAbs": 0.00030517578125,
+      "fullStepMeanAbs": 4.8372913406374005e-06,
+      "futurePrefixMax": 0,
+      "seed": 290502,
+      "stateTensorMax": 2.86102294921875e-06
+    },
+    {
+      "category": "turkish",
+      "crossLengthPrefixMax": 0,
+      "fullStepArgmaxDisagreementCount": 0,
+      "fullStepMaxAbs": 0.000244140625,
+      "fullStepMeanAbs": 4.6226017313449695e-06,
+      "futurePrefixMax": 0,
+      "seed": 290502,
+      "stateTensorMax": 4.291534423828125e-06
+    },
+    {
+      "category": "ordinary",
+      "crossLengthPrefixMax": 0,
+      "fullStepArgmaxDisagreementCount": 0,
+      "fullStepMaxAbs": 0.000244140625,
+      "fullStepMeanAbs": 5.048550504110592e-06,
+      "futurePrefixMax": 0,
+      "seed": 290502,
+      "stateTensorMax": 3.0994415283203125e-06
+    },
+    {
+      "category": "english",
+      "crossLengthPrefixMax": 0.0001220703125,
+      "fullStepArgmaxDisagreementCount": 0,
+      "fullStepMaxAbs": 0.00030517578125,
+      "fullStepMeanAbs": 4.8372913406374005e-06,
+      "futurePrefixMax": 0,
+      "seed": 290503,
+      "stateTensorMax": 2.86102294921875e-06
+    },
+    {
+      "category": "turkish",
+      "crossLengthPrefixMax": 0,
+      "fullStepArgmaxDisagreementCount": 0,
+      "fullStepMaxAbs": 0.000244140625,
+      "fullStepMeanAbs": 4.6226017313449695e-06,
+      "futurePrefixMax": 0,
+      "seed": 290503,
+      "stateTensorMax": 4.291534423828125e-06
+    },
+    {
+      "category": "ordinary",
+      "crossLengthPrefixMax": 0,
+      "fullStepArgmaxDisagreementCount": 0,
+      "fullStepMaxAbs": 0.000244140625,
+      "fullStepMeanAbs": 5.048550504110592e-06,
+      "futurePrefixMax": 0,
+      "seed": 290503,
+      "stateTensorMax": 3.0994415283203125e-06
+    }
+  ]
+}

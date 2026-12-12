@@ -1,0 +1,16 @@
+# Phase 29A-R2 failure register
+
+The frozen R2 protocol and the historical Phase 29 acceptance criteria remain in force. Each item below is an observed limitation, not a revised threshold.
+
+| ID | Observation | Evidence | Decision |
+| --- | --- | --- | --- |
+| R2-01 | Small train-only contradictory sets are learnable, but the result does not transfer reliably to changed contexts. Both random and pretrained V2/V3 starts reached 128/128 at the 2,000-step ceiling; attribute replacement and contradictory correction were 0/2 in the isolated free-generation probes. | `minimal_binding_capacity.json`, `generalization_results.json` | Capacity proof only; semantic gate remains blocked. |
+| R2-02 | Long delayed recall fails. V2 generated both variants correctly at 16 bytes but 0/2 by 64; V3 was 1/2 at 64 and 0/2 from 128 through 1024. | `generalization_results.json`, `trained_state_retention.json` | Retention and state-to-output transfer remain research targets. |
+| R2-03 | In the two-pair overfit, zeroing relational matrix state still gave 2/2, while zeroing temporal state gave 0/2. This does not establish that relational memory is globally useless. | `architecture_ablation.json` | Do not add or promote an unneeded matrix path based on the tiny task. |
+| R2-04 | V3 free generation was unstable across identical bounded probes: the first 100-step follow-up gave 1/2 (`greeen`); the first 400-step multi-entity result was 2/2 and the later state-instrumented 400-step result 1/2. | `generalization_initial_v3_100.json`, `generalization_v3_400_initial.json`, `generalization_results.json`, `generalization_addendum.md` | Treat the 2-pair results as diagnostic and replicate before stronger claims. |
+| R2-05 | None of the 12 controlled 100-step arm runs reached the frozen 2/20 development expansion threshold. Arm B reached 1/20 for two seeds but solved different pairs; D reached 1/20 for one seed. | `training_cost.json`, `answer_discrimination_*.json` | No 400-step arm extension or official semantic gate opening. |
+| R2-06 | All four seed-291201 controlled checkpoints regressed on matched general-language partitions. Test BPB rose from 2.0613 baseline to 2.4298–2.4909. Seen-training repository QA remained 0/8; held-out symbol validation 0/25 is not a memorization test. | `retention_*.json`, `general_language_retention.json` | No candidate promotion. These matched R2 diagnostics do not replace historical Gate H/I. |
+| R2-07 | The strict 0.0001 reset comparison failed: max raw-logit difference 0.000152588 (Swift reference 0.000183105). The established raw-logit tolerance 0.02 passed. Future-prefix leakage was exactly zero; all seven gradient checks passed 0.05. | `numerical_validation.json`, `gradient_validation.json` | Record both thresholds; investigate reset rounding before any modified path is promoted. |
+| R2-08 | The original capacity run did not parse the macOS system memory-pressure label. RSS and Metal allocation were recorded; supplementary native samples are separate. | `minimal_binding_capacity.json`, `resource_observations.json`, `reproducibility.md` | Parser corrected in source; no retroactive alteration of run data. |
+
+Historical gates C–J remain failed or unverified in the inherited acceptance matrix. The R2 verdict is **BLOCKED**. No official Phase 29 start or production promotion occurred.

@@ -1,0 +1,80 @@
+{
+  "conditions" : {
+    "normal" : {
+      "bothCorrectPairs" : 200,
+      "bothCorrectWilson95" : {
+        "lower" : 0.98115467362273345,
+        "upper" : 1
+      },
+      "evaluationSeconds" : 1.1837990283966064,
+      "generation" : "independent unrestricted greedy; max 12 bytes; exact one-byte answer",
+      "identicalOutputPairs" : 0,
+      "individualCorrect" : 400,
+      "pairCount" : 200,
+      "rows" : [
+
+      ],
+      "validOneByteVariants" : 400
+    },
+    "readoutDisabled" : {
+      "bothCorrectPairs" : 0,
+      "bothCorrectWilson95" : {
+        "lower" : 1.7347234759768071e-18,
+        "upper" : 0.018845326377266575
+      },
+      "evaluationSeconds" : 1.2043709754943848,
+      "generation" : "independent unrestricted greedy; max 12 bytes; exact one-byte answer",
+      "identicalOutputPairs" : 200,
+      "individualCorrect" : 200,
+      "pairCount" : 200,
+      "rows" : [
+
+      ],
+      "validOneByteVariants" : 400
+    },
+    "readsDisabled" : {
+      "bothCorrectPairs" : 0,
+      "bothCorrectWilson95" : {
+        "lower" : 1.7347234759768071e-18,
+        "upper" : 0.018845326377266575
+      },
+      "evaluationSeconds" : 1.1955291032791138,
+      "generation" : "independent unrestricted greedy; max 12 bytes; exact one-byte answer",
+      "identicalOutputPairs" : 200,
+      "individualCorrect" : 200,
+      "pairCount" : 200,
+      "rows" : [
+
+      ],
+      "validOneByteVariants" : 400
+    },
+    "writesDisabled" : {
+      "bothCorrectPairs" : 0,
+      "bothCorrectWilson95" : {
+        "lower" : 1.7347234759768071e-18,
+        "upper" : 0.018845326377266575
+      },
+      "evaluationSeconds" : 1.1762640476226807,
+      "generation" : "independent unrestricted greedy; max 12 bytes; exact one-byte answer",
+      "identicalOutputPairs" : 200,
+      "individualCorrect" : 200,
+      "pairCount" : 200,
+      "rows" : [
+
+      ],
+      "validOneByteVariants" : 400
+    }
+  },
+  "limit" : "Integrated architecture was not eligible; standalone ablation cannot establish combined-output causality",
+  "mode" : "memory",
+  "notRun" : [
+    "sharedAddressProjectionDisabled",
+    "additiveWrite",
+    "learnedWriteBoundaryDisabled",
+    "stateExchange",
+    "zeroState"
+  ],
+  "seed" : 291401,
+  "stage" : "standalone only",
+  "steps" : 2000
+}

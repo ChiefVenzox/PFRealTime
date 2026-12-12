@@ -1,0 +1,15 @@
+{
+  "checkpointSHA256" : null,
+  "error" : null,
+  "phase" : "completed",
+  "step" : 0,
+  "stopSignal" : null,
+  "transitions" : [
+    "prepare:idle:0->preparing:0",
+    "begin:preparing:0->running:0",
+    "evaluate:running:0->evaluating:0",
+    "checkpoint:evaluating:0->checkpointing:0",
+    "verify:checkpointing:0->verifyingCheckpoint:0",
+    "complete:verifyingCheckpoint:0->completed:0"
+  ]
+}

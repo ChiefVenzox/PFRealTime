@@ -1,0 +1,14 @@
+{
+  "backboneFrozen" : true,
+  "beta1" : 0.90000000000000002,
+  "beta2" : 0.995,
+  "clipNorm" : 1,
+  "datasetGeneratorVersion" : 1,
+  "epsilon" : 1e-08,
+  "generalLanguageReplayTargets" : 0,
+  "learningRate" : 0.001,
+  "mode" : "memory",
+  "seed" : 291401,
+  "steps" : 2000,
+  "weightDecay" : 0
+}

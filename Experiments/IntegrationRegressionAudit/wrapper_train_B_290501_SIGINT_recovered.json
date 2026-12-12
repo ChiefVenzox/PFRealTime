@@ -1,0 +1,25 @@
+{
+  "kind" : "swiftstate-only",
+  "lastObservedStep" : 100,
+  "outputLineCount" : 93,
+  "outputVerifiedSHA256" : null,
+  "postVerificationSeconds" : 9.5367431640625e-07,
+  "signal" : null,
+  "source" : "\/Users\/hakankaba\/Desktop\/Diğer Projeler\/PFRealTime\/Experiments\/IntegrationRegressionAudit\/checkpoint_copies\/runs\/train_B_290501_SIGINT\/latest",
+  "sourceVerifiedSHA256" : null,
+  "wallSeconds" : 6.1929850578308105,
+  "workerCommand" : [
+    "\/Users\/hakankaba\/Desktop\/Diğer Projeler\/PFRealTime\/.build\/release\/pfregressionaudit",
+    "train",
+    "\/Users\/hakankaba\/Desktop\/Diğer Projeler\/PFRealTime\/Experiments\/IntegrationRegressionAudit\/checkpoint_copies\/runs\/train_B_290501_SIGINT\/latest",
+    "\/Users\/hakankaba\/Desktop\/Diğer Projeler\/PFRealTime\/Experiments\/IntegrationRegressionAudit\/tapes\/general_290501.json",
+    "290501",
+    "B_290501_SIGINT_recovered",
+    "8",
+    "100",
+    "\/Users\/hakankaba\/Desktop\/Diğer Projeler\/PFRealTime\/Experiments\/IntegrationRegressionAudit\/checkpoint_copies\/runs\/train_B_290501_SIGINT_recovered",
+    "--checkpoint-dir",
+    "\/Users\/hakankaba\/Desktop\/Diğer Projeler\/PFRealTime\/Experiments\/IntegrationRegressionAudit\/checkpoint_copies\/runs\/train_B_290501_SIGINT_recovered"
+  ],
+  "workerExit" : 0
+}

@@ -1,0 +1,41 @@
+{
+  "pass": true,
+  "files": [
+    {
+      "file": "metadata.json",
+      "sourceSHA256": "e8bfe81c4a8f258a569cfefeb5a8dd5f636a5f52de82c57274fab7b808cba719",
+      "copySHA256": "e8bfe81c4a8f258a569cfefeb5a8dd5f636a5f52de82c57274fab7b808cba719",
+      "sameInode": false,
+      "bytes": 567
+    },
+    {
+      "file": "optimizer_state.bin",
+      "sourceSHA256": "04d1d4c81d30662ac1bdaa25017c1c7b7f16e72c63387067f858e0581a167abe",
+      "copySHA256": "04d1d4c81d30662ac1bdaa25017c1c7b7f16e72c63387067f858e0581a167abe",
+      "sameInode": false,
+      "bytes": 81049909
+    },
+    {
+      "file": "recurrent_state.bin",
+      "sourceSHA256": "0ba84536314d4c129bc281e80b82f82413637e4725bcff362de2362a4462d6d3",
+      "copySHA256": "0ba84536314d4c129bc281e80b82f82413637e4725bcff362de2362a4462d6d3",
+      "sameInode": false,
+      "bytes": 34284
+    },
+    {
+      "file": "shapes.json",
+      "sourceSHA256": "2fd28a1bb95d871520ef551720ae2ceae5304c0975636422b2e0c28662c8d747",
+      "copySHA256": "2fd28a1bb95d871520ef551720ae2ceae5304c0975636422b2e0c28662c8d747",
+      "sameInode": false,
+      "bytes": 1597
+    },
+    {
+      "file": "weights.bin",
+      "sourceSHA256": "dac3d207259b74609fc5fe4e626aea4d3336791cfa17459334dd5618ce5d295d",
+      "copySHA256": "dac3d207259b74609fc5fe4e626aea4d3336791cfa17459334dd5618ce5d295d",
+      "sameInode": false,
+      "bytes": 131695960
+    }
+  ],
+  "copyReadOnly": true
+}

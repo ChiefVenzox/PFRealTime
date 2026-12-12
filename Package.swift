@@ -19,6 +19,11 @@ let package = Package(
         .executable(name: "pfphase28math", targets: ["PFPhase28MathCLI"]),
         .executable(name: "pfphase28ar1", targets: ["PFPhase28AR1CLI"]),
         .executable(name: "pfphase29", targets: ["PFPhase29CLI"]),
+        .executable(name: "pfphase29ar1", targets: ["PFPhase29AR1CLI"]),
+        .executable(name: "pfphase29ar2", targets: ["PFPhase29AR2CLI"]),
+        .executable(name: "pfphase29ar3", targets: ["PFPhase29AR3CLI"]),
+        .executable(name: "pfphase29ar4", targets: ["PFPhase29AR4CLI"]),
+        .executable(name: "pfregressionaudit", targets: ["PFRegressionAuditCLI"]),
     ],
     dependencies: [
         .package(url: "https://github.com/ml-explore/mlx-swift", "0.31.1"..."0.31.6"),
@@ -161,6 +166,41 @@ let package = Package(
                            .product(name: "MLX", package: "mlx-swift"),
                            .product(name: "MLXRandom", package: "mlx-swift")],
             path: "Experiments/Phase29/Sources"
+        ),
+        .executableTarget(
+            name: "PFPhase29AR1CLI",
+            dependencies: ["PFCore", "PFByteEngine", "PFNeural", "PFTraining",
+                           .product(name: "MLX", package: "mlx-swift"),
+                           .product(name: "MLXRandom", package: "mlx-swift")],
+            path: "Experiments/Phase29AR1/Sources"
+        ),
+        .executableTarget(
+            name: "PFPhase29AR2CLI",
+            dependencies: ["PFCore", "PFByteEngine", "PFNeural", "PFTraining",
+                           .product(name: "MLX", package: "mlx-swift"),
+                           .product(name: "MLXRandom", package: "mlx-swift")],
+            path: "Experiments/Phase29AR2/Sources"
+        ),
+        .executableTarget(
+            name: "PFPhase29AR3CLI",
+            dependencies: ["PFCore", "PFByteEngine", "PFNeural", "PFTraining",
+                           .product(name: "MLX", package: "mlx-swift"),
+                           .product(name: "MLXRandom", package: "mlx-swift")],
+            path: "Experiments/Phase29AR3/Sources"
+        ),
+        .executableTarget(
+            name: "PFPhase29AR4CLI",
+            dependencies: ["PFCore", "PFByteEngine", "PFNeural", "PFTraining",
+                           .product(name: "MLX", package: "mlx-swift"),
+                           .product(name: "MLXRandom", package: "mlx-swift")],
+            path: "Experiments/Phase29AR4/Sources"
+        ),
+        .executableTarget(
+            name: "PFRegressionAuditCLI",
+            dependencies: ["PFCore", "PFByteEngine", "PFNeural", "PFTraining",
+                           .product(name: "MLX", package: "mlx-swift"),
+                           .product(name: "MLXRandom", package: "mlx-swift")],
+            path: "Experiments/IntegrationRegressionAudit/Sources"
         ),
 
         // Unit & Integration Tests

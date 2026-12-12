@@ -1,0 +1,196 @@
+[
+  {
+    "name": "root_build",
+    "command": [
+      "swift",
+      "build",
+      "-c",
+      "release"
+    ],
+    "exitCode": 0,
+    "log": "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/root_build.log"
+  },
+  {
+    "name": "root_full_test_1",
+    "command": [
+      "swift",
+      "test"
+    ],
+    "exitCode": 0,
+    "log": "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/root_full_test_1.log"
+  },
+  {
+    "name": "root_full_test_2",
+    "command": [
+      "swift",
+      "test"
+    ],
+    "exitCode": 0,
+    "log": "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/root_full_test_2.log"
+  },
+  {
+    "name": "root_full_test_3",
+    "command": [
+      "swift",
+      "test"
+    ],
+    "exitCode": 0,
+    "log": "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/root_full_test_3.log"
+  },
+  {
+    "name": "depth_equivalence_1",
+    "command": [
+      "swift",
+      "test",
+      "--filter",
+      "LanguageLearningTests.testFunctionPreservingDepthExpansionEquivalence"
+    ],
+    "exitCode": 0,
+    "log": "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/depth_equivalence_1.log"
+  },
+  {
+    "name": "depth_equivalence_2",
+    "command": [
+      "swift",
+      "test",
+      "--filter",
+      "LanguageLearningTests.testFunctionPreservingDepthExpansionEquivalence"
+    ],
+    "exitCode": 0,
+    "log": "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/depth_equivalence_2.log"
+  },
+  {
+    "name": "depth_equivalence_3",
+    "command": [
+      "swift",
+      "test",
+      "--filter",
+      "LanguageLearningTests.testFunctionPreservingDepthExpansionEquivalence"
+    ],
+    "exitCode": 0,
+    "log": "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/depth_equivalence_3.log"
+  },
+  {
+    "name": "depth_equivalence_4",
+    "command": [
+      "swift",
+      "test",
+      "--filter",
+      "LanguageLearningTests.testFunctionPreservingDepthExpansionEquivalence"
+    ],
+    "exitCode": 0,
+    "log": "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/depth_equivalence_4.log"
+  },
+  {
+    "name": "depth_equivalence_5",
+    "command": [
+      "swift",
+      "test",
+      "--filter",
+      "LanguageLearningTests.testFunctionPreservingDepthExpansionEquivalence"
+    ],
+    "exitCode": 0,
+    "log": "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/depth_equivalence_5.log"
+  },
+  {
+    "name": "depth_equivalence_6",
+    "command": [
+      "swift",
+      "test",
+      "--filter",
+      "LanguageLearningTests.testFunctionPreservingDepthExpansionEquivalence"
+    ],
+    "exitCode": 0,
+    "log": "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/depth_equivalence_6.log"
+  },
+  {
+    "name": "depth_equivalence_7",
+    "command": [
+      "swift",
+      "test",
+      "--filter",
+      "LanguageLearningTests.testFunctionPreservingDepthExpansionEquivalence"
+    ],
+    "exitCode": 0,
+    "log": "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/depth_equivalence_7.log"
+  },
+  {
+    "name": "depth_equivalence_8",
+    "command": [
+      "swift",
+      "test",
+      "--filter",
+      "LanguageLearningTests.testFunctionPreservingDepthExpansionEquivalence"
+    ],
+    "exitCode": 0,
+    "log": "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/depth_equivalence_8.log"
+  },
+  {
+    "name": "depth_equivalence_9",
+    "command": [
+      "swift",
+      "test",
+      "--filter",
+      "LanguageLearningTests.testFunctionPreservingDepthExpansionEquivalence"
+    ],
+    "exitCode": 0,
+    "log": "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/depth_equivalence_9.log"
+  },
+  {
+    "name": "depth_equivalence_10",
+    "command": [
+      "swift",
+      "test",
+      "--filter",
+      "LanguageLearningTests.testFunctionPreservingDepthExpansionEquivalence"
+    ],
+    "exitCode": 0,
+    "log": "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/depth_equivalence_10.log"
+  },
+  {
+    "name": "depth_equivalence_11",
+    "command": [
+      "swift",
+      "test",
+      "--filter",
+      "LanguageLearningTests.testFunctionPreservingDepthExpansionEquivalence"
+    ],
+    "exitCode": 0,
+    "log": "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/depth_equivalence_11.log"
+  },
+  {
+    "name": "depth_equivalence_12",
+    "command": [
+      "swift",
+      "test",
+      "--filter",
+      "LanguageLearningTests.testFunctionPreservingDepthExpansionEquivalence"
+    ],
+    "exitCode": 0,
+    "log": "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/depth_equivalence_12.log"
+  },
+  {
+    "name": "control_build",
+    "command": [
+      "swift",
+      "build",
+      "--package-path",
+      "Integrations/PFControlPlane",
+      "-c",
+      "release"
+    ],
+    "exitCode": 0,
+    "log": "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/control_build.log"
+  },
+  {
+    "name": "control_test",
+    "command": [
+      "swift",
+      "test",
+      "--package-path",
+      "Integrations/PFControlPlane"
+    ],
+    "exitCode": 0,
+    "log": "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/control_test.log"
+  }
+]

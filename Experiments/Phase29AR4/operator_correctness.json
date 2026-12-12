@@ -1,0 +1,17 @@
+{
+  "beta" : [
+    1,
+    1,
+    0.75
+  ],
+  "keyDim" : 32,
+  "metalReferenceMemoryL2" : 0,
+  "metalReferenceReadoutL2" : 0,
+  "operator" : "existing PFDeltaRuleMetalEngine; corrective Delta rule, not a new mathematical invention",
+  "orthogonalAssociationPreserved" : true,
+  "pass" : true,
+  "resetFinalMemoryL2" : 0,
+  "sameKeyNewValueWeight" : 0.75,
+  "sameKeySelectiveOverwrite" : true,
+  "valueDim" : 8
+}

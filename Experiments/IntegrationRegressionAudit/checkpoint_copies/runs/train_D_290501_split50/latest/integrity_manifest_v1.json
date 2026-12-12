@@ -1,0 +1,37 @@
+{
+  "architecture" : "PFUnifiedNeuralArchitectureV3-10M-Delta",
+  "files" : [
+    {
+      "bytes" : 578,
+      "name" : "metadata.json",
+      "sha256" : "8a9f0dce73626ffa4135f804da97fe6ae170e48fedab823ee74953a262deb925"
+    },
+    {
+      "bytes" : 1597,
+      "name" : "shapes.json",
+      "sha256" : "2fd28a1bb95d871520ef551720ae2ceae5304c0975636422b2e0c28662c8d747"
+    },
+    {
+      "bytes" : 131695960,
+      "name" : "weights.bin",
+      "sha256" : "e6eb660943be184694d15e4105938dc92aeebb9537300318365a9ab11d0de0d1"
+    },
+    {
+      "bytes" : 81049835,
+      "name" : "optimizer_state.bin",
+      "sha256" : "edf3bed6aa04f59b41d50ae3adb12dc5c0e43fa07f6c71fd4d96850d4dce3fc2"
+    },
+    {
+      "bytes" : 374850,
+      "name" : "recurrent_state.bin",
+      "sha256" : "c8841a8231dc71f7a6a314c5966e444574411e373af5344371e871095c310777"
+    },
+    {
+      "bytes" : 38,
+      "name" : "scheduler_state.json",
+      "sha256" : "b61e6c069ce35c6f61d1eb702498f48c330fa336b98c72ebf3687c261fc264be"
+    }
+  ],
+  "schemaVersion" : 1,
+  "step" : 176932
+}

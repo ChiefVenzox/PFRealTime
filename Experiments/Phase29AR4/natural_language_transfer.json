@@ -1,0 +1,56 @@
+{
+  "datasetAudit": {
+    "answerFrequencies": {
+      "a": 96,
+      "b": 95,
+      "c": 99,
+      "d": 110
+    },
+    "languages": [
+      "en",
+      "tr"
+    ],
+    "lexicallyMatchedPairs": 200,
+    "naturalTemplatesPerLanguage": 2,
+    "pairCount": 200,
+    "pass": true,
+    "referenceSolvedPairs": 200,
+    "seed": 291508,
+    "status": "supplemental_post_training_no_selection",
+    "uniquePrompts": 400
+  },
+  "notPartOfFrozenSelection": true,
+  "rawEvidence": [
+    "natural_transfer_memory_seed291401_steps2000.json",
+    "natural_transfer_recurrent_seed291401_steps2000.json"
+  ],
+  "results": {
+    "memory": {
+      "bothCorrectPairs": 0,
+      "bothCorrectWilson95": {
+        "lower": 1.734723475976807e-18,
+        "upper": 0.018845326377266575
+      },
+      "evaluationSeconds": 2.2376949787139893,
+      "generation": "independent unrestricted greedy; max 12 bytes; exact one-byte answer",
+      "identicalOutputPairs": 200,
+      "individualCorrect": 0,
+      "pairCount": 200,
+      "validOneByteVariants": 0
+    },
+    "recurrent": {
+      "bothCorrectPairs": 4,
+      "bothCorrectWilson95": {
+        "lower": 0.0078044264163494685,
+        "upper": 0.050287086905826436
+      },
+      "evaluationSeconds": 0.8906939029693604,
+      "generation": "independent unrestricted greedy; max 12 bytes; exact one-byte answer",
+      "identicalOutputPairs": 152,
+      "individualCorrect": 73,
+      "pairCount": 200,
+      "validOneByteVariants": 283
+    }
+  },
+  "status": "supplemental_post_training_no_selection"
+}

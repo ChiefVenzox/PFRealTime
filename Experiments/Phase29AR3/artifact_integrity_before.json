@@ -1,0 +1,742 @@
+{
+  "comparison": {
+    "allPreserved": true,
+    "changed": [],
+    "performed": false
+  },
+  "entries": {
+    "Docs/en/PHASE_29A_R1_CAUSAL_STATE_BINDING.md": {
+      "bytes": 7839,
+      "sha256": "efcd6940738d75967c12fd6642e45e97ae5a5746ace3a737c722a8882f7168d4"
+    },
+    "Docs/en/PHASE_29A_R1_CAUSAL_STATE_BINDING.pdf": {
+      "bytes": 44810,
+      "sha256": "239172b46800111770d6ccad538b236e9da2b527e613f977ccd215192926be7f"
+    },
+    "Docs/en/PHASE_29A_R2_NEURAL_BINDING_CAPACITY.md": {
+      "bytes": 7468,
+      "sha256": "fceb010f7ae9d7cff88af2293479e402fc8c38edf72fb7314c23b96c340e88ae"
+    },
+    "Docs/en/PHASE_29A_R2_NEURAL_BINDING_CAPACITY.pdf": {
+      "bytes": 39812,
+      "sha256": "a79f48501c5df27685afd6556408fd178551e578a60fbf6ee67ad9091c07a41b"
+    },
+    "Docs/tr/PHASE_29A_R1_CAUSAL_STATE_BINDING.md": {
+      "bytes": 8294,
+      "sha256": "56a933cf5a070ab9a3af9fa52051f96abda299895ce61ab1cce992f5c0c18604"
+    },
+    "Docs/tr/PHASE_29A_R1_CAUSAL_STATE_BINDING.pdf": {
+      "bytes": 48326,
+      "sha256": "f56435d773a00d09a3eb612a71703b14af099f0429b90fb3b986b716861631b1"
+    },
+    "Docs/tr/PHASE_29A_R2_NEURAL_BINDING_CAPACITY.md": {
+      "bytes": 7844,
+      "sha256": "c36750fdbde9c93395161d757de5c060b84db630b034d55886ed233d8d843ac3"
+    },
+    "Docs/tr/PHASE_29A_R2_NEURAL_BINDING_CAPACITY.pdf": {
+      "bytes": 48231,
+      "sha256": "55db41bf2149cd16e42272a73f56877818dc9d014109ef34a99f2513efdfc352"
+    },
+    "Experiments/Phase29AR1/BaselineIntegrity.swift": {
+      "bytes": 6844,
+      "sha256": "e9013d1df3d35e5ba50ec0d75f7bf8e2fa5fe9c2c5e534c025fcb014d038d5a5"
+    },
+    "Experiments/Phase29AR1/ReportPDF.swift": {
+      "bytes": 5793,
+      "sha256": "34f47dff57a55dccc2eaff9b1c563e428659a61df46dd7509a1e71cf37141227"
+    },
+    "Experiments/Phase29AR1/Sources/Capacity.swift": {
+      "bytes": 8205,
+      "sha256": "1b2ec4e27a84962d937379fd842b630c2f6187bc8d562e12506852dfb174d751"
+    },
+    "Experiments/Phase29AR1/Sources/CausalProbe.swift": {
+      "bytes": 23149,
+      "sha256": "9e78087b92f99e575622bbf245516b67ed23da04b6d594d37d7e73ed7248e1e5"
+    },
+    "Experiments/Phase29AR1/Sources/Common.swift": {
+      "bytes": 7655,
+      "sha256": "4b0b6a950fb3d86c034cbeedf9e23eae68360403a25cdb0b965364b1f3d7d90b"
+    },
+    "Experiments/Phase29AR1/Sources/Discrimination.swift": {
+      "bytes": 20890,
+      "sha256": "fcaf3ab6a1f2f19a0626d23bbb9f8afe3b5dbda6fa5ba278447f568c27b07f76"
+    },
+    "Experiments/Phase29AR1/Sources/GradientAudit.swift": {
+      "bytes": 7041,
+      "sha256": "71e0bcf690722255307755e366e3b6c04205c22574a82c33a09fe01c1f1cf433"
+    },
+    "Experiments/Phase29AR1/Sources/RepositoryAudit.swift": {
+      "bytes": 8794,
+      "sha256": "472fd3bc96add41d218825de0f0ff5b7eb04f910354ff108a9fa7f5c946eeba3"
+    },
+    "Experiments/Phase29AR1/Sources/main.swift": {
+      "bytes": 1210,
+      "sha256": "6d73a3071eb8f91964b9a0b44dc94287ff999e88a382e59083b750478c8f3b38"
+    },
+    "Experiments/Phase29AR1/acceptance_matrix.json": {
+      "bytes": 2275,
+      "sha256": "b97c1e067bbd407ce4cb18ea757dd521b2efb664513d6284f05c0567b3e85a8e"
+    },
+    "Experiments/Phase29AR1/answer_discrimination.json": {
+      "bytes": 6107,
+      "sha256": "d60f39c3662ff4fc7ec3fb6037c4fbb0c61b4b6e4e220905f67a5aeceba8a444"
+    },
+    "Experiments/Phase29AR1/answer_discrimination_A.json": {
+      "bytes": 23667,
+      "sha256": "2c4d876a059403c28c22410ec9a195d703488645b688f54e487745332a02ac59"
+    },
+    "Experiments/Phase29AR1/answer_discrimination_B.json": {
+      "bytes": 23834,
+      "sha256": "00c20f1e3b2426ca3901b76b29e833da1414507ca1e8bb3590e1cfc96ac65c72"
+    },
+    "Experiments/Phase29AR1/answer_discrimination_C.json": {
+      "bytes": 23738,
+      "sha256": "4d153ac1fab837dc54d1ed8fc76a003e3b85894c3d2dc0e03cb00fac6e34b674"
+    },
+    "Experiments/Phase29AR1/answer_discrimination_D.json": {
+      "bytes": 23918,
+      "sha256": "94e385fa5974ec2a62dfe26cca7f366debe4c2c14c9d9775b9e6cfb5822f4024"
+    },
+    "Experiments/Phase29AR1/answer_discrimination_baseline.json": {
+      "bytes": 28419,
+      "sha256": "501110208ca6ee973609917dafa57ba5657a41d6b53ab4c500a405a0e934d104"
+    },
+    "Experiments/Phase29AR1/baseline_discrimination.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Experiments/Phase29AR1/baseline_integrity.json": {
+      "bytes": 141099,
+      "sha256": "3ecaf4bd036b358fdd3eb71e79fdeae9701af9cf0cab89a128a5caa3cc8f8333"
+    },
+    "Experiments/Phase29AR1/baseline_integrity.log": {
+      "bytes": 307,
+      "sha256": "a289c9cc7877f17c1e1b251995ecc0b3af1fb06f218086305dd4effc51787795"
+    },
+    "Experiments/Phase29AR1/baseline_retention.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Experiments/Phase29AR1/build.log": {
+      "bytes": 7223,
+      "sha256": "afd7808c87a8a008458198728090f12c542d0165fdf825b59c67489367d1d309"
+    },
+    "Experiments/Phase29AR1/capacity.log": {
+      "bytes": 212,
+      "sha256": "3819f82387a9c6b31c70ff00f8d67c380e22a22fa1d94931a3f6e6e1c5ed1ac0"
+    },
+    "Experiments/Phase29AR1/causal_state_interventions.json": {
+      "bytes": 426910,
+      "sha256": "bcdf7efa3a0e736ffa28e5d883fe16026b5091cdb87781b25e7cb6dffe102259"
+    },
+    "Experiments/Phase29AR1/control_build.log": {
+      "bytes": 56,
+      "sha256": "5c2df6b50b0fe2adac1cb87953c45f03114a89feb14501b5c194a9d74427f6ad"
+    },
+    "Experiments/Phase29AR1/control_test.log": {
+      "bytes": 3393,
+      "sha256": "0075e54d00e6fb48e86b786936b966257e1ea9f71173fa66bae38c7d85943c9d"
+    },
+    "Experiments/Phase29AR1/failure_register.md": {
+      "bytes": 2459,
+      "sha256": "1b962a97bddcc1c5b5cbec9e5a89e6b62e7e4c474ccdc1412da74360c26ce190"
+    },
+    "Experiments/Phase29AR1/final_gate_summary.json": {
+      "bytes": 543,
+      "sha256": "3d5e7620a8f9f88069fc826862870da5006587c89449cdcfe5aecc1b7879bb34"
+    },
+    "Experiments/Phase29AR1/full_build.log": {
+      "bytes": 880,
+      "sha256": "b2e4ee2321e799a25988033bdcf568961f9f5aeac23b79ea258855418bf8fc2b"
+    },
+    "Experiments/Phase29AR1/general_language_retention.json": {
+      "bytes": 2579,
+      "sha256": "30732a35c82354c582373b5f5e849c6c446adf1e329696b9be129b43adf44f58"
+    },
+    "Experiments/Phase29AR1/general_language_retention_baseline.json": {
+      "bytes": 816,
+      "sha256": "7f69b8c0e61d088efa2d875cfce21b4295ec83048009a1767697174f62154b7c"
+    },
+    "Experiments/Phase29AR1/gradient_audit.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Experiments/Phase29AR1/gradient_flow.json": {
+      "bytes": 6520,
+      "sha256": "2b28abf7e7797667763576dd338ef4720c499bb23dc362781868c63ba968d68a"
+    },
+    "Experiments/Phase29AR1/integrity_after.json": {
+      "bytes": 145554,
+      "sha256": "fd44813c3717d2621ff38dfe9953feabfe74a3476697fa8edafa759576b9df09"
+    },
+    "Experiments/Phase29AR1/integrity_after.log": {
+      "bytes": 307,
+      "sha256": "0001e1409e2c6f197530dbcec18f2fd14d1ad8ff34692e42f9fe9c17ba59869c"
+    },
+    "Experiments/Phase29AR1/minimal_capacity.json": {
+      "bytes": 127599,
+      "sha256": "9b83fc6690b91f66963f5b10a9804b657945fbbb7125d4499ab81bec94bc335f"
+    },
+    "Experiments/Phase29AR1/minimal_capacity_progress.json": {
+      "bytes": 127504,
+      "sha256": "049ff5bfb728eb4a9f93e373c0c7461ca8326be89c44ed2986ab307d94859286"
+    },
+    "Experiments/Phase29AR1/progress_A.json": {
+      "bytes": 2140,
+      "sha256": "1d2f71b06c708de98c3fae6da0d86875997fbeefd64525473f684e4326f85553"
+    },
+    "Experiments/Phase29AR1/progress_B.json": {
+      "bytes": 2141,
+      "sha256": "523df4b499d05926bedcbf29747b50a14c69d76d3ad8219ac312c2024a06ea1f"
+    },
+    "Experiments/Phase29AR1/progress_C.json": {
+      "bytes": 2138,
+      "sha256": "65af6982f7a0dc28f329ba621e8ae803bfb4a2866d5bf8910b301418311e2575"
+    },
+    "Experiments/Phase29AR1/progress_D.json": {
+      "bytes": 2140,
+      "sha256": "06d66d7cb18ba1b5d25c32450fd51e8eba503fc76b753c241e4a495d8c50e320"
+    },
+    "Experiments/Phase29AR1/protocol.md": {
+      "bytes": 5604,
+      "sha256": "05c217a7d7476c8ca9c0eb829d5afe9d9ac61ea23ac8b6ea784ff03cb584975c"
+    },
+    "Experiments/Phase29AR1/readout_gain_sweep.json": {
+      "bytes": 6903,
+      "sha256": "ba09b9274274ab1384e7a68a1857c15db3bbcf6e97b0d29e249859bdbcee9a8c"
+    },
+    "Experiments/Phase29AR1/readout_sweep.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Experiments/Phase29AR1/repository_audit.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Experiments/Phase29AR1/repository_evaluate.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Experiments/Phase29AR1/repository_knowledge_evaluation.json": {
+      "bytes": 12100,
+      "sha256": "5d34216c0d493398d2cf68d10442ba274eadb49465a325163e9c4dda51014fb7"
+    },
+    "Experiments/Phase29AR1/repository_leakage_audit.json": {
+      "bytes": 4219,
+      "sha256": "1ed7cd35f67f19bbdf3cb779d9c31bdc0de0695a8dd337f7d0e7b64df61f1ab3"
+    },
+    "Experiments/Phase29AR1/reproducibility.md": {
+      "bytes": 2993,
+      "sha256": "2cf83262cd86495e866724b6875bf28e9a6ec1dd1d76ce7ab74da41e129a5d0a"
+    },
+    "Experiments/Phase29AR1/root_test.log": {
+      "bytes": 53756,
+      "sha256": "09591ec3acd3cfac48e5db4f34112a1b31d94c5ed08f91e794f7a934e67f97f3"
+    },
+    "Experiments/Phase29AR1/root_test_focused.log": {
+      "bytes": 3642,
+      "sha256": "dea0e11d940b74596a40df7fb937b188e5d8d4496516f3f3fa81de21b9b69bdb"
+    },
+    "Experiments/Phase29AR1/root_test_focused_parallel.log": {
+      "bytes": 4765,
+      "sha256": "1898cfd336ec8a2e5def7925b721eb8a16554dc333813e696fb943c962d743db"
+    },
+    "Experiments/Phase29AR1/state_audit.log": {
+      "bytes": 246,
+      "sha256": "9f881643d1cbb10aa158a6e831f7668ba20b54386b01271d470cc8c195f10463"
+    },
+    "Experiments/Phase29AR1/state_separability.json": {
+      "bytes": 1135968,
+      "sha256": "ffebde740024105a8c0ae0976b3932205b6f0baa79978dc9a0e26cebab6ba49d"
+    },
+    "Experiments/Phase29AR1/summarize.py": {
+      "bytes": 6389,
+      "sha256": "3f2e269da36a444c211168d79b605294f8e2c66aa3f736f6eb7d513c249922f4"
+    },
+    "Experiments/Phase29AR1/train_A.log": {
+      "bytes": 497,
+      "sha256": "6575315b5249a72e184eff3fdd187291a738f560f66b54a393312116047987c6"
+    },
+    "Experiments/Phase29AR1/train_B.log": {
+      "bytes": 489,
+      "sha256": "7ecc65a6b6e35ae7ac5bd54e4e5354381f062bad38e7be6da9aae126740839a5"
+    },
+    "Experiments/Phase29AR1/train_C.log": {
+      "bytes": 490,
+      "sha256": "1bfe44fc1217c11fdf1ef940fb5de38f372527b103f48402adbe167baa9ff6dc"
+    },
+    "Experiments/Phase29AR1/train_D.log": {
+      "bytes": 488,
+      "sha256": "3702c7eebbf5d016a4505d7add9326aaf183cd81dc6b25866653bb11ec1361ab"
+    },
+    "Experiments/Phase29AR1/training_A.json": {
+      "bytes": 3528,
+      "sha256": "bf4d74fb3cae977f88b78d4fff33f166dfbc00aef188229f1c76e22837ba3127"
+    },
+    "Experiments/Phase29AR1/training_B.json": {
+      "bytes": 3549,
+      "sha256": "0ff646008f44d064c9914709b249f8bd305fd6184b1a528802765930b68db3ff"
+    },
+    "Experiments/Phase29AR1/training_C.json": {
+      "bytes": 3549,
+      "sha256": "91dfb475e9cdc3ba05718c149d40935b9a37a6dbc9b5c69dba988c6bebd60605"
+    },
+    "Experiments/Phase29AR1/training_D.json": {
+      "bytes": 3572,
+      "sha256": "a4b3d085cd31c64e16da122e161e514dba05c03059d6a73ddfc483583569d4ce"
+    },
+    "Experiments/Phase29AR1/training_cost.json": {
+      "bytes": 2565,
+      "sha256": "a5a6dc39da011b743e3cc455c661817a407ea11e10826584c6e39e7aafab2e2b"
+    },
+    "Experiments/Phase29AR2/Integrity.swift": {
+      "bytes": 7017,
+      "sha256": "a9b0cd66d1d1ffb9b1937657adb73c632812f85ef6e86a1500f5ab1ae2cf82ee"
+    },
+    "Experiments/Phase29AR2/ReportPDF.swift": {
+      "bytes": 5866,
+      "sha256": "3945d25fb94a3603d99349333bca2f1a58f778b3a7f7e1bf79c1bea8c8ae122a"
+    },
+    "Experiments/Phase29AR2/Sources/Arms.swift": {
+      "bytes": 22956,
+      "sha256": "669e11e983218323661cfd65ea8e6af01c154f88185f2be439b653fcb3cb607e"
+    },
+    "Experiments/Phase29AR2/Sources/Capacity.swift": {
+      "bytes": 15709,
+      "sha256": "78f7c970736634946cb9802e76360eff86e83b7b1acea04e488b60b3c8b5f7c8"
+    },
+    "Experiments/Phase29AR2/Sources/Common.swift": {
+      "bytes": 7655,
+      "sha256": "c1b0fbe6aed6e18fc933504113067ff05b8758335500a74e630b3b29b45444b2"
+    },
+    "Experiments/Phase29AR2/Sources/Diagnostics.swift": {
+      "bytes": 7701,
+      "sha256": "3896790afee2308e41366aa41bc279c02c29874a4fd89b46041755e04eb420e0"
+    },
+    "Experiments/Phase29AR2/Sources/Generalization.swift": {
+      "bytes": 19276,
+      "sha256": "ea8f2b2e995bd7687cce80d0d6239757b7516b109884ca6dd3debc5c55372559"
+    },
+    "Experiments/Phase29AR2/Sources/Retention.swift": {
+      "bytes": 6148,
+      "sha256": "62af2fd620edb614064111ac19af8d86ad6e80bdb58dfd4fd585fb4638f13820"
+    },
+    "Experiments/Phase29AR2/Sources/main.swift": {
+      "bytes": 1516,
+      "sha256": "a330f3c66870027a880b2f2e92a45dcacfb83db461d28011497cc559eca0db40"
+    },
+    "Experiments/Phase29AR2/acceptance_matrix.json": {
+      "bytes": 2472,
+      "sha256": "05fa0bd003721a18be4f7cf74b1adda40a19910d2036a1ecbeec93bb88398da6"
+    },
+    "Experiments/Phase29AR2/answer_discrimination_A_seed291201_steps100.json": {
+      "bytes": 23664,
+      "sha256": "22374acf2367726327e13b821909dbfdaa90082bdadeee05dcf033c201919386"
+    },
+    "Experiments/Phase29AR2/answer_discrimination_A_seed291202_steps100.json": {
+      "bytes": 23702,
+      "sha256": "43b7d5767056960128767137b13a1a65a8375c56411170d98c76d3cbf3bfbfd8"
+    },
+    "Experiments/Phase29AR2/answer_discrimination_A_seed291203_steps100.json": {
+      "bytes": 23699,
+      "sha256": "4631fae82dd9e38a988b8307c1b9244ea46505a4484f10c67e16ce6c14059a3a"
+    },
+    "Experiments/Phase29AR2/answer_discrimination_B_seed291201_steps100.json": {
+      "bytes": 23838,
+      "sha256": "517dcb9cdb38c378b86aef2eda81f3964e0eaaaa749503c4cd1d10359da329ba"
+    },
+    "Experiments/Phase29AR2/answer_discrimination_B_seed291202_steps100.json": {
+      "bytes": 23781,
+      "sha256": "85567195032435806acf53b730929c2fc3409c97702806cefb7039574a2501f7"
+    },
+    "Experiments/Phase29AR2/answer_discrimination_B_seed291203_steps100.json": {
+      "bytes": 23803,
+      "sha256": "5500b50ed19395ce181218820e986a7272eed0d9e6450a1308ee746eae0e0be0"
+    },
+    "Experiments/Phase29AR2/answer_discrimination_C_seed291201_steps100.json": {
+      "bytes": 23831,
+      "sha256": "6ee1fa08e8b4a676e32896ab39e3ed9f441b6267bdd750dddbf1154340929a2f"
+    },
+    "Experiments/Phase29AR2/answer_discrimination_C_seed291202_steps100.json": {
+      "bytes": 23813,
+      "sha256": "4b515a6e918e3e184765802e117b32988e49c5cc4770ab4e651eef29691fae93"
+    },
+    "Experiments/Phase29AR2/answer_discrimination_C_seed291203_steps100.json": {
+      "bytes": 23773,
+      "sha256": "b74e26d856054c920b6cb8afb61013b4647aff314eea18a0f53a7211bfc75907"
+    },
+    "Experiments/Phase29AR2/answer_discrimination_D_seed291201_steps100.json": {
+      "bytes": 23857,
+      "sha256": "364cb679f69993831f7ea2f8fe7f04eb4ddff47e22971181c30519d1afb23dc1"
+    },
+    "Experiments/Phase29AR2/answer_discrimination_D_seed291202_steps100.json": {
+      "bytes": 23905,
+      "sha256": "f0e3b506ca3443ec3a2f6ffde841101706936441a42d195630c4d7640625f10b"
+    },
+    "Experiments/Phase29AR2/answer_discrimination_D_seed291203_steps100.json": {
+      "bytes": 23771,
+      "sha256": "54ae62ec748698dd8faad51c74c5e25eab2622c68f44ec15fa46d50715d0affe"
+    },
+    "Experiments/Phase29AR2/answer_discrimination_baseline.json": {
+      "bytes": 28419,
+      "sha256": "501110208ca6ee973609917dafa57ba5657a41d6b53ab4c500a405a0e934d104"
+    },
+    "Experiments/Phase29AR2/architecture_ablation.json": {
+      "bytes": 3656,
+      "sha256": "93c8496ca48ff1fd71f9a2fb7f4928427504146822c4cbfb5e0952dae1d081aa"
+    },
+    "Experiments/Phase29AR2/architecture_ablation_initial_v3_100.json": {
+      "bytes": 3642,
+      "sha256": "85a7f4494bea0186cb1be3b9a6ee39be67b82f4f4dcc0211124514915b48d492"
+    },
+    "Experiments/Phase29AR2/architecture_ablation_v3_400_initial.json": {
+      "bytes": 3656,
+      "sha256": "93c8496ca48ff1fd71f9a2fb7f4928427504146822c4cbfb5e0952dae1d081aa"
+    },
+    "Experiments/Phase29AR2/baseline_discrimination.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Experiments/Phase29AR2/baseline_retention.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Experiments/Phase29AR2/build.log": {
+      "bytes": 213,
+      "sha256": "e5e296f3952d094e4a4c48debfd24924334643b8776c61a57c3b24d2e18f3d6c"
+    },
+    "Experiments/Phase29AR2/capacity.log": {
+      "bytes": 5657,
+      "sha256": "42f697a67de48daf84d541d2e0c481e9c6b3b02f69462738eb04a5f0649d5990"
+    },
+    "Experiments/Phase29AR2/capacity_live.json": {
+      "bytes": 369913,
+      "sha256": "b0d6ea519bbce702072a9dff5c5a34876ccaa17ea5e7e9eb956a9895c9cb8e71"
+    },
+    "Experiments/Phase29AR2/causal_bottleneck.json": {
+      "bytes": 10442,
+      "sha256": "92720069c13df8f190a51248047900eb7991919d18d203d541821a746dc44f6d"
+    },
+    "Experiments/Phase29AR2/control_build.log": {
+      "bytes": 327,
+      "sha256": "316b0a17d0f2fbff19c299295e6903061e31ccb2978b4c496b516907a0dcd1ae"
+    },
+    "Experiments/Phase29AR2/control_test.log": {
+      "bytes": 3243,
+      "sha256": "216e2cf6eddcbc8d1cb753d281bb317df1db6607e4f3c2b15ff4d0e002818670"
+    },
+    "Experiments/Phase29AR2/diagnostics.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Experiments/Phase29AR2/failure_register.md": {
+      "bytes": 3349,
+      "sha256": "55b23613700816feff748a23831bdcc9b3b773abe541261ba02c329217ddd602"
+    },
+    "Experiments/Phase29AR2/final_gate_summary.json": {
+      "bytes": 2661,
+      "sha256": "d5f905e221888eb1f7e631e5ad1abacee18ce2e1626355f8100a15a41c86f414"
+    },
+    "Experiments/Phase29AR2/full_build.log": {
+      "bytes": 20372,
+      "sha256": "6351d0206d93bbdbc88171e74c791c53c8611454e311a869173c9fac5ee52828"
+    },
+    "Experiments/Phase29AR2/general_language_retention.json": {
+      "bytes": 77251,
+      "sha256": "34f0274f6b7472181c90933a27d13894a60a5560cf2b770acea5c5c99a421f97"
+    },
+    "Experiments/Phase29AR2/general_language_retention_baseline.json": {
+      "bytes": 816,
+      "sha256": "7f69b8c0e61d088efa2d875cfce21b4295ec83048009a1767697174f62154b7c"
+    },
+    "Experiments/Phase29AR2/generalization.log": {
+      "bytes": 892,
+      "sha256": "9f6db585812176a8909faf1aaabb2adb44b2540f95119eb7cef964045f5a9a29"
+    },
+    "Experiments/Phase29AR2/generalization_addendum.md": {
+      "bytes": 1503,
+      "sha256": "7e762a42cb4d669007be6d9306cf59a75522e6b374a0e41820a4fd90ebcd830d"
+    },
+    "Experiments/Phase29AR2/generalization_initial_v3_100.json": {
+      "bytes": 46904,
+      "sha256": "78181992b34df6472dac5f94568dc16035c067d0fa43bfb29c38cde60fd9220d"
+    },
+    "Experiments/Phase29AR2/generalization_initial_v3_100.log": {
+      "bytes": 892,
+      "sha256": "79a7590a15dcd47419a2671164e285b6732fc6115fa155f95868c935768ac51c"
+    },
+    "Experiments/Phase29AR2/generalization_results.json": {
+      "bytes": 46948,
+      "sha256": "e5e2eac79091477c86ab6b3329f02f769c9b394350f6a8cdac37b62771e17a08"
+    },
+    "Experiments/Phase29AR2/generalization_v3_400_initial.json": {
+      "bytes": 46992,
+      "sha256": "fd491125f2bfd9093cd88a7fdb3c70e13d9b6d9e38b9f88acadd1247cb63f02e"
+    },
+    "Experiments/Phase29AR2/generalization_v3_400_initial.log": {
+      "bytes": 892,
+      "sha256": "e0792606b3cc3f36cee018fbfcec36a78a875f8e6f5d1e30c24fb24d75a2abf0"
+    },
+    "Experiments/Phase29AR2/gradient_validation.json": {
+      "bytes": 2346,
+      "sha256": "69ec4a3303527ba39a77eff161e10cb8a64527417770a62ab65ac6b380261a65"
+    },
+    "Experiments/Phase29AR2/integrity_after.json": {
+      "bytes": 149909,
+      "sha256": "556ff32616d9f8a609400adcdccd419efe3196157041e69b632924b6beaea343"
+    },
+    "Experiments/Phase29AR2/integrity_after.log": {
+      "bytes": 330,
+      "sha256": "6e340c58c0224fd5e2742d2c7ecb30d2910f3be422b53dc41269ba1b06713094"
+    },
+    "Experiments/Phase29AR2/integrity_before.json": {
+      "bytes": 145624,
+      "sha256": "48b78d7ac4a1eebcbd96c4b72c88efe9385a2249577482aa56e72046c697fab6"
+    },
+    "Experiments/Phase29AR2/integrity_before.log": {
+      "bytes": 307,
+      "sha256": "0001e1409e2c6f197530dbcec18f2fd14d1ad8ff34692e42f9fe9c17ba59869c"
+    },
+    "Experiments/Phase29AR2/mathematical_derivation.md": {
+      "bytes": 2496,
+      "sha256": "c419bb2b3df4231df05681deb4755f6c6f2ff2f8a9dfc4e4ae2ef6255d694c8d"
+    },
+    "Experiments/Phase29AR2/minimal_binding_capacity.json": {
+      "bytes": 2242047,
+      "sha256": "cb576f43f5d589f42dae94fe5ea407a153dae2d49ab2c7837c2cf106b9f18872"
+    },
+    "Experiments/Phase29AR2/minimal_binding_capacity_progress.json": {
+      "bytes": 2241934,
+      "sha256": "1a17f7b82d34dd80366f8d27d05a3e176e63944051fb135a7b4a33cd471a4684"
+    },
+    "Experiments/Phase29AR2/numerical_validation.json": {
+      "bytes": 798,
+      "sha256": "11842ed0524ee2763ff66a2a91904f4f1af8670bef48bc68d0fdb430b9ce4585"
+    },
+    "Experiments/Phase29AR2/progress_A_seed291201_steps100.json": {
+      "bytes": 2156,
+      "sha256": "bcfaf1dd914d10d9e26ffbbac6edfe7c84e87e5c721252f263f8017c55c71b35"
+    },
+    "Experiments/Phase29AR2/progress_A_seed291202_steps100.json": {
+      "bytes": 2162,
+      "sha256": "991a9c07415acdf7700237fb3cb98eabd548610965ef3af7f1f5b2c8999a93e3"
+    },
+    "Experiments/Phase29AR2/progress_A_seed291203_steps100.json": {
+      "bytes": 2160,
+      "sha256": "7cf2ced75ea1c40b055d20eefdc987a8f3d3714973989bd8728e1334a589b6df"
+    },
+    "Experiments/Phase29AR2/progress_B_seed291201_steps100.json": {
+      "bytes": 2159,
+      "sha256": "01d300058722f341894f42250d1157564515901881ef79acd7e6b64521acf6bc"
+    },
+    "Experiments/Phase29AR2/progress_B_seed291202_steps100.json": {
+      "bytes": 2160,
+      "sha256": "0db5935c6faaf7a370746ac33e067dd26b882ff123c5945ee82608c2b28b0e4e"
+    },
+    "Experiments/Phase29AR2/progress_B_seed291203_steps100.json": {
+      "bytes": 2159,
+      "sha256": "167e8900918c04300e4417611f5776be97d0bd518a194165d1abc753e404396e"
+    },
+    "Experiments/Phase29AR2/progress_C_seed291201_steps100.json": {
+      "bytes": 2160,
+      "sha256": "a2759859c9cc8eefd9f40f2ac1e28a8e573ec7e67424ce2adadfbd86b865b998"
+    },
+    "Experiments/Phase29AR2/progress_C_seed291202_steps100.json": {
+      "bytes": 2161,
+      "sha256": "8c5743b9432e5e77d20508863d345996968ec445bb6d5ade3d8161f321251f7c"
+    },
+    "Experiments/Phase29AR2/progress_C_seed291203_steps100.json": {
+      "bytes": 2161,
+      "sha256": "ed0eab9cc1c20d1b5bf6e58763ccef1c4cf6680a7b99cdd254d9a569fe184e05"
+    },
+    "Experiments/Phase29AR2/progress_D_seed291201_steps100.json": {
+      "bytes": 2161,
+      "sha256": "92a944b02f1320cc951ecbe2ae33e410b4db495623b91887a039df8c135a553e"
+    },
+    "Experiments/Phase29AR2/progress_D_seed291202_steps100.json": {
+      "bytes": 2160,
+      "sha256": "e5f47faca52b80d47b0fd148c4d442484566992a935da9bd0805e054691147ec"
+    },
+    "Experiments/Phase29AR2/progress_D_seed291203_steps100.json": {
+      "bytes": 2157,
+      "sha256": "6998c21a98fc12e559514ff43913d45c301afddf0365f34ad6a19ad8b891d328"
+    },
+    "Experiments/Phase29AR2/protocol.md": {
+      "bytes": 4937,
+      "sha256": "09c46843a5da4b88db12c2db959acc37cbee68895220286fb93ea27f413df903"
+    },
+    "Experiments/Phase29AR2/r1_evidence_audit.md": {
+      "bytes": 3745,
+      "sha256": "f0dd8a4de9d1a68bce6536207121948c6228bdd4435bb7b231a7be13515b5c96"
+    },
+    "Experiments/Phase29AR2/reproducibility.md": {
+      "bytes": 4823,
+      "sha256": "5937427c947b005402d9c4005654cdff97f9b999c5da5f919f1de2cf42109945"
+    },
+    "Experiments/Phase29AR2/research_decision.json": {
+      "bytes": 4002,
+      "sha256": "c66751b727190f8cf60ba3cf8fac7301734461aefcf6e3373afd1d8097d762e1"
+    },
+    "Experiments/Phase29AR2/resource_observations.json": {
+      "bytes": 2906,
+      "sha256": "3dc1198cb9efaf9b01ebd0c4945a53f6245190d9136d79d78451ce076be5da07"
+    },
+    "Experiments/Phase29AR2/retention_A_seed291201.log": {
+      "bytes": 314,
+      "sha256": "fae98279a439890ee18b481aa580027d6aa329c115609367fc960c06ded750e1"
+    },
+    "Experiments/Phase29AR2/retention_A_seed291201_steps100.json": {
+      "bytes": 15399,
+      "sha256": "eba4b7eaba068e72f9cdf639b5d3d877329d87f41df8beadd5ea958fc6b608f9"
+    },
+    "Experiments/Phase29AR2/retention_B_seed291201.log": {
+      "bytes": 314,
+      "sha256": "9da1c8e8c6c1f028fda388470238adda55a13957ee3a8309810a6cdf4db1c6b5"
+    },
+    "Experiments/Phase29AR2/retention_B_seed291201_steps100.json": {
+      "bytes": 13786,
+      "sha256": "03ca01bab890de9bc06220a0addb47641d617585dd99f66054dee7ec8b4dd51b"
+    },
+    "Experiments/Phase29AR2/retention_C_seed291201.log": {
+      "bytes": 314,
+      "sha256": "cad17d939ca36982c72e322d974abef308895f72c5c96b2d7d673902bc601374"
+    },
+    "Experiments/Phase29AR2/retention_C_seed291201_steps100.json": {
+      "bytes": 12530,
+      "sha256": "a40dbe5f2e5f176abed3d724401ae34fc7fb48ee8f295634829836fb94a77aa7"
+    },
+    "Experiments/Phase29AR2/retention_D_seed291201.log": {
+      "bytes": 314,
+      "sha256": "4d4fe3bba4f658cfa10b7f2496c6bc6b94ba23396a6959e0d4b7d7e3bc5e5dde"
+    },
+    "Experiments/Phase29AR2/retention_D_seed291201_steps100.json": {
+      "bytes": 12457,
+      "sha256": "148e0e5222707b5330112c51b67d46d215e8e52ecccf7fcc7e181e888358ecd2"
+    },
+    "Experiments/Phase29AR2/retention_baseline.json": {
+      "bytes": 16575,
+      "sha256": "8ff328582ac395ac7c0bda5bf5cc4f540e70fb201e49e1b17aa745f064cee724"
+    },
+    "Experiments/Phase29AR2/retention_baseline.log": {
+      "bytes": 236,
+      "sha256": "71b0f5c6ee5ef09a3b81d2cee942a9f312db591992445d0b84b2024a07311e9a"
+    },
+    "Experiments/Phase29AR2/root_test.log": {
+      "bytes": 78206,
+      "sha256": "55bde2ceed07570b36082614eac970aada8137f0ca0b4c741d0cc88317f41e77"
+    },
+    "Experiments/Phase29AR2/sample_resources.py": {
+      "bytes": 1222,
+      "sha256": "bf5ff49b1be531d16ea56cff2c8009ca25b0d285e6f117d46906356d20dbaf20"
+    },
+    "Experiments/Phase29AR2/summarize.py": {
+      "bytes": 12482,
+      "sha256": "e301fe1c5dc3aea882557c771248ddc62c383f6072caf1bbb390c127ef1b49f1"
+    },
+    "Experiments/Phase29AR2/train_A_seed291201.log": {
+      "bytes": 630,
+      "sha256": "92cdaad67ddf4e3aeca41e52425b36ec27d3aec216a5147f999bfd3122bc861a"
+    },
+    "Experiments/Phase29AR2/train_A_seed291202.log": {
+      "bytes": 630,
+      "sha256": "3b74f497a5ecf36ed19999c1ae10d3f9d3c7aaffd1551c0be5238b4b64f42ed0"
+    },
+    "Experiments/Phase29AR2/train_A_seed291203.log": {
+      "bytes": 629,
+      "sha256": "a29a834fd8c9ed9da716a24290f67f5fc7b78ca964e44f3780f5c97c76e15e26"
+    },
+    "Experiments/Phase29AR2/train_B_seed291201.log": {
+      "bytes": 625,
+      "sha256": "020d9dde7916b714959905b124597e7d8e9a780a9566987d85f637f0a54c697b"
+    },
+    "Experiments/Phase29AR2/train_B_seed291202.log": {
+      "bytes": 625,
+      "sha256": "056f83b41666f1def2e571e005526c111176d19ad15af2523507825d298f4fa7"
+    },
+    "Experiments/Phase29AR2/train_B_seed291203.log": {
+      "bytes": 627,
+      "sha256": "c6c335fd80630700a0bb032ac48959c0dbf7c2cf1469357adddc79dcd7b6008e"
+    },
+    "Experiments/Phase29AR2/train_C_seed291201.log": {
+      "bytes": 630,
+      "sha256": "7c7d6b529912b65227a58189c4b62673f59aef0c47b316fedeb44e3ba667b669"
+    },
+    "Experiments/Phase29AR2/train_C_seed291202.log": {
+      "bytes": 628,
+      "sha256": "1fa2f4ebfbd9d6a22937627642610beac2ce8846ed6803ea62ce1bf40d82c5cf"
+    },
+    "Experiments/Phase29AR2/train_C_seed291203.log": {
+      "bytes": 626,
+      "sha256": "b514757aa82da0da9766260e4fcbc59fee3144dc96678f7007c5689891377857"
+    },
+    "Experiments/Phase29AR2/train_D_seed291201.log": {
+      "bytes": 622,
+      "sha256": "c3c331fdec2e4e95380af2ff2ce3a76cbe1ed12105ea46582e7c74acfa0f45bf"
+    },
+    "Experiments/Phase29AR2/train_D_seed291202.log": {
+      "bytes": 624,
+      "sha256": "2503d7d9ce5acf00c50022180bb63441caad6cdace0df03b4d7e0765917f6f26"
+    },
+    "Experiments/Phase29AR2/train_D_seed291203.log": {
+      "bytes": 623,
+      "sha256": "ba2ab7a08cac875b47eb590a752e26ca576796daec31a5caeb647955d7398f80"
+    },
+    "Experiments/Phase29AR2/trained_state_retention.json": {
+      "bytes": 63423,
+      "sha256": "2d62955c73f49196c1a1c722f3508ea987c9757bab2edc33a8fc1c6423bb5e42"
+    },
+    "Experiments/Phase29AR2/training_A_seed291201_steps100.json": {
+      "bytes": 3804,
+      "sha256": "1d3fd6325aece9e46b0a27f9ea15020d81b1436438f2b17496621e9ff2cb5b1f"
+    },
+    "Experiments/Phase29AR2/training_A_seed291202_steps100.json": {
+      "bytes": 3808,
+      "sha256": "bc1a29de7e11ee9f4f16c3631ff6644c26cc78109b2ef646c38fe6f8c9bbbc6b"
+    },
+    "Experiments/Phase29AR2/training_A_seed291203_steps100.json": {
+      "bytes": 3806,
+      "sha256": "9958e913b3273a5d61432db3c39c8d6a388ce3c633b682c3ddc6dd170937364b"
+    },
+    "Experiments/Phase29AR2/training_B_seed291201_steps100.json": {
+      "bytes": 3826,
+      "sha256": "ac43c79ee8af90b9b5b3dafde8bff93a055775cd80eaf057612abb568ced2d49"
+    },
+    "Experiments/Phase29AR2/training_B_seed291202_steps100.json": {
+      "bytes": 3826,
+      "sha256": "e03405fa3c97e04af7f46117210d1f77c1303c0027034eec7a894673e7a96013"
+    },
+    "Experiments/Phase29AR2/training_B_seed291203_steps100.json": {
+      "bytes": 3823,
+      "sha256": "287e7bbf3ebc16a168ce11387ea3c9c595804a64028d57a28510afe87554f5ba"
+    },
+    "Experiments/Phase29AR2/training_C_seed291201_steps100.json": {
+      "bytes": 3806,
+      "sha256": "ff9a8a9af5195f6e7e332198f2735e7cd1a0ed439f2609c0d15d0c1b2a0067f4"
+    },
+    "Experiments/Phase29AR2/training_C_seed291202_steps100.json": {
+      "bytes": 3808,
+      "sha256": "cb542e9bdc49705eee4455aa0726c01174250c3e93a4d853dda5dd053413267c"
+    },
+    "Experiments/Phase29AR2/training_C_seed291203_steps100.json": {
+      "bytes": 3808,
+      "sha256": "bee242177234ebffc7c5506c5c73fece1df597ff0a6f264775c6a167060cb83a"
+    },
+    "Experiments/Phase29AR2/training_D_seed291201_steps100.json": {
+      "bytes": 3827,
+      "sha256": "92761937c45b461a9561ced7f515fc2e6b5537db0f67535457bd3b2678dda0e2"
+    },
+    "Experiments/Phase29AR2/training_D_seed291202_steps100.json": {
+      "bytes": 3826,
+      "sha256": "fb11a13b291b2597d7673880d830207acc24b115502b8cf6667ef73041273428"
+    },
+    "Experiments/Phase29AR2/training_D_seed291203_steps100.json": {
+      "bytes": 3823,
+      "sha256": "91a9bf6706f6aa331b9780baa8e2d2fc8f0ea2adfa975937ff33081987624a29"
+    },
+    "Experiments/Phase29AR2/training_cost.json": {
+      "bytes": 23929,
+      "sha256": "9a8dbda39cd2fd338fc81be8ae95bd80ddbfc7aeca298065c24cc5e862d3c3c8"
+    }
+  },
+  "entryCount": 183
+}

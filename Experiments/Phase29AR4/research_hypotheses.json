@@ -1,0 +1,12 @@
+{
+  "frozenBeforeR4Training": true,
+  "officialPhase29Status": "BLOCKED",
+  "hypotheses": [
+    {"id":"H1", "claim":"A learned byte encoder can align write and query addresses for the same entity-relation pair across new contexts", "falsifier":"Independent both-correct paired accuracy stays below 80% or same-pair alignment fails on held-out templates"},
+    {"id":"H2", "claim":"Corrective Delta writes can selectively replace a target value while preserving an unrelated value when addresses are separated", "falsifier":"Numerical operator control fails, or learned selective-update paired accuracy stays below 70%"},
+    {"id":"H3", "claim":"A frozen backbone with a zero-initialized bounded residual can learn binding without R3-level language regression", "falsifier":"Combined-output matched test BPB exceeds 2.10 or adaptation fails to improve matched adapter control"},
+    {"id":"H4", "claim":"R3 language regression is partly attributable to unrestricted backbone updates and absent replay", "falsifier":"Matched frozen-backbone combined-output BPB regresses comparably, or available controls do not isolate the effect"}
+  ],
+  "conditionalIntegration": "Only after three-seed standalone targets in protocol.md; no production promotion",
+  "lockedTestForSelection": false
+}

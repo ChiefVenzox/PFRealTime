@@ -1,0 +1,18 @@
+{
+  "checkpointRoundTrip" : "No R2 architecture change or new checkpoint format; historical source bundle loaded and all 294 source weight digests are audited separately",
+  "fullVsIncrementalMaxRawLogitDifference" : 0.0003662109375,
+  "futurePrefixMaxRawLogitDifference" : 0,
+  "historicalThresholds" : {
+    "futureLeakage" : 0.0001,
+    "rawLogit" : 0.02
+  },
+  "lineage" : "V3 preferred",
+  "metalVsSwiftReferenceMaxRawLogitDifference" : 6.103515625e-05,
+  "newComputationalPath" : false,
+  "prefixTokens" : 64,
+  "resetIsolationIncrementalFinalLogitDifference" : 0,
+  "resetIsolationMaxRawLogitDifference" : 0.000152587890625,
+  "resetIsolationSwiftReferenceMaxRawLogitDifference" : 0.00018310546875,
+  "resetMeetsRawLogitTolerance" : true,
+  "resetMeetsStrictFutureLeakageTolerance" : false
+}

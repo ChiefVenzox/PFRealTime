@@ -1,0 +1,17 @@
+{
+  "alignmentGap" : 0.029674643643432752,
+  "allByteWriteGateMean" : 0.74933018159661013,
+  "differentRelationAddressQueryMeanDot" : 0.25333012478080574,
+  "finalMemoryFrobeniusMean" : 16.085416106152191,
+  "interpretation" : "Geometric similarity alone does not prove semantic binding; neural free generation and ablation are separate",
+  "mode" : "memory",
+  "probePairs" : 100,
+  "readGateAtQuestionMean" : 0.95862219035625462,
+  "sameAddressWriteQueryMeanDot" : 0.80533262781768844,
+  "seed" : 291401,
+  "steps" : 2000,
+  "unrelatedAddressQueryMeanDot" : 0.77565798417425569,
+  "writeGateAtFactMean" : 0.84756392583250995,
+  "writeGateAtQuestionMean" : 0.7638563948124647,
+  "writeResidualAtFactMeanL2" : 3.4808324359459624
+}

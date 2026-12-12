@@ -1,0 +1,472 @@
+{
+  "fitOnTrainingPairs" : 1200,
+  "questionAndBagPairInvariant" : true,
+  "questionEntityBagPredictors" : "majority answer per feature value on train; deterministic lexical tie; fallback to language majority",
+  "randomNeuralControls" : [
+    {
+      "baseline" : "randomV2Unrestricted",
+      "bothCorrectPairs" : 0,
+      "bothCorrectWilson95" : {
+        "lower" : 2.7755575615628914e-17,
+        "upper" : 0.24249400665524085
+      },
+      "individualCorrect" : 0,
+      "language" : "en",
+      "pairCount" : 12
+    },
+    {
+      "baseline" : "randomV2Unrestricted",
+      "bothCorrectPairs" : 0,
+      "bothCorrectWilson95" : {
+        "lower" : 2.7755575615628914e-17,
+        "upper" : 0.24249400665524085
+      },
+      "individualCorrect" : 0,
+      "language" : "tr",
+      "pairCount" : 12
+    }
+  ],
+  "symbolicControls" : [
+    {
+      "baseline" : "majority",
+      "bothCorrectPairs" : 0,
+      "bothCorrectWilson95" : {
+        "lower" : 4.3368086899420177e-19,
+        "upper" : 0.0063617010137007098
+      },
+      "familyBreakdown" : {
+        "basic" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 55,
+          "pairCount" : 100
+        },
+        "correction" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 40,
+          "pairCount" : 100
+        },
+        "multiEntity" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 43,
+          "pairCount" : 100
+        },
+        "relationReversal" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 0,
+          "pairCount" : 100
+        },
+        "replacement" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 46,
+          "pairCount" : 100
+        },
+        "selectiveUpdate" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 56,
+          "pairCount" : 100
+        }
+      },
+      "identicalOutputPairs" : 600,
+      "individualCorrect" : 240,
+      "language" : "en",
+      "pairCount" : 600
+    },
+    {
+      "baseline" : "questionOnly",
+      "bothCorrectPairs" : 0,
+      "bothCorrectWilson95" : {
+        "lower" : 4.3368086899420177e-19,
+        "upper" : 0.0063617010137007098
+      },
+      "familyBreakdown" : {
+        "basic" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 100,
+          "pairCount" : 100
+        },
+        "correction" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 100,
+          "pairCount" : 100
+        },
+        "multiEntity" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 100,
+          "pairCount" : 100
+        },
+        "relationReversal" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 18,
+          "pairCount" : 100
+        },
+        "replacement" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 100,
+          "pairCount" : 100
+        },
+        "selectiveUpdate" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 57,
+          "pairCount" : 100
+        }
+      },
+      "identicalOutputPairs" : 600,
+      "individualCorrect" : 475,
+      "language" : "en",
+      "pairCount" : 600
+    },
+    {
+      "baseline" : "entityOnly",
+      "bothCorrectPairs" : 0,
+      "bothCorrectWilson95" : {
+        "lower" : 4.3368086899420177e-19,
+        "upper" : 0.0063617010137007098
+      },
+      "familyBreakdown" : {
+        "basic" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 100,
+          "pairCount" : 100
+        },
+        "correction" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 100,
+          "pairCount" : 100
+        },
+        "multiEntity" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 100,
+          "pairCount" : 100
+        },
+        "relationReversal" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 14,
+          "pairCount" : 100
+        },
+        "replacement" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 100,
+          "pairCount" : 100
+        },
+        "selectiveUpdate" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 57,
+          "pairCount" : 100
+        }
+      },
+      "identicalOutputPairs" : 600,
+      "individualCorrect" : 471,
+      "language" : "en",
+      "pairCount" : 600
+    },
+    {
+      "baseline" : "lastMentionedAttribute",
+      "bothCorrectPairs" : 295,
+      "bothCorrectWilson95" : {
+        "lower" : 0.45184504881670351,
+        "upper" : 0.53159431286685821
+      },
+      "familyBreakdown" : {
+        "basic" : {
+          "bothCorrectPairs" : 47,
+          "individualCorrect" : 94,
+          "pairCount" : 100
+        },
+        "correction" : {
+          "bothCorrectPairs" : 100,
+          "individualCorrect" : 200,
+          "pairCount" : 100
+        },
+        "multiEntity" : {
+          "bothCorrectPairs" : 48,
+          "individualCorrect" : 96,
+          "pairCount" : 100
+        },
+        "relationReversal" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 0,
+          "pairCount" : 100
+        },
+        "replacement" : {
+          "bothCorrectPairs" : 100,
+          "individualCorrect" : 200,
+          "pairCount" : 100
+        },
+        "selectiveUpdate" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 0,
+          "pairCount" : 100
+        }
+      },
+      "identicalOutputPairs" : 152,
+      "individualCorrect" : 590,
+      "language" : "en",
+      "pairCount" : 600
+    },
+    {
+      "baseline" : "bagOfWords",
+      "bothCorrectPairs" : 0,
+      "bothCorrectWilson95" : {
+        "lower" : 4.3368086899420177e-19,
+        "upper" : 0.0063617010137007098
+      },
+      "familyBreakdown" : {
+        "basic" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 67,
+          "pairCount" : 100
+        },
+        "correction" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 100,
+          "pairCount" : 100
+        },
+        "multiEntity" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 52,
+          "pairCount" : 100
+        },
+        "relationReversal" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 24,
+          "pairCount" : 100
+        },
+        "replacement" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 100,
+          "pairCount" : 100
+        },
+        "selectiveUpdate" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 73,
+          "pairCount" : 100
+        }
+      },
+      "identicalOutputPairs" : 600,
+      "individualCorrect" : 416,
+      "language" : "en",
+      "pairCount" : 600
+    },
+    {
+      "baseline" : "majority",
+      "bothCorrectPairs" : 0,
+      "bothCorrectWilson95" : {
+        "lower" : 4.3368086899420177e-19,
+        "upper" : 0.0063617010137007098
+      },
+      "familyBreakdown" : {
+        "basic" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 42,
+          "pairCount" : 100
+        },
+        "correction" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 52,
+          "pairCount" : 100
+        },
+        "multiEntity" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 56,
+          "pairCount" : 100
+        },
+        "relationReversal" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 0,
+          "pairCount" : 100
+        },
+        "replacement" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 47,
+          "pairCount" : 100
+        },
+        "selectiveUpdate" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 45,
+          "pairCount" : 100
+        }
+      },
+      "identicalOutputPairs" : 600,
+      "individualCorrect" : 242,
+      "language" : "tr",
+      "pairCount" : 600
+    },
+    {
+      "baseline" : "questionOnly",
+      "bothCorrectPairs" : 0,
+      "bothCorrectWilson95" : {
+        "lower" : 4.3368086899420177e-19,
+        "upper" : 0.0063617010137007098
+      },
+      "familyBreakdown" : {
+        "basic" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 100,
+          "pairCount" : 100
+        },
+        "correction" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 100,
+          "pairCount" : 100
+        },
+        "multiEntity" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 100,
+          "pairCount" : 100
+        },
+        "relationReversal" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 16,
+          "pairCount" : 100
+        },
+        "replacement" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 100,
+          "pairCount" : 100
+        },
+        "selectiveUpdate" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 46,
+          "pairCount" : 100
+        }
+      },
+      "identicalOutputPairs" : 600,
+      "individualCorrect" : 462,
+      "language" : "tr",
+      "pairCount" : 600
+    },
+    {
+      "baseline" : "entityOnly",
+      "bothCorrectPairs" : 0,
+      "bothCorrectWilson95" : {
+        "lower" : 4.3368086899420177e-19,
+        "upper" : 0.0063617010137007098
+      },
+      "familyBreakdown" : {
+        "basic" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 100,
+          "pairCount" : 100
+        },
+        "correction" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 100,
+          "pairCount" : 100
+        },
+        "multiEntity" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 100,
+          "pairCount" : 100
+        },
+        "relationReversal" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 12,
+          "pairCount" : 100
+        },
+        "replacement" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 100,
+          "pairCount" : 100
+        },
+        "selectiveUpdate" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 46,
+          "pairCount" : 100
+        }
+      },
+      "identicalOutputPairs" : 600,
+      "individualCorrect" : 458,
+      "language" : "tr",
+      "pairCount" : 600
+    },
+    {
+      "baseline" : "lastMentionedAttribute",
+      "bothCorrectPairs" : 309,
+      "bothCorrectWilson95" : {
+        "lower" : 0.4750422742911774,
+        "upper" : 0.55476687467841168
+      },
+      "familyBreakdown" : {
+        "basic" : {
+          "bothCorrectPairs" : 56,
+          "individualCorrect" : 112,
+          "pairCount" : 100
+        },
+        "correction" : {
+          "bothCorrectPairs" : 100,
+          "individualCorrect" : 200,
+          "pairCount" : 100
+        },
+        "multiEntity" : {
+          "bothCorrectPairs" : 53,
+          "individualCorrect" : 106,
+          "pairCount" : 100
+        },
+        "relationReversal" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 0,
+          "pairCount" : 100
+        },
+        "replacement" : {
+          "bothCorrectPairs" : 100,
+          "individualCorrect" : 200,
+          "pairCount" : 100
+        },
+        "selectiveUpdate" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 0,
+          "pairCount" : 100
+        }
+      },
+      "identicalOutputPairs" : 147,
+      "individualCorrect" : 618,
+      "language" : "tr",
+      "pairCount" : 600
+    },
+    {
+      "baseline" : "bagOfWords",
+      "bothCorrectPairs" : 0,
+      "bothCorrectWilson95" : {
+        "lower" : 4.3368086899420177e-19,
+        "upper" : 0.0063617010137007098
+      },
+      "familyBreakdown" : {
+        "basic" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 52,
+          "pairCount" : 100
+        },
+        "correction" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 95,
+          "pairCount" : 100
+        },
+        "multiEntity" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 65,
+          "pairCount" : 100
+        },
+        "relationReversal" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 20,
+          "pairCount" : 100
+        },
+        "replacement" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 100,
+          "pairCount" : 100
+        },
+        "selectiveUpdate" : {
+          "bothCorrectPairs" : 0,
+          "individualCorrect" : 55,
+          "pairCount" : 100
+        }
+      },
+      "identicalOutputPairs" : 600,
+      "individualCorrect" : 387,
+      "language" : "tr",
+      "pairCount" : 600
+    }
+  ],
+  "symbolicControlScope" : "Dataset labels are used to score deterministic shortcut predictors only; neural inference sees prompt bytes only"
+}

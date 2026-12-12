@@ -1,0 +1,12 @@
+{
+  "architecture" : "PFRelationalBindingEngineV1-memory",
+  "backboneSource" : "\/Users\/hakankaba\/Desktop\/Diğer Projeler\/PFRealTime\/Checkpoints\/phase26_fp32_completion_20261207\/latest",
+  "globalStep" : 2000,
+  "hasOptimizerState" : true,
+  "hasRecurrentState" : false,
+  "hasSchedulerState" : false,
+  "parameterCount" : 39626,
+  "researchOnly" : true,
+  "schemaVersion" : 29,
+  "weightsSHA256" : "7619362e7617e3abe62ebd7620cccd0c090d570bf691d6a1b2e96f172cc33e28"
+}

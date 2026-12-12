@@ -1,0 +1,84 @@
+{
+  "arm" : "B",
+  "history" : [
+    {
+      "elapsedSeconds" : 0.062265992164611816,
+      "gradientNorm" : 27.28300666809082,
+      "loss" : 3.3392577171325684,
+      "peakRSSBytes" : 1198227456,
+      "step" : 1
+    },
+    {
+      "elapsedSeconds" : 0.52064597606658936,
+      "gradientNorm" : 10.456998825073242,
+      "loss" : 1.1723591089248657,
+      "peakRSSBytes" : 1201471488,
+      "step" : 10
+    },
+    {
+      "elapsedSeconds" : 1.0331490039825439,
+      "gradientNorm" : 19.018758773803711,
+      "loss" : 2.2003507614135742,
+      "peakRSSBytes" : 1201897472,
+      "step" : 20
+    },
+    {
+      "elapsedSeconds" : 1.521435022354126,
+      "gradientNorm" : 3.8444170951843262,
+      "loss" : 0.57452547550201416,
+      "peakRSSBytes" : 1202044928,
+      "step" : 30
+    },
+    {
+      "elapsedSeconds" : 2.0313270092010498,
+      "gradientNorm" : 4.8404107093811035,
+      "loss" : 0.51207458972930908,
+      "peakRSSBytes" : 1202438144,
+      "step" : 40
+    },
+    {
+      "elapsedSeconds" : 2.5430629253387451,
+      "gradientNorm" : 2.6963024139404297,
+      "loss" : 0.5654294490814209,
+      "peakRSSBytes" : 1202438144,
+      "step" : 50
+    },
+    {
+      "elapsedSeconds" : 3.0429749488830566,
+      "gradientNorm" : 3.5539216995239258,
+      "loss" : 0.49685865640640259,
+      "peakRSSBytes" : 1202618368,
+      "step" : 60
+    },
+    {
+      "elapsedSeconds" : 3.5331839323043823,
+      "gradientNorm" : 4.8506035804748535,
+      "loss" : 0.55785501003265381,
+      "peakRSSBytes" : 1202700288,
+      "step" : 70
+    },
+    {
+      "elapsedSeconds" : 4.0425670146942139,
+      "gradientNorm" : 5.7600088119506836,
+      "loss" : 0.47571003437042236,
+      "peakRSSBytes" : 1202716672,
+      "step" : 80
+    },
+    {
+      "elapsedSeconds" : 4.5505859851837158,
+      "gradientNorm" : 3.4648737907409668,
+      "loss" : 0.48264297842979431,
+      "peakRSSBytes" : 1202749440,
+      "step" : 90
+    },
+    {
+      "elapsedSeconds" : 5.0698570013046265,
+      "gradientNorm" : 5.9927468299865723,
+      "loss" : 0.52396440505981445,
+      "peakRSSBytes" : 1202749440,
+      "step" : 100
+    }
+  ],
+  "seed" : 291201,
+  "step" : 100
+}

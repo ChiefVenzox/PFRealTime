@@ -1,0 +1,1 @@
+{"bAddress":[24],"bHidden":[48],"bOutput":[264],"bRead":[1],"bValue":[24],"bWrite":[1],"embedding":[264,48],"wAddress":[48,24],"wBridge":[24,24],"wInput":[48,48],"wOutput":[72,264],"wRead":[48,1],"wRecurrent":[48,48],"wValue":[48,24],"wWrite":[48,1]}

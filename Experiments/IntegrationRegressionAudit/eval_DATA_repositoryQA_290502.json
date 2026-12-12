@@ -1,0 +1,159 @@
+{
+  "checkpoint" : "\/Users\/hakankaba\/Desktop\/Diğer Projeler\/PFRealTime\/Experiments\/IntegrationRegressionAudit\/checkpoint_copies\/runs\/train_DATA_repositoryQA_290502\/latest",
+  "evaluationPolicy" : "Fixed Phase26 validation\/test byte caps from R2\/R3; test used once for audit, never for selection; repository QA validation only",
+  "label" : "DATA_repositoryQA_290502",
+  "loadedStep" : 176982,
+  "memory" : {
+    "metalAllocatedBytes" : 108576768,
+    "metalRecommendedWorkingSetBytes" : 19069665280,
+    "peakRSSBytes" : 1261060096,
+    "physicalMemoryBytes" : 25769803776
+  },
+  "metrics" : {
+    "test_all" : {
+      "bpb" : 2.3115564597540161,
+      "nll" : 1.602248842783625,
+      "sampleBytes" : 24576,
+      "sampleSHA256" : "30ec0bf69f09f2ed5650a12235b27d8a78c5a15bd0cc8af0d003e2ac2c4cb8ca",
+      "targets" : 23934
+    },
+    "test_en" : {
+      "bpb" : 2.2899802031229393,
+      "nll" : 1.5872933213327562,
+      "sampleBytes" : 16384,
+      "sampleSHA256" : "f5bb7b4716ad5282377df7551966a60ea13b7a8494975bb079738221afa1c1dd",
+      "targets" : 15868
+    },
+    "test_tr" : {
+      "bpb" : 2.3375333551218311,
+      "nll" : 1.6202546545675265,
+      "sampleBytes" : 16384,
+      "sampleSHA256" : "90c5b5ff9867d34a99a72dd9c819fb703bc2e17e0c9796a3e35db44aee89ffdb",
+      "targets" : 15870
+    },
+    "validation_all" : {
+      "bpb" : 2.4167828919445875,
+      "nll" : 1.6751862475769017,
+      "sampleBytes" : 6149,
+      "sampleSHA256" : "204fa67cb91bb2c5f67e2a8e9f05133cf012a3a150fa56b566883e8183d0638b",
+      "targets" : 6045
+    },
+    "validation_en" : {
+      "bpb" : 2.3137781015975545,
+      "nll" : 1.6037887675636875,
+      "sampleBytes" : 4096,
+      "sampleSHA256" : "59af12ca4985a56753ebfd2ac688b7316d265d16e3a3dcf6d9bd446dfb217796",
+      "targets" : 3778
+    },
+    "validation_tr" : {
+      "bpb" : 2.3960468023172203,
+      "nll" : 1.6608130855158538,
+      "sampleBytes" : 4096,
+      "sampleSHA256" : "419096cfc9fc762f678b37d2a66228cb6c994310d0b8ca70486303065496dcaf",
+      "targets" : 3778
+    }
+  },
+  "repositoryQAValidation" : [
+    {
+      "id" : "a50ded9009bb6cff2e7d",
+      "nll" : 1.2806514501571655
+    },
+    {
+      "id" : "7b6f7bca8a2b045d42ea",
+      "nll" : 1.3391327857971191
+    },
+    {
+      "id" : "29c6d6572a453672f011",
+      "nll" : 2.7875688076019287
+    },
+    {
+      "id" : "d653d1fcd1014bde3704",
+      "nll" : 2.5593845844268799
+    },
+    {
+      "id" : "000101e62dd275c9567b",
+      "nll" : 1.4162876605987549
+    },
+    {
+      "id" : "9a0bbb74d204190c4b22",
+      "nll" : 2.5184793472290039
+    },
+    {
+      "id" : "0cc10b7c8754748fc09a",
+      "nll" : 1.3967742919921875
+    },
+    {
+      "id" : "b6fd183cab800a058f39",
+      "nll" : 1.3391327857971191
+    },
+    {
+      "id" : "cd50d7c6290875515b4a",
+      "nll" : 1.6174166202545166
+    },
+    {
+      "id" : "d14bf42aea66367a172f",
+      "nll" : 0.95499175786972046
+    },
+    {
+      "id" : "5c7fac95046c042605dd",
+      "nll" : 1.4374181032180786
+    },
+    {
+      "id" : "62d0482c0083a34da2d0",
+      "nll" : 1.8423839807510376
+    },
+    {
+      "id" : "82eeb0395f8e125629e3",
+      "nll" : 2.2852215766906738
+    },
+    {
+      "id" : "5619bbe2d008438fe972",
+      "nll" : 1.0540933609008789
+    },
+    {
+      "id" : "cb253ac0ea544e484cad",
+      "nll" : 1.7103123664855957
+    },
+    {
+      "id" : "ac46075d06e6aa4ca4ef",
+      "nll" : 1.7969484329223633
+    },
+    {
+      "id" : "b5538a122f6056854afd",
+      "nll" : 1.9238555431365967
+    },
+    {
+      "id" : "a54e9d052eb4baa762f4",
+      "nll" : 1.8753080368041992
+    },
+    {
+      "id" : "5cedaf187e1cc44a65f0",
+      "nll" : 1.5051945447921753
+    },
+    {
+      "id" : "ab6b3d942a501cd5f8ba",
+      "nll" : 1.6545381546020508
+    },
+    {
+      "id" : "6f3ef4ecc2116637167d",
+      "nll" : 2.0197269916534424
+    },
+    {
+      "id" : "629b2f7baf99a1fa28af",
+      "nll" : 1.0089281797409058
+    },
+    {
+      "id" : "e643b9daa0023a05f85d",
+      "nll" : 1.4407379627227783
+    },
+    {
+      "id" : "662af259c185f2551b2c",
+      "nll" : 1.410770058631897
+    },
+    {
+      "id" : "11abc471d993f381f8bd",
+      "nll" : 1.6149643659591675
+    }
+  ],
+  "seed" : 290502
+}

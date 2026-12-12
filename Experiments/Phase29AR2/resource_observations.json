@@ -1,0 +1,89 @@
+{
+  "observations": [
+    {
+      "capacityPairCount": 128,
+      "capacitySeed": 291201,
+      "capacityStart": "pretrainedV2",
+      "capacityStep": 1000,
+      "localTime": "2026-12-11T21:34:50.112287+03:00",
+      "memoryPressureCommandExit": 0,
+      "processMemory": {
+        "currentRSSBytes": 3451600896,
+        "metalCurrentAllocatedBytes": 1089142784,
+        "metalRecommendedWorkingSetBytes": 19069665280,
+        "peakRSSBytes": 3456253952,
+        "physicalMemoryBytes": 25769803776,
+        "systemPressureSource": "unavailable"
+      },
+      "systemMemoryFreePercent": 79.0
+    },
+    {
+      "capacityPairCount": 8,
+      "capacitySeed": 291201,
+      "capacityStart": "randomV3",
+      "capacityStep": 1000,
+      "localTime": "2026-12-11T21:35:35.111177+03:00",
+      "memoryPressureCommandExit": 0,
+      "processMemory": {
+        "currentRSSBytes": 3456499712,
+        "metalCurrentAllocatedBytes": 1213415424,
+        "metalRecommendedWorkingSetBytes": 19069665280,
+        "peakRSSBytes": 3456499712,
+        "physicalMemoryBytes": 25769803776,
+        "systemPressureSource": "unavailable"
+      },
+      "systemMemoryFreePercent": 78.0
+    },
+    {
+      "capacityPairCount": 128,
+      "capacitySeed": 291201,
+      "capacityStart": "randomV3",
+      "capacityStep": 400,
+      "localTime": "2026-12-11T21:37:42.058976+03:00",
+      "memoryPressureCommandExit": 0,
+      "processMemory": {
+        "currentRSSBytes": 2876276736,
+        "metalCurrentAllocatedBytes": 1281343488,
+        "metalRecommendedWorkingSetBytes": 19069665280,
+        "peakRSSBytes": 3457531904,
+        "physicalMemoryBytes": 25769803776,
+        "systemPressureSource": "unavailable"
+      },
+      "systemMemoryFreePercent": 81.0
+    },
+    {
+      "capacityPairCount": 128,
+      "capacitySeed": 291201,
+      "capacityStart": "pretrainedV3",
+      "capacityStep": 1000,
+      "localTime": "2026-12-11T21:41:51.477222+03:00",
+      "memoryPressureCommandExit": 0,
+      "processMemory": {
+        "currentRSSBytes": 4407459840,
+        "metalCurrentAllocatedBytes": 1281343488,
+        "metalRecommendedWorkingSetBytes": 19069665280,
+        "peakRSSBytes": 5226496000,
+        "physicalMemoryBytes": 25769803776,
+        "systemPressureSource": "unavailable"
+      },
+      "systemMemoryFreePercent": 68.0
+    },
+    {
+      "capacityPairCount": 128,
+      "capacitySeed": 291201,
+      "capacityStart": "pretrainedV3",
+      "capacityStep": 2000,
+      "localTime": "2026-12-11T21:42:40.201417+03:00",
+      "memoryPressureCommandExit": 0,
+      "processMemory": {
+        "currentRSSBytes": 4408295424,
+        "metalCurrentAllocatedBytes": 1281343488,
+        "metalRecommendedWorkingSetBytes": 19069665280,
+        "peakRSSBytes": 5226496000,
+        "physicalMemoryBytes": 25769803776,
+        "systemPressureSource": "unavailable"
+      },
+      "systemMemoryFreePercent": 73.0
+    }
+  ]
+}

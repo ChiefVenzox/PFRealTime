@@ -1,0 +1,8 @@
+{
+  "checkpointID" : "latest",
+  "checkpointSHA256" : "54d3185916fc5b632dfbab3cc0e76b7314b812f8ed1a7a1d68e855f0119904a6",
+  "experimentID" : "BF4F41CF-4D47-4F8A-98DF-923C52B9BBAA",
+  "phase" : "stopped",
+  "step" : 9,
+  "stopSignal" : "SIGTERM"
+}

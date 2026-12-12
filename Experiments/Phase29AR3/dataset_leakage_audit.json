@@ -1,0 +1,79 @@
+{
+  "allPairsLexicallyMatched" : true,
+  "lockedTestUsage" : "Generated only for overlap\/hash audit; no checkpoint or hyperparameter selection",
+  "partitionRulesPass" : true,
+  "rows" : [
+    {
+      "counterfactualIDOverlapsWithTrain" : 0,
+      "differentAnswerPairs" : 1200,
+      "episodeSeedOverlapsWithTrain" : 0,
+      "exactTextOverlapsWithTrain" : 0,
+      "lexicalMultisetMatchedPairs" : 1200,
+      "partition" : "iidDevelopment",
+      "sameQuestionPairs" : 1200,
+      "semanticTaskIdentityOverlapsWithTrain" : 208,
+      "targetEntityAttributeOverlapsWithTrain" : 64,
+      "templateFamilyOverlapsWithTrain" : 2
+    },
+    {
+      "counterfactualIDOverlapsWithTrain" : 0,
+      "differentAnswerPairs" : 1200,
+      "episodeSeedOverlapsWithTrain" : 0,
+      "exactTextOverlapsWithTrain" : 0,
+      "lexicalMultisetMatchedPairs" : 1200,
+      "partition" : "compositionalDevelopment",
+      "sameQuestionPairs" : 1200,
+      "semanticTaskIdentityOverlapsWithTrain" : 0,
+      "targetEntityAttributeOverlapsWithTrain" : 0,
+      "templateFamilyOverlapsWithTrain" : 2
+    },
+    {
+      "counterfactualIDOverlapsWithTrain" : 0,
+      "differentAnswerPairs" : 1200,
+      "episodeSeedOverlapsWithTrain" : 0,
+      "exactTextOverlapsWithTrain" : 0,
+      "lexicalMultisetMatchedPairs" : 1200,
+      "partition" : "unseenEntityDevelopment",
+      "sameQuestionPairs" : 1200,
+      "semanticTaskIdentityOverlapsWithTrain" : 0,
+      "targetEntityAttributeOverlapsWithTrain" : 0,
+      "templateFamilyOverlapsWithTrain" : 2
+    },
+    {
+      "counterfactualIDOverlapsWithTrain" : 0,
+      "differentAnswerPairs" : 1200,
+      "episodeSeedOverlapsWithTrain" : 0,
+      "exactTextOverlapsWithTrain" : 0,
+      "lexicalMultisetMatchedPairs" : 1200,
+      "partition" : "templateTransfer",
+      "sameQuestionPairs" : 1200,
+      "semanticTaskIdentityOverlapsWithTrain" : 0,
+      "targetEntityAttributeOverlapsWithTrain" : 64,
+      "templateFamilyOverlapsWithTrain" : 0
+    },
+    {
+      "counterfactualIDOverlapsWithTrain" : 0,
+      "differentAnswerPairs" : 1200,
+      "episodeSeedOverlapsWithTrain" : 0,
+      "exactTextOverlapsWithTrain" : 0,
+      "lexicalMultisetMatchedPairs" : 1200,
+      "partition" : "correctionTransfer",
+      "sameQuestionPairs" : 1200,
+      "semanticTaskIdentityOverlapsWithTrain" : 198,
+      "targetEntityAttributeOverlapsWithTrain" : 64,
+      "templateFamilyOverlapsWithTrain" : 2
+    },
+    {
+      "counterfactualIDOverlapsWithTrain" : 0,
+      "differentAnswerPairs" : 1200,
+      "episodeSeedOverlapsWithTrain" : 0,
+      "exactTextOverlapsWithTrain" : 0,
+      "lexicalMultisetMatchedPairs" : 1200,
+      "partition" : "lockedTest",
+      "sameQuestionPairs" : 1200,
+      "semanticTaskIdentityOverlapsWithTrain" : 193,
+      "targetEntityAttributeOverlapsWithTrain" : 64,
+      "templateFamilyOverlapsWithTrain" : 2
+    }
+  ]
+}

@@ -1,0 +1,2026 @@
+{
+  "metric" : "norm(A-B)\/max(norm(A)+norm(B), epsilon); no oracle answer prefix",
+  "modelSources" : [
+    "random V2 seed 291201 step 400",
+    "random V3 seed 291201 step 400"
+  ],
+  "rows" : [
+    {
+      "boundary" : "afterContext",
+      "distance" : 0,
+      "firstByteMarginA" : 2.4632163047790527,
+      "firstByteMarginB" : -0.23799502849578857,
+      "language" : "en",
+      "lineage" : "V2",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "logits" : 0.12695458692425382,
+        "matrixMem" : 0.35666315571518525,
+        "sFast" : 0.25165948029687257,
+        "sMid" : 0.10703491192423868,
+        "sPhrase" : 0.037474983392013744,
+        "sSlow" : 0.033305289977225289,
+        "sUltra" : 0.03209860863108005
+      }
+    },
+    {
+      "boundary" : "afterDistractor",
+      "distance" : 0,
+      "firstByteMarginA" : 2.4632163047790527,
+      "firstByteMarginB" : -0.23799502849578857,
+      "language" : "en",
+      "lineage" : "V2",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "logits" : 0.12695458692425382,
+        "matrixMem" : 0.35666315571518525,
+        "sFast" : 0.25165948029687257,
+        "sMid" : 0.10703491192423868,
+        "sPhrase" : 0.037474983392013744,
+        "sSlow" : 0.033305289977225289,
+        "sUltra" : 0.03209860863108005
+      }
+    },
+    {
+      "boundary" : "afterQuestion",
+      "distance" : 0,
+      "firstByteMarginA" : 4.4777088165283203,
+      "firstByteMarginB" : 3.9583122730255127,
+      "language" : "en",
+      "lineage" : "V2",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "logits" : 0.0969131434769398,
+        "matrixMem" : 0.0015599043943486269,
+        "sFast" : 0.084843696715051237,
+        "sMid" : 0.33466638138274435,
+        "sPhrase" : 0.066120437992919473,
+        "sSlow" : 0.1035987534721647,
+        "sUltra" : 0.028514900446834877
+      }
+    },
+    {
+      "boundary" : "answerBoundary",
+      "distance" : 0,
+      "firstByteMarginA" : 8.2249269485473633,
+      "firstByteMarginB" : 7.84130859375,
+      "language" : "en",
+      "lineage" : "V2",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "logits" : 0.10178174997111532,
+        "matrixMem" : 0.00027302931188682365,
+        "sFast" : 0.07599523028876308,
+        "sMid" : 0.27890586956296881,
+        "sPhrase" : 0.073391011055543215,
+        "sSlow" : 0.11888456983443818,
+        "sUltra" : 0.027818327416643775
+      }
+    },
+    {
+      "boundary" : "afterContext",
+      "distance" : 0,
+      "firstByteMarginA" : 1.2778975963592529,
+      "firstByteMarginB" : 2.2404942512512207,
+      "language" : "tr",
+      "lineage" : "V2",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "logits" : 0.19303968428822524,
+        "matrixMem" : 0.081756034021995772,
+        "sFast" : 0.21773735555545631,
+        "sMid" : 0.25327784620979032,
+        "sPhrase" : 0.045771065282376795,
+        "sSlow" : 0.043512676850522382,
+        "sUltra" : 0.036979083273242161
+      }
+    },
+    {
+      "boundary" : "afterDistractor",
+      "distance" : 0,
+      "firstByteMarginA" : 1.2778975963592529,
+      "firstByteMarginB" : 2.2404942512512207,
+      "language" : "tr",
+      "lineage" : "V2",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "logits" : 0.19303968428822524,
+        "matrixMem" : 0.081756034021995772,
+        "sFast" : 0.21773735555545631,
+        "sMid" : 0.25327784620979032,
+        "sPhrase" : 0.045771065282376795,
+        "sSlow" : 0.043512676850522382,
+        "sUltra" : 0.036979083273242161
+      }
+    },
+    {
+      "boundary" : "afterQuestion",
+      "distance" : 0,
+      "firstByteMarginA" : 5.372166633605957,
+      "firstByteMarginB" : 7.0090270042419434,
+      "language" : "tr",
+      "lineage" : "V2",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "logits" : 0.087953457113114156,
+        "matrixMem" : 0.00049454347343746313,
+        "sFast" : 0.086999419511189238,
+        "sMid" : 0.30044927427439272,
+        "sPhrase" : 0.085812848976437095,
+        "sSlow" : 0.12217773739556963,
+        "sUltra" : 0.033222401814619329
+      }
+    },
+    {
+      "boundary" : "answerBoundary",
+      "distance" : 0,
+      "firstByteMarginA" : 8.3178472518920898,
+      "firstByteMarginB" : 7.9416074752807617,
+      "language" : "tr",
+      "lineage" : "V2",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "logits" : 0.14023403836300774,
+        "matrixMem" : 9.8354598034179849e-05,
+        "sFast" : 0.076658249781455093,
+        "sMid" : 0.25520340504191896,
+        "sPhrase" : 0.094206806153669789,
+        "sSlow" : 0.13754004435903072,
+        "sUltra" : 0.0325386022129006
+      }
+    },
+    {
+      "boundary" : "afterContext",
+      "distance" : 16,
+      "firstByteMarginA" : 2.4632163047790527,
+      "firstByteMarginB" : -0.23799502849578857,
+      "language" : "en",
+      "lineage" : "V2",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "logits" : 0.12695458692425382,
+        "matrixMem" : 0.35666315571518525,
+        "sFast" : 0.25165948029687257,
+        "sMid" : 0.10703491192423868,
+        "sPhrase" : 0.037474983392013744,
+        "sSlow" : 0.033305289977225289,
+        "sUltra" : 0.03209860863108005
+      }
+    },
+    {
+      "boundary" : "afterDistractor",
+      "distance" : 16,
+      "firstByteMarginA" : 4.2978053092956543,
+      "firstByteMarginB" : -0.36284255981445312,
+      "language" : "en",
+      "lineage" : "V2",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "logits" : 0.12826830999783251,
+        "matrixMem" : 0.050924627038364791,
+        "sFast" : 0.16731660879321653,
+        "sMid" : 0.32478796464884457,
+        "sPhrase" : 0.044004403452499265,
+        "sSlow" : 0.047403233298457338,
+        "sUltra" : 0.030913770009512065
+      }
+    },
+    {
+      "boundary" : "afterQuestion",
+      "distance" : 16,
+      "firstByteMarginA" : 3.706162691116333,
+      "firstByteMarginB" : 3.9108636379241943,
+      "language" : "en",
+      "lineage" : "V2",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "logits" : 0.064111809790245652,
+        "matrixMem" : 0.00014958958906430129,
+        "sFast" : 0.061060751573352209,
+        "sMid" : 0.24872082159368561,
+        "sPhrase" : 0.076012379648864828,
+        "sSlow" : 0.1260576514978366,
+        "sUltra" : 0.027012296815701668
+      }
+    },
+    {
+      "boundary" : "answerBoundary",
+      "distance" : 16,
+      "firstByteMarginA" : 6.0165815353393555,
+      "firstByteMarginB" : 6.4619073867797852,
+      "language" : "en",
+      "lineage" : "V2",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "logits" : 0.086848043847698592,
+        "matrixMem" : 2.6158490505723924e-05,
+        "sFast" : 0.054965956044774625,
+        "sMid" : 0.2198072778146134,
+        "sPhrase" : 0.080460732006478186,
+        "sSlow" : 0.13571706507102951,
+        "sUltra" : 0.026284675180312932
+      }
+    },
+    {
+      "boundary" : "afterContext",
+      "distance" : 16,
+      "firstByteMarginA" : 1.2778975963592529,
+      "firstByteMarginB" : 2.2404942512512207,
+      "language" : "tr",
+      "lineage" : "V2",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "logits" : 0.19303968428822524,
+        "matrixMem" : 0.081756034021995772,
+        "sFast" : 0.21773735555545631,
+        "sMid" : 0.25327784620979032,
+        "sPhrase" : 0.045771065282376795,
+        "sSlow" : 0.043512676850522382,
+        "sUltra" : 0.036979083273242161
+      }
+    },
+    {
+      "boundary" : "afterDistractor",
+      "distance" : 16,
+      "firstByteMarginA" : 2.9909152984619141,
+      "firstByteMarginB" : 1.1874544620513916,
+      "language" : "tr",
+      "lineage" : "V2",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "logits" : 0.1312356123377918,
+        "matrixMem" : 0.0090495831265698084,
+        "sFast" : 0.14016552286940256,
+        "sMid" : 0.39257101842420816,
+        "sPhrase" : 0.058187098099452148,
+        "sSlow" : 0.072314140443933944,
+        "sUltra" : 0.035508240708178311
+      }
+    },
+    {
+      "boundary" : "afterQuestion",
+      "distance" : 16,
+      "firstByteMarginA" : 5.5885109901428223,
+      "firstByteMarginB" : 6.7508678436279297,
+      "language" : "tr",
+      "lineage" : "V2",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "logits" : 0.089843299473107124,
+        "matrixMem" : 4.7421738421899282e-05,
+        "sFast" : 0.062938889646945995,
+        "sMid" : 0.24475859012720222,
+        "sPhrase" : 0.10081744898652899,
+        "sSlow" : 0.15306320432069959,
+        "sUltra" : 0.031391645935876761
+      }
+    },
+    {
+      "boundary" : "answerBoundary",
+      "distance" : 16,
+      "firstByteMarginA" : 7.3170299530029297,
+      "firstByteMarginB" : 6.0122442245483398,
+      "language" : "tr",
+      "lineage" : "V2",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "logits" : 0.14435022057772776,
+        "matrixMem" : 9.421722674462778e-06,
+        "sFast" : 0.057467611753450575,
+        "sMid" : 0.21790123782320439,
+        "sPhrase" : 0.10549262092361403,
+        "sSlow" : 0.16359628174758972,
+        "sUltra" : 0.030662848412992105
+      }
+    },
+    {
+      "boundary" : "afterContext",
+      "distance" : 64,
+      "firstByteMarginA" : 2.4632163047790527,
+      "firstByteMarginB" : -0.23799502849578857,
+      "language" : "en",
+      "lineage" : "V2",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "logits" : 0.12695458692425382,
+        "matrixMem" : 0.35666315571518525,
+        "sFast" : 0.25165948029687257,
+        "sMid" : 0.10703491192423868,
+        "sPhrase" : 0.037474983392013744,
+        "sSlow" : 0.033305289977225289,
+        "sUltra" : 0.03209860863108005
+      }
+    },
+    {
+      "boundary" : "afterDistractor",
+      "distance" : 64,
+      "firstByteMarginA" : 6.4670524597167969,
+      "firstByteMarginB" : -1.9621703624725342,
+      "language" : "en",
+      "lineage" : "V2",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "logits" : 0.10060940515753558,
+        "matrixMem" : 4.4574212699474892e-05,
+        "sFast" : 0.065494140311206747,
+        "sMid" : 0.24899708140994178,
+        "sPhrase" : 0.077132688601883562,
+        "sSlow" : 0.13728808662504322,
+        "sUltra" : 0.026016920320390116
+      }
+    },
+    {
+      "boundary" : "afterQuestion",
+      "distance" : 64,
+      "firstByteMarginA" : 3.8462123870849609,
+      "firstByteMarginB" : -0.58668732643127441,
+      "language" : "en",
+      "lineage" : "V2",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "logits" : 0.082909131763623564,
+        "matrixMem" : 1.4537529794551364e-07,
+        "sFast" : 0.030152576423903187,
+        "sMid" : 0.19461151094419973,
+        "sPhrase" : 0.0835227259956796,
+        "sSlow" : 0.17133733327363701,
+        "sUltra" : 0.021983938029569314
+      }
+    },
+    {
+      "boundary" : "answerBoundary",
+      "distance" : 64,
+      "firstByteMarginA" : 4.599632740020752,
+      "firstByteMarginB" : -0.97819685935974121,
+      "language" : "en",
+      "lineage" : "V2",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "logits" : 0.086004519544003608,
+        "matrixMem" : 3.4043749740674421e-08,
+        "sFast" : 0.027627722460788422,
+        "sMid" : 0.17981500466030742,
+        "sPhrase" : 0.083570155425238213,
+        "sSlow" : 0.17385573858474584,
+        "sUltra" : 0.021305641008095493
+      }
+    },
+    {
+      "boundary" : "afterContext",
+      "distance" : 64,
+      "firstByteMarginA" : 1.2778975963592529,
+      "firstByteMarginB" : 2.2404942512512207,
+      "language" : "tr",
+      "lineage" : "V2",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "logits" : 0.19303968428822524,
+        "matrixMem" : 0.081756034021995772,
+        "sFast" : 0.21773735555545631,
+        "sMid" : 0.25327784620979032,
+        "sPhrase" : 0.045771065282376795,
+        "sSlow" : 0.043512676850522382,
+        "sUltra" : 0.036979083273242161
+      }
+    },
+    {
+      "boundary" : "afterDistractor",
+      "distance" : 64,
+      "firstByteMarginA" : 3.0603737831115723,
+      "firstByteMarginB" : 2.8877136707305908,
+      "language" : "tr",
+      "lineage" : "V2",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "logits" : 0.090365337163389792,
+        "matrixMem" : 7.7590455889530649e-06,
+        "sFast" : 0.059556758668867733,
+        "sMid" : 0.23882504216905215,
+        "sPhrase" : 0.10423305726091743,
+        "sSlow" : 0.16989889920141615,
+        "sUltra" : 0.02966472582232307
+      }
+    },
+    {
+      "boundary" : "afterQuestion",
+      "distance" : 64,
+      "firstByteMarginA" : 3.4600429534912109,
+      "firstByteMarginB" : 1.3356189727783203,
+      "language" : "tr",
+      "lineage" : "V2",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "logits" : 0.063432749810180947,
+        "matrixMem" : 5.7050943615447142e-08,
+        "sFast" : 0.032938259753734239,
+        "sMid" : 0.17697997780329031,
+        "sPhrase" : 0.11091478827382746,
+        "sSlow" : 0.18717474820861676,
+        "sUltra" : 0.025505673217496652
+      }
+    },
+    {
+      "boundary" : "answerBoundary",
+      "distance" : 64,
+      "firstByteMarginA" : 4.2117748260498047,
+      "firstByteMarginB" : 0.40200114250183105,
+      "language" : "tr",
+      "lineage" : "V2",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "logits" : 0.077443314934913507,
+        "matrixMem" : 1.8101148055552102e-08,
+        "sFast" : 0.031655080276875726,
+        "sMid" : 0.15445343662938346,
+        "sPhrase" : 0.11007081643507099,
+        "sSlow" : 0.19067289918410862,
+        "sUltra" : 0.024825269030839505
+      }
+    },
+    {
+      "boundary" : "afterContext",
+      "distance" : 128,
+      "firstByteMarginA" : 2.4632163047790527,
+      "firstByteMarginB" : -0.23799502849578857,
+      "language" : "en",
+      "lineage" : "V2",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "logits" : 0.12695458692425382,
+        "matrixMem" : 0.35666315571518525,
+        "sFast" : 0.25165948029687257,
+        "sMid" : 0.10703491192423868,
+        "sPhrase" : 0.037474983392013744,
+        "sSlow" : 0.033305289977225289,
+        "sUltra" : 0.03209860863108005
+      }
+    },
+    {
+      "boundary" : "afterDistractor",
+      "distance" : 128,
+      "firstByteMarginA" : 4.1443867683410645,
+      "firstByteMarginB" : -2.5095338821411133,
+      "language" : "en",
+      "lineage" : "V2",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "logits" : 0.053132678235346745,
+        "matrixMem" : 1.1976314885889584e-08,
+        "sFast" : 0.034517030854186587,
+        "sMid" : 0.19882369456065668,
+        "sPhrase" : 0.076859325301019854,
+        "sSlow" : 0.16474801082174462,
+        "sUltra" : 0.018792886618237348
+      }
+    },
+    {
+      "boundary" : "afterQuestion",
+      "distance" : 128,
+      "firstByteMarginA" : 2.3608605861663818,
+      "firstByteMarginB" : -1.2834445238113403,
+      "language" : "en",
+      "lineage" : "V2",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "logits" : 0.077637357843674815,
+        "matrixMem" : 4.9154736527590048e-10,
+        "sFast" : 0.016817583980125294,
+        "sMid" : 0.16272496554433474,
+        "sPhrase" : 0.069475899432753868,
+        "sSlow" : 0.14003219880872525,
+        "sUltra" : 0.015552518969869051
+      }
+    },
+    {
+      "boundary" : "answerBoundary",
+      "distance" : 128,
+      "firstByteMarginA" : 2.6555211544036865,
+      "firstByteMarginB" : -1.6002562046051025,
+      "language" : "en",
+      "lineage" : "V2",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "logits" : 0.084160109084089246,
+        "matrixMem" : 1.9248633619734702e-10,
+        "sFast" : 0.01508721392978157,
+        "sMid" : 0.15505582366198889,
+        "sPhrase" : 0.067926196096804531,
+        "sSlow" : 0.13294865450749832,
+        "sUltra" : 0.015035170828922535
+      }
+    },
+    {
+      "boundary" : "afterContext",
+      "distance" : 128,
+      "firstByteMarginA" : 1.2778975963592529,
+      "firstByteMarginB" : 2.2404942512512207,
+      "language" : "tr",
+      "lineage" : "V2",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "logits" : 0.19303968428822524,
+        "matrixMem" : 0.081756034021995772,
+        "sFast" : 0.21773735555545631,
+        "sMid" : 0.25327784620979032,
+        "sPhrase" : 0.045771065282376795,
+        "sSlow" : 0.043512676850522382,
+        "sUltra" : 0.036979083273242161
+      }
+    },
+    {
+      "boundary" : "afterDistractor",
+      "distance" : 128,
+      "firstByteMarginA" : 2.3992290496826172,
+      "firstByteMarginB" : -0.26157033443450928,
+      "language" : "tr",
+      "lineage" : "V2",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "logits" : 0.11566501684860493,
+        "matrixMem" : 4.9412315106790096e-09,
+        "sFast" : 0.051865988475509363,
+        "sMid" : 0.16278422660836103,
+        "sPhrase" : 0.096291327580951172,
+        "sSlow" : 0.18832405896410426,
+        "sUltra" : 0.021289121107475214
+      }
+    },
+    {
+      "boundary" : "afterQuestion",
+      "distance" : 128,
+      "firstByteMarginA" : 2.2779257297515869,
+      "firstByteMarginB" : -0.70128107070922852,
+      "language" : "tr",
+      "lineage" : "V2",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "logits" : 0.13318597619169453,
+        "matrixMem" : 2.2751592585098535e-10,
+        "sFast" : 0.028909181279162619,
+        "sMid" : 0.10186245330672453,
+        "sPhrase" : 0.087745531986911998,
+        "sSlow" : 0.1953602796627745,
+        "sUltra" : 0.017944317652294962
+      }
+    },
+    {
+      "boundary" : "answerBoundary",
+      "distance" : 128,
+      "firstByteMarginA" : 2.6624011993408203,
+      "firstByteMarginB" : -1.0611572265625,
+      "language" : "tr",
+      "lineage" : "V2",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "logits" : 0.18078351398159273,
+        "matrixMem" : 0,
+        "sFast" : 0.027712561621948163,
+        "sMid" : 0.090253854290512303,
+        "sPhrase" : 0.085837736399386105,
+        "sSlow" : 0.19755627078944604,
+        "sUltra" : 0.017419493287620595
+      }
+    },
+    {
+      "boundary" : "afterContext",
+      "distance" : 256,
+      "firstByteMarginA" : 2.4632163047790527,
+      "firstByteMarginB" : -0.23799502849578857,
+      "language" : "en",
+      "lineage" : "V2",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "logits" : 0.12695458692425382,
+        "matrixMem" : 0.35666315571518525,
+        "sFast" : 0.25165948029687257,
+        "sMid" : 0.10703491192423868,
+        "sPhrase" : 0.037474983392013744,
+        "sSlow" : 0.033305289977225289,
+        "sUltra" : 0.03209860863108005
+      }
+    },
+    {
+      "boundary" : "afterDistractor",
+      "distance" : 256,
+      "firstByteMarginA" : 2.3628616333007812,
+      "firstByteMarginB" : -1.958299994468689,
+      "language" : "en",
+      "lineage" : "V2",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "logits" : 0.024736101617526329,
+        "matrixMem" : 4.371239108674294e-09,
+        "sFast" : 0.0057845741217406104,
+        "sMid" : 0.18237981849456195,
+        "sPhrase" : 0.047911799981779517,
+        "sSlow" : 0.080346485435119824,
+        "sUltra" : 0.0081733888083319779
+      }
+    },
+    {
+      "boundary" : "afterQuestion",
+      "distance" : 256,
+      "firstByteMarginA" : 1.6536432504653931,
+      "firstByteMarginB" : -1.3330378532409668,
+      "language" : "en",
+      "lineage" : "V2",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "logits" : 0.041587785964933691,
+        "matrixMem" : 8.2767218382570089e-11,
+        "sFast" : 0.0025429031176131566,
+        "sMid" : 0.15013571186923239,
+        "sPhrase" : 0.045629748609758665,
+        "sSlow" : 0.065662385282593966,
+        "sUltra" : 0.0066989198955488801
+      }
+    },
+    {
+      "boundary" : "answerBoundary",
+      "distance" : 256,
+      "firstByteMarginA" : 1.957883358001709,
+      "firstByteMarginB" : -1.6426494121551514,
+      "language" : "en",
+      "lineage" : "V2",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "logits" : 0.060342225938137366,
+        "matrixMem" : 0,
+        "sFast" : 0.0022773450185571563,
+        "sMid" : 0.14143417184727691,
+        "sPhrase" : 0.045181166367982833,
+        "sSlow" : 0.063251178144277512,
+        "sUltra" : 0.006471799754313153
+      }
+    },
+    {
+      "boundary" : "afterContext",
+      "distance" : 256,
+      "firstByteMarginA" : 1.2778975963592529,
+      "firstByteMarginB" : 2.2404942512512207,
+      "language" : "tr",
+      "lineage" : "V2",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "logits" : 0.19303968428822524,
+        "matrixMem" : 0.081756034021995772,
+        "sFast" : 0.21773735555545631,
+        "sMid" : 0.25327784620979032,
+        "sPhrase" : 0.045771065282376795,
+        "sSlow" : 0.043512676850522382,
+        "sUltra" : 0.036979083273242161
+      }
+    },
+    {
+      "boundary" : "afterDistractor",
+      "distance" : 256,
+      "firstByteMarginA" : 2.3204190731048584,
+      "firstByteMarginB" : -1.8220348358154297,
+      "language" : "tr",
+      "lineage" : "V2",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "logits" : 0.06709457882994424,
+        "matrixMem" : 1.7550174704107048e-09,
+        "sFast" : 0.011226851040623879,
+        "sMid" : 0.079485976519773141,
+        "sPhrase" : 0.050951627669681337,
+        "sSlow" : 0.19196058928154791,
+        "sUltra" : 0.0091857688210830648
+      }
+    },
+    {
+      "boundary" : "afterQuestion",
+      "distance" : 256,
+      "firstByteMarginA" : 1.6383389234542847,
+      "firstByteMarginB" : -1.1766282320022583,
+      "language" : "tr",
+      "lineage" : "V2",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "logits" : 0.062340928048368029,
+        "matrixMem" : 0,
+        "sFast" : 0.0055937625600622765,
+        "sMid" : 0.057947872836123702,
+        "sPhrase" : 0.045616665403154552,
+        "sSlow" : 0.19061738380073878,
+        "sUltra" : 0.0076927345199846288
+      }
+    },
+    {
+      "boundary" : "answerBoundary",
+      "distance" : 256,
+      "firstByteMarginA" : 1.9796961545944214,
+      "firstByteMarginB" : -1.4811975955963135,
+      "language" : "tr",
+      "lineage" : "V2",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "logits" : 0.078161800913683938,
+        "matrixMem" : 0,
+        "sFast" : 0.0052157363993595813,
+        "sMid" : 0.060564420756543405,
+        "sPhrase" : 0.044752532584245892,
+        "sSlow" : 0.19142340304612951,
+        "sUltra" : 0.0074525431793737327
+      }
+    },
+    {
+      "boundary" : "afterContext",
+      "distance" : 512,
+      "firstByteMarginA" : 2.4632163047790527,
+      "firstByteMarginB" : -0.23799502849578857,
+      "language" : "en",
+      "lineage" : "V2",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "logits" : 0.12695458692425382,
+        "matrixMem" : 0.35666315571518525,
+        "sFast" : 0.25165948029687257,
+        "sMid" : 0.10703491192423868,
+        "sPhrase" : 0.037474983392013744,
+        "sSlow" : 0.033305289977225289,
+        "sUltra" : 0.03209860863108005
+      }
+    },
+    {
+      "boundary" : "afterDistractor",
+      "distance" : 512,
+      "firstByteMarginA" : 1.8814549446105957,
+      "firstByteMarginB" : -1.6758042573928833,
+      "language" : "en",
+      "lineage" : "V2",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "logits" : 0.0069360390162261712,
+        "matrixMem" : 4.5488039407779125e-09,
+        "sFast" : 7.3012895993885082e-05,
+        "sMid" : 0.14282058392393934,
+        "sPhrase" : 0.033678423705462847,
+        "sSlow" : 0.04453326348356227,
+        "sUltra" : 0.0013959684122972582
+      }
+    },
+    {
+      "boundary" : "afterQuestion",
+      "distance" : 512,
+      "firstByteMarginA" : 1.1788871288299561,
+      "firstByteMarginB" : -0.95143294334411621,
+      "language" : "en",
+      "lineage" : "V2",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "logits" : 0.015226835863005809,
+        "matrixMem" : 0,
+        "sFast" : 2.9359950213847749e-05,
+        "sMid" : 0.13611636930739915,
+        "sPhrase" : 0.03385443931885769,
+        "sSlow" : 0.044484340583377788,
+        "sUltra" : 0.0011568544167854741
+      }
+    },
+    {
+      "boundary" : "answerBoundary",
+      "distance" : 512,
+      "firstByteMarginA" : 1.4602981805801392,
+      "firstByteMarginB" : -1.2194126844406128,
+      "language" : "en",
+      "lineage" : "V2",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "logits" : 0.026191153335669789,
+        "matrixMem" : 0,
+        "sFast" : 2.6130728096084853e-05,
+        "sMid" : 0.13471599731494574,
+        "sPhrase" : 0.033800557117618181,
+        "sSlow" : 0.044400613606060832,
+        "sUltra" : 0.0011205804088509695
+      }
+    },
+    {
+      "boundary" : "afterContext",
+      "distance" : 512,
+      "firstByteMarginA" : 1.2778975963592529,
+      "firstByteMarginB" : 2.2404942512512207,
+      "language" : "tr",
+      "lineage" : "V2",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "logits" : 0.19303968428822524,
+        "matrixMem" : 0.081756034021995772,
+        "sFast" : 0.21773735555545631,
+        "sMid" : 0.25327784620979032,
+        "sPhrase" : 0.045771065282376795,
+        "sSlow" : 0.043512676850522382,
+        "sUltra" : 0.036979083273242161
+      }
+    },
+    {
+      "boundary" : "afterDistractor",
+      "distance" : 512,
+      "firstByteMarginA" : 2.2732279300689697,
+      "firstByteMarginB" : -2.1174380779266357,
+      "language" : "tr",
+      "lineage" : "V2",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "logits" : 0.0062900726377691299,
+        "matrixMem" : 2.229389872696684e-09,
+        "sFast" : 0.00015022668420358734,
+        "sMid" : 0.072572090860726995,
+        "sPhrase" : 0.019823473483488296,
+        "sSlow" : 0.15195116983678486,
+        "sUltra" : 0.0015612087722992731
+      }
+    },
+    {
+      "boundary" : "afterQuestion",
+      "distance" : 512,
+      "firstByteMarginA" : 1.4859703779220581,
+      "firstByteMarginB" : -1.314265251159668,
+      "language" : "tr",
+      "lineage" : "V2",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "logits" : 0.012912565072961193,
+        "matrixMem" : 0,
+        "sFast" : 6.6329765547496741e-05,
+        "sMid" : 0.068519086846473634,
+        "sPhrase" : 0.019597409737159507,
+        "sSlow" : 0.14429072582087013,
+        "sUltra" : 0.001319039871406388
+      }
+    },
+    {
+      "boundary" : "answerBoundary",
+      "distance" : 512,
+      "firstByteMarginA" : 1.8631331920623779,
+      "firstByteMarginB" : -1.666657567024231,
+      "language" : "tr",
+      "lineage" : "V2",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "logits" : 0.011635021126707952,
+        "matrixMem" : 0,
+        "sFast" : 6.1135122651616257e-05,
+        "sMid" : 0.068985569200380695,
+        "sPhrase" : 0.019682277896608445,
+        "sSlow" : 0.14307605425747247,
+        "sUltra" : 0.0012809971760500485
+      }
+    },
+    {
+      "boundary" : "afterContext",
+      "distance" : 1024,
+      "firstByteMarginA" : 2.4632163047790527,
+      "firstByteMarginB" : -0.23799502849578857,
+      "language" : "en",
+      "lineage" : "V2",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "logits" : 0.12695458692425382,
+        "matrixMem" : 0.35666315571518525,
+        "sFast" : 0.25165948029687257,
+        "sMid" : 0.10703491192423868,
+        "sPhrase" : 0.037474983392013744,
+        "sSlow" : 0.033305289977225289,
+        "sUltra" : 0.03209860863108005
+      }
+    },
+    {
+      "boundary" : "afterDistractor",
+      "distance" : 1024,
+      "firstByteMarginA" : 2.1722002029418945,
+      "firstByteMarginB" : -2.1149113178253174,
+      "language" : "en",
+      "lineage" : "V2",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "logits" : 0.0021295709024240573,
+        "matrixMem" : 4.159803516594516e-09,
+        "sFast" : 1.4558056930253217e-07,
+        "sMid" : 0.030730537485315186,
+        "sPhrase" : 0.01096768569600058,
+        "sSlow" : 0.029087656186430236,
+        "sUltra" : 0.00012340554126935422
+      }
+    },
+    {
+      "boundary" : "afterQuestion",
+      "distance" : 1024,
+      "firstByteMarginA" : 0.83559787273406982,
+      "firstByteMarginB" : -0.771065354347229,
+      "language" : "en",
+      "lineage" : "V2",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "logits" : 0.0028541995203810225,
+        "matrixMem" : 0,
+        "sFast" : 9.0749733524362628e-08,
+        "sMid" : 0.027894726344613048,
+        "sPhrase" : 0.010595886307101923,
+        "sSlow" : 0.028771714142829499,
+        "sUltra" : 0.0001219858934539014
+      }
+    },
+    {
+      "boundary" : "answerBoundary",
+      "distance" : 1024,
+      "firstByteMarginA" : 1.1053575277328491,
+      "firstByteMarginB" : -1.0307222604751587,
+      "language" : "en",
+      "lineage" : "V2",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "logits" : 0.0034188978684203614,
+        "matrixMem" : 0,
+        "sFast" : 1.1018264771122318e-07,
+        "sMid" : 0.028277507338846191,
+        "sPhrase" : 0.0105181668231975,
+        "sSlow" : 0.028748230256800022,
+        "sUltra" : 0.0001222359193222272
+      }
+    },
+    {
+      "boundary" : "afterContext",
+      "distance" : 1024,
+      "firstByteMarginA" : 1.2778975963592529,
+      "firstByteMarginB" : 2.2404942512512207,
+      "language" : "tr",
+      "lineage" : "V2",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "logits" : 0.19303968428822524,
+        "matrixMem" : 0.081756034021995772,
+        "sFast" : 0.21773735555545631,
+        "sMid" : 0.25327784620979032,
+        "sPhrase" : 0.045771065282376795,
+        "sSlow" : 0.043512676850522382,
+        "sUltra" : 0.036979083273242161
+      }
+    },
+    {
+      "boundary" : "afterDistractor",
+      "distance" : 1024,
+      "firstByteMarginA" : 1.351104736328125,
+      "firstByteMarginB" : -1.296398401260376,
+      "language" : "tr",
+      "lineage" : "V2",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "logits" : 0.0035982682403947245,
+        "matrixMem" : 1.7474231468751943e-09,
+        "sFast" : 1.4257638027857044e-07,
+        "sMid" : 0.019424608032407698,
+        "sPhrase" : 0.0073490891025106767,
+        "sSlow" : 0.056804114024559225,
+        "sUltra" : 0.00015474580973002229
+      }
+    },
+    {
+      "boundary" : "afterQuestion",
+      "distance" : 1024,
+      "firstByteMarginA" : 1.4346392154693604,
+      "firstByteMarginB" : -1.3837848901748657,
+      "language" : "tr",
+      "lineage" : "V2",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "logits" : 0.0019359865562811104,
+        "matrixMem" : 0,
+        "sFast" : 1.3192407314119466e-07,
+        "sMid" : 0.018263670791430403,
+        "sPhrase" : 0.007222218383717653,
+        "sSlow" : 0.053412917100181499,
+        "sUltra" : 0.00015297578314435055
+      }
+    },
+    {
+      "boundary" : "answerBoundary",
+      "distance" : 1024,
+      "firstByteMarginA" : 1.8649966716766357,
+      "firstByteMarginB" : -1.808941125869751,
+      "language" : "tr",
+      "lineage" : "V2",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "logits" : 0.0041084320580485143,
+        "matrixMem" : 0,
+        "sFast" : 1.3740367201533281e-07,
+        "sMid" : 0.016815239145124204,
+        "sPhrase" : 0.0072585339641828726,
+        "sSlow" : 0.052687127256347124,
+        "sUltra" : 0.00015370612273336379
+      }
+    },
+    {
+      "boundary" : "afterContext",
+      "distance" : 0,
+      "firstByteMarginA" : 3.4429585933685303,
+      "firstByteMarginB" : 0.023569822311401367,
+      "language" : "en",
+      "lineage" : "V3",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "deltaMem" : 0.18254221818863497,
+        "logits" : 0.085149399778035234,
+        "sFast" : 0.25070670255960531,
+        "sMid" : 0.11823937506059473,
+        "sPhrase" : 0.038027597766137462,
+        "sSlow" : 0.033457382502194689,
+        "sUltra" : 0.030935969459367482
+      }
+    },
+    {
+      "boundary" : "afterDistractor",
+      "distance" : 0,
+      "firstByteMarginA" : 3.4429585933685303,
+      "firstByteMarginB" : 0.023569822311401367,
+      "language" : "en",
+      "lineage" : "V3",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "deltaMem" : 0.18254221818863497,
+        "logits" : 0.085149399778035234,
+        "sFast" : 0.25070670255960531,
+        "sMid" : 0.11823937506059473,
+        "sPhrase" : 0.038027597766137462,
+        "sSlow" : 0.033457382502194689,
+        "sUltra" : 0.030935969459367482
+      }
+    },
+    {
+      "boundary" : "afterQuestion",
+      "distance" : 0,
+      "firstByteMarginA" : 6.8839588165283203,
+      "firstByteMarginB" : 5.6248946189880371,
+      "language" : "en",
+      "lineage" : "V3",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "deltaMem" : 0.24397231531169911,
+        "logits" : 0.12823064795685674,
+        "sFast" : 0.098430772852706544,
+        "sMid" : 0.44129636737150663,
+        "sPhrase" : 0.070715512351913659,
+        "sSlow" : 0.12473786739034765,
+        "sUltra" : 0.028288813197390555
+      }
+    },
+    {
+      "boundary" : "answerBoundary",
+      "distance" : 0,
+      "firstByteMarginA" : 9.4594554901123047,
+      "firstByteMarginB" : 9.328242301940918,
+      "language" : "en",
+      "lineage" : "V3",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "deltaMem" : 0.29660908784368611,
+        "logits" : 0.13485214277021501,
+        "sFast" : 0.097663492031721671,
+        "sMid" : 0.41799723531196209,
+        "sPhrase" : 0.080535964812422131,
+        "sSlow" : 0.14737071481229203,
+        "sUltra" : 0.027686164515599281
+      }
+    },
+    {
+      "boundary" : "afterContext",
+      "distance" : 0,
+      "firstByteMarginA" : 1.5575251579284668,
+      "firstByteMarginB" : 3.4397177696228027,
+      "language" : "tr",
+      "lineage" : "V3",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "deltaMem" : 0.15907052810291619,
+        "logits" : 0.11959419441579072,
+        "sFast" : 0.21342200275526302,
+        "sMid" : 0.25832243553045897,
+        "sPhrase" : 0.044664853913825388,
+        "sSlow" : 0.040259085283845017,
+        "sUltra" : 0.033987875295477817
+      }
+    },
+    {
+      "boundary" : "afterDistractor",
+      "distance" : 0,
+      "firstByteMarginA" : 1.5575251579284668,
+      "firstByteMarginB" : 3.4397177696228027,
+      "language" : "tr",
+      "lineage" : "V3",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "deltaMem" : 0.15907052810291619,
+        "logits" : 0.11959419441579072,
+        "sFast" : 0.21342200275526302,
+        "sMid" : 0.25832243553045897,
+        "sPhrase" : 0.044664853913825388,
+        "sSlow" : 0.040259085283845017,
+        "sUltra" : 0.033987875295477817
+      }
+    },
+    {
+      "boundary" : "afterQuestion",
+      "distance" : 0,
+      "firstByteMarginA" : 7.2051296234130859,
+      "firstByteMarginB" : 7.9514126777648926,
+      "language" : "tr",
+      "lineage" : "V3",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "deltaMem" : 0.18119855658670195,
+        "logits" : 0.12162019789503326,
+        "sFast" : 0.08207507472667569,
+        "sMid" : 0.44099864848885811,
+        "sPhrase" : 0.079492063356438117,
+        "sSlow" : 0.13265650092502076,
+        "sUltra" : 0.031108010705045548
+      }
+    },
+    {
+      "boundary" : "answerBoundary",
+      "distance" : 0,
+      "firstByteMarginA" : 9.6064434051513672,
+      "firstByteMarginB" : 9.2139606475830078,
+      "language" : "tr",
+      "lineage" : "V3",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "deltaMem" : 0.19305411018992344,
+        "logits" : 0.12759928613263427,
+        "sFast" : 0.069831995313870812,
+        "sMid" : 0.42031280605536681,
+        "sPhrase" : 0.090385610462178051,
+        "sSlow" : 0.15758107742040167,
+        "sUltra" : 0.030704545360761393
+      }
+    },
+    {
+      "boundary" : "afterContext",
+      "distance" : 16,
+      "firstByteMarginA" : 3.4429585933685303,
+      "firstByteMarginB" : 0.023569822311401367,
+      "language" : "en",
+      "lineage" : "V3",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "deltaMem" : 0.18254221818863497,
+        "logits" : 0.085149399778035234,
+        "sFast" : 0.25070670255960531,
+        "sMid" : 0.11823937506059473,
+        "sPhrase" : 0.038027597766137462,
+        "sSlow" : 0.033457382502194689,
+        "sUltra" : 0.030935969459367482
+      }
+    },
+    {
+      "boundary" : "afterDistractor",
+      "distance" : 16,
+      "firstByteMarginA" : 4.6564960479736328,
+      "firstByteMarginB" : 2.0827832221984863,
+      "language" : "en",
+      "lineage" : "V3",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "deltaMem" : 0.20701787461640558,
+        "logits" : 0.064946095711385821,
+        "sFast" : 0.18308494655507046,
+        "sMid" : 0.36825439334512089,
+        "sPhrase" : 0.04567250585021055,
+        "sSlow" : 0.053145789900351438,
+        "sUltra" : 0.03009196247949112
+      }
+    },
+    {
+      "boundary" : "afterQuestion",
+      "distance" : 16,
+      "firstByteMarginA" : 5.8334774971008301,
+      "firstByteMarginB" : 6.9048810005187988,
+      "language" : "en",
+      "lineage" : "V3",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "deltaMem" : 0.25372669292901195,
+        "logits" : 0.097172273614359983,
+        "sFast" : 0.083826141932542328,
+        "sMid" : 0.39380439475934548,
+        "sPhrase" : 0.085797470914304688,
+        "sSlow" : 0.15603046246529831,
+        "sUltra" : 0.027069676209049109
+      }
+    },
+    {
+      "boundary" : "answerBoundary",
+      "distance" : 16,
+      "firstByteMarginA" : 6.203697681427002,
+      "firstByteMarginB" : 9.2139310836791992,
+      "language" : "en",
+      "lineage" : "V3",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "deltaMem" : 0.26712727935603514,
+        "logits" : 0.096201403294126797,
+        "sFast" : 0.084224766427866388,
+        "sMid" : 0.36645328075170197,
+        "sPhrase" : 0.092930129436208458,
+        "sSlow" : 0.1711019126033205,
+        "sUltra" : 0.026423637831535913
+      }
+    },
+    {
+      "boundary" : "afterContext",
+      "distance" : 16,
+      "firstByteMarginA" : 1.5575251579284668,
+      "firstByteMarginB" : 3.4397177696228027,
+      "language" : "tr",
+      "lineage" : "V3",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "deltaMem" : 0.15907052810291619,
+        "logits" : 0.11959419441579072,
+        "sFast" : 0.21342200275526302,
+        "sMid" : 0.25832243553045897,
+        "sPhrase" : 0.044664853913825388,
+        "sSlow" : 0.040259085283845017,
+        "sUltra" : 0.033987875295477817
+      }
+    },
+    {
+      "boundary" : "afterDistractor",
+      "distance" : 16,
+      "firstByteMarginA" : 3.3463165760040283,
+      "firstByteMarginB" : 3.5989212989807129,
+      "language" : "tr",
+      "lineage" : "V3",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "deltaMem" : 0.16275534802206026,
+        "logits" : 0.14146131992224878,
+        "sFast" : 0.14211073460243487,
+        "sMid" : 0.41472094272018589,
+        "sPhrase" : 0.055134597564834041,
+        "sSlow" : 0.070260220155711345,
+        "sUltra" : 0.032928895202367664
+      }
+    },
+    {
+      "boundary" : "afterQuestion",
+      "distance" : 16,
+      "firstByteMarginA" : 6.7771453857421875,
+      "firstByteMarginB" : 8.9767704010009766,
+      "language" : "tr",
+      "lineage" : "V3",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "deltaMem" : 0.18850466948997024,
+        "logits" : 0.13542677515139384,
+        "sFast" : 0.059461556628033645,
+        "sMid" : 0.44193773290809524,
+        "sPhrase" : 0.10057074784232828,
+        "sSlow" : 0.18203928696654748,
+        "sUltra" : 0.029652970019962529
+      }
+    },
+    {
+      "boundary" : "answerBoundary",
+      "distance" : 16,
+      "firstByteMarginA" : 7.7887873649597168,
+      "firstByteMarginB" : 8.9495534896850586,
+      "language" : "tr",
+      "lineage" : "V3",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "deltaMem" : 0.19407520945355602,
+        "logits" : 0.1238468098946027,
+        "sFast" : 0.051734448227142932,
+        "sMid" : 0.42509188878484688,
+        "sPhrase" : 0.11108801553044936,
+        "sSlow" : 0.20667671845381297,
+        "sUltra" : 0.02918876386103068
+      }
+    },
+    {
+      "boundary" : "afterContext",
+      "distance" : 64,
+      "firstByteMarginA" : 3.4429585933685303,
+      "firstByteMarginB" : 0.023569822311401367,
+      "language" : "en",
+      "lineage" : "V3",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "deltaMem" : 0.18254221818863497,
+        "logits" : 0.085149399778035234,
+        "sFast" : 0.25070670255960531,
+        "sMid" : 0.11823937506059473,
+        "sPhrase" : 0.038027597766137462,
+        "sSlow" : 0.033457382502194689,
+        "sUltra" : 0.030935969459367482
+      }
+    },
+    {
+      "boundary" : "afterDistractor",
+      "distance" : 64,
+      "firstByteMarginA" : 7.4684829711914062,
+      "firstByteMarginB" : -0.44059062004089355,
+      "language" : "en",
+      "lineage" : "V3",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "deltaMem" : 0.26167265651002414,
+        "logits" : 0.09517958639179469,
+        "sFast" : 0.082149972337873051,
+        "sMid" : 0.34849997801716037,
+        "sPhrase" : 0.085676609446577623,
+        "sSlow" : 0.16580696594063371,
+        "sUltra" : 0.026020376729107269
+      }
+    },
+    {
+      "boundary" : "afterQuestion",
+      "distance" : 64,
+      "firstByteMarginA" : 5.1518535614013672,
+      "firstByteMarginB" : -0.35312932729721069,
+      "language" : "en",
+      "lineage" : "V3",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "deltaMem" : 0.23355753073867405,
+        "logits" : 0.066044835643955052,
+        "sFast" : 0.057322643999569899,
+        "sMid" : 0.26166337550739771,
+        "sPhrase" : 0.095909475537413066,
+        "sSlow" : 0.20286580955952582,
+        "sUltra" : 0.022594281623338167
+      }
+    },
+    {
+      "boundary" : "answerBoundary",
+      "distance" : 64,
+      "firstByteMarginA" : 5.0997834205627441,
+      "firstByteMarginB" : 0.1448056697845459,
+      "language" : "en",
+      "lineage" : "V3",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "deltaMem" : 0.23439695258935075,
+        "logits" : 0.065086829474773567,
+        "sFast" : 0.058311453489645643,
+        "sMid" : 0.23838880099935866,
+        "sPhrase" : 0.09692651602362358,
+        "sSlow" : 0.20876050965969994,
+        "sUltra" : 0.021953121108316338
+      }
+    },
+    {
+      "boundary" : "afterContext",
+      "distance" : 64,
+      "firstByteMarginA" : 1.5575251579284668,
+      "firstByteMarginB" : 3.4397177696228027,
+      "language" : "tr",
+      "lineage" : "V3",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "deltaMem" : 0.15907052810291619,
+        "logits" : 0.11959419441579072,
+        "sFast" : 0.21342200275526302,
+        "sMid" : 0.25832243553045897,
+        "sPhrase" : 0.044664853913825388,
+        "sSlow" : 0.040259085283845017,
+        "sUltra" : 0.033987875295477817
+      }
+    },
+    {
+      "boundary" : "afterDistractor",
+      "distance" : 64,
+      "firstByteMarginA" : 2.821305513381958,
+      "firstByteMarginB" : 5.829740047454834,
+      "language" : "tr",
+      "lineage" : "V3",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "deltaMem" : 0.19862669360381488,
+        "logits" : 0.13608156304656688,
+        "sFast" : 0.054936802574482177,
+        "sMid" : 0.41775307988311478,
+        "sPhrase" : 0.10490586589612896,
+        "sSlow" : 0.19641279450341467,
+        "sUltra" : 0.028203457237876102
+      }
+    },
+    {
+      "boundary" : "afterQuestion",
+      "distance" : 64,
+      "firstByteMarginA" : 2.7670552730560303,
+      "firstByteMarginB" : 5.0178346633911133,
+      "language" : "tr",
+      "lineage" : "V3",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "deltaMem" : 0.19172179539668835,
+        "logits" : 0.13148327320861802,
+        "sFast" : 0.028660847495392449,
+        "sMid" : 0.41286314697341631,
+        "sPhrase" : 0.13319146395828246,
+        "sSlow" : 0.28875969927811124,
+        "sUltra" : 0.024658218038870111
+      }
+    },
+    {
+      "boundary" : "answerBoundary",
+      "distance" : 64,
+      "firstByteMarginA" : 3.3549818992614746,
+      "firstByteMarginB" : 4.8139996528625488,
+      "language" : "tr",
+      "lineage" : "V3",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "deltaMem" : 0.19334157932946999,
+        "logits" : 0.14038582074753991,
+        "sFast" : 0.026114763540397982,
+        "sMid" : 0.38314125615257105,
+        "sPhrase" : 0.13801028642629617,
+        "sSlow" : 0.30700814752356187,
+        "sUltra" : 0.024180022499234767
+      }
+    },
+    {
+      "boundary" : "afterContext",
+      "distance" : 128,
+      "firstByteMarginA" : 3.4429585933685303,
+      "firstByteMarginB" : 0.023569822311401367,
+      "language" : "en",
+      "lineage" : "V3",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "deltaMem" : 0.18254221818863497,
+        "logits" : 0.085149399778035234,
+        "sFast" : 0.25070670255960531,
+        "sMid" : 0.11823937506059473,
+        "sPhrase" : 0.038027597766137462,
+        "sSlow" : 0.033457382502194689,
+        "sUltra" : 0.030935969459367482
+      }
+    },
+    {
+      "boundary" : "afterDistractor",
+      "distance" : 128,
+      "firstByteMarginA" : 3.7757019996643066,
+      "firstByteMarginB" : -1.2158721685409546,
+      "language" : "en",
+      "lineage" : "V3",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "deltaMem" : 0.20552947222168513,
+        "logits" : 0.091182468770145464,
+        "sFast" : 0.040130574684637876,
+        "sMid" : 0.23453910852973195,
+        "sPhrase" : 0.086917262433199374,
+        "sSlow" : 0.20955650233542028,
+        "sUltra" : 0.01926966356874921
+      }
+    },
+    {
+      "boundary" : "afterQuestion",
+      "distance" : 128,
+      "firstByteMarginA" : 2.6243796348571777,
+      "firstByteMarginB" : -0.74744009971618652,
+      "language" : "en",
+      "lineage" : "V3",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "deltaMem" : 0.18674340985535803,
+        "logits" : 0.1226374605432283,
+        "sFast" : 0.034437233708736949,
+        "sMid" : 0.18720425557994472,
+        "sPhrase" : 0.08202570919259386,
+        "sSlow" : 0.20653720009149221,
+        "sUltra" : 0.016322370405952039
+      }
+    },
+    {
+      "boundary" : "answerBoundary",
+      "distance" : 128,
+      "firstByteMarginA" : 2.3191356658935547,
+      "firstByteMarginB" : -0.33050048351287842,
+      "language" : "en",
+      "lineage" : "V3",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "deltaMem" : 0.18511415781106388,
+        "logits" : 0.10444817311159726,
+        "sFast" : 0.034378779270294396,
+        "sMid" : 0.17296806876832185,
+        "sPhrase" : 0.081016557344811349,
+        "sSlow" : 0.19783711557630138,
+        "sUltra" : 0.015809670062702414
+      }
+    },
+    {
+      "boundary" : "afterContext",
+      "distance" : 128,
+      "firstByteMarginA" : 1.5575251579284668,
+      "firstByteMarginB" : 3.4397177696228027,
+      "language" : "tr",
+      "lineage" : "V3",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "deltaMem" : 0.15907052810291619,
+        "logits" : 0.11959419441579072,
+        "sFast" : 0.21342200275526302,
+        "sMid" : 0.25832243553045897,
+        "sPhrase" : 0.044664853913825388,
+        "sSlow" : 0.040259085283845017,
+        "sUltra" : 0.033987875295477817
+      }
+    },
+    {
+      "boundary" : "afterDistractor",
+      "distance" : 128,
+      "firstByteMarginA" : 0.55310928821563721,
+      "firstByteMarginB" : 2.9304947853088379,
+      "language" : "tr",
+      "lineage" : "V3",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "deltaMem" : 0.16883669293943293,
+        "logits" : 0.16007504774010975,
+        "sFast" : 0.025107823074886487,
+        "sMid" : 0.27578296988945,
+        "sPhrase" : 0.12348789166474115,
+        "sSlow" : 0.2902625241526311,
+        "sUltra" : 0.020685928193968649
+      }
+    },
+    {
+      "boundary" : "afterQuestion",
+      "distance" : 128,
+      "firstByteMarginA" : 0.33960157632827759,
+      "firstByteMarginB" : 2.4978752136230469,
+      "language" : "tr",
+      "lineage" : "V3",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "deltaMem" : 0.15934468823505038,
+        "logits" : 0.18195682671290675,
+        "sFast" : 0.014198663194613046,
+        "sMid" : 0.25556602721285415,
+        "sPhrase" : 0.11956557189790031,
+        "sSlow" : 0.25537319285780158,
+        "sUltra" : 0.017695205318217274
+      }
+    },
+    {
+      "boundary" : "answerBoundary",
+      "distance" : 128,
+      "firstByteMarginA" : 0.6179128885269165,
+      "firstByteMarginB" : 2.3614242076873779,
+      "language" : "tr",
+      "lineage" : "V3",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "deltaMem" : 0.15904309613834833,
+        "logits" : 0.17117041169861469,
+        "sFast" : 0.013494495890499319,
+        "sMid" : 0.24605896915577136,
+        "sPhrase" : 0.11949434472541513,
+        "sSlow" : 0.23806040786264177,
+        "sUltra" : 0.017296262285060544
+      }
+    },
+    {
+      "boundary" : "afterContext",
+      "distance" : 256,
+      "firstByteMarginA" : 3.4429585933685303,
+      "firstByteMarginB" : 0.023569822311401367,
+      "language" : "en",
+      "lineage" : "V3",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "deltaMem" : 0.18254221818863497,
+        "logits" : 0.085149399778035234,
+        "sFast" : 0.25070670255960531,
+        "sMid" : 0.11823937506059473,
+        "sPhrase" : 0.038027597766137462,
+        "sSlow" : 0.033457382502194689,
+        "sUltra" : 0.030935969459367482
+      }
+    },
+    {
+      "boundary" : "afterDistractor",
+      "distance" : 256,
+      "firstByteMarginA" : 1.3872158527374268,
+      "firstByteMarginB" : -0.81977236270904541,
+      "language" : "en",
+      "lineage" : "V3",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "deltaMem" : 0.15608548010142526,
+        "logits" : 0.032586311040296086,
+        "sFast" : 0.011526942617621536,
+        "sMid" : 0.16365640762956579,
+        "sPhrase" : 0.054508193125395933,
+        "sSlow" : 0.11151517756012091,
+        "sUltra" : 0.0086530340248991231
+      }
+    },
+    {
+      "boundary" : "afterQuestion",
+      "distance" : 256,
+      "firstByteMarginA" : 1.459284782409668,
+      "firstByteMarginB" : -0.95588266849517822,
+      "language" : "en",
+      "lineage" : "V3",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "deltaMem" : 0.14812462758648781,
+        "logits" : 0.031678106759855357,
+        "sFast" : 0.011147879860969784,
+        "sMid" : 0.13953705500215785,
+        "sPhrase" : 0.051645135403931952,
+        "sSlow" : 0.077174815034219343,
+        "sUltra" : 0.0072203532114340488
+      }
+    },
+    {
+      "boundary" : "answerBoundary",
+      "distance" : 256,
+      "firstByteMarginA" : 1.2011047601699829,
+      "firstByteMarginB" : -0.63280630111694336,
+      "language" : "en",
+      "lineage" : "V3",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "deltaMem" : 0.14682848846886121,
+        "logits" : 0.023271147221355887,
+        "sFast" : 0.010992245195525449,
+        "sMid" : 0.13083152808876833,
+        "sPhrase" : 0.050952724670525924,
+        "sSlow" : 0.071197500655080681,
+        "sUltra" : 0.0069832461490034305
+      }
+    },
+    {
+      "boundary" : "afterContext",
+      "distance" : 256,
+      "firstByteMarginA" : 1.5575251579284668,
+      "firstByteMarginB" : 3.4397177696228027,
+      "language" : "tr",
+      "lineage" : "V3",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "deltaMem" : 0.15907052810291619,
+        "logits" : 0.11959419441579072,
+        "sFast" : 0.21342200275526302,
+        "sMid" : 0.25832243553045897,
+        "sPhrase" : 0.044664853913825388,
+        "sSlow" : 0.040259085283845017,
+        "sUltra" : 0.033987875295477817
+      }
+    },
+    {
+      "boundary" : "afterDistractor",
+      "distance" : 256,
+      "firstByteMarginA" : -0.026177644729614258,
+      "firstByteMarginB" : 0.716971755027771,
+      "language" : "tr",
+      "lineage" : "V3",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "deltaMem" : 0.1311140723279382,
+        "logits" : 0.04702722556135084,
+        "sFast" : 0.0042725274625422787,
+        "sMid" : 0.16738480911061038,
+        "sPhrase" : 0.070150317242784574,
+        "sSlow" : 0.092068120915046667,
+        "sUltra" : 0.00922462379354725
+      }
+    },
+    {
+      "boundary" : "afterQuestion",
+      "distance" : 256,
+      "firstByteMarginA" : -0.89443564414978027,
+      "firstByteMarginB" : 1.4729154109954834,
+      "language" : "tr",
+      "lineage" : "V3",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "deltaMem" : 0.12651673095289076,
+        "logits" : 0.04954888043777058,
+        "sFast" : 0.0027037222685356607,
+        "sMid" : 0.15134045015117475,
+        "sPhrase" : 0.06274327132624706,
+        "sSlow" : 0.058685868024142822,
+        "sUltra" : 0.0078163266000747609
+      }
+    },
+    {
+      "boundary" : "answerBoundary",
+      "distance" : 256,
+      "firstByteMarginA" : -0.60992336273193359,
+      "firstByteMarginB" : 1.2274230718612671,
+      "language" : "tr",
+      "lineage" : "V3",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "deltaMem" : 0.12600925637761207,
+        "logits" : 0.047189530684102844,
+        "sFast" : 0.0026679688622775191,
+        "sMid" : 0.15667839908525066,
+        "sPhrase" : 0.062214973642539514,
+        "sSlow" : 0.052407876897686778,
+        "sUltra" : 0.0076158102692713879
+      }
+    },
+    {
+      "boundary" : "afterContext",
+      "distance" : 512,
+      "firstByteMarginA" : 3.4429585933685303,
+      "firstByteMarginB" : 0.023569822311401367,
+      "language" : "en",
+      "lineage" : "V3",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "deltaMem" : 0.18254221818863497,
+        "logits" : 0.085149399778035234,
+        "sFast" : 0.25070670255960531,
+        "sMid" : 0.11823937506059473,
+        "sPhrase" : 0.038027597766137462,
+        "sSlow" : 0.033457382502194689,
+        "sUltra" : 0.030935969459367482
+      }
+    },
+    {
+      "boundary" : "afterDistractor",
+      "distance" : 512,
+      "firstByteMarginA" : 0.96894180774688721,
+      "firstByteMarginB" : -0.83013975620269775,
+      "language" : "en",
+      "lineage" : "V3",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "deltaMem" : 0.12340356546548115,
+        "logits" : 0.014062377834665981,
+        "sFast" : 0.0011888767477686306,
+        "sMid" : 0.097764057413851663,
+        "sPhrase" : 0.027979980742435271,
+        "sSlow" : 0.015730474022119453,
+        "sUltra" : 0.0015122581733267952
+      }
+    },
+    {
+      "boundary" : "afterQuestion",
+      "distance" : 512,
+      "firstByteMarginA" : 1.1541433334350586,
+      "firstByteMarginB" : -0.99908053874969482,
+      "language" : "en",
+      "lineage" : "V3",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "deltaMem" : 0.11977637397597886,
+        "logits" : 0.013246723190151513,
+        "sFast" : 0.0012310452420904263,
+        "sMid" : 0.081076639363387853,
+        "sPhrase" : 0.027973436585404788,
+        "sSlow" : 0.012126087658393689,
+        "sUltra" : 0.001263980987631221
+      }
+    },
+    {
+      "boundary" : "answerBoundary",
+      "distance" : 512,
+      "firstByteMarginA" : 0.81947147846221924,
+      "firstByteMarginB" : -0.65306580066680908,
+      "language" : "en",
+      "lineage" : "V3",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "deltaMem" : 0.11886442029241998,
+        "logits" : 0.014244666016628537,
+        "sFast" : 0.0012179112695595497,
+        "sMid" : 0.076916327015130195,
+        "sPhrase" : 0.027757595372993105,
+        "sSlow" : 0.011410800254047865,
+        "sUltra" : 0.0012234447598772279
+      }
+    },
+    {
+      "boundary" : "afterContext",
+      "distance" : 512,
+      "firstByteMarginA" : 1.5575251579284668,
+      "firstByteMarginB" : 3.4397177696228027,
+      "language" : "tr",
+      "lineage" : "V3",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "deltaMem" : 0.15907052810291619,
+        "logits" : 0.11959419441579072,
+        "sFast" : 0.21342200275526302,
+        "sMid" : 0.25832243553045897,
+        "sPhrase" : 0.044664853913825388,
+        "sSlow" : 0.040259085283845017,
+        "sUltra" : 0.033987875295477817
+      }
+    },
+    {
+      "boundary" : "afterDistractor",
+      "distance" : 512,
+      "firstByteMarginA" : -0.24872088432312012,
+      "firstByteMarginB" : 0.44509804248809814,
+      "language" : "tr",
+      "lineage" : "V3",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "deltaMem" : 0.1036060885927952,
+        "logits" : 0.0154463456254679,
+        "sFast" : 0.00017950167398158128,
+        "sMid" : 0.11650904366919038,
+        "sPhrase" : 0.032561096250809662,
+        "sSlow" : 0.010380198007636489,
+        "sUltra" : 0.0016088309360739919
+      }
+    },
+    {
+      "boundary" : "afterQuestion",
+      "distance" : 512,
+      "firstByteMarginA" : -1.0396207571029663,
+      "firstByteMarginB" : 1.265979528427124,
+      "language" : "tr",
+      "lineage" : "V3",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "deltaMem" : 0.10233623075831515,
+        "logits" : 0.022606346724894876,
+        "sFast" : 0.00014398852793084154,
+        "sMid" : 0.11339124920252013,
+        "sPhrase" : 0.032295182135155039,
+        "sSlow" : 0.0089983787052675228,
+        "sUltra" : 0.0013620842454694383
+      }
+    },
+    {
+      "boundary" : "answerBoundary",
+      "distance" : 512,
+      "firstByteMarginA" : -0.75881612300872803,
+      "firstByteMarginB" : 1.0074870586395264,
+      "language" : "tr",
+      "lineage" : "V3",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "deltaMem" : 0.10206511412200189,
+        "logits" : 0.023043768856116843,
+        "sFast" : 0.00015648489126014463,
+        "sMid" : 0.11633217770434061,
+        "sPhrase" : 0.032735512529830396,
+        "sSlow" : 0.008698250088081734,
+        "sUltra" : 0.0013262081009671948
+      }
+    },
+    {
+      "boundary" : "afterContext",
+      "distance" : 1024,
+      "firstByteMarginA" : 3.4429585933685303,
+      "firstByteMarginB" : 0.023569822311401367,
+      "language" : "en",
+      "lineage" : "V3",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "deltaMem" : 0.18254221818863497,
+        "logits" : 0.085149399778035234,
+        "sFast" : 0.25070670255960531,
+        "sMid" : 0.11823937506059473,
+        "sPhrase" : 0.038027597766137462,
+        "sSlow" : 0.033457382502194689,
+        "sUltra" : 0.030935969459367482
+      }
+    },
+    {
+      "boundary" : "afterDistractor",
+      "distance" : 1024,
+      "firstByteMarginA" : 1.8380259275436401,
+      "firstByteMarginB" : -1.7891303300857544,
+      "language" : "en",
+      "lineage" : "V3",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "deltaMem" : 0.1060032946245342,
+        "logits" : 0.0047062715534640972,
+        "sFast" : 1.3760661917597883e-05,
+        "sMid" : 0.044207666181843699,
+        "sPhrase" : 0.01324513299692379,
+        "sSlow" : 0.0038212905923271354,
+        "sUltra" : 4.7626038491969141e-05
+      }
+    },
+    {
+      "boundary" : "afterQuestion",
+      "distance" : 1024,
+      "firstByteMarginA" : 1.2061913013458252,
+      "firstByteMarginB" : -1.1461557149887085,
+      "language" : "en",
+      "lineage" : "V3",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "deltaMem" : 0.10391958295506737,
+        "logits" : 0.0078964436547099334,
+        "sFast" : 1.4106938824729263e-05,
+        "sMid" : 0.038793640510750016,
+        "sPhrase" : 0.013490275265412579,
+        "sSlow" : 0.0033393114622673166,
+        "sUltra" : 4.0647208655081981e-05
+      }
+    },
+    {
+      "boundary" : "answerBoundary",
+      "distance" : 1024,
+      "firstByteMarginA" : 0.85965609550476074,
+      "firstByteMarginB" : -0.80287528038024902,
+      "language" : "en",
+      "lineage" : "V3",
+      "pairID" : "r2-2-0",
+      "relativeDistances" : {
+        "deltaMem" : 0.1032813012753519,
+        "logits" : 0.0099835854553233152,
+        "sFast" : 1.4040153233784823e-05,
+        "sMid" : 0.038207917737012945,
+        "sPhrase" : 0.01345423082220679,
+        "sSlow" : 0.003207096975554706,
+        "sUltra" : 3.9546074928530459e-05
+      }
+    },
+    {
+      "boundary" : "afterContext",
+      "distance" : 1024,
+      "firstByteMarginA" : 1.5575251579284668,
+      "firstByteMarginB" : 3.4397177696228027,
+      "language" : "tr",
+      "lineage" : "V3",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "deltaMem" : 0.15907052810291619,
+        "logits" : 0.11959419441579072,
+        "sFast" : 0.21342200275526302,
+        "sMid" : 0.25832243553045897,
+        "sPhrase" : 0.044664853913825388,
+        "sSlow" : 0.040259085283845017,
+        "sUltra" : 0.033987875295477817
+      }
+    },
+    {
+      "boundary" : "afterDistractor",
+      "distance" : 1024,
+      "firstByteMarginA" : -1.2691572904586792,
+      "firstByteMarginB" : 1.3765121698379517,
+      "language" : "tr",
+      "lineage" : "V3",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "deltaMem" : 0.08897447882464532,
+        "logits" : 0.012707336101247109,
+        "sFast" : 1.5867165409072911e-06,
+        "sMid" : 0.061677907572222419,
+        "sPhrase" : 0.016639157479249742,
+        "sSlow" : 0.0053899909585982241,
+        "sUltra" : 5.0643455994079453e-05
+      }
+    },
+    {
+      "boundary" : "afterQuestion",
+      "distance" : 1024,
+      "firstByteMarginA" : -1.0551345348358154,
+      "firstByteMarginB" : 1.1651387214660645,
+      "language" : "tr",
+      "lineage" : "V3",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "deltaMem" : 0.088398329134760922,
+        "logits" : 0.01293657586043875,
+        "sFast" : 1.3027040675034292e-06,
+        "sMid" : 0.062336910190417386,
+        "sPhrase" : 0.016744405298084734,
+        "sSlow" : 0.0049453287207091709,
+        "sUltra" : 4.4085151157990173e-05
+      }
+    },
+    {
+      "boundary" : "answerBoundary",
+      "distance" : 1024,
+      "firstByteMarginA" : -0.77122819423675537,
+      "firstByteMarginB" : 0.89351153373718262,
+      "language" : "tr",
+      "lineage" : "V3",
+      "pairID" : "r2-2-1",
+      "relativeDistances" : {
+        "deltaMem" : 0.088218825845629262,
+        "logits" : 0.013972571111142836,
+        "sFast" : 1.4699070164781566e-06,
+        "sMid" : 0.06328758934827744,
+        "sPhrase" : 0.017026673670478446,
+        "sSlow" : 0.0048145252065994199,
+        "sUltra" : 4.3258895503462018e-05
+      }
+    }
+  ],
+  "scope" : "Two train-only pairs; diagnostic causal boundaries, not semantic gate evidence"
+}

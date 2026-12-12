@@ -1,0 +1,110 @@
+{
+  "arm" : "A",
+  "completedSteps" : 400,
+  "history" : [
+    {
+      "gradientNorm" : 28.400625228881836,
+      "loss" : 3.3544573783874512,
+      "step" : 1,
+      "trainingSeconds" : 0.044920086860656738
+    },
+    {
+      "gradientNorm" : 5.3144240379333496,
+      "loss" : 0.49402877688407898,
+      "step" : 25,
+      "trainingSeconds" : 0.82280004024505615
+    },
+    {
+      "gradientNorm" : 4.207679271697998,
+      "loss" : 0.43439358472824097,
+      "step" : 50,
+      "trainingSeconds" : 1.6250120401382446
+    },
+    {
+      "gradientNorm" : 6.329277515411377,
+      "loss" : 0.64089399576187134,
+      "step" : 75,
+      "trainingSeconds" : 2.4403840303421021
+    },
+    {
+      "gradientNorm" : 9.6311435699462891,
+      "loss" : 0.3634527325630188,
+      "step" : 100,
+      "trainingSeconds" : 3.244271993637085
+    },
+    {
+      "gradientNorm" : 4.4350595474243164,
+      "loss" : 0.30922770500183105,
+      "step" : 125,
+      "trainingSeconds" : 4.0346580743789673
+    },
+    {
+      "gradientNorm" : 4.3088593482971191,
+      "loss" : 0.280231773853302,
+      "step" : 150,
+      "trainingSeconds" : 4.8461740016937256
+    },
+    {
+      "gradientNorm" : 7.4264063835144043,
+      "loss" : 0.52110755443572998,
+      "step" : 175,
+      "trainingSeconds" : 5.6485140323638916
+    },
+    {
+      "gradientNorm" : 0.68683093786239624,
+      "loss" : 0.13330820202827454,
+      "step" : 200,
+      "trainingSeconds" : 6.4705400466918945
+    },
+    {
+      "gradientNorm" : 9.6931047439575195,
+      "loss" : 0.45125073194503784,
+      "step" : 225,
+      "trainingSeconds" : 7.2586780786514282
+    },
+    {
+      "gradientNorm" : 31.747980117797852,
+      "loss" : 0.4587385356426239,
+      "step" : 250,
+      "trainingSeconds" : 8.0505310297012329
+    },
+    {
+      "gradientNorm" : 0.48304706811904907,
+      "loss" : 0.14275483787059784,
+      "step" : 275,
+      "trainingSeconds" : 8.84455406665802
+    },
+    {
+      "gradientNorm" : 0.73810189962387085,
+      "loss" : 0.13044960796833038,
+      "step" : 300,
+      "trainingSeconds" : 9.6960999965667725
+    },
+    {
+      "gradientNorm" : 1.4528411626815796,
+      "loss" : 0.15759114921092987,
+      "step" : 325,
+      "trainingSeconds" : 10.533932089805603
+    },
+    {
+      "gradientNorm" : 4.7226352691650391,
+      "loss" : 0.15149505436420441,
+      "step" : 350,
+      "trainingSeconds" : 11.349418044090271
+    },
+    {
+      "gradientNorm" : 0.87852001190185547,
+      "loss" : 0.14197711646556854,
+      "step" : 375,
+      "trainingSeconds" : 12.141378998756409
+    },
+    {
+      "gradientNorm" : 2.1782493591308594,
+      "loss" : 0.084884598851203918,
+      "step" : 400,
+      "trainingSeconds" : 12.961971044540405
+    }
+  ],
+  "requestedSteps" : 400,
+  "seed" : 291302
+}

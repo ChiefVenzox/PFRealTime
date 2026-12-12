@@ -1,0 +1,309 @@
+{
+  "candidate": "D_seed291201_steps100",
+  "historicalGateStatus": "Diagnostic unless exact original Gate H/I evaluator and matched checkpoint lineage are verified",
+  "metrics": {
+    "test_all": {
+      "bpb": 2.466918157210629,
+      "evaluation": "fixed historical validation/test partition sample; diagnostic R2 evaluator, not a substitute for the original Gate H/I",
+      "lineage": "D_seed291201_steps100",
+      "nll": 1.7099373653426835,
+      "sampleBytes": 24576,
+      "sampleSHA256": "30ec0bf69f09f2ed5650a12235b27d8a78c5a15bd0cc8af0d003e2ac2c4cb8ca",
+      "targets": 23934
+    },
+    "test_en": {
+      "bpb": 2.462844001726906,
+      "evaluation": "fixed historical validation/test partition sample; diagnostic R2 evaluator, not a substitute for the original Gate H/I",
+      "lineage": "D_seed291201_steps100",
+      "nll": 1.707113375955978,
+      "sampleBytes": 16384,
+      "sampleSHA256": "f5bb7b4716ad5282377df7551966a60ea13b7a8494975bb079738221afa1c1dd",
+      "targets": 15868
+    },
+    "test_tr": {
+      "bpb": 2.348756356783949,
+      "evaluation": "fixed historical validation/test partition sample; diagnostic R2 evaluator, not a substitute for the original Gate H/I",
+      "lineage": "D_seed291201_steps100",
+      "nll": 1.6280338465270432,
+      "sampleBytes": 16384,
+      "sampleSHA256": "90c5b5ff9867d34a99a72dd9c819fb703bc2e17e0c9796a3e35db44aee89ffdb",
+      "targets": 15870
+    },
+    "validation_all": {
+      "bpb": 2.6128944896576725,
+      "evaluation": "fixed historical validation/test partition sample; diagnostic R2 evaluator, not a substitute for the original Gate H/I",
+      "lineage": "D_seed291201_steps100",
+      "nll": 1.8111204486068326,
+      "sampleBytes": 6149,
+      "sampleSHA256": "204fa67cb91bb2c5f67e2a8e9f05133cf012a3a150fa56b566883e8183d0638b",
+      "targets": 6045
+    },
+    "validation_en": {
+      "bpb": 2.703314180129407,
+      "evaluation": "fixed historical validation/test partition sample; diagnostic R2 evaluator, not a substitute for the original Gate H/I",
+      "lineage": "D_seed291201_steps100",
+      "nll": 1.8737946021244185,
+      "sampleBytes": 4096,
+      "sampleSHA256": "59af12ca4985a56753ebfd2ac688b7316d265d16e3a3dcf6d9bd446dfb217796",
+      "targets": 3778
+    },
+    "validation_tr": {
+      "bpb": 2.526248297453181,
+      "evaluation": "fixed historical validation/test partition sample; diagnostic R2 evaluator, not a substitute for the original Gate H/I",
+      "lineage": "D_seed291201_steps100",
+      "nll": 1.7510618847740345,
+      "sampleBytes": 4096,
+      "sampleSHA256": "419096cfc9fc762f678b37d2a66228cb6c994310d0b8ca70486303065496dcaf",
+      "targets": 3778
+    }
+  },
+  "repositoryQA": {
+    "interpretation": "Held-out symbols are not a valid memorization test; locked test excluded",
+    "rows": [
+      {
+        "category": "seen_train",
+        "exact": false,
+        "expected": "Decompresses an array of LZW integer codes back to a validated UTF-8 String with Swift 6 typed throws.",
+        "generated": "Yes, yellow\n",
+        "id": "029b06663cbae955d25d"
+      },
+      {
+        "category": "seen_train",
+        "exact": false,
+        "expected": "Result of executing a language model action.",
+        "generated": "Yes, yellow\n",
+        "id": "049b81969758380b2763"
+      },
+      {
+        "category": "seen_train",
+        "exact": false,
+        "expected": "Represents the reactive state of a language model prompt or streaming operation.",
+        "generated": "Yes, yellow\n",
+        "id": "05915b1f3c11625453fc"
+      },
+      {
+        "category": "seen_train",
+        "exact": false,
+        "expected": "Encrypts text with key via XOR and encodes the resulting bytes as Base64.",
+        "generated": "The main system is the same red system of the strengths of the strengths of the strengths of the strengths of the strengths of the strengths of the strength of ",
+        "id": "07b74b0787e8eae63be8"
+      },
+      {
+        "category": "seen_train",
+        "exact": false,
+        "expected": "Errors that can occur during language model interactions.",
+        "generated": "Yes, yellow\n",
+        "id": "0e749adbb97cd165bc11"
+      },
+      {
+        "category": "seen_train",
+        "exact": false,
+        "expected": "Encrypts text by shifting ASCII alphabetic characters forward by shift positions.",
+        "generated": "Yes, yellow\n",
+        "id": "14f819de5aaecba2e6e3"
+      },
+      {
+        "category": "seen_train",
+        "exact": false,
+        "expected": "RFC 5869 §2.2 HKDF-Extract(salt, IKM) -> PRK (32-byte pseudorandom key).",
+        "generated": "Yes, yellow\n",
+        "id": "162218ce91204c03cd26"
+      },
+      {
+        "category": "seen_train",
+        "exact": false,
+        "expected": "Namespace and metadata for the SwiftCryptEngine library.",
+        "generated": "Yes, yellow\n",
+        "id": "1b94f8efb0ba0b92ae6f"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "Encrypts text dynamically using ASCII alphabetic shift offsets derived from keyword.",
+        "generated": "Yes, yellow\n",
+        "id": "000101e62dd275c9567b"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "Authenticates and decrypts an SCE1 binary envelope sealed with a 256-bit SymmetricKey.",
+        "generated": "Yes, yellow\n",
+        "id": "0cc10b7c8754748fc09a"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "Streams generated tokens incrementally as an asynchronous sequence.",
+        "generated": "Yes, yellow\n",
+        "id": "11abc471d993f381f8bd"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "Encrypts plaintext into (ciphertext, tag) according to NIST SP 800-232 Ascon-AEAD128.enc.",
+        "generated": "There are many years ago are green\n",
+        "id": "29c6d6572a453672f011"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "Decompresses an array of LZW integer codes into raw bytes, throwing a typed SwiftCryptError if corrupted.",
+        "generated": "Yes, yellow\n",
+        "id": "5619bbe2d008438fe972"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "Returns the active character-to-bit-code lookup table.",
+        "generated": "Yes, yellow\n",
+        "id": "5c7fac95046c042605dd"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "Represents an intent to modify the state of the application.",
+        "generated": "Yes, yellow\n",
+        "id": "5cedaf187e1cc44a65f0"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "Generation configuration options passed to language model requests.",
+        "generated": "Yes, yellow\n",
+        "id": "629b2f7baf99a1fa28af"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "Computes bit-level and byte-level compression metrics for text.",
+        "generated": "Yes, yellow\n",
+        "id": "62d0482c0083a34da2d0"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "A structured response returned by a language model client.",
+        "generated": "Yes, yellow\n",
+        "id": "662af259c185f2551b2c"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "A premium, glassmorphic floating debugger panel for TimeTravelStore.",
+        "generated": "There are many systems are green\n",
+        "id": "6f3ef4ecc2116637167d"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "Authenticates and decrypts a SealedBox in constant time, releasing plaintext only if valid.",
+        "generated": "An integral masses is a series of red\n",
+        "id": "7b6f7bca8a2b045d42ea"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "RFC 8018 Password-Based Key Derivation Function 2 (PBKDF2-HMAC-SHA256)",
+        "generated": "Yes, yellow\n",
+        "id": "82eeb0395f8e125629e3"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "Seals raw plaintext bytes under a 256-bit SymmetricKey into an authenticated SCE1 binary envelope.",
+        "generated": "Yes, yellow\n",
+        "id": "9a0bbb74d204190c4b22"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "Pure-Swift implementation of NIST SP 800-232 Ascon-AEAD128 Authenticated Encryption",
+        "generated": "There are many years of the main screening system is the same management of the market.\n",
+        "id": "a50ded9009bb6cff2e7d"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "Decrypts a hexadecimal XOR payload using key, returning nil if hex or UTF-8 decoding fails.",
+        "generated": "Here is a series of red strengths of yellow\n",
+        "id": "a54e9d052eb4baa762f4"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "Jumps to a specific index in the state history.",
+        "generated": "There are many yellow\n",
+        "id": "ab6b3d942a501cd5f8ba"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "Symmetric repeating-key bitwise XOR (^) cipher with Base64, Hex, and Swift 6.4 Span<UInt8> support.",
+        "generated": "Yes, yellow\n",
+        "id": "ac46075d06e6aa4ca4ef"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "Encrypts text with key via XOR and encodes the resulting bytes as lowercase hexadecimal.",
+        "generated": "Here's an example of the strengths of the strengths of the strengths of the strengths of the strength of the strengths of the strength of the collection.\n",
+        "id": "b5538a122f6056854afd"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "Authenticates and decrypts a Base64-encoded SCE1 envelope back into a validated UTF-8 String.",
+        "generated": "The main sequence redshift can be used to reduce the redshift system in the structure of the strength of the strengths of the strengths of the strengths of the ",
+        "id": "b6fd183cab800a058f39"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "Computes the 32-byte SHA-256 digest for any byte sequence.",
+        "generated": "Yes, yellow\n",
+        "id": "cb253ac0ea544e484cad"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "Constant-time comparison and memory hygiene primitives for side-channel defense.",
+        "generated": "There are many yellow\n",
+        "id": "cd50d7c6290875515b4a"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "Generates count cryptographically strong random bytes using SystemRandomNumberGenerator",
+        "generated": "Yes, yellow\n",
+        "id": "d14bf42aea66367a172f"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "Classical polyalphabetic Vigenère substitution cipher operating on ASCII Latin letters (A–Z, a–z).",
+        "generated": "There are many yellow\n",
+        "id": "d653d1fcd1014bde3704"
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "exact": false,
+        "expected": "Token usage statistics for a generation request.",
+        "generated": "Yes, yellow\n",
+        "id": "e643b9daa0023a05f85d"
+      }
+    ],
+    "summaries": [
+      {
+        "category": "seen_train",
+        "count": 8,
+        "exact": 0
+      },
+      {
+        "category": "heldout_symbol_validation",
+        "count": 25,
+        "exact": 0
+      }
+    ]
+  },
+  "samplePolicy": "Historical Phase 26 validation/test partitions with fixed byte caps; identical across candidates; no locked repository test"
+}

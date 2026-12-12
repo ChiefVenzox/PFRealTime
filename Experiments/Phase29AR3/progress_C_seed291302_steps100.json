@@ -1,0 +1,38 @@
+{
+  "arm" : "C",
+  "completedSteps" : 100,
+  "history" : [
+    {
+      "gradientNorm" : 29.114734649658203,
+      "loss" : 3.667208194732666,
+      "step" : 1,
+      "trainingSeconds" : 0.063296914100646973
+    },
+    {
+      "gradientNorm" : 7.9499955177307129,
+      "loss" : 0.83946096897125244,
+      "step" : 25,
+      "trainingSeconds" : 1.3711819648742676
+    },
+    {
+      "gradientNorm" : 3.9847686290740967,
+      "loss" : 0.72447717189788818,
+      "step" : 50,
+      "trainingSeconds" : 2.7047609090805054
+    },
+    {
+      "gradientNorm" : 5.6734170913696289,
+      "loss" : 0.7967231273651123,
+      "step" : 75,
+      "trainingSeconds" : 4.0469399690628052
+    },
+    {
+      "gradientNorm" : 8.6420106887817383,
+      "loss" : 0.72414755821228027,
+      "step" : 100,
+      "trainingSeconds" : 5.3938049077987671
+    }
+  ],
+  "requestedSteps" : 100,
+  "seed" : 291302
+}

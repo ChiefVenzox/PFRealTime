@@ -1,0 +1,204 @@
+{
+  "interpretation" : "Existing read-path interpolation only; changes in logits or likelihood do not count as autonomous semantic success",
+  "parameterCountUnchanged" : true,
+  "rows" : [
+    {
+      "alpha" : 0,
+      "bothCorrect" : false,
+      "distractorBytes" : 0,
+      "generatedA" : "Steps the state of the state of the state of the",
+      "generatedB" : "Steps the state of the state of the state of the",
+      "language" : "en",
+      "marginA" : 1.1468455791473389,
+      "marginB" : -1.0622773170471191,
+      "pair" : "en-blue-green"
+    },
+    {
+      "alpha" : 0,
+      "bothCorrect" : false,
+      "distractorBytes" : 128,
+      "generatedA" : "Steps the state of the state of the state of the",
+      "generatedB" : "Steps the state of the state of the state of the",
+      "language" : "en",
+      "marginA" : 0.97899192571640015,
+      "marginB" : -0.92994952201843262,
+      "pair" : "en-blue-green"
+    },
+    {
+      "alpha" : 0,
+      "bothCorrect" : false,
+      "distractorBytes" : 1024,
+      "generatedA" : "A provide a strong and the state of the state of",
+      "generatedB" : "A provide a strong and the state of the state of",
+      "language" : "en",
+      "marginA" : 0.81707197427749634,
+      "marginB" : -0.81511884927749634,
+      "pair" : "en-blue-green"
+    },
+    {
+      "alpha" : 0,
+      "bothCorrect" : false,
+      "distractorBytes" : 0,
+      "generatedA" : "Taşıyan bir karar ve bir değerinde yapılan b",
+      "generatedB" : "Taşıyan bir karar ve bir değerinde yaşanan b",
+      "language" : "tr",
+      "marginA" : -0.50481480360031128,
+      "marginB" : 0.92357110977172852,
+      "pair" : "tr-mavi-yesil"
+    },
+    {
+      "alpha" : 0,
+      "bothCorrect" : false,
+      "distractorBytes" : 128,
+      "generatedA" : "The South Af State State State State State (Sear",
+      "generatedB" : "The South Af State State State State State (Sear",
+      "language" : "tr",
+      "marginA" : -0.44992163777351379,
+      "marginB" : 0.41186857223510742,
+      "pair" : "tr-mavi-yesil"
+    },
+    {
+      "alpha" : 0,
+      "bothCorrect" : false,
+      "distractorBytes" : 1024,
+      "generatedA" : "A provide a string of the state of the state of ",
+      "generatedB" : "A provide a string of the state of the state of ",
+      "language" : "tr",
+      "marginA" : -0.1724591851234436,
+      "marginB" : 0.17740625143051147,
+      "pair" : "tr-mavi-yesil"
+    },
+    {
+      "alpha" : 0.5,
+      "bothCorrect" : false,
+      "distractorBytes" : 0,
+      "generatedA" : "Steps the state of the state of the state of the",
+      "generatedB" : "Steps the state of the state of the state of the",
+      "language" : "en",
+      "marginA" : 1.1504573822021484,
+      "marginB" : -1.0734578371047974,
+      "pair" : "en-blue-green"
+    },
+    {
+      "alpha" : 0.5,
+      "bothCorrect" : false,
+      "distractorBytes" : 128,
+      "generatedA" : "Steps the state of the state of the state of the",
+      "generatedB" : "Steps to the state of the state of the state of ",
+      "language" : "en",
+      "marginA" : 0.99570167064666748,
+      "marginB" : -0.94381088018417358,
+      "pair" : "en-blue-green"
+    },
+    {
+      "alpha" : 0.5,
+      "bothCorrect" : false,
+      "distractorBytes" : 1024,
+      "generatedA" : "A provide a strong and the state of the state of",
+      "generatedB" : "A provide a strong and the state of the state of",
+      "language" : "en",
+      "marginA" : 0.84183657169342041,
+      "marginB" : -0.82614117860794067,
+      "pair" : "en-blue-green"
+    },
+    {
+      "alpha" : 0.5,
+      "bothCorrect" : false,
+      "distractorBytes" : 0,
+      "generatedA" : "Tamamen bir karakteri ile bir değerinde yapıla",
+      "generatedB" : "Taşıyan bir karar ve bir değerinde yapılan b",
+      "language" : "tr",
+      "marginA" : -0.5002751350402832,
+      "marginB" : 0.91683834791183472,
+      "pair" : "tr-mavi-yesil"
+    },
+    {
+      "alpha" : 0.5,
+      "bothCorrect" : false,
+      "distractorBytes" : 128,
+      "generatedA" : "The South Af State State State State State (Sear",
+      "generatedB" : "The South Af State State State State State (Sear",
+      "language" : "tr",
+      "marginA" : -0.44524058699607849,
+      "marginB" : 0.38839694857597351,
+      "pair" : "tr-mavi-yesil"
+    },
+    {
+      "alpha" : 0.5,
+      "bothCorrect" : false,
+      "distractorBytes" : 1024,
+      "generatedA" : "A provide a string of the state of the state of ",
+      "generatedB" : "A provide a string of the state of the state of ",
+      "language" : "tr",
+      "marginA" : -0.19230681657791138,
+      "marginB" : 0.19081717729568481,
+      "pair" : "tr-mavi-yesil"
+    },
+    {
+      "alpha" : 1,
+      "bothCorrect" : false,
+      "distractorBytes" : 0,
+      "generatedA" : "Steps the state of the state of the state of the",
+      "generatedB" : "Steps the state of the state of the state of the",
+      "language" : "en",
+      "marginA" : 1.1535844802856445,
+      "marginB" : -1.0882736444473267,
+      "pair" : "en-blue-green"
+    },
+    {
+      "alpha" : 1,
+      "bothCorrect" : false,
+      "distractorBytes" : 128,
+      "generatedA" : "Steps the state of the state of the state of the",
+      "generatedB" : "Steps to the state of the state of the state of ",
+      "language" : "en",
+      "marginA" : 1.0178258419036865,
+      "marginB" : -0.96168458461761475,
+      "pair" : "en-blue-green"
+    },
+    {
+      "alpha" : 1,
+      "bothCorrect" : false,
+      "distractorBytes" : 1024,
+      "generatedA" : "A provide a strong and the state of the state of",
+      "generatedB" : "A provide a strong and the state of the state of",
+      "language" : "en",
+      "marginA" : 0.8732597827911377,
+      "marginB" : -0.84622162580490112,
+      "pair" : "en-blue-green"
+    },
+    {
+      "alpha" : 1,
+      "bothCorrect" : false,
+      "distractorBytes" : 0,
+      "generatedA" : "Tamamen bir karakteri ile bir değerinde yapıla",
+      "generatedB" : "Taşıyan bir kadar bir değişim yapan bir değ",
+      "language" : "tr",
+      "marginA" : -0.51161348819732666,
+      "marginB" : 0.91126120090484619,
+      "pair" : "tr-mavi-yesil"
+    },
+    {
+      "alpha" : 1,
+      "bothCorrect" : false,
+      "distractorBytes" : 128,
+      "generatedA" : "The South Af State State State State State (Sear",
+      "generatedB" : "The South African States in the South African co",
+      "language" : "tr",
+      "marginA" : -0.43725815415382385,
+      "marginB" : 0.35470852255821228,
+      "pair" : "tr-mavi-yesil"
+    },
+    {
+      "alpha" : 1,
+      "bothCorrect" : false,
+      "distractorBytes" : 1024,
+      "generatedA" : "A provide a string of the state of the state of ",
+      "generatedB" : "A production of the state of the state of the st",
+      "language" : "tr",
+      "marginA" : -0.21198838949203491,
+      "marginB" : 0.1922677755355835,
+      "pair" : "tr-mavi-yesil"
+    }
+  ]
+}

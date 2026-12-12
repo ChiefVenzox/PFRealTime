@@ -1,0 +1,159 @@
+{
+  "historicalRecordCount" : 97,
+  "lockedTestContentUsedForModelSelection" : false,
+  "newRecordCount" : 12,
+  "newValidationSymbolFamiliesSeenInOldTrain" : [
+
+  ],
+  "overlapCounts" : {
+    "source_file" : 8
+  },
+  "records" : [
+    {
+      "newID" : "0acb2be6ba20270339cd",
+      "newPartition" : "train",
+      "overlaps" : [
+
+      ],
+      "sourceFile" : "Sources\/SwiftState\/Core\/Store.swift",
+      "symbolFamily" : "Store"
+    },
+    {
+      "newID" : "f5699575e6804619e86e",
+      "newPartition" : "train",
+      "overlaps" : [
+
+      ],
+      "sourceFile" : "Sources\/SwiftState\/Core\/Store.swift",
+      "symbolFamily" : "Store"
+    },
+    {
+      "newID" : "ad2e9bc77b97653a398d",
+      "newPartition" : "train",
+      "overlaps" : [
+
+      ],
+      "sourceFile" : "Sources\/SwiftState\/Core\/Store.swift",
+      "symbolFamily" : "Store"
+    },
+    {
+      "newID" : "bd666c37ca41863b2288",
+      "newPartition" : "train",
+      "overlaps" : [
+
+      ],
+      "sourceFile" : "Sources\/SwiftState\/Core\/Reducer.swift",
+      "symbolFamily" : "combineReducers"
+    },
+    {
+      "newID" : "c7d840b797f634448ff5",
+      "newPartition" : "train",
+      "overlaps" : [
+
+      ],
+      "sourceFile" : "Sources\/SwiftState\/Core\/Reducer.swift",
+      "symbolFamily" : "pullback"
+    },
+    {
+      "newID" : "8629944d77cc1f4bbc47",
+      "newPartition" : "train",
+      "overlaps" : [
+
+      ],
+      "sourceFile" : "Sources\/SwiftState\/Core\/Reducer.swift",
+      "symbolFamily" : "CounterState"
+    },
+    {
+      "newID" : "affdc7f53be941bdb30c",
+      "newPartition" : "train",
+      "overlaps" : [
+        {
+          "mode" : "source_file",
+          "priorID" : "a5e4d08a8c456a70752b",
+          "priorPartition" : "train"
+        }
+      ],
+      "sourceFile" : "Sources\/SwiftCryptEngine\/PreEncryptionCompression.swift",
+      "symbolFamily" : "PreEncryptionCompression"
+    },
+    {
+      "newID" : "727608a83434379c28e2",
+      "newPartition" : "train",
+      "overlaps" : [
+        {
+          "mode" : "source_file",
+          "priorID" : "a5e4d08a8c456a70752b",
+          "priorPartition" : "train"
+        }
+      ],
+      "sourceFile" : "Sources\/SwiftCryptEngine\/PreEncryptionCompression.swift",
+      "symbolFamily" : "PreEncryptionCompression"
+    },
+    {
+      "newID" : "35f53de7537f31236b4b",
+      "newPartition" : "validation",
+      "overlaps" : [
+
+      ],
+      "sourceFile" : "Sources\/SwiftState\/Middleware\/LoggerMiddleware.swift",
+      "symbolFamily" : "createLoggerMiddleware"
+    },
+    {
+      "newID" : "f25d1d9fefde28c0fe41",
+      "newPartition" : "validation",
+      "overlaps" : [
+
+      ],
+      "sourceFile" : "Sources\/SwiftState\/Middleware\/LoggerMiddleware.swift",
+      "symbolFamily" : "createLoggerMiddleware"
+    },
+    {
+      "newID" : "0004bba50458c6061ddf",
+      "newPartition" : "test",
+      "overlaps" : [
+        {
+          "mode" : "source_file",
+          "priorID" : "512361ef819721546053",
+          "priorPartition" : "train"
+        },
+        {
+          "mode" : "source_file",
+          "priorID" : "33520ad83cf13882871d",
+          "priorPartition" : "test"
+        },
+        {
+          "mode" : "source_file",
+          "priorID" : "aa7ba6f641ecd8fc202d",
+          "priorPartition" : "train"
+        }
+      ],
+      "sourceFile" : "Sources\/SwiftCryptEngine\/LabCipher.swift",
+      "symbolFamily" : "LabTriplet128"
+    },
+    {
+      "newID" : "1de14dc219e5c84f547c",
+      "newPartition" : "test",
+      "overlaps" : [
+        {
+          "mode" : "source_file",
+          "priorID" : "512361ef819721546053",
+          "priorPartition" : "train"
+        },
+        {
+          "mode" : "source_file",
+          "priorID" : "33520ad83cf13882871d",
+          "priorPartition" : "test"
+        },
+        {
+          "mode" : "source_file",
+          "priorID" : "aa7ba6f641ecd8fc202d",
+          "priorPartition" : "train"
+        }
+      ],
+      "sourceFile" : "Sources\/SwiftCryptEngine\/LabCipher.swift",
+      "symbolFamily" : "LabTriplet128"
+    }
+  ],
+  "safeToClaimCrossVersionUnseenSymbol" : true,
+  "trainingDecision" : "No new-dataset training in R1; semantic\/template overlap must be reviewed before future use"
+}

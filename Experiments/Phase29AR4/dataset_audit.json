@@ -1,0 +1,141 @@
+{
+  "allPairAndReferenceChecksPass" : true,
+  "generatorVersion" : 1,
+  "inferenceRuntimeUsesReferenceSolver" : false,
+  "lockedPolicy" : "Generator consistency and SHA inventory only; no neural prediction or selection",
+  "partitions" : [
+    {
+      "answerFrequencies" : {
+        "a" : 200,
+        "b" : 200,
+        "c" : 200,
+        "d" : 200
+      },
+      "exactTextOverlapWithTrain" : 0,
+      "level" : 1,
+      "lexicallyMatchedPairs" : 400,
+      "lockedUsedForSelection" : false,
+      "pairCount" : 400,
+      "partition" : "train",
+      "referenceSolvedPairs" : 400,
+      "seed" : 291401,
+      "semanticOverlapWithTrain" : 0,
+      "uniqueExactPrompts" : 800,
+      "uniqueSemanticTasks" : 16
+    },
+    {
+      "answerFrequencies" : {
+        "a" : 100,
+        "b" : 100,
+        "c" : 100,
+        "d" : 100
+      },
+      "exactTextOverlapWithTrain" : 0,
+      "level" : 1,
+      "lexicallyMatchedPairs" : 200,
+      "lockedUsedForSelection" : false,
+      "pairCount" : 200,
+      "partition" : "iid",
+      "referenceSolvedPairs" : 200,
+      "seed" : 291501,
+      "semanticOverlapWithTrain" : 16,
+      "uniqueExactPrompts" : 400,
+      "uniqueSemanticTasks" : 16
+    },
+    {
+      "answerFrequencies" : {
+        "a" : 100,
+        "b" : 100,
+        "c" : 100,
+        "d" : 100
+      },
+      "exactTextOverlapWithTrain" : 0,
+      "level" : 1,
+      "lexicallyMatchedPairs" : 200,
+      "lockedUsedForSelection" : false,
+      "pairCount" : 200,
+      "partition" : "composition",
+      "referenceSolvedPairs" : 200,
+      "seed" : 291502,
+      "semanticOverlapWithTrain" : 0,
+      "uniqueExactPrompts" : 400,
+      "uniqueSemanticTasks" : 8
+    },
+    {
+      "answerFrequencies" : {
+        "a" : 93,
+        "b" : 109,
+        "c" : 94,
+        "d" : 104
+      },
+      "exactTextOverlapWithTrain" : 0,
+      "level" : 1,
+      "lexicallyMatchedPairs" : 200,
+      "lockedUsedForSelection" : false,
+      "pairCount" : 200,
+      "partition" : "unseen",
+      "referenceSolvedPairs" : 200,
+      "seed" : 291503,
+      "semanticOverlapWithTrain" : 0,
+      "uniqueExactPrompts" : 400,
+      "uniqueSemanticTasks" : 48
+    },
+    {
+      "answerFrequencies" : {
+        "a" : 94,
+        "b" : 96,
+        "c" : 100,
+        "d" : 110
+      },
+      "exactTextOverlapWithTrain" : 0,
+      "level" : 1,
+      "lexicallyMatchedPairs" : 200,
+      "lockedUsedForSelection" : false,
+      "pairCount" : 200,
+      "partition" : "template",
+      "referenceSolvedPairs" : 200,
+      "seed" : 291504,
+      "semanticOverlapWithTrain" : 15,
+      "uniqueExactPrompts" : 400,
+      "uniqueSemanticTasks" : 90
+    },
+    {
+      "answerFrequencies" : {
+        "a" : 96,
+        "b" : 95,
+        "c" : 99,
+        "d" : 110
+      },
+      "exactTextOverlapWithTrain" : 0,
+      "level" : 4,
+      "lexicallyMatchedPairs" : 200,
+      "lockedUsedForSelection" : false,
+      "pairCount" : 200,
+      "partition" : "selective",
+      "referenceSolvedPairs" : 200,
+      "seed" : 291505,
+      "semanticOverlapWithTrain" : 0,
+      "uniqueExactPrompts" : 400,
+      "uniqueSemanticTasks" : 87
+    },
+    {
+      "answerFrequencies" : {
+        "a" : 100,
+        "b" : 95,
+        "c" : 99,
+        "d" : 106
+      },
+      "exactTextOverlapWithTrain" : 0,
+      "level" : 1,
+      "lexicallyMatchedPairs" : 200,
+      "lockedUsedForSelection" : false,
+      "pairCount" : 200,
+      "partition" : "locked",
+      "referenceSolvedPairs" : 200,
+      "seed" : 291599,
+      "semanticOverlapWithTrain" : 14,
+      "uniqueExactPrompts" : 400,
+      "uniqueSemanticTasks" : 90
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "learnedMemory": {
+    "bothCorrectPairs": 0,
+    "bothCorrectWilson95": {
+      "lower": 1.734723475976807e-18,
+      "upper": 0.018845326377266575
+    },
+    "english": {
+      "bothCorrectPairs": 0,
+      "bothCorrectWilson95": {
+        "lower": 3.469446951953614e-18,
+        "upper": 0.03699349820698568
+      },
+      "identicalOutputPairs": 98,
+      "individualCorrect": 50,
+      "pairCount": 100
+    },
+    "entityClusterBootstrap95": {
+      "groupDefinition": "target entity, both counterfactual variants kept together",
+      "groups": 8,
+      "lower": 0.0,
+      "upper": 0.0
+    },
+    "evaluationSeconds": 1.6031759977340698,
+    "generation": "independent unrestricted greedy; max 12 bytes; exact one-byte answer",
+    "identicalOutputPairs": 198,
+    "individualCorrect": 103,
+    "pairCount": 200,
+    "pairsPerSecond": 124.75236672871858,
+    "turkish": {
+      "bothCorrectPairs": 0,
+      "bothCorrectWilson95": {
+        "lower": 3.469446951953614e-18,
+        "upper": 0.03699349820698568
+      },
+      "identicalOutputPairs": 100,
+      "individualCorrect": 53,
+      "pairCount": 100
+    },
+    "validOneByteVariants": 400
+  },
+  "matchedRecurrent": {
+    "bothCorrectPairs": 5,
+    "bothCorrectWilson95": {
+      "lower": 0.010724719651761264,
+      "upper": 0.05717834040664198
+    },
+    "english": {
+      "bothCorrectPairs": 3,
+      "bothCorrectWilson95": {
+        "lower": 0.010254524024038925,
+        "upper": 0.0845193642905276
+      },
+      "identicalOutputPairs": 67,
+      "individualCorrect": 47,
+      "pairCount": 100
+    },
+    "entityClusterBootstrap95": {
+      "groupDefinition": "target entity, both counterfactual variants kept together",
+      "groups": 8,
+      "lower": 0.01,
+      "upper": 0.035
+    },
+    "evaluationSeconds": 0.6723909378051758,
+    "generation": "independent unrestricted greedy; max 12 bytes; exact one-byte answer",
+    "identicalOutputPairs": 137,
+    "individualCorrect": 94,
+    "pairCount": 200,
+    "pairsPerSecond": 297.446007605102,
+    "turkish": {
+      "bothCorrectPairs": 2,
+      "bothCorrectWilson95": {
+        "lower": 0.00550196755016235,
+        "upper": 0.07001179072854388
+      },
+      "identicalOutputPairs": 70,
+      "individualCorrect": 47,
+      "pairCount": 100
+    },
+    "validOneByteVariants": 400
+  },
+  "oracleMathematicalControl": {
+    "beta": [
+      1,
+      1,
+      0.75
+    ],
+    "keyDim": 32,
+    "metalReferenceMemoryL2": 0,
+    "metalReferenceReadoutL2": 0,
+    "operator": "existing PFDeltaRuleMetalEngine; corrective Delta rule, not a new mathematical invention",
+    "orthogonalAssociationPreserved": true,
+    "pass": true,
+    "resetFinalMemoryL2": 0,
+    "sameKeyNewValueWeight": 0.75,
+    "sameKeySelectiveOverwrite": true,
+    "valueDim": 8
+  },
+  "unrelatedFactPreservationDemonstratedByLearnedModel": false
+}

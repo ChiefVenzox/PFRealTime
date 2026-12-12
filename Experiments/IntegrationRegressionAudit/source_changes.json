@@ -1,0 +1,106 @@
+{
+  "integration_to_p29a": {
+    "controlPackageChanged": false,
+    "controlPlane": [
+      {
+        "leftSHA256": "d41a43587fa74e1cf72cadcb7fab1d5b6783dcd776e9dbb6265d71c82c860f98",
+        "path": "Integrations/PFControlPlane/Sources/PFControlCLI/main.swift",
+        "rightSHA256": "13eca67c9a55b3287ddefffd908f7ec038e9cb875cac12952faa02668965341b"
+      },
+      {
+        "leftSHA256": "610e5cb4a6eb56f79d4af4af2dd8e8559aa911f9a8722667218132ab4d3f25d6",
+        "path": "Integrations/PFControlPlane/Sources/PFControlPlane/CheckpointVerifier.swift",
+        "rightSHA256": "d60b8dc855a951d740a7459a4619a72ffac1a6c651eb988fb1a887bfa0454dd4"
+      },
+      {
+        "leftSHA256": "7a6e7ae5240d703e66160ffbc1e95b6d6ef824dbfea3bd48771acacd67c21f86",
+        "path": "Integrations/PFControlPlane/Sources/PFControlPlane/RunCoordinator.swift",
+        "rightSHA256": "8543a1b809f86992b6618a8e3fc5edf61f8444c6f095944b01508dbe0c1c8442"
+      }
+    ],
+    "rootPackageChanged": true,
+    "rootSources": [],
+    "vendor": [
+      {
+        "leftSHA256": "6a50fd6b7dbd1a24e3dd4331d7e8f8f2a9d22827bbe78f2a98eff3266a088dc3",
+        "path": "Integrations/PFControlPlane/Vendor/SwiftCryptEngine/Sources/SwiftCryptEngine/SHA256.swift",
+        "rightSHA256": "116d612058fc2db8e8fcbb83c2bfd034b88ff686bca219898e2c9988d3e7b8a2"
+      }
+    ]
+  },
+  "p29a_to_current": {
+    "controlPackageChanged": false,
+    "controlPlane": [],
+    "rootPackageChanged": true,
+    "rootSources": [],
+    "vendor": []
+  },
+  "pre_to_qa": {
+    "controlPackageChanged": false,
+    "controlPlane": [],
+    "rootPackageChanged": false,
+    "rootSources": [
+      {
+        "leftSHA256": "880d6f91877a04ed215d398c3c18261842e879281ff00f6e1de50309c347df7b",
+        "path": "Sources/PFCLI/Phase21SustainedTrainingCLI.swift",
+        "rightSHA256": "09256aeae1bb39c2e556e3cc0885a126d5117a6f54099278860668f0d409f4ad"
+      },
+      {
+        "leftSHA256": "cc870b642ff120411b3b5a5b9ce6d414eb5978ad45242f511632c60e88f00409",
+        "path": "Sources/PFCLI/main.swift",
+        "rightSHA256": "dbb43ef0ebf9b9f385df8c5d670b82e92035bb9d594bd0593c3801e567adace1"
+      },
+      {
+        "leftSHA256": "45075ff8f05aad2d753c326aedb82820302214a7747afd1549b9542bfae39d5d",
+        "path": "Sources/PFTraining/PFPhase28MigrationMultiObjectiveAndCurriculum.swift",
+        "rightSHA256": "b01960e99b6f42bbc97b5762df253dbb7ce345fddb15d385757a0254fc8448b3"
+      }
+    ],
+    "vendor": []
+  },
+  "qa_to_integration": {
+    "controlPackageChanged": true,
+    "controlPlane": [
+      {
+        "leftSHA256": null,
+        "path": "Integrations/PFControlPlane/Sources/PFControlCLI/main.swift",
+        "rightSHA256": "d41a43587fa74e1cf72cadcb7fab1d5b6783dcd776e9dbb6265d71c82c860f98"
+      },
+      {
+        "leftSHA256": null,
+        "path": "Integrations/PFControlPlane/Sources/PFControlPlane/CheckpointVerifier.swift",
+        "rightSHA256": "610e5cb4a6eb56f79d4af4af2dd8e8559aa911f9a8722667218132ab4d3f25d6"
+      },
+      {
+        "leftSHA256": null,
+        "path": "Integrations/PFControlPlane/Sources/PFControlPlane/RunCoordinator.swift",
+        "rightSHA256": "7a6e7ae5240d703e66160ffbc1e95b6d6ef824dbfea3bd48771acacd67c21f86"
+      },
+      {
+        "leftSHA256": null,
+        "path": "Integrations/PFControlPlane/Sources/PFControlPlane/RunLogParser.swift",
+        "rightSHA256": "d38949ca64fb2cff391b042461e27beac39f97e0256f5cfe5992942fc9094a47"
+      }
+    ],
+    "rootPackageChanged": false,
+    "rootSources": [
+      {
+        "leftSHA256": "afe1ce10c4dbf6957840681dbf9a397fe1f5f6e9d07d0d1721ed185b204d142c",
+        "path": "Sources/PFNeural/PFUnifiedNeuralArchitectureV3_10M_Delta.swift",
+        "rightSHA256": "db1761e27c3228d15e27310e94e357db7b487ab1a34e652191db0d62e8b0d814"
+      }
+    ],
+    "vendor": [
+      {
+        "leftSHA256": null,
+        "path": "Integrations/PFControlPlane/Vendor/SwiftCryptEngine/Package.swift",
+        "rightSHA256": "e9b446f6cf8dc1c480e27e9d2d2d46d2b9b8fea0eabd9325edac491a53218644"
+      },
+      {
+        "leftSHA256": null,
+        "path": "Integrations/PFControlPlane/Vendor/SwiftCryptEngine/Sources/SwiftCryptEngine/SHA256.swift",
+        "rightSHA256": "6a50fd6b7dbd1a24e3dd4331d7e8f8f2a9d22827bbe78f2a98eff3266a088dc3"
+      }
+    ]
+  }
+}

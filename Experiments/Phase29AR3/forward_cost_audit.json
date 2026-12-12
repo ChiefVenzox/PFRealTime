@@ -1,0 +1,203 @@
+{
+  "method" : "Regenerated frozen Swift step schedule; counts every input token position in both main and first-byte auxiliary forward graphs; no model execution",
+  "rows" : [
+    {
+      "arm" : "A",
+      "auxiliaryForwardTokenPositions" : 0,
+      "backwardGraphs" : 100,
+      "forwardSequenceCalls" : 200,
+      "mainAnswerTargets" : 987,
+      "mainForwardTokenPositions" : 29947,
+      "seed" : 291301,
+      "steps" : 100,
+      "totalForwardTokenPositions" : 29947
+    },
+    {
+      "arm" : "B",
+      "auxiliaryForwardTokenPositions" : 0,
+      "backwardGraphs" : 100,
+      "forwardSequenceCalls" : 200,
+      "mainAnswerTargets" : 987,
+      "mainForwardTokenPositions" : 29947,
+      "seed" : 291301,
+      "steps" : 100,
+      "totalForwardTokenPositions" : 29947
+    },
+    {
+      "arm" : "C",
+      "auxiliaryForwardTokenPositions" : 29204,
+      "backwardGraphs" : 100,
+      "forwardSequenceCalls" : 400,
+      "mainAnswerTargets" : 987,
+      "mainForwardTokenPositions" : 29947,
+      "seed" : 291301,
+      "steps" : 100,
+      "totalForwardTokenPositions" : 59151
+    },
+    {
+      "arm" : "A",
+      "auxiliaryForwardTokenPositions" : 0,
+      "backwardGraphs" : 100,
+      "forwardSequenceCalls" : 200,
+      "mainAnswerTargets" : 988,
+      "mainForwardTokenPositions" : 29938,
+      "seed" : 291302,
+      "steps" : 100,
+      "totalForwardTokenPositions" : 29938
+    },
+    {
+      "arm" : "B",
+      "auxiliaryForwardTokenPositions" : 0,
+      "backwardGraphs" : 100,
+      "forwardSequenceCalls" : 200,
+      "mainAnswerTargets" : 988,
+      "mainForwardTokenPositions" : 29938,
+      "seed" : 291302,
+      "steps" : 100,
+      "totalForwardTokenPositions" : 29938
+    },
+    {
+      "arm" : "C",
+      "auxiliaryForwardTokenPositions" : 29202,
+      "backwardGraphs" : 100,
+      "forwardSequenceCalls" : 400,
+      "mainAnswerTargets" : 988,
+      "mainForwardTokenPositions" : 29938,
+      "seed" : 291302,
+      "steps" : 100,
+      "totalForwardTokenPositions" : 59140
+    },
+    {
+      "arm" : "A",
+      "auxiliaryForwardTokenPositions" : 0,
+      "backwardGraphs" : 100,
+      "forwardSequenceCalls" : 200,
+      "mainAnswerTargets" : 995,
+      "mainForwardTokenPositions" : 29959,
+      "seed" : 291303,
+      "steps" : 100,
+      "totalForwardTokenPositions" : 29959
+    },
+    {
+      "arm" : "B",
+      "auxiliaryForwardTokenPositions" : 0,
+      "backwardGraphs" : 100,
+      "forwardSequenceCalls" : 200,
+      "mainAnswerTargets" : 995,
+      "mainForwardTokenPositions" : 29959,
+      "seed" : 291303,
+      "steps" : 100,
+      "totalForwardTokenPositions" : 29959
+    },
+    {
+      "arm" : "C",
+      "auxiliaryForwardTokenPositions" : 29220,
+      "backwardGraphs" : 100,
+      "forwardSequenceCalls" : 400,
+      "mainAnswerTargets" : 995,
+      "mainForwardTokenPositions" : 29959,
+      "seed" : 291303,
+      "steps" : 100,
+      "totalForwardTokenPositions" : 59179
+    },
+    {
+      "arm" : "A",
+      "auxiliaryForwardTokenPositions" : 0,
+      "backwardGraphs" : 400,
+      "forwardSequenceCalls" : 800,
+      "mainAnswerTargets" : 3951,
+      "mainForwardTokenPositions" : 120109,
+      "seed" : 291301,
+      "steps" : 400,
+      "totalForwardTokenPositions" : 120109
+    },
+    {
+      "arm" : "B",
+      "auxiliaryForwardTokenPositions" : 0,
+      "backwardGraphs" : 400,
+      "forwardSequenceCalls" : 800,
+      "mainAnswerTargets" : 3951,
+      "mainForwardTokenPositions" : 120109,
+      "seed" : 291301,
+      "steps" : 400,
+      "totalForwardTokenPositions" : 120109
+    },
+    {
+      "arm" : "C",
+      "auxiliaryForwardTokenPositions" : 117144,
+      "backwardGraphs" : 400,
+      "forwardSequenceCalls" : 1600,
+      "mainAnswerTargets" : 3951,
+      "mainForwardTokenPositions" : 120109,
+      "seed" : 291301,
+      "steps" : 400,
+      "totalForwardTokenPositions" : 237253
+    },
+    {
+      "arm" : "A",
+      "auxiliaryForwardTokenPositions" : 0,
+      "backwardGraphs" : 400,
+      "forwardSequenceCalls" : 800,
+      "mainAnswerTargets" : 3944,
+      "mainForwardTokenPositions" : 120058,
+      "seed" : 291302,
+      "steps" : 400,
+      "totalForwardTokenPositions" : 120058
+    },
+    {
+      "arm" : "B",
+      "auxiliaryForwardTokenPositions" : 0,
+      "backwardGraphs" : 400,
+      "forwardSequenceCalls" : 800,
+      "mainAnswerTargets" : 3944,
+      "mainForwardTokenPositions" : 120058,
+      "seed" : 291302,
+      "steps" : 400,
+      "totalForwardTokenPositions" : 120058
+    },
+    {
+      "arm" : "C",
+      "auxiliaryForwardTokenPositions" : 117118,
+      "backwardGraphs" : 400,
+      "forwardSequenceCalls" : 1600,
+      "mainAnswerTargets" : 3944,
+      "mainForwardTokenPositions" : 120058,
+      "seed" : 291302,
+      "steps" : 400,
+      "totalForwardTokenPositions" : 237176
+    },
+    {
+      "arm" : "A",
+      "auxiliaryForwardTokenPositions" : 0,
+      "backwardGraphs" : 400,
+      "forwardSequenceCalls" : 800,
+      "mainAnswerTargets" : 3953,
+      "mainForwardTokenPositions" : 120055,
+      "seed" : 291303,
+      "steps" : 400,
+      "totalForwardTokenPositions" : 120055
+    },
+    {
+      "arm" : "B",
+      "auxiliaryForwardTokenPositions" : 0,
+      "backwardGraphs" : 400,
+      "forwardSequenceCalls" : 800,
+      "mainAnswerTargets" : 3953,
+      "mainForwardTokenPositions" : 120055,
+      "seed" : 291303,
+      "steps" : 400,
+      "totalForwardTokenPositions" : 120055
+    },
+    {
+      "arm" : "C",
+      "auxiliaryForwardTokenPositions" : 117100,
+      "backwardGraphs" : 400,
+      "forwardSequenceCalls" : 1600,
+      "mainAnswerTargets" : 3953,
+      "mainForwardTokenPositions" : 120055,
+      "seed" : 291303,
+      "steps" : 400,
+      "totalForwardTokenPositions" : 237155
+    }
+  ]
+}

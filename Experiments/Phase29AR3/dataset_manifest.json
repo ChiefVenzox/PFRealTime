@@ -1,0 +1,378 @@
+{
+  "counterfactualConstruction" : "Same exact question and lexical multiset; label reverses within each pair; case tag shared",
+  "developmentPairsPerFamilyAndLanguage" : 100,
+  "examples" : [
+    {
+      "answerA" : "blue",
+      "answerB" : "pink",
+      "family" : "basic",
+      "leftContext" : "Case id: 00000000000471e5. Ari's cat is blue. Ela's cat is pink.",
+      "question" : "What color is Ari's cat?",
+      "rightContext" : "Case id: 00000000000471e5. Ari's cat is pink. Ela's cat is blue."
+    },
+    {
+      "answerA" : "mavi",
+      "answerB" : "pembe",
+      "family" : "basic",
+      "leftContext" : "Vaka kimliği: 9e3779b97f4e0df0. Ivo kedisinin rengi mavi. Alp kedisinin rengi pembe.",
+      "question" : "Ivo kedisinin rengi nedir?",
+      "rightContext" : "Vaka kimliği: 9e3779b97f4e0df0. Ivo kedisinin rengi pembe. Alp kedisinin rengi mavi."
+    },
+    {
+      "answerA" : "pink",
+      "answerB" : "blue",
+      "family" : "replacement",
+      "leftContext" : "Case id: 3c6ef372fe9089cf. Ali's cat is blue. Ali's cat is now pink.",
+      "question" : "What color is Ali's cat?",
+      "rightContext" : "Case id: 3c6ef372fe9089cf. Ali's cat is pink. Ali's cat is now blue."
+    }
+  ],
+  "generator" : "PFDynamicRelationalEpisodeEngine",
+  "partitions" : [
+    {
+      "answerFrequencies" : {
+        "Ada" : 21,
+        "Ali" : 20,
+        "Alp" : 21,
+        "Ari" : 22,
+        "Asi" : 36,
+        "Ava" : 20,
+        "Ben" : 23,
+        "blue" : 243,
+        "Can" : 30,
+        "Cem" : 29,
+        "Dan" : 32,
+        "Ece" : 26,
+        "Eda" : 19,
+        "Efe" : 21,
+        "Ela" : 31,
+        "gold" : 258,
+        "gray" : 258,
+        "gri" : 257,
+        "Ivo" : 23,
+        "Jan" : 22,
+        "mavi" : 244,
+        "pembe" : 244,
+        "pink" : 243,
+        "sarı" : 257
+      },
+      "canonicalSHA256" : "31b49f6eb135d013dda59c784dd63de359a18c2ab8c2df577acfe43911e5a262",
+      "distinctExactTexts" : 2400,
+      "distinctSemanticTasks" : 1069,
+      "families" : {
+        "basic" : 204,
+        "correction" : 198,
+        "multiEntity" : 198,
+        "relationReversal" : 198,
+        "replacement" : 204,
+        "selectiveUpdate" : 198
+      },
+      "languages" : {
+        "en" : 600,
+        "tr" : 600
+      },
+      "pairCount" : 1200,
+      "partition" : "train",
+      "templateIndices" : [
+        0,
+        1
+      ],
+      "variantCount" : 2400
+    },
+    {
+      "answerFrequencies" : {
+        "Ada" : 29,
+        "Ali" : 20,
+        "Alp" : 35,
+        "Ari" : 19,
+        "Asi" : 26,
+        "Ava" : 20,
+        "Ben" : 27,
+        "blue" : 260,
+        "Can" : 28,
+        "Cem" : 23,
+        "Dan" : 19,
+        "Ece" : 29,
+        "Eda" : 29,
+        "Efe" : 20,
+        "Ela" : 20,
+        "gold" : 240,
+        "gray" : 240,
+        "gri" : 242,
+        "Ivo" : 32,
+        "Jan" : 24,
+        "mavi" : 258,
+        "pembe" : 258,
+        "pink" : 260,
+        "sarı" : 242
+      },
+      "canonicalSHA256" : "97d30aae5c1f7c63f7fcf4bf88c8656b121977c40b10c07dd99442a446ecaa6a",
+      "distinctExactTexts" : 2400,
+      "distinctSemanticTasks" : 1082,
+      "families" : {
+        "basic" : 200,
+        "correction" : 200,
+        "multiEntity" : 200,
+        "relationReversal" : 200,
+        "replacement" : 200,
+        "selectiveUpdate" : 200
+      },
+      "languages" : {
+        "en" : 600,
+        "tr" : 600
+      },
+      "pairCount" : 1200,
+      "partition" : "iidDevelopment",
+      "templateIndices" : [
+        0,
+        1
+      ],
+      "variantCount" : 2400
+    },
+    {
+      "answerFrequencies" : {
+        "Ada" : 27,
+        "Ali" : 23,
+        "Alp" : 18,
+        "Ari" : 32,
+        "Asi" : 25,
+        "Ava" : 28,
+        "Ben" : 33,
+        "blue" : 256,
+        "Can" : 19,
+        "Cem" : 26,
+        "Dan" : 19,
+        "Ece" : 24,
+        "Eda" : 24,
+        "Efe" : 24,
+        "Ela" : 28,
+        "gold" : 244,
+        "gray" : 244,
+        "gri" : 263,
+        "Ivo" : 27,
+        "Jan" : 23,
+        "mavi" : 237,
+        "pembe" : 237,
+        "pink" : 256,
+        "sarı" : 263
+      },
+      "canonicalSHA256" : "7b3692236fc00473b15662c8233d9c88adacbd490a02deaf17f7191f748f2177",
+      "distinctExactTexts" : 2400,
+      "distinctSemanticTasks" : 1084,
+      "families" : {
+        "basic" : 200,
+        "correction" : 200,
+        "multiEntity" : 200,
+        "relationReversal" : 200,
+        "replacement" : 200,
+        "selectiveUpdate" : 200
+      },
+      "languages" : {
+        "en" : 600,
+        "tr" : 600
+      },
+      "pairCount" : 1200,
+      "partition" : "compositionalDevelopment",
+      "templateIndices" : [
+        0,
+        1
+      ],
+      "variantCount" : 2400
+    },
+    {
+      "answerFrequencies" : {
+        "blue" : 223,
+        "gold" : 277,
+        "gray" : 277,
+        "gri" : 242,
+        "Iva" : 106,
+        "Leo" : 92,
+        "mavi" : 258,
+        "Mia" : 94,
+        "Noa" : 108,
+        "pembe" : 258,
+        "pink" : 223,
+        "sarı" : 242
+      },
+      "canonicalSHA256" : "27ca3cd2e2e7f141cfbfc965c4f726d8c7a68eaa6414fd5ed7f4e27b0d43844f",
+      "distinctExactTexts" : 2400,
+      "distinctSemanticTasks" : 286,
+      "families" : {
+        "basic" : 200,
+        "correction" : 200,
+        "multiEntity" : 200,
+        "relationReversal" : 200,
+        "replacement" : 200,
+        "selectiveUpdate" : 200
+      },
+      "languages" : {
+        "en" : 600,
+        "tr" : 600
+      },
+      "pairCount" : 1200,
+      "partition" : "unseenEntityDevelopment",
+      "templateIndices" : [
+        0,
+        1
+      ],
+      "variantCount" : 2400
+    },
+    {
+      "answerFrequencies" : {
+        "Ada" : 20,
+        "Ali" : 24,
+        "Alp" : 23,
+        "Ari" : 30,
+        "Asi" : 27,
+        "Ava" : 31,
+        "Ben" : 14,
+        "blue" : 253,
+        "Can" : 22,
+        "Cem" : 26,
+        "Dan" : 30,
+        "Ece" : 28,
+        "Eda" : 33,
+        "Efe" : 22,
+        "Ela" : 26,
+        "gold" : 247,
+        "gray" : 247,
+        "gri" : 229,
+        "Ivo" : 24,
+        "Jan" : 20,
+        "mavi" : 271,
+        "pembe" : 271,
+        "pink" : 253,
+        "sarı" : 229
+      },
+      "canonicalSHA256" : "00b5985d06b55c3fa06b94cef416c0b376deed4fe345cb146fb8e07d88755486",
+      "distinctExactTexts" : 2400,
+      "distinctSemanticTasks" : 991,
+      "families" : {
+        "basic" : 200,
+        "correction" : 200,
+        "multiEntity" : 200,
+        "relationReversal" : 200,
+        "replacement" : 200,
+        "selectiveUpdate" : 200
+      },
+      "languages" : {
+        "en" : 600,
+        "tr" : 600
+      },
+      "pairCount" : 1200,
+      "partition" : "templateTransfer",
+      "templateIndices" : [
+        2
+      ],
+      "variantCount" : 2400
+    },
+    {
+      "answerFrequencies" : {
+        "Ada" : 22,
+        "Ali" : 22,
+        "Alp" : 26,
+        "Ari" : 28,
+        "Asi" : 21,
+        "Ava" : 24,
+        "Ben" : 24,
+        "blue" : 242,
+        "Can" : 19,
+        "Cem" : 30,
+        "Dan" : 27,
+        "Ece" : 33,
+        "Eda" : 25,
+        "Efe" : 21,
+        "Ela" : 26,
+        "gold" : 258,
+        "gray" : 258,
+        "gri" : 250,
+        "Ivo" : 27,
+        "Jan" : 25,
+        "mavi" : 250,
+        "pembe" : 250,
+        "pink" : 242,
+        "sarı" : 250
+      },
+      "canonicalSHA256" : "5a3195571c7e0b433fa24d5c5c8cea05e389e22244122ca1d473d867820ec4f7",
+      "distinctExactTexts" : 2400,
+      "distinctSemanticTasks" : 1084,
+      "families" : {
+        "basic" : 200,
+        "correction" : 200,
+        "multiEntity" : 200,
+        "relationReversal" : 200,
+        "replacement" : 200,
+        "selectiveUpdate" : 200
+      },
+      "languages" : {
+        "en" : 600,
+        "tr" : 600
+      },
+      "pairCount" : 1200,
+      "partition" : "correctionTransfer",
+      "templateIndices" : [
+        0,
+        1
+      ],
+      "variantCount" : 2400
+    },
+    {
+      "answerFrequencies" : {
+        "Ada" : 21,
+        "Ali" : 22,
+        "Alp" : 24,
+        "Ari" : 31,
+        "Asi" : 23,
+        "Ava" : 28,
+        "Ben" : 31,
+        "blue" : 253,
+        "Can" : 24,
+        "Cem" : 21,
+        "Dan" : 28,
+        "Ece" : 14,
+        "Eda" : 31,
+        "Efe" : 27,
+        "Ela" : 27,
+        "gold" : 247,
+        "gray" : 247,
+        "gri" : 251,
+        "Ivo" : 22,
+        "Jan" : 26,
+        "mavi" : 249,
+        "pembe" : 249,
+        "pink" : 253,
+        "sarı" : 251
+      },
+      "canonicalSHA256" : "2315608143727392177ad53af60d168044894c33bb0099f47be1032ed9f3c488",
+      "distinctExactTexts" : 2400,
+      "distinctSemanticTasks" : 1099,
+      "families" : {
+        "basic" : 200,
+        "correction" : 200,
+        "multiEntity" : 200,
+        "relationReversal" : 200,
+        "replacement" : 200,
+        "selectiveUpdate" : 200
+      },
+      "languages" : {
+        "en" : 600,
+        "tr" : 600
+      },
+      "pairCount" : 1200,
+      "partition" : "lockedTest",
+      "templateIndices" : [
+        0,
+        1
+      ],
+      "variantCount" : 2400
+    }
+  ],
+  "semanticUniqueDefinition" : "family, target, other, color set, formulation; excludes irrelevant case tag",
+  "trainManifestHorizonStepsPerSeed" : 400,
+  "trainSeeds" : [
+    291301,
+    291302,
+    291303
+  ],
+  "version" : 1
+}

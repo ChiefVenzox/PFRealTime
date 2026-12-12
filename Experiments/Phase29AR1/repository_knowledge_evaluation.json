@@ -1,0 +1,225 @@
+{
+  "acceptableDefinition" : "Case-folded, punctuation-trimmed exact answer, fixed before evaluation; no candidate-constrained decoding",
+  "checkpointStep" : 179082,
+  "historicalLockedTestTouched" : false,
+  "historicalValidation" : {
+    "exact" : 0,
+    "sampleCount" : 25,
+    "scope" : "held-out symbols; historical Phase 29A result, not recall of seen facts"
+  },
+  "rows" : [
+    {
+      "acceptable" : false,
+      "exact" : false,
+      "expected" : "Decompresses an array of LZW integer codes back to a validated UTF-8 String with Swift 6 typed throws.",
+      "generated" : "Computes and the complete complete and the complete complete and the complete components of the components of the components of the components.",
+      "id" : "029b06663cbae955d25d",
+      "question" : "According to SwiftCryptEngine source, what does LZW.decompressThrowing do?",
+      "sourceSupplied" : false,
+      "task" : "seen_train_recall"
+    },
+    {
+      "acceptable" : false,
+      "exact" : false,
+      "expected" : "Decompresses an array of LZW integer codes back to a validated UTF-8 String with Swift 6 typed throws.",
+      "generated" : "Steps the state of the state of the state of the state of the state of the state of the state of the state of the state of the state of the state of the state o",
+      "id" : "029b06663cbae955d25d",
+      "question" : "In the SwiftCryptEngine code, explain the role of LZW.decompressThrowing.",
+      "sourceSupplied" : false,
+      "task" : "seen_train_paraphrase"
+    },
+    {
+      "acceptable" : false,
+      "exact" : false,
+      "expected" : "Result of executing a language model action.",
+      "generated" : "A production of the composition of the composition of the composition of the composition of the composition of the composition of the composition of the composi",
+      "id" : "049b81969758380b2763",
+      "question" : "According to SwiftState source, what does LanguageModelActionResult do?",
+      "sourceSupplied" : false,
+      "task" : "seen_train_recall"
+    },
+    {
+      "acceptable" : false,
+      "exact" : false,
+      "expected" : "Result of executing a language model action.",
+      "generated" : "Steps the state of the state of the state of the state of the state of the state of the state of the state of the state of the state of the state of the state o",
+      "id" : "049b81969758380b2763",
+      "question" : "In the SwiftState code, explain the role of LanguageModelActionResult.",
+      "sourceSupplied" : false,
+      "task" : "seen_train_paraphrase"
+    },
+    {
+      "acceptable" : false,
+      "exact" : false,
+      "expected" : "Represents the reactive state of a language model prompt or streaming operation.",
+      "generated" : "States and the composition of the composition of the composition of the composition of the components of the composition of the composition of the composition o",
+      "id" : "05915b1f3c11625453fc",
+      "question" : "According to SwiftState source, what does LanguageModelRequestState do?",
+      "sourceSupplied" : false,
+      "task" : "seen_train_recall"
+    },
+    {
+      "acceptable" : false,
+      "exact" : false,
+      "expected" : "Represents the reactive state of a language model prompt or streaming operation.",
+      "generated" : "States and the state of the state of the state of the state of the state of the state of the state of the state of the state of the state of the state of the st",
+      "id" : "05915b1f3c11625453fc",
+      "question" : "In the SwiftState code, explain the role of LanguageModelRequestState.",
+      "sourceSupplied" : false,
+      "task" : "seen_train_paraphrase"
+    },
+    {
+      "acceptable" : false,
+      "exact" : false,
+      "expected" : "Encrypts text with key via XOR and encodes the resulting bytes as Base64.",
+      "generated" : "Compresses a string of the composition of the composition of the composition of the composition of the composition of the composition of the composition of the ",
+      "id" : "07b74b0787e8eae63be8",
+      "question" : "According to SwiftCryptEngine source, what does XORCipher.encryptToBase64 do?",
+      "sourceSupplied" : false,
+      "task" : "seen_train_recall"
+    },
+    {
+      "acceptable" : false,
+      "exact" : false,
+      "expected" : "Encrypts text with key via XOR and encodes the resulting bytes as Base64.",
+      "generated" : "Computes and the composition of the composition of the composition of the composition of the composition of the composition of the composition of the compositio",
+      "id" : "07b74b0787e8eae63be8",
+      "question" : "In the SwiftCryptEngine code, explain the role of XORCipher.encryptToBase64.",
+      "sourceSupplied" : false,
+      "task" : "seen_train_paraphrase"
+    },
+    {
+      "acceptable" : false,
+      "exact" : false,
+      "expected" : "Errors that can occur during language model interactions.",
+      "generated" : "A production of the complete components of the composition of the components of the composition of the components of the composition of the components.",
+      "id" : "0e749adbb97cd165bc11",
+      "question" : "According to SwiftState source, what does LanguageModelError do?",
+      "sourceSupplied" : false,
+      "task" : "seen_train_recall"
+    },
+    {
+      "acceptable" : false,
+      "exact" : false,
+      "expected" : "Errors that can occur during language model interactions.",
+      "generated" : "Steps the state of the state of the state of the state of the state of the state of the state of the state of the state of the state of the state of the state o",
+      "id" : "0e749adbb97cd165bc11",
+      "question" : "In the SwiftState code, explain the role of LanguageModelError.",
+      "sourceSupplied" : false,
+      "task" : "seen_train_paraphrase"
+    },
+    {
+      "acceptable" : false,
+      "exact" : false,
+      "expected" : "Encrypts text by shifting ASCII alphabetic characters forward by shift positions.",
+      "generated" : "Compresses a strong and the state of the state of the state of the state of the state of the state of the state of the state of the state of the state of the st",
+      "id" : "14f819de5aaecba2e6e3",
+      "question" : "According to SwiftCryptEngine source, what does CaesarCipher.encrypt do?",
+      "sourceSupplied" : false,
+      "task" : "seen_train_recall"
+    },
+    {
+      "acceptable" : false,
+      "exact" : false,
+      "expected" : "Encrypts text by shifting ASCII alphabetic characters forward by shift positions.",
+      "generated" : "Computes and the Cornish Compute Computer Computer Computer Company Company Company.",
+      "id" : "14f819de5aaecba2e6e3",
+      "question" : "In the SwiftCryptEngine code, explain the role of CaesarCipher.encrypt.",
+      "sourceSupplied" : false,
+      "task" : "seen_train_paraphrase"
+    },
+    {
+      "acceptable" : false,
+      "exact" : false,
+      "expected" : "RFC 5869 §2.2 HKDF-Extract(salt, IKM) -> PRK (32-byte pseudorandom key).",
+      "generated" : "A process of the components of the components of the components of the components of the components of the components of the components.",
+      "id" : "162218ce91204c03cd26",
+      "question" : "According to SwiftCryptEngine source, what does HKDF.extract do?",
+      "sourceSupplied" : false,
+      "task" : "seen_train_recall"
+    },
+    {
+      "acceptable" : false,
+      "exact" : false,
+      "expected" : "RFC 5869 §2.2 HKDF-Extract(salt, IKM) -> PRK (32-byte pseudorandom key).",
+      "generated" : "Steps the state of the state of the state of the state of the state of the state of the state of the state of the state of the state of the state of the state o",
+      "id" : "162218ce91204c03cd26",
+      "question" : "In the SwiftCryptEngine code, explain the role of HKDF.extract.",
+      "sourceSupplied" : false,
+      "task" : "seen_train_paraphrase"
+    },
+    {
+      "acceptable" : false,
+      "exact" : false,
+      "expected" : "Namespace and metadata for the SwiftCryptEngine library.",
+      "generated" : "Compresses a strong and the state of the components of the components of the components of the components of the components of the components.",
+      "id" : "1b94f8efb0ba0b92ae6f",
+      "question" : "According to SwiftCryptEngine source, what does SwiftCryptEngine do?",
+      "sourceSupplied" : false,
+      "task" : "seen_train_recall"
+    },
+    {
+      "acceptable" : false,
+      "exact" : false,
+      "expected" : "Namespace and metadata for the SwiftCryptEngine library.",
+      "generated" : "States an experiment of the composition of the components of the composition of the components of the composition of the components.",
+      "id" : "1b94f8efb0ba0b92ae6f",
+      "question" : "In the SwiftCryptEngine code, explain the role of SwiftCryptEngine.",
+      "sourceSupplied" : false,
+      "task" : "seen_train_paraphrase"
+    },
+    {
+      "acceptable" : false,
+      "exact" : false,
+      "expected" : "Yes. The debug print blocks are compiled out, but next(action) is still called.",
+      "generated" : "Sure the state of the state of the state of the state of the state of the state of the state of the state of the state of the state of the state of the state of",
+      "id" : "35f53de7537f31236b4b",
+      "question" : "Use only this Swift source excerpt to answer.\n2: \n3: \/\/\/ A middleware that logs all dispatched actions and the resulting state transitions.\n4: \/\/\/ It outputs beautifully formatted diagnostic information to the console.\n5: public func createLoggerMiddleware<S: State>() -> Middleware<S> {\n6:     return { @MainActor action, getState, dispatch, next in\n7:         #if DEBUG\n8:         let timestamp = DateFormatter.localizedString(from: Date(), dateStyle: .none, timeStyle: .medium)\n9:         let actionName = String(describing: action)\n10:         let prevState = getState()\n11:         \n12:         print(\"┌── 🚀 [SwiftState] Action: \\(actionName) @ \\(timestamp)\")\n13:         print(\"├── 📁 Prev State: \\(prevState)\")\n14:         #endif\nQuestion: During a Release build, does createLoggerMiddleware still forward the action?",
+      "sourceSupplied" : true,
+      "task" : "in_context_source_comprehension"
+    },
+    {
+      "acceptable" : false,
+      "exact" : false,
+      "expected" : "It logs the state before forwarding the action and the state after forwarding it.",
+      "generated" : "Steps the state of the state of the state of the state of the state of the state of the state of the state of the state of the state of the state of the state o",
+      "id" : "f25d1d9fefde28c0fe41",
+      "question" : "Use only this Swift source excerpt to answer.\n9:         let actionName = String(describing: action)\n10:         let prevState = getState()\n11:         \n12:         print(\"┌── 🚀 [SwiftState] Action: \\(actionName) @ \\(timestamp)\")\n13:         print(\"├── 📁 Prev State: \\(prevState)\")\n14:         #endif\n15:         \n16:         \/\/ Call the next middleware or the core reducer\n17:         next(action)\n18:         \n19:         #if DEBUG\n20:         let nextState = getState()\n21:         print(\"├── 🎯 Next State: \\(nextState)\")\nQuestion: Which two state views are logged by this middleware when DEBUG is enabled?",
+      "sourceSupplied" : true,
+      "task" : "in_context_source_comprehension"
+    }
+  ],
+  "summaries" : [
+    {
+      "acceptable" : 0,
+      "exact" : 0,
+      "sampleCount" : 8,
+      "task" : "seen_train_recall",
+      "wilson95" : {
+        "lower" : 0,
+        "upper" : 0.32440756488388023
+      }
+    },
+    {
+      "acceptable" : 0,
+      "exact" : 0,
+      "sampleCount" : 8,
+      "task" : "seen_train_paraphrase",
+      "wilson95" : {
+        "lower" : 0,
+        "upper" : 0.32440756488388023
+      }
+    },
+    {
+      "acceptable" : 0,
+      "exact" : 0,
+      "sampleCount" : 2,
+      "task" : "in_context_source_comprehension",
+      "wilson95" : {
+        "lower" : 0,
+        "upper" : 0.65761977249334691
+      }
+    }
+  ],
+  "task4UnseenWithoutFacts" : "excluded as invalid memorization test"
+}

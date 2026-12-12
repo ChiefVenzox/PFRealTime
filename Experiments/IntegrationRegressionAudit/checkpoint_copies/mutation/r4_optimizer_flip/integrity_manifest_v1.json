@@ -1,0 +1,37 @@
+{
+  "architecture" : "PFRelationalBindingEngineV1-memory",
+  "files" : [
+    {
+      "bytes" : 476,
+      "name" : "metadata.json",
+      "sha256" : "45d30c0ee3419f42b24e03345617ad9d75e37c5d4f9ed0f22b217e5ee024ab3f"
+    },
+    {
+      "bytes" : 250,
+      "name" : "shapes.json",
+      "sha256" : "3aaaf8ea434e0a5b58560bcbc1a75e8bdc36b354678c065b76ea893ce5d20f84"
+    },
+    {
+      "bytes" : 436280,
+      "name" : "weights.bin",
+      "sha256" : "7619362e7617e3abe62ebd7620cccd0c090d570bf691d6a1b2e96f172cc33e28"
+    },
+    {
+      "bytes" : 317899,
+      "name" : "optimizer_state.bin",
+      "sha256" : "3b47dc5c7c20b9345d546bdf9b8da93d4bb5ae008a0b9bf250e67cc827c08ea1"
+    },
+    {
+      "bytes" : 3610,
+      "name" : "dataset_manifest.json",
+      "sha256" : "59a05f8680d9369751f31a0b4150bc38db7b9f37abbb98c12cd58b84863ed282"
+    },
+    {
+      "bytes" : 296,
+      "name" : "experiment_config.json",
+      "sha256" : "3e9ff52c2ecf3a863e68a349acff05d21368c593ba689c7d326cc3582267ded6"
+    }
+  ],
+  "schemaVersion" : 1,
+  "step" : 2000
+}

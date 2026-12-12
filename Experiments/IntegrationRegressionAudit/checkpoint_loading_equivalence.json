@@ -1,0 +1,5098 @@
+{
+  "conclusion": "Valid V3 load is exact. Aggregate digest does not ensure all expected tensors/shapes or complete optimizer moments. Recurrent/scheduler restoration absent on this V3 path.",
+  "corruptWeightLoad": {
+    "actualWeightSHA256": "40c9839d2e7be73dea2af397850eb6afc9ec5c08eab88004441515704afca20b",
+    "allLoadedTensorsIdentical": false,
+    "anyParameterMutatedOnRejectedLoad": false,
+    "checkpoint": "/Users/hakankaba/Desktop/Diğer Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/checkpoint_copies/mutation/v3_weight_flip",
+    "checkpointWeightKeyCount": 0,
+    "label": "mutation_v3_weight_flip",
+    "loadedTupleCumulativeBytes": null,
+    "loadedTupleStep": null,
+    "loaderAccepted": false,
+    "memory": {
+      "metalAllocatedBytes": 123174912,
+      "metalRecommendedWorkingSetBytes": 19069665280,
+      "peakRSSBytes": 990380032,
+      "physicalMemoryBytes": 25769803776
+    },
+    "metadataArchitecture": "PFUnifiedNeuralArchitectureV3-10M-Delta",
+    "metadataCumulativeSupervisedBytes": 415560,
+    "metadataGlobalStep": 176882,
+    "metadataWeightSHA256": "dac3d207259b74609fc5fe4e626aea4d3336791cfa17459334dd5618ce5d295d",
+    "missingWeightKeys": [
+      "bExitStage1",
+      "bExitStage2",
+      "bFinalOut",
+      "bStage1",
+      "bStage1To2",
+      "bStage2To3",
+      "embedding",
+      "gateStage1",
+      "gateStage2",
+      "gateStage3",
+      "lnBeta",
+      "lnGamma",
+      "mem_bB_fast",
+      "mem_bB_mid",
+      "mem_bB_phrase",
+      "mem_bB_slow",
+      "mem_bB_ultra",
+      "mem_bBetaGate",
+      "mem_bG_fast",
+      "mem_bG_mid",
+      "mem_bG_phrase",
+      "mem_bG_slow",
+      "mem_bG_ultra",
+      "mem_bKey",
+      "mem_bQuery",
+      "mem_bR_fast",
+      "mem_bR_mid",
+      "mem_bR_phrase",
+      "mem_bR_slow",
+      "mem_bR_ultra",
+      "mem_deltaPathwayGate",
+      "mem_highwayBeta",
+      "mem_normGammaState",
+      "mem_wB_fast",
+      "mem_wB_mid",
+      "mem_wB_phrase",
+      "mem_wB_slow",
+      "mem_wB_ultra",
+      "mem_wBetaGate",
+      "mem_wCtxKey",
+      "mem_wCtxQuery",
+      "mem_wFastToMid",
+      "mem_wG_fast",
+      "mem_wG_mid",
+      "mem_wG_phrase",
+      "mem_wG_slow",
+      "mem_wG_ultra",
+      "mem_wKey",
+      "mem_wMidToPhrase",
+      "mem_wMidToSlow",
+      "mem_wPhraseOut",
+      "mem_wPhraseToSlow",
+      "mem_wQuery",
+      "mem_wR_fast",
+      "mem_wR_mid",
+      "mem_wR_phrase",
+      "mem_wR_slow",
+      "mem_wR_ultra",
+      "mem_wSlowToUltra",
+      "mem_wVal",
+      "wCtxToStage3",
+      "wExitStage1",
+      "wExitStage2",
+      "wFinalOut",
+      "wMemCtxBottleneck",
+      "wMemToStage1",
+      "wMemToStage2",
+      "wStage1",
+      "wStage1To2",
+      "wStage2To3"
+    ],
+    "modelParameterKeyCount": 70,
+    "optimizer": {
+      "metadataGlobalStep": 176882,
+      "momentBytesEqual": true,
+      "present": true,
+      "restoreReturnedTrue": true,
+      "restoredMomentKeyCount": 70,
+      "restoredMomentKeysMatchModel": true,
+      "restoredMomentMissingKeys": [],
+      "restoredOptimizerStep": 130282,
+      "storedMomentKeyCount": 70,
+      "storedMomentKeysMatchModel": true,
+      "storedMomentMissingKeys": [],
+      "storedOptimizerStep": 130282
+    },
+    "parameterCount": 10130713,
+    "recurrent": {
+      "allStoredValuesZero": true,
+      "present": true,
+      "restoredByLoadCheckpointBundle": false,
+      "sha256": "0ba84536314d4c129bc281e80b82f82413637e4725bcff362de2362a4462d6d3",
+      "storedTensorCount": 6,
+      "storedTensorNames": [
+        "deltaMem",
+        "sFast",
+        "sMid",
+        "sPhrase",
+        "sSlow",
+        "sUltra"
+      ]
+    },
+    "schedulerStatePresent": false,
+    "tensorRows": [
+      {
+        "canonicalTensorSHA256": "10e2103ee73921931a7828ebdf325d3a3a64c7a90cc1da5c0ca6fe17b1e3dd78",
+        "count": 264,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "bExitStage1",
+        "shape": [
+          264
+        ],
+        "shapeDeclared": [
+          264
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "10e2103ee73921931a7828ebdf325d3a3a64c7a90cc1da5c0ca6fe17b1e3dd78",
+        "count": 264,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "bExitStage2",
+        "shape": [
+          264
+        ],
+        "shapeDeclared": [
+          264
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "10e2103ee73921931a7828ebdf325d3a3a64c7a90cc1da5c0ca6fe17b1e3dd78",
+        "count": 264,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "bFinalOut",
+        "shape": [
+          264
+        ],
+        "shapeDeclared": [
+          264
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "e80232b4d18d0bb7e794be263ba937626f383f9917d4b8a737ba893a8f752293",
+        "count": 768,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "bStage1",
+        "shape": [
+          768
+        ],
+        "shapeDeclared": [
+          768
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "606f558e014930f9c1669f03c71c28945c4631568e39cd308c6c7f4077c7bfb9",
+        "count": 1152,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "bStage1To2",
+        "shape": [
+          1152
+        ],
+        "shapeDeclared": [
+          1152
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "fd9243e1ba57263ed469c3bdbd7ade6ec5254e7ed924a9f5737fa44749933cc0",
+        "count": 1536,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "bStage2To3",
+        "shape": [
+          1536
+        ],
+        "shapeDeclared": [
+          1536
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "a87c5ac3919b05a2ba6913b1810b7a008538fd2fb3d33371317b419bbbc6123e",
+        "count": 135168,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "embedding",
+        "shape": [
+          264,
+          512
+        ],
+        "shapeDeclared": [
+          264,
+          512
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "9661aeaf6874da27439a74a6dcd5a1a3604364fab7cb778bb604bda18b0e33c2",
+        "count": 768,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "gateStage1",
+        "shape": [
+          768
+        ],
+        "shapeDeclared": [
+          768
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "ae5a29f91c4dfc917ecef36e45a7adc6cb2e1c1844dd3b95da4014f9c60cebf0",
+        "count": 1152,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "gateStage2",
+        "shape": [
+          1152
+        ],
+        "shapeDeclared": [
+          1152
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "f7722c66ab0985eb358cdd554269c420e6a7a2ce284ae4241efb9fecf7d2714f",
+        "count": 1536,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "gateStage3",
+        "shape": [
+          1536
+        ],
+        "shapeDeclared": [
+          1536
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "5309e677c79cffae49a65728c61b436d3cdc2a2bab4c81bf0038415f74a56880",
+        "count": 2816,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "lnBeta",
+        "shape": [
+          2816
+        ],
+        "shapeDeclared": [
+          2816
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "d727060655ab972f183f40f34ac980c0dba02d235b43722897b3c2d0b7b5ded5",
+        "count": 2816,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "lnGamma",
+        "shape": [
+          2816
+        ],
+        "shapeDeclared": [
+          2816
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_bB_fast",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_bB_mid",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_bB_phrase",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_bB_slow",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_bB_ultra",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "3590115ac3179badf632f1c22e51b79feda5813c7a478f82404be334bdb35389",
+        "count": 1,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_bBetaGate",
+        "shape": [
+          1
+        ],
+        "shapeDeclared": [
+          1
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_bG_fast",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_bG_mid",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_bG_phrase",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_bG_slow",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_bG_ultra",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560",
+        "count": 128,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_bKey",
+        "shape": [
+          128
+        ],
+        "shapeDeclared": [
+          128
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560",
+        "count": 128,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_bQuery",
+        "shape": [
+          128
+        ],
+        "shapeDeclared": [
+          128
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "ef0d521fe6f704734c2e89b32d63dd9d46d1a68cb3bc494edaf0e252cbb0f561",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_bR_fast",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "f95314b4a1e36e35b01f22723b541b9fda8375976a8e5fa5ec635b94fb61235b",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_bR_mid",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "564c6c505124db0dc3ca9b7ce93b64c2668b012ca7f414abd483ad16c9fb36c3",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_bR_phrase",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "33a9d94280065d12b4e22367c08ad7b437e31e25b5d71ad05bed65c94a86e0ff",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_bR_slow",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "136be64b2e653068453403edfb3f89b876ceef2ab22f205a51e5983f3bc42447",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_bR_ultra",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "893a106828fbdb9521e1d868c985aab7ad2ae2f606edc55329265a5e7676006c",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_deltaPathwayGate",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "00051b8de28c79fe71e1b9f89b17536cef3eac20d74440e6871849e828158157",
+        "count": 1280,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_highwayBeta",
+        "shape": [
+          1280
+        ],
+        "shapeDeclared": [
+          1280
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "0e215617962f8aa75206886eda748d50113742ea479a5e2e52340427bd54bb0f",
+        "count": 1280,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_normGammaState",
+        "shape": [
+          1280
+        ],
+        "shapeDeclared": [
+          1280
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "616b526210b2e165c72c3ceda834faa432ed7e8cda9f5bb95c43cb2741dc40d4",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_wB_fast",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "3cc36f8cf81b316445f3313e1ebf9843ee9d3ba54cea4da18da8cffa2c2050e5",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_wB_mid",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "0377f784a62defd6f1cf79bb9bbf83cc9ceb832b0f345f49566062c4d30bd928",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_wB_phrase",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "c1a25b42b9058519641aba83b78f3260ce83b752f6dac709819ce5f5e7d995a2",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_wB_slow",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "043ed072839da37d752692f792a1c299d757a91648d3ef439a64ff2e746f1ddc",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_wB_ultra",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "e23ba207c8227cf7c8141526dc5e0e670da51d2a18b983d14bc6a31d597e8931",
+        "count": 512,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_wBetaGate",
+        "shape": [
+          512,
+          1
+        ],
+        "shapeDeclared": [
+          512,
+          1
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "590616f20acf0363cc4e69f99a95e6637789d5954d2bf55e72c50681e8267bd0",
+        "count": 32768,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_wCtxKey",
+        "shape": [
+          256,
+          128
+        ],
+        "shapeDeclared": [
+          256,
+          128
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "978e6a5efc4aa6988990389426d185f01fbee6a01d33de0a99cef4585fa30d66",
+        "count": 32768,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_wCtxQuery",
+        "shape": [
+          256,
+          128
+        ],
+        "shapeDeclared": [
+          256,
+          128
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "7faf5ef489a33218ed01e0570cccd5f5537fdbdd4bb86fe6cd9c1db83401aa61",
+        "count": 65536,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_wFastToMid",
+        "shape": [
+          256,
+          256
+        ],
+        "shapeDeclared": [
+          256,
+          256
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "08481f6dc0c163cf6a0d5198fe62b2fcc84483d4230e7d1d687208dd89d68441",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_wG_fast",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "684cd7f0412097eb2a5bd4d7a83655af91eae569efe70d855f677f8e4d9837ef",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_wG_mid",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "611b8f4a37ed8cd0e22f056b311ceef5117a6024d8c82a062b9ac60cafc2226d",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_wG_phrase",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "b98de5fcd9e7c3176568a6d3f6123d66aefa04c4cb4c53856d5337b9c7a62778",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_wG_slow",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "7931259f71b8a8cc2e0cc674990e3d7f18b66380cafcd9261fc16f65b22b7e8a",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_wG_ultra",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "697a0b880b6166e9f1509d753ac0a4b1ab6d3780bd28a1f2dd9979fffacc01e2",
+        "count": 65536,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_wKey",
+        "shape": [
+          512,
+          128
+        ],
+        "shapeDeclared": [
+          512,
+          128
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "593edd015cf4ad0d34fdbd49a97dd2e451663fc0e63692db18c84a3c967d2966",
+        "count": 65536,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_wMidToPhrase",
+        "shape": [
+          256,
+          256
+        ],
+        "shapeDeclared": [
+          256,
+          256
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "9f0098c1887f0235b2abe285d092c2e67cb9484ab2ff9b23ea4b823df2e70f60",
+        "count": 65536,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_wMidToSlow",
+        "shape": [
+          256,
+          256
+        ],
+        "shapeDeclared": [
+          256,
+          256
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "aa20cafce9815df84f426d983484c40f9b8a87e9dadea03a377aed74edc20542",
+        "count": 327680,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_wPhraseOut",
+        "shape": [
+          256,
+          1280
+        ],
+        "shapeDeclared": [
+          256,
+          1280
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "0f0ebadffcb55f8cc6153f3a3e1eceb52e84287636c1205b9996238439f1102a",
+        "count": 65536,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_wPhraseToSlow",
+        "shape": [
+          256,
+          256
+        ],
+        "shapeDeclared": [
+          256,
+          256
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "ed1b7d4733d922b09b649ce74a58689f65ed37eee123107008ca5a2bb30c9a38",
+        "count": 65536,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_wQuery",
+        "shape": [
+          512,
+          128
+        ],
+        "shapeDeclared": [
+          512,
+          128
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "0dc539fab29b248390036ad0b5f3ff28f36eaae5bf629900ccb4f62f1ca7f382",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_wR_fast",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "d24ad5c9b33a9d690451fcada18fe9485b3329807627c9e6cce01872bf12041b",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_wR_mid",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "c70994e08829903eb64abce720d2b663f97f151d3cf19073b9817d4c8e23b560",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_wR_phrase",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "6ae5a7521ea5fb2689d5718d4097c8c37cb1ce5d6743c40193003275e1472a61",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_wR_slow",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "c8db01171cad608b51e6bd9de5829353b35637143bd8d0611f0fc72454c33f91",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_wR_ultra",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "89552814bdf697e52b813a18975a1472ea2e8e73377e5fe859af01f71de2ab1a",
+        "count": 65536,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_wSlowToUltra",
+        "shape": [
+          256,
+          256
+        ],
+        "shapeDeclared": [
+          256,
+          256
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "c9dbe744cb85ae7ffae2adbbe190a0c0e42baf2848818fe342125c5d54a30ee6",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "mem_wVal",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "bd619ee0ffacb5f7cfdb5fa1f5da961a4ba674b2bbee24d23266e176d365eb35",
+        "count": 147456,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "wCtxToStage3",
+        "shape": [
+          96,
+          1536
+        ],
+        "shapeDeclared": [
+          96,
+          1536
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "39ae7213c6c4a609d3becbe5f050b6e208ff90dde742ba428df46cf62cc9f60b",
+        "count": 202752,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "wExitStage1",
+        "shape": [
+          768,
+          264
+        ],
+        "shapeDeclared": [
+          768,
+          264
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "c4a7da0328b45aba844271eaa75f830eba320d7754cd0450a47f8cdab7765996",
+        "count": 304128,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "wExitStage2",
+        "shape": [
+          1152,
+          264
+        ],
+        "shapeDeclared": [
+          1152,
+          264
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "2f761dd78985a68fa61574f34140fb52cb3e8a13776f9cfd786de01430bdaee3",
+        "count": 743424,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "wFinalOut",
+        "shape": [
+          2816,
+          264
+        ],
+        "shapeDeclared": [
+          2816,
+          264
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "5356ad2f9cf16acd62e1cfbfc092e9b7fd83d9fea1926a4014ec6a675de81d2e",
+        "count": 122880,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "wMemCtxBottleneck",
+        "shape": [
+          1280,
+          96
+        ],
+        "shapeDeclared": [
+          1280,
+          96
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "fe5fd2819147bba9d6c55fff2755de2735e6168be19fa3f5732a3447d690dbfe",
+        "count": 983040,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "wMemToStage1",
+        "shape": [
+          1280,
+          768
+        ],
+        "shapeDeclared": [
+          1280,
+          768
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "59e050e508c6fe223a3252dad1c12a3ccd75c09b01165711b281878f64633552",
+        "count": 1474560,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "wMemToStage2",
+        "shape": [
+          1280,
+          1152
+        ],
+        "shapeDeclared": [
+          1280,
+          1152
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "daae338ce5caee63be92d31adfa21041cc57c5ce056affa342724d92c824b70e",
+        "count": 393216,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "wStage1",
+        "shape": [
+          512,
+          768
+        ],
+        "shapeDeclared": [
+          512,
+          768
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "c702c818eaca82b5ec0c41aa9e59dfddc221c6f93ef8a0f21424752827256ae0",
+        "count": 884736,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "wStage1To2",
+        "shape": [
+          768,
+          1152
+        ],
+        "shapeDeclared": [
+          768,
+          1152
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "67379b22d96b7cbb206189060804e60b6979b1d090cee1ae666269114bcd16a5",
+        "count": 1769472,
+        "dtype": "float32",
+        "expectedTensorSHA256": null,
+        "maxAbsoluteDifference": null,
+        "meanAbsoluteDifference": null,
+        "parameter": "wStage2To3",
+        "shape": [
+          1152,
+          1536
+        ],
+        "shapeDeclared": [
+          1152,
+          1536
+        ],
+        "unchangedFromRandomInitialization": true
+      }
+    ],
+    "unexpectedWeightKeys": []
+  },
+  "invalidWeightRejectedWithoutPartialMutation": true,
+  "missingOptimizerMomentAccepted": {
+    "actualWeightSHA256": "dac3d207259b74609fc5fe4e626aea4d3336791cfa17459334dd5618ce5d295d",
+    "allLoadedTensorsIdentical": true,
+    "anyParameterMutatedOnRejectedLoad": false,
+    "checkpoint": "/Users/hakankaba/Desktop/Diğer Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/checkpoint_copies/v3_optimizer_missing_moment",
+    "checkpointWeightKeyCount": 70,
+    "label": "v3_optimizer_missing_moment",
+    "loadedTupleCumulativeBytes": 415560,
+    "loadedTupleStep": 176882,
+    "loaderAccepted": true,
+    "memory": {
+      "metalAllocatedBytes": 123191296,
+      "metalRecommendedWorkingSetBytes": 19069665280,
+      "peakRSSBytes": 2469052416,
+      "physicalMemoryBytes": 25769803776
+    },
+    "metadataArchitecture": "PFUnifiedNeuralArchitectureV3-10M-Delta",
+    "metadataCumulativeSupervisedBytes": 415560,
+    "metadataGlobalStep": 176882,
+    "metadataWeightSHA256": "dac3d207259b74609fc5fe4e626aea4d3336791cfa17459334dd5618ce5d295d",
+    "missingWeightKeys": [],
+    "modelParameterKeyCount": 70,
+    "optimizer": {
+      "metadataGlobalStep": 176882,
+      "momentBytesEqual": false,
+      "present": true,
+      "restoreReturnedTrue": true,
+      "restoredMomentKeyCount": 69,
+      "restoredMomentKeysMatchModel": false,
+      "restoredMomentMissingKeys": [
+        "bFinalOut"
+      ],
+      "restoredOptimizerStep": 130282,
+      "storedMomentKeyCount": 69,
+      "storedMomentKeysMatchModel": false,
+      "storedMomentMissingKeys": [
+        "bFinalOut"
+      ],
+      "storedOptimizerStep": 130282
+    },
+    "parameterCount": 10130713,
+    "recurrent": {
+      "allStoredValuesZero": true,
+      "present": true,
+      "restoredByLoadCheckpointBundle": false,
+      "sha256": "0ba84536314d4c129bc281e80b82f82413637e4725bcff362de2362a4462d6d3",
+      "storedTensorCount": 6,
+      "storedTensorNames": [
+        "deltaMem",
+        "sFast",
+        "sMid",
+        "sPhrase",
+        "sSlow",
+        "sUltra"
+      ]
+    },
+    "schedulerStatePresent": false,
+    "tensorRows": [
+      {
+        "canonicalTensorSHA256": "10e2103ee73921931a7828ebdf325d3a3a64c7a90cc1da5c0ca6fe17b1e3dd78",
+        "count": 264,
+        "dtype": "float32",
+        "expectedTensorSHA256": "10e2103ee73921931a7828ebdf325d3a3a64c7a90cc1da5c0ca6fe17b1e3dd78",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "bExitStage1",
+        "shape": [
+          264
+        ],
+        "shapeDeclared": [
+          264
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "10e2103ee73921931a7828ebdf325d3a3a64c7a90cc1da5c0ca6fe17b1e3dd78",
+        "count": 264,
+        "dtype": "float32",
+        "expectedTensorSHA256": "10e2103ee73921931a7828ebdf325d3a3a64c7a90cc1da5c0ca6fe17b1e3dd78",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "bExitStage2",
+        "shape": [
+          264
+        ],
+        "shapeDeclared": [
+          264
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "46ebbe4a24a9028e40fd0723593f0d7747de051db746040751885969bc3023cf",
+        "count": 264,
+        "dtype": "float32",
+        "expectedTensorSHA256": "46ebbe4a24a9028e40fd0723593f0d7747de051db746040751885969bc3023cf",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "bFinalOut",
+        "shape": [
+          264
+        ],
+        "shapeDeclared": [
+          264
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "2e81995b6e660455051e8fbad51f340fe08d8825feaf415274641eb6b9b47b3a",
+        "count": 768,
+        "dtype": "float32",
+        "expectedTensorSHA256": "2e81995b6e660455051e8fbad51f340fe08d8825feaf415274641eb6b9b47b3a",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "bStage1",
+        "shape": [
+          768
+        ],
+        "shapeDeclared": [
+          768
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "f06752c5204725e666c2358a7fdd318e3e3a824333ba69256fe050e84a63d7c2",
+        "count": 1152,
+        "dtype": "float32",
+        "expectedTensorSHA256": "f06752c5204725e666c2358a7fdd318e3e3a824333ba69256fe050e84a63d7c2",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "bStage1To2",
+        "shape": [
+          1152
+        ],
+        "shapeDeclared": [
+          1152
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "0a6f553c74b830533f7a94a0d94140e930a22b6146e697b03fb063977550df1b",
+        "count": 1536,
+        "dtype": "float32",
+        "expectedTensorSHA256": "0a6f553c74b830533f7a94a0d94140e930a22b6146e697b03fb063977550df1b",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "bStage2To3",
+        "shape": [
+          1536
+        ],
+        "shapeDeclared": [
+          1536
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "0ebcab446bcce1b93fa12eb9726568797144da33a279abeddd951a5a9ee39891",
+        "count": 135168,
+        "dtype": "float32",
+        "expectedTensorSHA256": "0ebcab446bcce1b93fa12eb9726568797144da33a279abeddd951a5a9ee39891",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "embedding",
+        "shape": [
+          264,
+          512
+        ],
+        "shapeDeclared": [
+          264,
+          512
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "df12026823b0a557de87764b1b151036422946dccd10f2f3607fab8b159cd23d",
+        "count": 768,
+        "dtype": "float32",
+        "expectedTensorSHA256": "df12026823b0a557de87764b1b151036422946dccd10f2f3607fab8b159cd23d",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "gateStage1",
+        "shape": [
+          768
+        ],
+        "shapeDeclared": [
+          768
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "c29498d54eec92e16fa4ca28c6d03e24443777ea8f586bca8d73b7ddb5fdabe7",
+        "count": 1152,
+        "dtype": "float32",
+        "expectedTensorSHA256": "c29498d54eec92e16fa4ca28c6d03e24443777ea8f586bca8d73b7ddb5fdabe7",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "gateStage2",
+        "shape": [
+          1152
+        ],
+        "shapeDeclared": [
+          1152
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "e467ae60183e6c8958416f09373f7d6a6e4f665c7547a4a25c706c8b75b015be",
+        "count": 1536,
+        "dtype": "float32",
+        "expectedTensorSHA256": "e467ae60183e6c8958416f09373f7d6a6e4f665c7547a4a25c706c8b75b015be",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "gateStage3",
+        "shape": [
+          1536
+        ],
+        "shapeDeclared": [
+          1536
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "0036e4aaebfb7affe21e83d9cf63dce8dc922f5e18c5dbfe1c88b0f404a22c83",
+        "count": 2816,
+        "dtype": "float32",
+        "expectedTensorSHA256": "0036e4aaebfb7affe21e83d9cf63dce8dc922f5e18c5dbfe1c88b0f404a22c83",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "lnBeta",
+        "shape": [
+          2816
+        ],
+        "shapeDeclared": [
+          2816
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "3418cabb58ea867bd4682011548872f603e7b236c638700c44e451cfda940cad",
+        "count": 2816,
+        "dtype": "float32",
+        "expectedTensorSHA256": "3418cabb58ea867bd4682011548872f603e7b236c638700c44e451cfda940cad",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "lnGamma",
+        "shape": [
+          2816
+        ],
+        "shapeDeclared": [
+          2816
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "44046c46d1c7e1bb7c4cb7ad5735f28b3c828342ab11df5091c5f9bc871e1327",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "44046c46d1c7e1bb7c4cb7ad5735f28b3c828342ab11df5091c5f9bc871e1327",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bB_fast",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "1025a1333a8221ee15d296337ca8619686b6a442f5aa96e46422f52bd60dc878",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "1025a1333a8221ee15d296337ca8619686b6a442f5aa96e46422f52bd60dc878",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bB_mid",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "1bba0d74842fb68a2adf272e41dea0450e3586cc784b82d531311a677e7ec53d",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "1bba0d74842fb68a2adf272e41dea0450e3586cc784b82d531311a677e7ec53d",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bB_phrase",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "73a2171616486be7fff573c2de7994eacf7b2afb8faa3b648c6f0bbf1c428d1b",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "73a2171616486be7fff573c2de7994eacf7b2afb8faa3b648c6f0bbf1c428d1b",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bB_slow",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "6eb3ed76ebfe7a9fbc290961db434062e7ea51c288a041af18c276b4179b5cd9",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "6eb3ed76ebfe7a9fbc290961db434062e7ea51c288a041af18c276b4179b5cd9",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bB_ultra",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "5c81e9d741707cd02d8809482615edb16bb13b8af84871aa747ce17b550d09b7",
+        "count": 1,
+        "dtype": "float32",
+        "expectedTensorSHA256": "5c81e9d741707cd02d8809482615edb16bb13b8af84871aa747ce17b550d09b7",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bBetaGate",
+        "shape": [
+          1
+        ],
+        "shapeDeclared": [
+          1
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "d2a2eb29418e2bc8ed23808830f64079e572bde629971a06c30ed6762a8533fd",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "d2a2eb29418e2bc8ed23808830f64079e572bde629971a06c30ed6762a8533fd",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bG_fast",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "3e14903f6e425ab74930a50fd9e5a0637af44e80d31e4bd9f22ccca82fa87d7a",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "3e14903f6e425ab74930a50fd9e5a0637af44e80d31e4bd9f22ccca82fa87d7a",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bG_mid",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "ec73412028c837fe3679762535a93e7e03a0a091061be4f11d65bd1425e5c4b0",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "ec73412028c837fe3679762535a93e7e03a0a091061be4f11d65bd1425e5c4b0",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bG_phrase",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "496ccdc5e133c2b7da234630d542fe96d230d1784a0d6114ec0c05f961a13db2",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "496ccdc5e133c2b7da234630d542fe96d230d1784a0d6114ec0c05f961a13db2",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bG_slow",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "31ac38a567b7dfcf8b33895e55d6645b99caf1aa9a5e296d31d877f214dd4d8e",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "31ac38a567b7dfcf8b33895e55d6645b99caf1aa9a5e296d31d877f214dd4d8e",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bG_ultra",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "31f02bcbaab9f100974c07b3154cd02a4700fb92c027cdb1be9ce215bb679e5a",
+        "count": 128,
+        "dtype": "float32",
+        "expectedTensorSHA256": "31f02bcbaab9f100974c07b3154cd02a4700fb92c027cdb1be9ce215bb679e5a",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bKey",
+        "shape": [
+          128
+        ],
+        "shapeDeclared": [
+          128
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "e9dbf783379e756ed713da60c8d16364c83c91d82c5aad958cac57750be703e7",
+        "count": 128,
+        "dtype": "float32",
+        "expectedTensorSHA256": "e9dbf783379e756ed713da60c8d16364c83c91d82c5aad958cac57750be703e7",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bQuery",
+        "shape": [
+          128
+        ],
+        "shapeDeclared": [
+          128
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "e716517e2b9dcd0441bdf22dc3a20bd174fec7a8850aab8aec48f71a372eeea8",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "e716517e2b9dcd0441bdf22dc3a20bd174fec7a8850aab8aec48f71a372eeea8",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bR_fast",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "f30185a0df11e8a3009cc22109d17e692afa204289c931301992b7f7a46831d4",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "f30185a0df11e8a3009cc22109d17e692afa204289c931301992b7f7a46831d4",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bR_mid",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "e8eae128e442248017a01256c9b0d10b3215404326ab4342bddd25312e314516",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "e8eae128e442248017a01256c9b0d10b3215404326ab4342bddd25312e314516",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bR_phrase",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "4e7ea14dcca184a1715d2e4588e92749ec500bbfc0a595e547adad5f37b69c82",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "4e7ea14dcca184a1715d2e4588e92749ec500bbfc0a595e547adad5f37b69c82",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bR_slow",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "9d11f653a5d31af8ccf15d361a008ea03c08073714476b3ee56e35f4b84614bc",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "9d11f653a5d31af8ccf15d361a008ea03c08073714476b3ee56e35f4b84614bc",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bR_ultra",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "49f09cd3da109d57dc29817975fdbfcbe31aea1cb08d67c31f8192a40874f963",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "49f09cd3da109d57dc29817975fdbfcbe31aea1cb08d67c31f8192a40874f963",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_deltaPathwayGate",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "086c9a101113194c865183ad18fb7133362d6e8498811d63967efe4a4caf0af8",
+        "count": 1280,
+        "dtype": "float32",
+        "expectedTensorSHA256": "086c9a101113194c865183ad18fb7133362d6e8498811d63967efe4a4caf0af8",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_highwayBeta",
+        "shape": [
+          1280
+        ],
+        "shapeDeclared": [
+          1280
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "b507017594aa952c36b6960bb8384fa0b79d824f894f52f18bd7e38e189cf233",
+        "count": 1280,
+        "dtype": "float32",
+        "expectedTensorSHA256": "b507017594aa952c36b6960bb8384fa0b79d824f894f52f18bd7e38e189cf233",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_normGammaState",
+        "shape": [
+          1280
+        ],
+        "shapeDeclared": [
+          1280
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "c137b27f6ff6a5ba539a05f1984135625cadd1cecc8d5f889e0600d21473c7ea",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "c137b27f6ff6a5ba539a05f1984135625cadd1cecc8d5f889e0600d21473c7ea",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wB_fast",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "34a630d67dd02baa00c74d65a1e45af5f82b7ede9b57a5525cea152b432813b2",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "34a630d67dd02baa00c74d65a1e45af5f82b7ede9b57a5525cea152b432813b2",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wB_mid",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "8f80ddf4c42bb71f5c35ab5ee2a834c3d11e3476d2cb9e1162862ae848644305",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "8f80ddf4c42bb71f5c35ab5ee2a834c3d11e3476d2cb9e1162862ae848644305",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wB_phrase",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "ca7efeb67b5d0863255c01952c34febe1daf0b77081c71e8782d6b5a3c80373a",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "ca7efeb67b5d0863255c01952c34febe1daf0b77081c71e8782d6b5a3c80373a",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wB_slow",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "4fc78fb1f32b6264ca9e7df303b26b0cacf90756d5762a5b87990edbbcd947e7",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "4fc78fb1f32b6264ca9e7df303b26b0cacf90756d5762a5b87990edbbcd947e7",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wB_ultra",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "993c7545d55965058809a89b6ccd24bd19e5535683b2abc6471cd47e7c8ae78c",
+        "count": 512,
+        "dtype": "float32",
+        "expectedTensorSHA256": "993c7545d55965058809a89b6ccd24bd19e5535683b2abc6471cd47e7c8ae78c",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wBetaGate",
+        "shape": [
+          512,
+          1
+        ],
+        "shapeDeclared": [
+          512,
+          1
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "16a9df1fdf0330e0dbf1c2cdb856cd962d5957cc8e72284701cb933a66a0b2a3",
+        "count": 32768,
+        "dtype": "float32",
+        "expectedTensorSHA256": "16a9df1fdf0330e0dbf1c2cdb856cd962d5957cc8e72284701cb933a66a0b2a3",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wCtxKey",
+        "shape": [
+          256,
+          128
+        ],
+        "shapeDeclared": [
+          256,
+          128
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "62c2e32722d4eb923c36dc893fd92b13ac4c948858865527f20f1c0ffddafb53",
+        "count": 32768,
+        "dtype": "float32",
+        "expectedTensorSHA256": "62c2e32722d4eb923c36dc893fd92b13ac4c948858865527f20f1c0ffddafb53",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wCtxQuery",
+        "shape": [
+          256,
+          128
+        ],
+        "shapeDeclared": [
+          256,
+          128
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "313028ec79c93a7b0e7a0f9cf13d065e1cd64b0ed9283d5e9f11baa5edd9af9a",
+        "count": 65536,
+        "dtype": "float32",
+        "expectedTensorSHA256": "313028ec79c93a7b0e7a0f9cf13d065e1cd64b0ed9283d5e9f11baa5edd9af9a",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wFastToMid",
+        "shape": [
+          256,
+          256
+        ],
+        "shapeDeclared": [
+          256,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "72c41a1c97d78c2184bbc86dfbe764b8057a1ba5f89c201571cb182897ff19a2",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "72c41a1c97d78c2184bbc86dfbe764b8057a1ba5f89c201571cb182897ff19a2",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wG_fast",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "01bcc48d72779ba2bbc4b998ed10064f753fdb184359244567107fe607409b03",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "01bcc48d72779ba2bbc4b998ed10064f753fdb184359244567107fe607409b03",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wG_mid",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "925cb5d00a498e52b51b582d023f594fbb1f017ddaf952233c86dcba5f8d3d0f",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "925cb5d00a498e52b51b582d023f594fbb1f017ddaf952233c86dcba5f8d3d0f",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wG_phrase",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "4045675a018a655423c2d8d22f718b3a6de28e7c4856675daf1e431717e5ebaf",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "4045675a018a655423c2d8d22f718b3a6de28e7c4856675daf1e431717e5ebaf",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wG_slow",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "71edba2d706476811f3c05eeb467d296ab81d0a2b49fb0234202700d58ea7aad",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "71edba2d706476811f3c05eeb467d296ab81d0a2b49fb0234202700d58ea7aad",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wG_ultra",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "bcd9b6ac006b470ee9f062b88c4504aac781cc636ae6a74f05ef3382b99b8535",
+        "count": 65536,
+        "dtype": "float32",
+        "expectedTensorSHA256": "bcd9b6ac006b470ee9f062b88c4504aac781cc636ae6a74f05ef3382b99b8535",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wKey",
+        "shape": [
+          512,
+          128
+        ],
+        "shapeDeclared": [
+          512,
+          128
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "a8b6fe287dc705b78b427c291e80c4bcaa027b4f443babc2fc31738f816a7b5a",
+        "count": 65536,
+        "dtype": "float32",
+        "expectedTensorSHA256": "a8b6fe287dc705b78b427c291e80c4bcaa027b4f443babc2fc31738f816a7b5a",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wMidToPhrase",
+        "shape": [
+          256,
+          256
+        ],
+        "shapeDeclared": [
+          256,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "adc0ebffef4764d52a9f03c8ca21fab6ede07f2acd4ac9d8ab2f045a76dafe7a",
+        "count": 65536,
+        "dtype": "float32",
+        "expectedTensorSHA256": "adc0ebffef4764d52a9f03c8ca21fab6ede07f2acd4ac9d8ab2f045a76dafe7a",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wMidToSlow",
+        "shape": [
+          256,
+          256
+        ],
+        "shapeDeclared": [
+          256,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "e9273f4aec3a6c0270ea7ae405a187e4113b51943ba2c45180d704d518b9e1f5",
+        "count": 327680,
+        "dtype": "float32",
+        "expectedTensorSHA256": "e9273f4aec3a6c0270ea7ae405a187e4113b51943ba2c45180d704d518b9e1f5",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wPhraseOut",
+        "shape": [
+          256,
+          1280
+        ],
+        "shapeDeclared": [
+          256,
+          1280
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "8751b85a0ff475807b7d44ddbd8f2f069423c05e7ae8697d81d130bc545a8eb7",
+        "count": 65536,
+        "dtype": "float32",
+        "expectedTensorSHA256": "8751b85a0ff475807b7d44ddbd8f2f069423c05e7ae8697d81d130bc545a8eb7",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wPhraseToSlow",
+        "shape": [
+          256,
+          256
+        ],
+        "shapeDeclared": [
+          256,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "4fcf5a663716080810e6dc1cc62af3b4f49fb3deec21f3d1fdbf3dcdac976aa1",
+        "count": 65536,
+        "dtype": "float32",
+        "expectedTensorSHA256": "4fcf5a663716080810e6dc1cc62af3b4f49fb3deec21f3d1fdbf3dcdac976aa1",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wQuery",
+        "shape": [
+          512,
+          128
+        ],
+        "shapeDeclared": [
+          512,
+          128
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "273287db4ed52e1db60da1ed2cf84b7ba34d37c426c06e4a78b7328e61b5919f",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "273287db4ed52e1db60da1ed2cf84b7ba34d37c426c06e4a78b7328e61b5919f",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wR_fast",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "f23a5e17d64c5928d5b6f02d65a34e177134f0e2920e355e10698060e8b9b82c",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "f23a5e17d64c5928d5b6f02d65a34e177134f0e2920e355e10698060e8b9b82c",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wR_mid",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "132d06059437993f8f6272ddac5bf8d2b644f8f5096e1601466211bc32558b0a",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "132d06059437993f8f6272ddac5bf8d2b644f8f5096e1601466211bc32558b0a",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wR_phrase",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "921dc00f7e76b8d3006f2f071e9de6ab80c942ea38809dab680555bc4ed749fb",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "921dc00f7e76b8d3006f2f071e9de6ab80c942ea38809dab680555bc4ed749fb",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wR_slow",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "a66a11d2469f00ec04b9622d93782c73ab398d07657195969c680f691f162550",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "a66a11d2469f00ec04b9622d93782c73ab398d07657195969c680f691f162550",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wR_ultra",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "b3f6ad5a2268227dad90512070bfd2be207eb1f83f8760ba180df60ea884c378",
+        "count": 65536,
+        "dtype": "float32",
+        "expectedTensorSHA256": "b3f6ad5a2268227dad90512070bfd2be207eb1f83f8760ba180df60ea884c378",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wSlowToUltra",
+        "shape": [
+          256,
+          256
+        ],
+        "shapeDeclared": [
+          256,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "236e51a9bc2c8e4ad0ee679d445ad500b078a8a8f10fdb53d4ee2c12135a47e1",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "236e51a9bc2c8e4ad0ee679d445ad500b078a8a8f10fdb53d4ee2c12135a47e1",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wVal",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "f27dc8919b110578c6dc6ef9e13d9e17db1d8ea45442da861bcdc48e3e98f248",
+        "count": 147456,
+        "dtype": "float32",
+        "expectedTensorSHA256": "f27dc8919b110578c6dc6ef9e13d9e17db1d8ea45442da861bcdc48e3e98f248",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "wCtxToStage3",
+        "shape": [
+          96,
+          1536
+        ],
+        "shapeDeclared": [
+          96,
+          1536
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "cae60ed676a8e173e3e14922d3c3baf0c58f78c631093f84ccdc9f7f5e0f07d8",
+        "count": 202752,
+        "dtype": "float32",
+        "expectedTensorSHA256": "cae60ed676a8e173e3e14922d3c3baf0c58f78c631093f84ccdc9f7f5e0f07d8",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "wExitStage1",
+        "shape": [
+          768,
+          264
+        ],
+        "shapeDeclared": [
+          768,
+          264
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "f5f50e476ee96b4e4a0e9ba1633ecf197615364de6dee625b53df0e9963e2ac0",
+        "count": 304128,
+        "dtype": "float32",
+        "expectedTensorSHA256": "f5f50e476ee96b4e4a0e9ba1633ecf197615364de6dee625b53df0e9963e2ac0",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "wExitStage2",
+        "shape": [
+          1152,
+          264
+        ],
+        "shapeDeclared": [
+          1152,
+          264
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "be8b50f3a4d459a00118c18c7443feb3b6e7e72afb18fcf8911e5ecc3f002745",
+        "count": 743424,
+        "dtype": "float32",
+        "expectedTensorSHA256": "be8b50f3a4d459a00118c18c7443feb3b6e7e72afb18fcf8911e5ecc3f002745",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "wFinalOut",
+        "shape": [
+          2816,
+          264
+        ],
+        "shapeDeclared": [
+          2816,
+          264
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "47e4af67c84bf33be5a44ba0c80c87888a49d4685ee9d4b8646aba06e0fec388",
+        "count": 122880,
+        "dtype": "float32",
+        "expectedTensorSHA256": "47e4af67c84bf33be5a44ba0c80c87888a49d4685ee9d4b8646aba06e0fec388",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "wMemCtxBottleneck",
+        "shape": [
+          1280,
+          96
+        ],
+        "shapeDeclared": [
+          1280,
+          96
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "95465ffb60c88099e0be4d1116a7342a03b5dcddf4f02356eabfd772ed229f57",
+        "count": 983040,
+        "dtype": "float32",
+        "expectedTensorSHA256": "95465ffb60c88099e0be4d1116a7342a03b5dcddf4f02356eabfd772ed229f57",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "wMemToStage1",
+        "shape": [
+          1280,
+          768
+        ],
+        "shapeDeclared": [
+          1280,
+          768
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "fc6072929fa37d23e5c0ec080835fbad4f3ad91bf640810720094b1edb096ecd",
+        "count": 1474560,
+        "dtype": "float32",
+        "expectedTensorSHA256": "fc6072929fa37d23e5c0ec080835fbad4f3ad91bf640810720094b1edb096ecd",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "wMemToStage2",
+        "shape": [
+          1280,
+          1152
+        ],
+        "shapeDeclared": [
+          1280,
+          1152
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "f601e25bc9db3771e71659799fd350e70066c46325723b46b070abd685dbb6e6",
+        "count": 393216,
+        "dtype": "float32",
+        "expectedTensorSHA256": "f601e25bc9db3771e71659799fd350e70066c46325723b46b070abd685dbb6e6",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "wStage1",
+        "shape": [
+          512,
+          768
+        ],
+        "shapeDeclared": [
+          512,
+          768
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "716b4c81d659bb7329ad4cc8e6eea20da462ba553ea98d1f269eed99fdf77de5",
+        "count": 884736,
+        "dtype": "float32",
+        "expectedTensorSHA256": "716b4c81d659bb7329ad4cc8e6eea20da462ba553ea98d1f269eed99fdf77de5",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "wStage1To2",
+        "shape": [
+          768,
+          1152
+        ],
+        "shapeDeclared": [
+          768,
+          1152
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "7f628bc53748e93067084cfa66cae7a287266308e575613139cdedb4f6c41dd8",
+        "count": 1769472,
+        "dtype": "float32",
+        "expectedTensorSHA256": "7f628bc53748e93067084cfa66cae7a287266308e575613139cdedb4f6c41dd8",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "wStage2To3",
+        "shape": [
+          1152,
+          1536
+        ],
+        "shapeDeclared": [
+          1152,
+          1536
+        ],
+        "unchangedFromRandomInitialization": false
+      }
+    ],
+    "unexpectedWeightKeys": []
+  },
+  "missingShapeAccepted": {
+    "actualWeightSHA256": "dac3d207259b74609fc5fe4e626aea4d3336791cfa17459334dd5618ce5d295d",
+    "allLoadedTensorsIdentical": false,
+    "anyParameterMutatedOnRejectedLoad": false,
+    "checkpoint": "/Users/hakankaba/Desktop/Diğer Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/checkpoint_copies/v3_shapes_missing",
+    "checkpointWeightKeyCount": 70,
+    "label": "v3_shapes_missing",
+    "loadedTupleCumulativeBytes": 415560,
+    "loadedTupleStep": 176882,
+    "loaderAccepted": true,
+    "memory": {
+      "metalAllocatedBytes": 123174912,
+      "metalRecommendedWorkingSetBytes": 19069665280,
+      "peakRSSBytes": 2471247872,
+      "physicalMemoryBytes": 25769803776
+    },
+    "metadataArchitecture": "PFUnifiedNeuralArchitectureV3-10M-Delta",
+    "metadataCumulativeSupervisedBytes": 415560,
+    "metadataGlobalStep": 176882,
+    "metadataWeightSHA256": "dac3d207259b74609fc5fe4e626aea4d3336791cfa17459334dd5618ce5d295d",
+    "missingWeightKeys": [],
+    "modelParameterKeyCount": 70,
+    "optimizer": {
+      "metadataGlobalStep": 176882,
+      "momentBytesEqual": true,
+      "present": true,
+      "restoreReturnedTrue": true,
+      "restoredMomentKeyCount": 70,
+      "restoredMomentKeysMatchModel": true,
+      "restoredMomentMissingKeys": [],
+      "restoredOptimizerStep": 130282,
+      "storedMomentKeyCount": 70,
+      "storedMomentKeysMatchModel": true,
+      "storedMomentMissingKeys": [],
+      "storedOptimizerStep": 130282
+    },
+    "parameterCount": 10130713,
+    "recurrent": {
+      "allStoredValuesZero": true,
+      "present": true,
+      "restoredByLoadCheckpointBundle": false,
+      "sha256": "0ba84536314d4c129bc281e80b82f82413637e4725bcff362de2362a4462d6d3",
+      "storedTensorCount": 6,
+      "storedTensorNames": [
+        "deltaMem",
+        "sFast",
+        "sMid",
+        "sPhrase",
+        "sSlow",
+        "sUltra"
+      ]
+    },
+    "schedulerStatePresent": false,
+    "tensorRows": [
+      {
+        "canonicalTensorSHA256": "10e2103ee73921931a7828ebdf325d3a3a64c7a90cc1da5c0ca6fe17b1e3dd78",
+        "count": 264,
+        "dtype": "float32",
+        "expectedTensorSHA256": "10e2103ee73921931a7828ebdf325d3a3a64c7a90cc1da5c0ca6fe17b1e3dd78",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "bExitStage1",
+        "shape": [
+          264
+        ],
+        "shapeDeclared": [
+          264
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "10e2103ee73921931a7828ebdf325d3a3a64c7a90cc1da5c0ca6fe17b1e3dd78",
+        "count": 264,
+        "dtype": "float32",
+        "expectedTensorSHA256": "10e2103ee73921931a7828ebdf325d3a3a64c7a90cc1da5c0ca6fe17b1e3dd78",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "bExitStage2",
+        "shape": [
+          264
+        ],
+        "shapeDeclared": [
+          264
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "10e2103ee73921931a7828ebdf325d3a3a64c7a90cc1da5c0ca6fe17b1e3dd78",
+        "count": 264,
+        "dtype": "float32",
+        "expectedTensorSHA256": "46ebbe4a24a9028e40fd0723593f0d7747de051db746040751885969bc3023cf",
+        "maxAbsoluteDifference": 7.754683971405029,
+        "meanAbsoluteDifference": 1.1146138324269983,
+        "parameter": "bFinalOut",
+        "shape": [
+          264
+        ],
+        "shapeDeclared": null,
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "2e81995b6e660455051e8fbad51f340fe08d8825feaf415274641eb6b9b47b3a",
+        "count": 768,
+        "dtype": "float32",
+        "expectedTensorSHA256": "2e81995b6e660455051e8fbad51f340fe08d8825feaf415274641eb6b9b47b3a",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "bStage1",
+        "shape": [
+          768
+        ],
+        "shapeDeclared": [
+          768
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "f06752c5204725e666c2358a7fdd318e3e3a824333ba69256fe050e84a63d7c2",
+        "count": 1152,
+        "dtype": "float32",
+        "expectedTensorSHA256": "f06752c5204725e666c2358a7fdd318e3e3a824333ba69256fe050e84a63d7c2",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "bStage1To2",
+        "shape": [
+          1152
+        ],
+        "shapeDeclared": [
+          1152
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "0a6f553c74b830533f7a94a0d94140e930a22b6146e697b03fb063977550df1b",
+        "count": 1536,
+        "dtype": "float32",
+        "expectedTensorSHA256": "0a6f553c74b830533f7a94a0d94140e930a22b6146e697b03fb063977550df1b",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "bStage2To3",
+        "shape": [
+          1536
+        ],
+        "shapeDeclared": [
+          1536
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "0ebcab446bcce1b93fa12eb9726568797144da33a279abeddd951a5a9ee39891",
+        "count": 135168,
+        "dtype": "float32",
+        "expectedTensorSHA256": "0ebcab446bcce1b93fa12eb9726568797144da33a279abeddd951a5a9ee39891",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "embedding",
+        "shape": [
+          264,
+          512
+        ],
+        "shapeDeclared": [
+          264,
+          512
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "df12026823b0a557de87764b1b151036422946dccd10f2f3607fab8b159cd23d",
+        "count": 768,
+        "dtype": "float32",
+        "expectedTensorSHA256": "df12026823b0a557de87764b1b151036422946dccd10f2f3607fab8b159cd23d",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "gateStage1",
+        "shape": [
+          768
+        ],
+        "shapeDeclared": [
+          768
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "c29498d54eec92e16fa4ca28c6d03e24443777ea8f586bca8d73b7ddb5fdabe7",
+        "count": 1152,
+        "dtype": "float32",
+        "expectedTensorSHA256": "c29498d54eec92e16fa4ca28c6d03e24443777ea8f586bca8d73b7ddb5fdabe7",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "gateStage2",
+        "shape": [
+          1152
+        ],
+        "shapeDeclared": [
+          1152
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "e467ae60183e6c8958416f09373f7d6a6e4f665c7547a4a25c706c8b75b015be",
+        "count": 1536,
+        "dtype": "float32",
+        "expectedTensorSHA256": "e467ae60183e6c8958416f09373f7d6a6e4f665c7547a4a25c706c8b75b015be",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "gateStage3",
+        "shape": [
+          1536
+        ],
+        "shapeDeclared": [
+          1536
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "0036e4aaebfb7affe21e83d9cf63dce8dc922f5e18c5dbfe1c88b0f404a22c83",
+        "count": 2816,
+        "dtype": "float32",
+        "expectedTensorSHA256": "0036e4aaebfb7affe21e83d9cf63dce8dc922f5e18c5dbfe1c88b0f404a22c83",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "lnBeta",
+        "shape": [
+          2816
+        ],
+        "shapeDeclared": [
+          2816
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "3418cabb58ea867bd4682011548872f603e7b236c638700c44e451cfda940cad",
+        "count": 2816,
+        "dtype": "float32",
+        "expectedTensorSHA256": "3418cabb58ea867bd4682011548872f603e7b236c638700c44e451cfda940cad",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "lnGamma",
+        "shape": [
+          2816
+        ],
+        "shapeDeclared": [
+          2816
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "44046c46d1c7e1bb7c4cb7ad5735f28b3c828342ab11df5091c5f9bc871e1327",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "44046c46d1c7e1bb7c4cb7ad5735f28b3c828342ab11df5091c5f9bc871e1327",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bB_fast",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "1025a1333a8221ee15d296337ca8619686b6a442f5aa96e46422f52bd60dc878",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "1025a1333a8221ee15d296337ca8619686b6a442f5aa96e46422f52bd60dc878",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bB_mid",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "1bba0d74842fb68a2adf272e41dea0450e3586cc784b82d531311a677e7ec53d",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "1bba0d74842fb68a2adf272e41dea0450e3586cc784b82d531311a677e7ec53d",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bB_phrase",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "73a2171616486be7fff573c2de7994eacf7b2afb8faa3b648c6f0bbf1c428d1b",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "73a2171616486be7fff573c2de7994eacf7b2afb8faa3b648c6f0bbf1c428d1b",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bB_slow",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "6eb3ed76ebfe7a9fbc290961db434062e7ea51c288a041af18c276b4179b5cd9",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "6eb3ed76ebfe7a9fbc290961db434062e7ea51c288a041af18c276b4179b5cd9",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bB_ultra",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "5c81e9d741707cd02d8809482615edb16bb13b8af84871aa747ce17b550d09b7",
+        "count": 1,
+        "dtype": "float32",
+        "expectedTensorSHA256": "5c81e9d741707cd02d8809482615edb16bb13b8af84871aa747ce17b550d09b7",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bBetaGate",
+        "shape": [
+          1
+        ],
+        "shapeDeclared": [
+          1
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "d2a2eb29418e2bc8ed23808830f64079e572bde629971a06c30ed6762a8533fd",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "d2a2eb29418e2bc8ed23808830f64079e572bde629971a06c30ed6762a8533fd",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bG_fast",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "3e14903f6e425ab74930a50fd9e5a0637af44e80d31e4bd9f22ccca82fa87d7a",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "3e14903f6e425ab74930a50fd9e5a0637af44e80d31e4bd9f22ccca82fa87d7a",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bG_mid",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "ec73412028c837fe3679762535a93e7e03a0a091061be4f11d65bd1425e5c4b0",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "ec73412028c837fe3679762535a93e7e03a0a091061be4f11d65bd1425e5c4b0",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bG_phrase",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "496ccdc5e133c2b7da234630d542fe96d230d1784a0d6114ec0c05f961a13db2",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "496ccdc5e133c2b7da234630d542fe96d230d1784a0d6114ec0c05f961a13db2",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bG_slow",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "31ac38a567b7dfcf8b33895e55d6645b99caf1aa9a5e296d31d877f214dd4d8e",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "31ac38a567b7dfcf8b33895e55d6645b99caf1aa9a5e296d31d877f214dd4d8e",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bG_ultra",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "31f02bcbaab9f100974c07b3154cd02a4700fb92c027cdb1be9ce215bb679e5a",
+        "count": 128,
+        "dtype": "float32",
+        "expectedTensorSHA256": "31f02bcbaab9f100974c07b3154cd02a4700fb92c027cdb1be9ce215bb679e5a",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bKey",
+        "shape": [
+          128
+        ],
+        "shapeDeclared": [
+          128
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "e9dbf783379e756ed713da60c8d16364c83c91d82c5aad958cac57750be703e7",
+        "count": 128,
+        "dtype": "float32",
+        "expectedTensorSHA256": "e9dbf783379e756ed713da60c8d16364c83c91d82c5aad958cac57750be703e7",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bQuery",
+        "shape": [
+          128
+        ],
+        "shapeDeclared": [
+          128
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "e716517e2b9dcd0441bdf22dc3a20bd174fec7a8850aab8aec48f71a372eeea8",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "e716517e2b9dcd0441bdf22dc3a20bd174fec7a8850aab8aec48f71a372eeea8",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bR_fast",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "f30185a0df11e8a3009cc22109d17e692afa204289c931301992b7f7a46831d4",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "f30185a0df11e8a3009cc22109d17e692afa204289c931301992b7f7a46831d4",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bR_mid",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "e8eae128e442248017a01256c9b0d10b3215404326ab4342bddd25312e314516",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "e8eae128e442248017a01256c9b0d10b3215404326ab4342bddd25312e314516",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bR_phrase",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "4e7ea14dcca184a1715d2e4588e92749ec500bbfc0a595e547adad5f37b69c82",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "4e7ea14dcca184a1715d2e4588e92749ec500bbfc0a595e547adad5f37b69c82",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bR_slow",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "9d11f653a5d31af8ccf15d361a008ea03c08073714476b3ee56e35f4b84614bc",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "9d11f653a5d31af8ccf15d361a008ea03c08073714476b3ee56e35f4b84614bc",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bR_ultra",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "49f09cd3da109d57dc29817975fdbfcbe31aea1cb08d67c31f8192a40874f963",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "49f09cd3da109d57dc29817975fdbfcbe31aea1cb08d67c31f8192a40874f963",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_deltaPathwayGate",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "086c9a101113194c865183ad18fb7133362d6e8498811d63967efe4a4caf0af8",
+        "count": 1280,
+        "dtype": "float32",
+        "expectedTensorSHA256": "086c9a101113194c865183ad18fb7133362d6e8498811d63967efe4a4caf0af8",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_highwayBeta",
+        "shape": [
+          1280
+        ],
+        "shapeDeclared": [
+          1280
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "b507017594aa952c36b6960bb8384fa0b79d824f894f52f18bd7e38e189cf233",
+        "count": 1280,
+        "dtype": "float32",
+        "expectedTensorSHA256": "b507017594aa952c36b6960bb8384fa0b79d824f894f52f18bd7e38e189cf233",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_normGammaState",
+        "shape": [
+          1280
+        ],
+        "shapeDeclared": [
+          1280
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "c137b27f6ff6a5ba539a05f1984135625cadd1cecc8d5f889e0600d21473c7ea",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "c137b27f6ff6a5ba539a05f1984135625cadd1cecc8d5f889e0600d21473c7ea",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wB_fast",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "34a630d67dd02baa00c74d65a1e45af5f82b7ede9b57a5525cea152b432813b2",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "34a630d67dd02baa00c74d65a1e45af5f82b7ede9b57a5525cea152b432813b2",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wB_mid",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "8f80ddf4c42bb71f5c35ab5ee2a834c3d11e3476d2cb9e1162862ae848644305",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "8f80ddf4c42bb71f5c35ab5ee2a834c3d11e3476d2cb9e1162862ae848644305",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wB_phrase",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "ca7efeb67b5d0863255c01952c34febe1daf0b77081c71e8782d6b5a3c80373a",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "ca7efeb67b5d0863255c01952c34febe1daf0b77081c71e8782d6b5a3c80373a",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wB_slow",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "4fc78fb1f32b6264ca9e7df303b26b0cacf90756d5762a5b87990edbbcd947e7",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "4fc78fb1f32b6264ca9e7df303b26b0cacf90756d5762a5b87990edbbcd947e7",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wB_ultra",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "993c7545d55965058809a89b6ccd24bd19e5535683b2abc6471cd47e7c8ae78c",
+        "count": 512,
+        "dtype": "float32",
+        "expectedTensorSHA256": "993c7545d55965058809a89b6ccd24bd19e5535683b2abc6471cd47e7c8ae78c",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wBetaGate",
+        "shape": [
+          512,
+          1
+        ],
+        "shapeDeclared": [
+          512,
+          1
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "16a9df1fdf0330e0dbf1c2cdb856cd962d5957cc8e72284701cb933a66a0b2a3",
+        "count": 32768,
+        "dtype": "float32",
+        "expectedTensorSHA256": "16a9df1fdf0330e0dbf1c2cdb856cd962d5957cc8e72284701cb933a66a0b2a3",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wCtxKey",
+        "shape": [
+          256,
+          128
+        ],
+        "shapeDeclared": [
+          256,
+          128
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "62c2e32722d4eb923c36dc893fd92b13ac4c948858865527f20f1c0ffddafb53",
+        "count": 32768,
+        "dtype": "float32",
+        "expectedTensorSHA256": "62c2e32722d4eb923c36dc893fd92b13ac4c948858865527f20f1c0ffddafb53",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wCtxQuery",
+        "shape": [
+          256,
+          128
+        ],
+        "shapeDeclared": [
+          256,
+          128
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "313028ec79c93a7b0e7a0f9cf13d065e1cd64b0ed9283d5e9f11baa5edd9af9a",
+        "count": 65536,
+        "dtype": "float32",
+        "expectedTensorSHA256": "313028ec79c93a7b0e7a0f9cf13d065e1cd64b0ed9283d5e9f11baa5edd9af9a",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wFastToMid",
+        "shape": [
+          256,
+          256
+        ],
+        "shapeDeclared": [
+          256,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "72c41a1c97d78c2184bbc86dfbe764b8057a1ba5f89c201571cb182897ff19a2",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "72c41a1c97d78c2184bbc86dfbe764b8057a1ba5f89c201571cb182897ff19a2",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wG_fast",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "01bcc48d72779ba2bbc4b998ed10064f753fdb184359244567107fe607409b03",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "01bcc48d72779ba2bbc4b998ed10064f753fdb184359244567107fe607409b03",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wG_mid",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "925cb5d00a498e52b51b582d023f594fbb1f017ddaf952233c86dcba5f8d3d0f",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "925cb5d00a498e52b51b582d023f594fbb1f017ddaf952233c86dcba5f8d3d0f",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wG_phrase",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "4045675a018a655423c2d8d22f718b3a6de28e7c4856675daf1e431717e5ebaf",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "4045675a018a655423c2d8d22f718b3a6de28e7c4856675daf1e431717e5ebaf",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wG_slow",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "71edba2d706476811f3c05eeb467d296ab81d0a2b49fb0234202700d58ea7aad",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "71edba2d706476811f3c05eeb467d296ab81d0a2b49fb0234202700d58ea7aad",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wG_ultra",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "bcd9b6ac006b470ee9f062b88c4504aac781cc636ae6a74f05ef3382b99b8535",
+        "count": 65536,
+        "dtype": "float32",
+        "expectedTensorSHA256": "bcd9b6ac006b470ee9f062b88c4504aac781cc636ae6a74f05ef3382b99b8535",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wKey",
+        "shape": [
+          512,
+          128
+        ],
+        "shapeDeclared": [
+          512,
+          128
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "a8b6fe287dc705b78b427c291e80c4bcaa027b4f443babc2fc31738f816a7b5a",
+        "count": 65536,
+        "dtype": "float32",
+        "expectedTensorSHA256": "a8b6fe287dc705b78b427c291e80c4bcaa027b4f443babc2fc31738f816a7b5a",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wMidToPhrase",
+        "shape": [
+          256,
+          256
+        ],
+        "shapeDeclared": [
+          256,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "adc0ebffef4764d52a9f03c8ca21fab6ede07f2acd4ac9d8ab2f045a76dafe7a",
+        "count": 65536,
+        "dtype": "float32",
+        "expectedTensorSHA256": "adc0ebffef4764d52a9f03c8ca21fab6ede07f2acd4ac9d8ab2f045a76dafe7a",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wMidToSlow",
+        "shape": [
+          256,
+          256
+        ],
+        "shapeDeclared": [
+          256,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "e9273f4aec3a6c0270ea7ae405a187e4113b51943ba2c45180d704d518b9e1f5",
+        "count": 327680,
+        "dtype": "float32",
+        "expectedTensorSHA256": "e9273f4aec3a6c0270ea7ae405a187e4113b51943ba2c45180d704d518b9e1f5",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wPhraseOut",
+        "shape": [
+          256,
+          1280
+        ],
+        "shapeDeclared": [
+          256,
+          1280
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "8751b85a0ff475807b7d44ddbd8f2f069423c05e7ae8697d81d130bc545a8eb7",
+        "count": 65536,
+        "dtype": "float32",
+        "expectedTensorSHA256": "8751b85a0ff475807b7d44ddbd8f2f069423c05e7ae8697d81d130bc545a8eb7",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wPhraseToSlow",
+        "shape": [
+          256,
+          256
+        ],
+        "shapeDeclared": [
+          256,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "4fcf5a663716080810e6dc1cc62af3b4f49fb3deec21f3d1fdbf3dcdac976aa1",
+        "count": 65536,
+        "dtype": "float32",
+        "expectedTensorSHA256": "4fcf5a663716080810e6dc1cc62af3b4f49fb3deec21f3d1fdbf3dcdac976aa1",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wQuery",
+        "shape": [
+          512,
+          128
+        ],
+        "shapeDeclared": [
+          512,
+          128
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "273287db4ed52e1db60da1ed2cf84b7ba34d37c426c06e4a78b7328e61b5919f",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "273287db4ed52e1db60da1ed2cf84b7ba34d37c426c06e4a78b7328e61b5919f",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wR_fast",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "f23a5e17d64c5928d5b6f02d65a34e177134f0e2920e355e10698060e8b9b82c",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "f23a5e17d64c5928d5b6f02d65a34e177134f0e2920e355e10698060e8b9b82c",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wR_mid",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "132d06059437993f8f6272ddac5bf8d2b644f8f5096e1601466211bc32558b0a",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "132d06059437993f8f6272ddac5bf8d2b644f8f5096e1601466211bc32558b0a",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wR_phrase",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "921dc00f7e76b8d3006f2f071e9de6ab80c942ea38809dab680555bc4ed749fb",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "921dc00f7e76b8d3006f2f071e9de6ab80c942ea38809dab680555bc4ed749fb",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wR_slow",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "a66a11d2469f00ec04b9622d93782c73ab398d07657195969c680f691f162550",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "a66a11d2469f00ec04b9622d93782c73ab398d07657195969c680f691f162550",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wR_ultra",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "b3f6ad5a2268227dad90512070bfd2be207eb1f83f8760ba180df60ea884c378",
+        "count": 65536,
+        "dtype": "float32",
+        "expectedTensorSHA256": "b3f6ad5a2268227dad90512070bfd2be207eb1f83f8760ba180df60ea884c378",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wSlowToUltra",
+        "shape": [
+          256,
+          256
+        ],
+        "shapeDeclared": [
+          256,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "236e51a9bc2c8e4ad0ee679d445ad500b078a8a8f10fdb53d4ee2c12135a47e1",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "236e51a9bc2c8e4ad0ee679d445ad500b078a8a8f10fdb53d4ee2c12135a47e1",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wVal",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "f27dc8919b110578c6dc6ef9e13d9e17db1d8ea45442da861bcdc48e3e98f248",
+        "count": 147456,
+        "dtype": "float32",
+        "expectedTensorSHA256": "f27dc8919b110578c6dc6ef9e13d9e17db1d8ea45442da861bcdc48e3e98f248",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "wCtxToStage3",
+        "shape": [
+          96,
+          1536
+        ],
+        "shapeDeclared": [
+          96,
+          1536
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "cae60ed676a8e173e3e14922d3c3baf0c58f78c631093f84ccdc9f7f5e0f07d8",
+        "count": 202752,
+        "dtype": "float32",
+        "expectedTensorSHA256": "cae60ed676a8e173e3e14922d3c3baf0c58f78c631093f84ccdc9f7f5e0f07d8",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "wExitStage1",
+        "shape": [
+          768,
+          264
+        ],
+        "shapeDeclared": [
+          768,
+          264
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "f5f50e476ee96b4e4a0e9ba1633ecf197615364de6dee625b53df0e9963e2ac0",
+        "count": 304128,
+        "dtype": "float32",
+        "expectedTensorSHA256": "f5f50e476ee96b4e4a0e9ba1633ecf197615364de6dee625b53df0e9963e2ac0",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "wExitStage2",
+        "shape": [
+          1152,
+          264
+        ],
+        "shapeDeclared": [
+          1152,
+          264
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "be8b50f3a4d459a00118c18c7443feb3b6e7e72afb18fcf8911e5ecc3f002745",
+        "count": 743424,
+        "dtype": "float32",
+        "expectedTensorSHA256": "be8b50f3a4d459a00118c18c7443feb3b6e7e72afb18fcf8911e5ecc3f002745",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "wFinalOut",
+        "shape": [
+          2816,
+          264
+        ],
+        "shapeDeclared": [
+          2816,
+          264
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "47e4af67c84bf33be5a44ba0c80c87888a49d4685ee9d4b8646aba06e0fec388",
+        "count": 122880,
+        "dtype": "float32",
+        "expectedTensorSHA256": "47e4af67c84bf33be5a44ba0c80c87888a49d4685ee9d4b8646aba06e0fec388",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "wMemCtxBottleneck",
+        "shape": [
+          1280,
+          96
+        ],
+        "shapeDeclared": [
+          1280,
+          96
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "95465ffb60c88099e0be4d1116a7342a03b5dcddf4f02356eabfd772ed229f57",
+        "count": 983040,
+        "dtype": "float32",
+        "expectedTensorSHA256": "95465ffb60c88099e0be4d1116a7342a03b5dcddf4f02356eabfd772ed229f57",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "wMemToStage1",
+        "shape": [
+          1280,
+          768
+        ],
+        "shapeDeclared": [
+          1280,
+          768
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "fc6072929fa37d23e5c0ec080835fbad4f3ad91bf640810720094b1edb096ecd",
+        "count": 1474560,
+        "dtype": "float32",
+        "expectedTensorSHA256": "fc6072929fa37d23e5c0ec080835fbad4f3ad91bf640810720094b1edb096ecd",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "wMemToStage2",
+        "shape": [
+          1280,
+          1152
+        ],
+        "shapeDeclared": [
+          1280,
+          1152
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "f601e25bc9db3771e71659799fd350e70066c46325723b46b070abd685dbb6e6",
+        "count": 393216,
+        "dtype": "float32",
+        "expectedTensorSHA256": "f601e25bc9db3771e71659799fd350e70066c46325723b46b070abd685dbb6e6",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "wStage1",
+        "shape": [
+          512,
+          768
+        ],
+        "shapeDeclared": [
+          512,
+          768
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "716b4c81d659bb7329ad4cc8e6eea20da462ba553ea98d1f269eed99fdf77de5",
+        "count": 884736,
+        "dtype": "float32",
+        "expectedTensorSHA256": "716b4c81d659bb7329ad4cc8e6eea20da462ba553ea98d1f269eed99fdf77de5",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "wStage1To2",
+        "shape": [
+          768,
+          1152
+        ],
+        "shapeDeclared": [
+          768,
+          1152
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "7f628bc53748e93067084cfa66cae7a287266308e575613139cdedb4f6c41dd8",
+        "count": 1769472,
+        "dtype": "float32",
+        "expectedTensorSHA256": "7f628bc53748e93067084cfa66cae7a287266308e575613139cdedb4f6c41dd8",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "wStage2To3",
+        "shape": [
+          1152,
+          1536
+        ],
+        "shapeDeclared": [
+          1152,
+          1536
+        ],
+        "unchangedFromRandomInitialization": false
+      }
+    ],
+    "unexpectedWeightKeys": []
+  },
+  "optimizerStepVsGlobalStep": {
+    "difference": 46600,
+    "global": 176882,
+    "optimizer": 130282,
+    "predatesIntegration": true
+  },
+  "recurrentRestoredByLoader": false,
+  "schedulerStatePresentInSource": false,
+  "validCheckpoint": {
+    "actualWeightSHA256": "dac3d207259b74609fc5fe4e626aea4d3336791cfa17459334dd5618ce5d295d",
+    "allLoadedTensorsIdentical": true,
+    "anyParameterMutatedOnRejectedLoad": false,
+    "checkpoint": "/Users/hakankaba/Desktop/Diğer Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/checkpoint_copies/source_v3",
+    "checkpointWeightKeyCount": 70,
+    "label": "valid",
+    "loadedTupleCumulativeBytes": 415560,
+    "loadedTupleStep": 176882,
+    "loaderAccepted": true,
+    "memory": {
+      "metalAllocatedBytes": 123191296,
+      "metalRecommendedWorkingSetBytes": 19069665280,
+      "peakRSSBytes": 2471329792,
+      "physicalMemoryBytes": 25769803776
+    },
+    "metadataArchitecture": "PFUnifiedNeuralArchitectureV3-10M-Delta",
+    "metadataCumulativeSupervisedBytes": 415560,
+    "metadataGlobalStep": 176882,
+    "metadataWeightSHA256": "dac3d207259b74609fc5fe4e626aea4d3336791cfa17459334dd5618ce5d295d",
+    "missingWeightKeys": [],
+    "modelParameterKeyCount": 70,
+    "optimizer": {
+      "metadataGlobalStep": 176882,
+      "momentBytesEqual": true,
+      "present": true,
+      "restoreReturnedTrue": true,
+      "restoredMomentKeyCount": 70,
+      "restoredMomentKeysMatchModel": true,
+      "restoredMomentMissingKeys": [],
+      "restoredOptimizerStep": 130282,
+      "storedMomentKeyCount": 70,
+      "storedMomentKeysMatchModel": true,
+      "storedMomentMissingKeys": [],
+      "storedOptimizerStep": 130282
+    },
+    "parameterCount": 10130713,
+    "recurrent": {
+      "allStoredValuesZero": true,
+      "present": true,
+      "restoredByLoadCheckpointBundle": false,
+      "sha256": "0ba84536314d4c129bc281e80b82f82413637e4725bcff362de2362a4462d6d3",
+      "storedTensorCount": 6,
+      "storedTensorNames": [
+        "deltaMem",
+        "sFast",
+        "sMid",
+        "sPhrase",
+        "sSlow",
+        "sUltra"
+      ]
+    },
+    "schedulerStatePresent": false,
+    "tensorRows": [
+      {
+        "canonicalTensorSHA256": "10e2103ee73921931a7828ebdf325d3a3a64c7a90cc1da5c0ca6fe17b1e3dd78",
+        "count": 264,
+        "dtype": "float32",
+        "expectedTensorSHA256": "10e2103ee73921931a7828ebdf325d3a3a64c7a90cc1da5c0ca6fe17b1e3dd78",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "bExitStage1",
+        "shape": [
+          264
+        ],
+        "shapeDeclared": [
+          264
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "10e2103ee73921931a7828ebdf325d3a3a64c7a90cc1da5c0ca6fe17b1e3dd78",
+        "count": 264,
+        "dtype": "float32",
+        "expectedTensorSHA256": "10e2103ee73921931a7828ebdf325d3a3a64c7a90cc1da5c0ca6fe17b1e3dd78",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "bExitStage2",
+        "shape": [
+          264
+        ],
+        "shapeDeclared": [
+          264
+        ],
+        "unchangedFromRandomInitialization": true
+      },
+      {
+        "canonicalTensorSHA256": "46ebbe4a24a9028e40fd0723593f0d7747de051db746040751885969bc3023cf",
+        "count": 264,
+        "dtype": "float32",
+        "expectedTensorSHA256": "46ebbe4a24a9028e40fd0723593f0d7747de051db746040751885969bc3023cf",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "bFinalOut",
+        "shape": [
+          264
+        ],
+        "shapeDeclared": [
+          264
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "2e81995b6e660455051e8fbad51f340fe08d8825feaf415274641eb6b9b47b3a",
+        "count": 768,
+        "dtype": "float32",
+        "expectedTensorSHA256": "2e81995b6e660455051e8fbad51f340fe08d8825feaf415274641eb6b9b47b3a",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "bStage1",
+        "shape": [
+          768
+        ],
+        "shapeDeclared": [
+          768
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "f06752c5204725e666c2358a7fdd318e3e3a824333ba69256fe050e84a63d7c2",
+        "count": 1152,
+        "dtype": "float32",
+        "expectedTensorSHA256": "f06752c5204725e666c2358a7fdd318e3e3a824333ba69256fe050e84a63d7c2",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "bStage1To2",
+        "shape": [
+          1152
+        ],
+        "shapeDeclared": [
+          1152
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "0a6f553c74b830533f7a94a0d94140e930a22b6146e697b03fb063977550df1b",
+        "count": 1536,
+        "dtype": "float32",
+        "expectedTensorSHA256": "0a6f553c74b830533f7a94a0d94140e930a22b6146e697b03fb063977550df1b",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "bStage2To3",
+        "shape": [
+          1536
+        ],
+        "shapeDeclared": [
+          1536
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "0ebcab446bcce1b93fa12eb9726568797144da33a279abeddd951a5a9ee39891",
+        "count": 135168,
+        "dtype": "float32",
+        "expectedTensorSHA256": "0ebcab446bcce1b93fa12eb9726568797144da33a279abeddd951a5a9ee39891",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "embedding",
+        "shape": [
+          264,
+          512
+        ],
+        "shapeDeclared": [
+          264,
+          512
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "df12026823b0a557de87764b1b151036422946dccd10f2f3607fab8b159cd23d",
+        "count": 768,
+        "dtype": "float32",
+        "expectedTensorSHA256": "df12026823b0a557de87764b1b151036422946dccd10f2f3607fab8b159cd23d",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "gateStage1",
+        "shape": [
+          768
+        ],
+        "shapeDeclared": [
+          768
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "c29498d54eec92e16fa4ca28c6d03e24443777ea8f586bca8d73b7ddb5fdabe7",
+        "count": 1152,
+        "dtype": "float32",
+        "expectedTensorSHA256": "c29498d54eec92e16fa4ca28c6d03e24443777ea8f586bca8d73b7ddb5fdabe7",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "gateStage2",
+        "shape": [
+          1152
+        ],
+        "shapeDeclared": [
+          1152
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "e467ae60183e6c8958416f09373f7d6a6e4f665c7547a4a25c706c8b75b015be",
+        "count": 1536,
+        "dtype": "float32",
+        "expectedTensorSHA256": "e467ae60183e6c8958416f09373f7d6a6e4f665c7547a4a25c706c8b75b015be",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "gateStage3",
+        "shape": [
+          1536
+        ],
+        "shapeDeclared": [
+          1536
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "0036e4aaebfb7affe21e83d9cf63dce8dc922f5e18c5dbfe1c88b0f404a22c83",
+        "count": 2816,
+        "dtype": "float32",
+        "expectedTensorSHA256": "0036e4aaebfb7affe21e83d9cf63dce8dc922f5e18c5dbfe1c88b0f404a22c83",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "lnBeta",
+        "shape": [
+          2816
+        ],
+        "shapeDeclared": [
+          2816
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "3418cabb58ea867bd4682011548872f603e7b236c638700c44e451cfda940cad",
+        "count": 2816,
+        "dtype": "float32",
+        "expectedTensorSHA256": "3418cabb58ea867bd4682011548872f603e7b236c638700c44e451cfda940cad",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "lnGamma",
+        "shape": [
+          2816
+        ],
+        "shapeDeclared": [
+          2816
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "44046c46d1c7e1bb7c4cb7ad5735f28b3c828342ab11df5091c5f9bc871e1327",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "44046c46d1c7e1bb7c4cb7ad5735f28b3c828342ab11df5091c5f9bc871e1327",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bB_fast",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "1025a1333a8221ee15d296337ca8619686b6a442f5aa96e46422f52bd60dc878",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "1025a1333a8221ee15d296337ca8619686b6a442f5aa96e46422f52bd60dc878",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bB_mid",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "1bba0d74842fb68a2adf272e41dea0450e3586cc784b82d531311a677e7ec53d",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "1bba0d74842fb68a2adf272e41dea0450e3586cc784b82d531311a677e7ec53d",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bB_phrase",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "73a2171616486be7fff573c2de7994eacf7b2afb8faa3b648c6f0bbf1c428d1b",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "73a2171616486be7fff573c2de7994eacf7b2afb8faa3b648c6f0bbf1c428d1b",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bB_slow",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "6eb3ed76ebfe7a9fbc290961db434062e7ea51c288a041af18c276b4179b5cd9",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "6eb3ed76ebfe7a9fbc290961db434062e7ea51c288a041af18c276b4179b5cd9",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bB_ultra",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "5c81e9d741707cd02d8809482615edb16bb13b8af84871aa747ce17b550d09b7",
+        "count": 1,
+        "dtype": "float32",
+        "expectedTensorSHA256": "5c81e9d741707cd02d8809482615edb16bb13b8af84871aa747ce17b550d09b7",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bBetaGate",
+        "shape": [
+          1
+        ],
+        "shapeDeclared": [
+          1
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "d2a2eb29418e2bc8ed23808830f64079e572bde629971a06c30ed6762a8533fd",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "d2a2eb29418e2bc8ed23808830f64079e572bde629971a06c30ed6762a8533fd",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bG_fast",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "3e14903f6e425ab74930a50fd9e5a0637af44e80d31e4bd9f22ccca82fa87d7a",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "3e14903f6e425ab74930a50fd9e5a0637af44e80d31e4bd9f22ccca82fa87d7a",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bG_mid",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "ec73412028c837fe3679762535a93e7e03a0a091061be4f11d65bd1425e5c4b0",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "ec73412028c837fe3679762535a93e7e03a0a091061be4f11d65bd1425e5c4b0",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bG_phrase",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "496ccdc5e133c2b7da234630d542fe96d230d1784a0d6114ec0c05f961a13db2",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "496ccdc5e133c2b7da234630d542fe96d230d1784a0d6114ec0c05f961a13db2",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bG_slow",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "31ac38a567b7dfcf8b33895e55d6645b99caf1aa9a5e296d31d877f214dd4d8e",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "31ac38a567b7dfcf8b33895e55d6645b99caf1aa9a5e296d31d877f214dd4d8e",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bG_ultra",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "31f02bcbaab9f100974c07b3154cd02a4700fb92c027cdb1be9ce215bb679e5a",
+        "count": 128,
+        "dtype": "float32",
+        "expectedTensorSHA256": "31f02bcbaab9f100974c07b3154cd02a4700fb92c027cdb1be9ce215bb679e5a",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bKey",
+        "shape": [
+          128
+        ],
+        "shapeDeclared": [
+          128
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "e9dbf783379e756ed713da60c8d16364c83c91d82c5aad958cac57750be703e7",
+        "count": 128,
+        "dtype": "float32",
+        "expectedTensorSHA256": "e9dbf783379e756ed713da60c8d16364c83c91d82c5aad958cac57750be703e7",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bQuery",
+        "shape": [
+          128
+        ],
+        "shapeDeclared": [
+          128
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "e716517e2b9dcd0441bdf22dc3a20bd174fec7a8850aab8aec48f71a372eeea8",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "e716517e2b9dcd0441bdf22dc3a20bd174fec7a8850aab8aec48f71a372eeea8",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bR_fast",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "f30185a0df11e8a3009cc22109d17e692afa204289c931301992b7f7a46831d4",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "f30185a0df11e8a3009cc22109d17e692afa204289c931301992b7f7a46831d4",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bR_mid",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "e8eae128e442248017a01256c9b0d10b3215404326ab4342bddd25312e314516",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "e8eae128e442248017a01256c9b0d10b3215404326ab4342bddd25312e314516",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bR_phrase",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "4e7ea14dcca184a1715d2e4588e92749ec500bbfc0a595e547adad5f37b69c82",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "4e7ea14dcca184a1715d2e4588e92749ec500bbfc0a595e547adad5f37b69c82",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bR_slow",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "9d11f653a5d31af8ccf15d361a008ea03c08073714476b3ee56e35f4b84614bc",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "9d11f653a5d31af8ccf15d361a008ea03c08073714476b3ee56e35f4b84614bc",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_bR_ultra",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "49f09cd3da109d57dc29817975fdbfcbe31aea1cb08d67c31f8192a40874f963",
+        "count": 256,
+        "dtype": "float32",
+        "expectedTensorSHA256": "49f09cd3da109d57dc29817975fdbfcbe31aea1cb08d67c31f8192a40874f963",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_deltaPathwayGate",
+        "shape": [
+          256
+        ],
+        "shapeDeclared": [
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "086c9a101113194c865183ad18fb7133362d6e8498811d63967efe4a4caf0af8",
+        "count": 1280,
+        "dtype": "float32",
+        "expectedTensorSHA256": "086c9a101113194c865183ad18fb7133362d6e8498811d63967efe4a4caf0af8",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_highwayBeta",
+        "shape": [
+          1280
+        ],
+        "shapeDeclared": [
+          1280
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "b507017594aa952c36b6960bb8384fa0b79d824f894f52f18bd7e38e189cf233",
+        "count": 1280,
+        "dtype": "float32",
+        "expectedTensorSHA256": "b507017594aa952c36b6960bb8384fa0b79d824f894f52f18bd7e38e189cf233",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_normGammaState",
+        "shape": [
+          1280
+        ],
+        "shapeDeclared": [
+          1280
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "c137b27f6ff6a5ba539a05f1984135625cadd1cecc8d5f889e0600d21473c7ea",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "c137b27f6ff6a5ba539a05f1984135625cadd1cecc8d5f889e0600d21473c7ea",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wB_fast",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "34a630d67dd02baa00c74d65a1e45af5f82b7ede9b57a5525cea152b432813b2",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "34a630d67dd02baa00c74d65a1e45af5f82b7ede9b57a5525cea152b432813b2",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wB_mid",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "8f80ddf4c42bb71f5c35ab5ee2a834c3d11e3476d2cb9e1162862ae848644305",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "8f80ddf4c42bb71f5c35ab5ee2a834c3d11e3476d2cb9e1162862ae848644305",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wB_phrase",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "ca7efeb67b5d0863255c01952c34febe1daf0b77081c71e8782d6b5a3c80373a",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "ca7efeb67b5d0863255c01952c34febe1daf0b77081c71e8782d6b5a3c80373a",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wB_slow",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "4fc78fb1f32b6264ca9e7df303b26b0cacf90756d5762a5b87990edbbcd947e7",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "4fc78fb1f32b6264ca9e7df303b26b0cacf90756d5762a5b87990edbbcd947e7",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wB_ultra",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "993c7545d55965058809a89b6ccd24bd19e5535683b2abc6471cd47e7c8ae78c",
+        "count": 512,
+        "dtype": "float32",
+        "expectedTensorSHA256": "993c7545d55965058809a89b6ccd24bd19e5535683b2abc6471cd47e7c8ae78c",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wBetaGate",
+        "shape": [
+          512,
+          1
+        ],
+        "shapeDeclared": [
+          512,
+          1
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "16a9df1fdf0330e0dbf1c2cdb856cd962d5957cc8e72284701cb933a66a0b2a3",
+        "count": 32768,
+        "dtype": "float32",
+        "expectedTensorSHA256": "16a9df1fdf0330e0dbf1c2cdb856cd962d5957cc8e72284701cb933a66a0b2a3",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wCtxKey",
+        "shape": [
+          256,
+          128
+        ],
+        "shapeDeclared": [
+          256,
+          128
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "62c2e32722d4eb923c36dc893fd92b13ac4c948858865527f20f1c0ffddafb53",
+        "count": 32768,
+        "dtype": "float32",
+        "expectedTensorSHA256": "62c2e32722d4eb923c36dc893fd92b13ac4c948858865527f20f1c0ffddafb53",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wCtxQuery",
+        "shape": [
+          256,
+          128
+        ],
+        "shapeDeclared": [
+          256,
+          128
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "313028ec79c93a7b0e7a0f9cf13d065e1cd64b0ed9283d5e9f11baa5edd9af9a",
+        "count": 65536,
+        "dtype": "float32",
+        "expectedTensorSHA256": "313028ec79c93a7b0e7a0f9cf13d065e1cd64b0ed9283d5e9f11baa5edd9af9a",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wFastToMid",
+        "shape": [
+          256,
+          256
+        ],
+        "shapeDeclared": [
+          256,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "72c41a1c97d78c2184bbc86dfbe764b8057a1ba5f89c201571cb182897ff19a2",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "72c41a1c97d78c2184bbc86dfbe764b8057a1ba5f89c201571cb182897ff19a2",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wG_fast",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "01bcc48d72779ba2bbc4b998ed10064f753fdb184359244567107fe607409b03",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "01bcc48d72779ba2bbc4b998ed10064f753fdb184359244567107fe607409b03",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wG_mid",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "925cb5d00a498e52b51b582d023f594fbb1f017ddaf952233c86dcba5f8d3d0f",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "925cb5d00a498e52b51b582d023f594fbb1f017ddaf952233c86dcba5f8d3d0f",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wG_phrase",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "4045675a018a655423c2d8d22f718b3a6de28e7c4856675daf1e431717e5ebaf",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "4045675a018a655423c2d8d22f718b3a6de28e7c4856675daf1e431717e5ebaf",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wG_slow",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "71edba2d706476811f3c05eeb467d296ab81d0a2b49fb0234202700d58ea7aad",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "71edba2d706476811f3c05eeb467d296ab81d0a2b49fb0234202700d58ea7aad",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wG_ultra",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "bcd9b6ac006b470ee9f062b88c4504aac781cc636ae6a74f05ef3382b99b8535",
+        "count": 65536,
+        "dtype": "float32",
+        "expectedTensorSHA256": "bcd9b6ac006b470ee9f062b88c4504aac781cc636ae6a74f05ef3382b99b8535",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wKey",
+        "shape": [
+          512,
+          128
+        ],
+        "shapeDeclared": [
+          512,
+          128
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "a8b6fe287dc705b78b427c291e80c4bcaa027b4f443babc2fc31738f816a7b5a",
+        "count": 65536,
+        "dtype": "float32",
+        "expectedTensorSHA256": "a8b6fe287dc705b78b427c291e80c4bcaa027b4f443babc2fc31738f816a7b5a",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wMidToPhrase",
+        "shape": [
+          256,
+          256
+        ],
+        "shapeDeclared": [
+          256,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "adc0ebffef4764d52a9f03c8ca21fab6ede07f2acd4ac9d8ab2f045a76dafe7a",
+        "count": 65536,
+        "dtype": "float32",
+        "expectedTensorSHA256": "adc0ebffef4764d52a9f03c8ca21fab6ede07f2acd4ac9d8ab2f045a76dafe7a",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wMidToSlow",
+        "shape": [
+          256,
+          256
+        ],
+        "shapeDeclared": [
+          256,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "e9273f4aec3a6c0270ea7ae405a187e4113b51943ba2c45180d704d518b9e1f5",
+        "count": 327680,
+        "dtype": "float32",
+        "expectedTensorSHA256": "e9273f4aec3a6c0270ea7ae405a187e4113b51943ba2c45180d704d518b9e1f5",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wPhraseOut",
+        "shape": [
+          256,
+          1280
+        ],
+        "shapeDeclared": [
+          256,
+          1280
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "8751b85a0ff475807b7d44ddbd8f2f069423c05e7ae8697d81d130bc545a8eb7",
+        "count": 65536,
+        "dtype": "float32",
+        "expectedTensorSHA256": "8751b85a0ff475807b7d44ddbd8f2f069423c05e7ae8697d81d130bc545a8eb7",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wPhraseToSlow",
+        "shape": [
+          256,
+          256
+        ],
+        "shapeDeclared": [
+          256,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "4fcf5a663716080810e6dc1cc62af3b4f49fb3deec21f3d1fdbf3dcdac976aa1",
+        "count": 65536,
+        "dtype": "float32",
+        "expectedTensorSHA256": "4fcf5a663716080810e6dc1cc62af3b4f49fb3deec21f3d1fdbf3dcdac976aa1",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wQuery",
+        "shape": [
+          512,
+          128
+        ],
+        "shapeDeclared": [
+          512,
+          128
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "273287db4ed52e1db60da1ed2cf84b7ba34d37c426c06e4a78b7328e61b5919f",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "273287db4ed52e1db60da1ed2cf84b7ba34d37c426c06e4a78b7328e61b5919f",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wR_fast",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "f23a5e17d64c5928d5b6f02d65a34e177134f0e2920e355e10698060e8b9b82c",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "f23a5e17d64c5928d5b6f02d65a34e177134f0e2920e355e10698060e8b9b82c",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wR_mid",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "132d06059437993f8f6272ddac5bf8d2b644f8f5096e1601466211bc32558b0a",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "132d06059437993f8f6272ddac5bf8d2b644f8f5096e1601466211bc32558b0a",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wR_phrase",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "921dc00f7e76b8d3006f2f071e9de6ab80c942ea38809dab680555bc4ed749fb",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "921dc00f7e76b8d3006f2f071e9de6ab80c942ea38809dab680555bc4ed749fb",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wR_slow",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "a66a11d2469f00ec04b9622d93782c73ab398d07657195969c680f691f162550",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "a66a11d2469f00ec04b9622d93782c73ab398d07657195969c680f691f162550",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wR_ultra",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "b3f6ad5a2268227dad90512070bfd2be207eb1f83f8760ba180df60ea884c378",
+        "count": 65536,
+        "dtype": "float32",
+        "expectedTensorSHA256": "b3f6ad5a2268227dad90512070bfd2be207eb1f83f8760ba180df60ea884c378",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wSlowToUltra",
+        "shape": [
+          256,
+          256
+        ],
+        "shapeDeclared": [
+          256,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "236e51a9bc2c8e4ad0ee679d445ad500b078a8a8f10fdb53d4ee2c12135a47e1",
+        "count": 131072,
+        "dtype": "float32",
+        "expectedTensorSHA256": "236e51a9bc2c8e4ad0ee679d445ad500b078a8a8f10fdb53d4ee2c12135a47e1",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "mem_wVal",
+        "shape": [
+          512,
+          256
+        ],
+        "shapeDeclared": [
+          512,
+          256
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "f27dc8919b110578c6dc6ef9e13d9e17db1d8ea45442da861bcdc48e3e98f248",
+        "count": 147456,
+        "dtype": "float32",
+        "expectedTensorSHA256": "f27dc8919b110578c6dc6ef9e13d9e17db1d8ea45442da861bcdc48e3e98f248",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "wCtxToStage3",
+        "shape": [
+          96,
+          1536
+        ],
+        "shapeDeclared": [
+          96,
+          1536
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "cae60ed676a8e173e3e14922d3c3baf0c58f78c631093f84ccdc9f7f5e0f07d8",
+        "count": 202752,
+        "dtype": "float32",
+        "expectedTensorSHA256": "cae60ed676a8e173e3e14922d3c3baf0c58f78c631093f84ccdc9f7f5e0f07d8",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "wExitStage1",
+        "shape": [
+          768,
+          264
+        ],
+        "shapeDeclared": [
+          768,
+          264
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "f5f50e476ee96b4e4a0e9ba1633ecf197615364de6dee625b53df0e9963e2ac0",
+        "count": 304128,
+        "dtype": "float32",
+        "expectedTensorSHA256": "f5f50e476ee96b4e4a0e9ba1633ecf197615364de6dee625b53df0e9963e2ac0",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "wExitStage2",
+        "shape": [
+          1152,
+          264
+        ],
+        "shapeDeclared": [
+          1152,
+          264
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "be8b50f3a4d459a00118c18c7443feb3b6e7e72afb18fcf8911e5ecc3f002745",
+        "count": 743424,
+        "dtype": "float32",
+        "expectedTensorSHA256": "be8b50f3a4d459a00118c18c7443feb3b6e7e72afb18fcf8911e5ecc3f002745",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "wFinalOut",
+        "shape": [
+          2816,
+          264
+        ],
+        "shapeDeclared": [
+          2816,
+          264
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "47e4af67c84bf33be5a44ba0c80c87888a49d4685ee9d4b8646aba06e0fec388",
+        "count": 122880,
+        "dtype": "float32",
+        "expectedTensorSHA256": "47e4af67c84bf33be5a44ba0c80c87888a49d4685ee9d4b8646aba06e0fec388",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "wMemCtxBottleneck",
+        "shape": [
+          1280,
+          96
+        ],
+        "shapeDeclared": [
+          1280,
+          96
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "95465ffb60c88099e0be4d1116a7342a03b5dcddf4f02356eabfd772ed229f57",
+        "count": 983040,
+        "dtype": "float32",
+        "expectedTensorSHA256": "95465ffb60c88099e0be4d1116a7342a03b5dcddf4f02356eabfd772ed229f57",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "wMemToStage1",
+        "shape": [
+          1280,
+          768
+        ],
+        "shapeDeclared": [
+          1280,
+          768
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "fc6072929fa37d23e5c0ec080835fbad4f3ad91bf640810720094b1edb096ecd",
+        "count": 1474560,
+        "dtype": "float32",
+        "expectedTensorSHA256": "fc6072929fa37d23e5c0ec080835fbad4f3ad91bf640810720094b1edb096ecd",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "wMemToStage2",
+        "shape": [
+          1280,
+          1152
+        ],
+        "shapeDeclared": [
+          1280,
+          1152
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "f601e25bc9db3771e71659799fd350e70066c46325723b46b070abd685dbb6e6",
+        "count": 393216,
+        "dtype": "float32",
+        "expectedTensorSHA256": "f601e25bc9db3771e71659799fd350e70066c46325723b46b070abd685dbb6e6",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "wStage1",
+        "shape": [
+          512,
+          768
+        ],
+        "shapeDeclared": [
+          512,
+          768
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "716b4c81d659bb7329ad4cc8e6eea20da462ba553ea98d1f269eed99fdf77de5",
+        "count": 884736,
+        "dtype": "float32",
+        "expectedTensorSHA256": "716b4c81d659bb7329ad4cc8e6eea20da462ba553ea98d1f269eed99fdf77de5",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "wStage1To2",
+        "shape": [
+          768,
+          1152
+        ],
+        "shapeDeclared": [
+          768,
+          1152
+        ],
+        "unchangedFromRandomInitialization": false
+      },
+      {
+        "canonicalTensorSHA256": "7f628bc53748e93067084cfa66cae7a287266308e575613139cdedb4f6c41dd8",
+        "count": 1769472,
+        "dtype": "float32",
+        "expectedTensorSHA256": "7f628bc53748e93067084cfa66cae7a287266308e575613139cdedb4f6c41dd8",
+        "maxAbsoluteDifference": 0,
+        "meanAbsoluteDifference": 0,
+        "parameter": "wStage2To3",
+        "shape": [
+          1152,
+          1536
+        ],
+        "shapeDeclared": [
+          1152,
+          1536
+        ],
+        "unchangedFromRandomInitialization": false
+      }
+    ],
+    "unexpectedWeightKeys": []
+  },
+  "validParameterValuesIdentical": true
+}

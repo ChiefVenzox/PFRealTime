@@ -1,0 +1,15 @@
+{
+  "backboneOptimizerParameters" : 0,
+  "baseParametersFrozen" : 10130329,
+  "bindingNewParameters" : 39890,
+  "conventionalRecurrentAdapterNewParameters" : 39890,
+  "gate" : "sigmoid of causal learned pathway logits; no task flag",
+  "gradientIntoZeroInitializedOutputScaleL2" : 0.12566845118999481,
+  "initialCombinedMinusBaseLogitL2" : 0,
+  "initialOutputScaleIsExactlyZero" : true,
+  "integratedTrainingStatus" : "not_eligible_until_standalone_targets_pass",
+  "pass" : true,
+  "productionSelectionChanged" : false,
+  "researchOnly" : true,
+  "withinOnePercent" : true
+}

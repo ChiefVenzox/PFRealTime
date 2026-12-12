@@ -1,0 +1,22 @@
+{
+  "baseline" : {
+    "bpb" : 2.0493229301192546,
+    "evaluation" : "fixed 4096-byte test sample; diagnostic, not original 24576-byte Gate H",
+    "lineage" : "V2 baseline",
+    "nll" : 1.4204824110690071,
+    "sampleBytes" : 4096,
+    "sampleSHA256" : "7cfa7c4eb35201d914a6bb80510d4372e17f5f0d401956fd5fad40678598db37",
+    "targets" : 3778
+  },
+  "gateIStatus" : "diagnostic only; V2\/V3 checkpoints are not a matched training lineage",
+  "matchedSample" : true,
+  "v3Preferred" : {
+    "bpb" : 2.0866121368234829,
+    "evaluation" : "fixed 4096-byte test sample; diagnostic, not original 24576-byte Gate H",
+    "lineage" : "V3 preferred",
+    "nll" : 1.44632931956136,
+    "sampleBytes" : 4096,
+    "sampleSHA256" : "7cfa7c4eb35201d914a6bb80510d4372e17f5f0d401956fd5fad40678598db37",
+    "targets" : 3778
+  }
+}

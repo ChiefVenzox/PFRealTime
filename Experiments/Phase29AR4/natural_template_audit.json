@@ -1,0 +1,20 @@
+{
+  "answerFrequencies" : {
+    "a" : 96,
+    "b" : 95,
+    "c" : 99,
+    "d" : 110
+  },
+  "languages" : [
+    "en",
+    "tr"
+  ],
+  "lexicallyMatchedPairs" : 200,
+  "naturalTemplatesPerLanguage" : 2,
+  "pairCount" : 200,
+  "pass" : true,
+  "referenceSolvedPairs" : 200,
+  "seed" : 291508,
+  "status" : "supplemental_post_training_no_selection",
+  "uniquePrompts" : 400
+}

@@ -1,0 +1,135 @@
+{
+  "finiteDifferenceRelativeBound" : 0.050000000000000003,
+  "loss" : 5.2648773193359375,
+  "maxRelativeError" : 0.040469016365802246,
+  "model" : "PFRelationalBindingEngineV1",
+  "parameterGradients" : [
+    {
+      "gradientL2" : 0.064650928913626948,
+      "maxAbsGradient" : 0.030176417902112007,
+      "nonzero" : true,
+      "parameter" : "bAddress"
+    },
+    {
+      "gradientL2" : 0.95234340191773981,
+      "maxAbsGradient" : 0.3130955696105957,
+      "nonzero" : true,
+      "parameter" : "bHidden"
+    },
+    {
+      "gradientL2" : 0.70341188673534882,
+      "maxAbsGradient" : 0.49688699841499329,
+      "nonzero" : true,
+      "parameter" : "bOutput"
+    },
+    {
+      "gradientL2" : 0.0048673362471163273,
+      "maxAbsGradient" : 0.0048673362471163273,
+      "nonzero" : true,
+      "parameter" : "bRead"
+    },
+    {
+      "gradientL2" : 0.059736446148240779,
+      "maxAbsGradient" : 0.028975429013371468,
+      "nonzero" : true,
+      "parameter" : "bValue"
+    },
+    {
+      "gradientL2" : 0.0052227983251214027,
+      "maxAbsGradient" : 0.0052227983251214027,
+      "nonzero" : true,
+      "parameter" : "bWrite"
+    },
+    {
+      "analytic" : 0.17721423506736755,
+      "finiteDifferenceIndex" : 3149,
+      "gradientL2" : 1.2801087208845756,
+      "maxAbsGradient" : 0.17721423506736755,
+      "nonzero" : true,
+      "numerical" : 0.17714499585852511,
+      "parameter" : "embedding",
+      "relativeError" : 0.00039070906925801386
+    },
+    {
+      "analytic" : -0.017874741926789284,
+      "finiteDifferenceIndex" : 808,
+      "gradientL2" : 0.13090244312022786,
+      "maxAbsGradient" : 0.017874741926789284,
+      "nonzero" : true,
+      "numerical" : -0.017881392583296615,
+      "parameter" : "wAddress",
+      "relativeError" : 0.00037193168688349592
+    },
+    {
+      "analytic" : -0.012774249538779259,
+      "finiteDifferenceIndex" : 53,
+      "gradientL2" : 0.074087507883084922,
+      "maxAbsGradient" : 0.012774249538779259,
+      "nonzero" : true,
+      "numerical" : -0.012874602659973563,
+      "parameter" : "wBridge",
+      "relativeError" : 0.0077946577338884543
+    },
+    {
+      "analytic" : -0.11518533527851105,
+      "finiteDifferenceIndex" : 275,
+      "gradientL2" : 1.1950060759914787,
+      "maxAbsGradient" : 0.11518533527851105,
+      "nonzero" : true,
+      "numerical" : -0.1151561682364302,
+      "parameter" : "wInput",
+      "relativeError" : 0.00025321836334742782
+    },
+    {
+      "analytic" : 0.36044198274612427,
+      "finiteDifferenceIndex" : 8812,
+      "gradientL2" : 1.4299431243913874,
+      "maxAbsGradient" : 0.36044198274612427,
+      "nonzero" : true,
+      "numerical" : 0.36048887447925976,
+      "parameter" : "wOutput",
+      "relativeError" : 0.00013007817010504707
+    },
+    {
+      "analytic" : 0.0032721096649765968,
+      "finiteDifferenceIndex" : 33,
+      "gradientL2" : 0.0076852440277000479,
+      "maxAbsGradient" : 0.0032721096649765968,
+      "nonzero" : true,
+      "numerical" : 0.0033378599488820345,
+      "parameter" : "wRead",
+      "relativeError" : 0.019698335134600144
+    },
+    {
+      "analytic" : -0.30470091104507446,
+      "finiteDifferenceIndex" : 1592,
+      "gradientL2" : 2.9315679260853313,
+      "maxAbsGradient" : 0.30470091104507446,
+      "nonzero" : true,
+      "numerical" : -0.30469892961937428,
+      "parameter" : "wRecurrent",
+      "relativeError" : 6.5028545316310128e-06
+    },
+    {
+      "analytic" : -0.022125964984297752,
+      "finiteDifferenceIndex" : 804,
+      "gradientL2" : 0.12878023140271583,
+      "maxAbsGradient" : 0.022125964984297752,
+      "nonzero" : true,
+      "numerical" : -0.0221729268032878,
+      "parameter" : "wValue",
+      "relativeError" : 0.0021179801569129806
+    },
+    {
+      "analytic" : -0.0054664295166730881,
+      "finiteDifferenceIndex" : 12,
+      "gradientL2" : 0.013410705543611415,
+      "maxAbsGradient" : 0.0054664295166730881,
+      "nonzero" : true,
+      "numerical" : -0.0052452084911003404,
+      "parameter" : "wWrite",
+      "relativeError" : 0.040469016365802246
+    }
+  ],
+  "pass" : true
+}

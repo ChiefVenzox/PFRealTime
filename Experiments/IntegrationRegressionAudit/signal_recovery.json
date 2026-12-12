@@ -1,0 +1,80 @@
+[
+  {
+    "interruption": {
+      "arm": "B",
+      "command": [
+        "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/Wrappers/.build/release/pfregressionstate",
+        "--source",
+        "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/checkpoint_copies/source_v3",
+        "--output",
+        "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/checkpoint_copies/runs/train_B_290501_SIGINT",
+        "--record",
+        "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/wrapper_train_B_290501_SIGINT.json",
+        "--state-file",
+        "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/state_train_B_290501_SIGINT.json",
+        "--",
+        "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/.build/release/pfregressionaudit",
+        "train",
+        "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/checkpoint_copies/source_v3",
+        "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/tapes/general_290501.json",
+        "290501",
+        "B_290501_SIGINT",
+        "0",
+        "100",
+        "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/checkpoint_copies/runs/train_B_290501_SIGINT",
+        "--checkpoint-dir",
+        "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/checkpoint_copies/runs/train_B_290501_SIGINT",
+        "80"
+      ],
+      "completed": 8,
+      "exitCode": 0,
+      "log": "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/train_B_290501_SIGINT.log",
+      "signal": "SIGINT",
+      "signalSentAfterStep8": true,
+      "stopReason": "SIGINT"
+    },
+    "recoveryCompleted": 100,
+    "recoveryScheduler": {
+      "exposure": 416064,
+      "nextTapeIndex": 8
+    },
+    "recoverySourceStep": 176890,
+    "recoveryStopReason": "budget"
+  },
+  {
+    "interruption": {
+      "arm": "D",
+      "command": [
+        "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Integrations/PFControlPlane/.build/release/pfcontrol",
+        "run",
+        "--pfcli",
+        "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/.build/release/pfregressionaudit",
+        "--",
+        "train",
+        "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/checkpoint_copies/source_v3",
+        "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/tapes/general_290501.json",
+        "290501",
+        "D_290501_SIGTERM",
+        "0",
+        "100",
+        "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/checkpoint_copies/runs/train_D_290501_SIGTERM",
+        "--checkpoint-dir",
+        "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/checkpoint_copies/runs/train_D_290501_SIGTERM",
+        "80"
+      ],
+      "completed": 9,
+      "exitCode": 0,
+      "log": "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/train_D_290501_SIGTERM.log",
+      "signal": "SIGTERM",
+      "signalSentAfterStep8": true,
+      "stopReason": "SIGTERM"
+    },
+    "recoveryCompleted": 100,
+    "recoveryScheduler": {
+      "exposure": 416127,
+      "nextTapeIndex": 9
+    },
+    "recoverySourceStep": 176891,
+    "recoveryStopReason": "budget"
+  }
+]

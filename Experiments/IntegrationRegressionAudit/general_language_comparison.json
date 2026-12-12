@@ -1,0 +1,43 @@
+{
+  "historicalCompatibleV3": {
+    "postQAHistoricalV3": {
+      "testAllBPB": 2.2588878575642184,
+      "testEnglishBPB": 2.2421618217560524,
+      "testTurkishBPB": 2.2296730839306926
+    },
+    "preQACompatibleV3": {
+      "testAllBPB": 2.313971736737925,
+      "testEnglishBPB": 2.2892976072665983,
+      "testTurkishBPB": 2.3253637865733543
+    }
+  },
+  "interpretation": "V3 source/test values are compared only within V3 lineage; V2 2.0613 reference is not an interchangeable V3 baseline.",
+  "matchedDataArms": {
+    "nonRepositoryMinusGeneralTestBPB": {
+      "max": 0.023805531316402284,
+      "mean": 0.018158100169636853,
+      "min": 0.013268585470278094,
+      "sampleSD": 0.005309202854193426
+    },
+    "repositoryMinusGeneralQAValidationNLL": {
+      "max": -0.26939657926559457,
+      "mean": -0.31615851799647016,
+      "min": -0.34977241754531874,
+      "sampleSD": 0.04176987006852166
+    },
+    "repositoryMinusGeneralTestBPB": {
+      "max": 0.03558477161039608,
+      "mean": 0.03254514915337851,
+      "min": 0.02757615243330447,
+      "sampleSD": 0.00433893524567127
+    },
+    "repositoryMinusNonRepositoryTestBPB": {
+      "max": 0.02231618614011799,
+      "mean": 0.014387048983741657,
+      "min": 0.01017596871107429,
+      "sampleSD": 0.00687125753039324
+    }
+  },
+  "matchingV2R4ReferenceBPB": 2.0612725454837117,
+  "v2V3NotPaired": true
+}

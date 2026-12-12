@@ -1,0 +1,227 @@
+{
+  "arms": {
+    "A": {
+      "basicCorrect": 8,
+      "basicTotal": 40,
+      "bothCorrect": 0,
+      "firstDistinctBothCorrect": 2,
+      "identicalOutput": 19,
+      "language": [
+        {
+          "basicCorrect": 5,
+          "basicTotal": 20,
+          "bothCorrectPairs": 0,
+          "bothCorrectWilson95": {
+            "lower": 0,
+            "upper": 0.2775327998628892
+          },
+          "firstDistinctBothCorrect": 0,
+          "identicalOutputPairs": 9,
+          "language": "tr",
+          "meanPairBothCorrect": 0,
+          "pairCount": 10,
+          "summedPairBothCorrect": 0
+        },
+        {
+          "basicCorrect": 3,
+          "basicTotal": 20,
+          "bothCorrectPairs": 0,
+          "bothCorrectWilson95": {
+            "lower": 0,
+            "upper": 0.2775327998628892
+          },
+          "firstDistinctBothCorrect": 2,
+          "identicalOutputPairs": 10,
+          "language": "en",
+          "meanPairBothCorrect": 1,
+          "pairCount": 10,
+          "summedPairBothCorrect": 2
+        }
+      ],
+      "meanPairBothCorrect": 1,
+      "pairs": 20,
+      "summedPairBothCorrect": 2
+    },
+    "B": {
+      "basicCorrect": 10,
+      "basicTotal": 40,
+      "bothCorrect": 1,
+      "firstDistinctBothCorrect": 2,
+      "identicalOutput": 16,
+      "language": [
+        {
+          "basicCorrect": 5,
+          "basicTotal": 20,
+          "bothCorrectPairs": 0,
+          "bothCorrectWilson95": {
+            "lower": 0,
+            "upper": 0.2775327998628892
+          },
+          "firstDistinctBothCorrect": 0,
+          "identicalOutputPairs": 9,
+          "language": "tr",
+          "meanPairBothCorrect": 0,
+          "pairCount": 10,
+          "summedPairBothCorrect": 0
+        },
+        {
+          "basicCorrect": 5,
+          "basicTotal": 20,
+          "bothCorrectPairs": 1,
+          "bothCorrectWilson95": {
+            "lower": 0.017876213095072896,
+            "upper": 0.4041500267952385
+          },
+          "firstDistinctBothCorrect": 2,
+          "identicalOutputPairs": 7,
+          "language": "en",
+          "meanPairBothCorrect": 2,
+          "pairCount": 10,
+          "summedPairBothCorrect": 2
+        }
+      ],
+      "meanPairBothCorrect": 2,
+      "pairs": 20,
+      "summedPairBothCorrect": 2
+    },
+    "C": {
+      "basicCorrect": 8,
+      "basicTotal": 40,
+      "bothCorrect": 0,
+      "firstDistinctBothCorrect": 2,
+      "identicalOutput": 20,
+      "language": [
+        {
+          "basicCorrect": 5,
+          "basicTotal": 20,
+          "bothCorrectPairs": 0,
+          "bothCorrectWilson95": {
+            "lower": 0,
+            "upper": 0.2775327998628892
+          },
+          "firstDistinctBothCorrect": 0,
+          "identicalOutputPairs": 10,
+          "language": "tr",
+          "meanPairBothCorrect": 0,
+          "pairCount": 10,
+          "summedPairBothCorrect": 0
+        },
+        {
+          "basicCorrect": 3,
+          "basicTotal": 20,
+          "bothCorrectPairs": 0,
+          "bothCorrectWilson95": {
+            "lower": 0,
+            "upper": 0.2775327998628892
+          },
+          "firstDistinctBothCorrect": 2,
+          "identicalOutputPairs": 10,
+          "language": "en",
+          "meanPairBothCorrect": 1,
+          "pairCount": 10,
+          "summedPairBothCorrect": 2
+        }
+      ],
+      "meanPairBothCorrect": 1,
+      "pairs": 20,
+      "summedPairBothCorrect": 2
+    },
+    "D": {
+      "basicCorrect": 12,
+      "basicTotal": 40,
+      "bothCorrect": 1,
+      "firstDistinctBothCorrect": 3,
+      "identicalOutput": 18,
+      "language": [
+        {
+          "basicCorrect": 4,
+          "basicTotal": 20,
+          "bothCorrectPairs": 0,
+          "bothCorrectWilson95": {
+            "lower": 0,
+            "upper": 0.2775327998628892
+          },
+          "firstDistinctBothCorrect": 1,
+          "identicalOutputPairs": 9,
+          "language": "tr",
+          "meanPairBothCorrect": 1,
+          "pairCount": 10,
+          "summedPairBothCorrect": 1
+        },
+        {
+          "basicCorrect": 8,
+          "basicTotal": 20,
+          "bothCorrectPairs": 1,
+          "bothCorrectWilson95": {
+            "lower": 0.017876213095072896,
+            "upper": 0.4041500267952385
+          },
+          "firstDistinctBothCorrect": 2,
+          "identicalOutputPairs": 9,
+          "language": "en",
+          "meanPairBothCorrect": 1,
+          "pairCount": 10,
+          "summedPairBothCorrect": 2
+        }
+      ],
+      "meanPairBothCorrect": 2,
+      "pairs": 20,
+      "summedPairBothCorrect": 3
+    }
+  },
+  "baseline": {
+    "basicCorrect": 0,
+    "basicTotal": 40,
+    "bothCorrect": 0,
+    "firstDistinctBothCorrect": 0,
+    "identicalOutput": 11,
+    "language": [
+      {
+        "basicCorrect": 0,
+        "basicTotal": 20,
+        "bothCorrectPairs": 0,
+        "bothCorrectWilson95": {
+          "lower": 0,
+          "upper": 0.2775327998628892
+        },
+        "firstDistinctBothCorrect": 0,
+        "identicalOutputPairs": 6,
+        "language": "tr",
+        "meanPairBothCorrect": 0,
+        "pairCount": 10,
+        "summedPairBothCorrect": 0
+      },
+      {
+        "basicCorrect": 0,
+        "basicTotal": 20,
+        "bothCorrectPairs": 0,
+        "bothCorrectWilson95": {
+          "lower": 0,
+          "upper": 0.2775327998628892
+        },
+        "firstDistinctBothCorrect": 0,
+        "identicalOutputPairs": 5,
+        "language": "en",
+        "meanPairBothCorrect": 0,
+        "pairCount": 10,
+        "summedPairBothCorrect": 0
+      }
+    ],
+    "meanPairBothCorrect": 0,
+    "pairs": 20,
+    "summedPairBothCorrect": 0
+  },
+  "definition": "Case-folded, punctuation-trimmed exact free answer; no oracle prefix. Pair score sums log probabilities through newline termination.",
+  "developmentExpansionThreshold": {
+    "absoluteBothCorrectPairs": 2,
+    "denominator": 20
+  },
+  "eligibleFor400Steps": [],
+  "rawFiles": [
+    "answer_discrimination_baseline.json",
+    "answer_discrimination_A.json",
+    "answer_discrimination_B.json",
+    "answer_discrimination_C.json",
+    "answer_discrimination_D.json"
+  ]
+}

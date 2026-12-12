@@ -1,0 +1,157 @@
+{
+  "ablationDefinition" : "Zero selected persistent state components before every inference token; weights fixed and free generation unconstrained",
+  "newArchitecturalMechanism" : false,
+  "r1V3ReadoutSweepReference" : "Experiments\/Phase29AR1\/readout_gain_sweep.json",
+  "trainedSources" : [
+    "random V2, seed 291201, 2 pairs, 400 steps",
+    "random V3, seed 291201, 2 pairs, 400 steps"
+  ],
+  "v2Random400" : [
+    {
+      "bothCorrectPairs" : 2,
+      "condition" : "baseline",
+      "rows" : [
+        {
+          "bothCorrect" : true,
+          "generatedA" : "blue",
+          "generatedB" : "green",
+          "pairID" : "r2-2-0"
+        },
+        {
+          "bothCorrect" : true,
+          "generatedA" : "mavi",
+          "generatedB" : "yeşil",
+          "pairID" : "r2-2-1"
+        }
+      ]
+    },
+    {
+      "bothCorrectPairs" : 2,
+      "condition" : "zero_matrix",
+      "rows" : [
+        {
+          "bothCorrect" : true,
+          "generatedA" : "blue",
+          "generatedB" : "green",
+          "pairID" : "r2-2-0"
+        },
+        {
+          "bothCorrect" : true,
+          "generatedA" : "mavi",
+          "generatedB" : "yeşil",
+          "pairID" : "r2-2-1"
+        }
+      ]
+    },
+    {
+      "bothCorrectPairs" : 0,
+      "condition" : "zero_temporal",
+      "rows" : [
+        {
+          "bothCorrect" : false,
+          "generatedA" : "bl",
+          "generatedB" : "bl",
+          "pairID" : "r2-2-0"
+        },
+        {
+          "bothCorrect" : false,
+          "generatedA" : "bl",
+          "generatedB" : "bl",
+          "pairID" : "r2-2-1"
+        }
+      ]
+    },
+    {
+      "bothCorrectPairs" : 0,
+      "condition" : "zero_all_state",
+      "rows" : [
+        {
+          "bothCorrect" : false,
+          "generatedA" : "bl",
+          "generatedB" : "bl",
+          "pairID" : "r2-2-0"
+        },
+        {
+          "bothCorrect" : false,
+          "generatedA" : "bl",
+          "generatedB" : "bl",
+          "pairID" : "r2-2-1"
+        }
+      ]
+    }
+  ],
+  "v3Random400" : [
+    {
+      "bothCorrectPairs" : 2,
+      "condition" : "baseline",
+      "rows" : [
+        {
+          "bothCorrect" : true,
+          "generatedA" : "blue",
+          "generatedB" : "green",
+          "pairID" : "r2-2-0"
+        },
+        {
+          "bothCorrect" : true,
+          "generatedA" : "mavi",
+          "generatedB" : "yeşil",
+          "pairID" : "r2-2-1"
+        }
+      ]
+    },
+    {
+      "bothCorrectPairs" : 2,
+      "condition" : "zero_matrix",
+      "rows" : [
+        {
+          "bothCorrect" : true,
+          "generatedA" : "blue",
+          "generatedB" : "green",
+          "pairID" : "r2-2-0"
+        },
+        {
+          "bothCorrect" : true,
+          "generatedA" : "mavi",
+          "generatedB" : "yeşil",
+          "pairID" : "r2-2-1"
+        }
+      ]
+    },
+    {
+      "bothCorrectPairs" : 0,
+      "condition" : "zero_temporal",
+      "rows" : [
+        {
+          "bothCorrect" : false,
+          "generatedA" : "gren",
+          "generatedB" : "gren",
+          "pairID" : "r2-2-0"
+        },
+        {
+          "bothCorrect" : false,
+          "generatedA" : "gren",
+          "generatedB" : "gren",
+          "pairID" : "r2-2-1"
+        }
+      ]
+    },
+    {
+      "bothCorrectPairs" : 0,
+      "condition" : "zero_all_state",
+      "rows" : [
+        {
+          "bothCorrect" : false,
+          "generatedA" : "gren",
+          "generatedB" : "gren",
+          "pairID" : "r2-2-0"
+        },
+        {
+          "bothCorrect" : false,
+          "generatedA" : "gren",
+          "generatedB" : "gren",
+          "pairID" : "r2-2-1"
+        }
+      ]
+    }
+  ]
+}

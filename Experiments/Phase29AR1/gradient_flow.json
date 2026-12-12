@@ -1,0 +1,197 @@
+{
+  "allFiniteDifferencesPass" : true,
+  "answerObjectiveLoss" : 2.8797969818115234,
+  "clippedGlobalGradientNorm" : 37.888816833496094,
+  "combinedObjectiveLoss" : 3.7088181972503662,
+  "componentGroups" : [
+    {
+      "group" : "byte_embeddings",
+      "statistics" : {
+        "answerGradientNorm" : 3.019088759017456,
+        "answerVsAuxiliaryGradientCosine" : -0.12527645053324032,
+        "auxiliaryGradientNorm" : 3.8243766122572946,
+        "combinedGradientNorm" : 4.5659431039148313,
+        "parameterElements" : 135168,
+        "parameterKeys" : [
+          "embedding"
+        ],
+        "relativeParameterUpdate" : 7.0160366795171851e-05
+      }
+    },
+    {
+      "group" : "temporal_retention",
+      "statistics" : {
+        "answerGradientNorm" : 1.1138283591039864,
+        "answerVsAuxiliaryGradientCosine" : -0.12000409746395498,
+        "auxiliaryGradientNorm" : 1.2955263748254333,
+        "combinedGradientNorm" : 1.6039550530738758,
+        "parameterElements" : 656640,
+        "parameterKeys" : [
+          "mem_bR_fast",
+          "mem_bR_mid",
+          "mem_bR_phrase",
+          "mem_bR_slow",
+          "mem_bR_ultra",
+          "mem_wR_fast",
+          "mem_wR_mid",
+          "mem_wR_phrase",
+          "mem_wR_slow",
+          "mem_wR_ultra"
+        ],
+        "relativeParameterUpdate" : 0.00032279361829804247
+      }
+    },
+    {
+      "group" : "relational_write",
+      "statistics" : {
+        "answerGradientNorm" : 0.52867179739648795,
+        "answerVsAuxiliaryGradientCosine" : -0.23901688816591307,
+        "auxiliaryGradientNorm" : 0.59844042408135234,
+        "combinedGradientNorm" : 0.69741319585623573,
+        "parameterElements" : 262656,
+        "parameterKeys" : [
+          "mem_wEraseGate",
+          "mem_wKey",
+          "mem_wVal",
+          "mem_wWriteGate"
+        ],
+        "relativeParameterUpdate" : 0.00057365748343186495
+      }
+    },
+    {
+      "group" : "relational_read",
+      "statistics" : {
+        "answerGradientNorm" : 0.38117461904934569,
+        "answerVsAuxiliaryGradientCosine" : 0.34910425865354483,
+        "auxiliaryGradientNorm" : 0.51396879538509366,
+        "combinedGradientNorm" : 0.73908412375033161,
+        "parameterElements" : 65536,
+        "parameterKeys" : [
+          "mem_wQuery"
+        ],
+        "relativeParameterUpdate" : 0.0008178772249410937
+      }
+    },
+    {
+      "group" : "context_modulation",
+      "statistics" : {
+        "answerGradientNorm" : 3.2041220858845496,
+        "answerVsAuxiliaryGradientCosine" : -0.29790040130764806,
+        "auxiliaryGradientNorm" : 4.624079705567298,
+        "combinedGradientNorm" : 4.7771390719740001,
+        "parameterElements" : 271872,
+        "parameterKeys" : [
+          "gateStage3",
+          "wCtxToStage3",
+          "wMemCtxBottleneck"
+        ],
+        "relativeParameterUpdate" : 0.00020788626983304627
+      }
+    },
+    {
+      "group" : "hierarchical_stages",
+      "statistics" : {
+        "answerGradientNorm" : 4.3075418532119416,
+        "answerVsAuxiliaryGradientCosine" : -0.14799608451326204,
+        "auxiliaryGradientNorm" : 6.5671792506712965,
+        "combinedGradientNorm" : 7.3013433974374502,
+        "parameterElements" : 3047424,
+        "parameterKeys" : [
+          "wStage1",
+          "wStage1To2",
+          "wStage2To3"
+        ],
+        "relativeParameterUpdate" : 1.1855133157781916e-05
+      }
+    },
+    {
+      "group" : "final_output",
+      "statistics" : {
+        "answerGradientNorm" : 4.568296208938821,
+        "answerVsAuxiliaryGradientCosine" : -0.21814063826492794,
+        "auxiliaryGradientNorm" : 5.7674773679199687,
+        "combinedGradientNorm" : 6.5297921006892379,
+        "parameterElements" : 743688,
+        "parameterKeys" : [
+          "bFinalOut",
+          "wFinalOut"
+        ],
+        "relativeParameterUpdate" : 0.00012179196035868473
+      }
+    }
+  ],
+  "finiteDifferences" : [
+    {
+      "automaticGradient" : -0.40670430660247803,
+      "epsilon" : 0.0099999997764825821,
+      "finiteDifferenceGradient" : -0.41553975080415051,
+      "flatIndex" : 61310,
+      "originalValue" : -0.065343953669071198,
+      "parameter" : "embedding",
+      "pass" : true,
+      "relativeError" : 0.021262572797365771
+    },
+    {
+      "automaticGradient" : -0.12067458033561707,
+      "epsilon" : 0.0099999997764825821,
+      "finiteDifferenceGradient" : -0.12267828261878228,
+      "flatIndex" : 2244,
+      "originalValue" : -0.15865889191627502,
+      "parameter" : "mem_wR_slow",
+      "pass" : true,
+      "relativeError" : 0.016332982826240176
+    },
+    {
+      "automaticGradient" : -0.0084674712270498276,
+      "epsilon" : 0.0099999997764825821,
+      "finiteDifferenceGradient" : -0.0084757806765090073,
+      "flatIndex" : 255,
+      "originalValue" : 0.23500579595565796,
+      "parameter" : "mem_wWriteGate",
+      "pass" : true,
+      "relativeError" : 0.00098037570535652115
+    },
+    {
+      "automaticGradient" : -0.044158108532428741,
+      "epsilon" : 0.0099999997764825821,
+      "finiteDifferenceGradient" : -0.044250489270325509,
+      "flatIndex" : 1104,
+      "originalValue" : 0.067958049476146698,
+      "parameter" : "mem_wQuery",
+      "pass" : true,
+      "relativeError" : 0.0020876772080962798
+    },
+    {
+      "automaticGradient" : -1.5257234573364258,
+      "epsilon" : 0.0099999997764825821,
+      "finiteDifferenceGradient" : -1.585114037657843,
+      "flatIndex" : 67988,
+      "originalValue" : -0.047386478632688522,
+      "parameter" : "wMemCtxBottleneck",
+      "pass" : true,
+      "relativeError" : 0.037467701951067467
+    },
+    {
+      "automaticGradient" : 0.21691097319126129,
+      "epsilon" : 0.0099999997764825821,
+      "finiteDifferenceGradient" : 0.21687746532732544,
+      "flatIndex" : 1657899,
+      "originalValue" : 0.19638185203075409,
+      "parameter" : "wStage2To3",
+      "pass" : true,
+      "relativeError" : 0.0001544774957342057
+    },
+    {
+      "automaticGradient" : -0.63563370704650879,
+      "epsilon" : 0.0099999997764825821,
+      "finiteDifferenceGradient" : -0.63562394609206796,
+      "flatIndex" : 267178,
+      "originalValue" : -0.065914817154407501,
+      "parameter" : "wFinalOut",
+      "pass" : true,
+      "relativeError" : 1.5356256807374238e-05
+    }
+  ],
+  "note" : "V2 has token-only matrix key\/query projections; wMemCtxBottleneck is the separate state-conditioned stage-3 context path. Relative updates come from one fresh AdamW step and do not alter the source checkpoint.",
+  "sourceStep" : 294860
+}

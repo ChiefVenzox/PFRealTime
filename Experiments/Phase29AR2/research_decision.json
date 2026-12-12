@@ -1,0 +1,136 @@
+{
+  "architectureInterventionSelected": false,
+  "controlledComparison": "A original; B + first-byte decision; C same examples sorted within easy-to-hard blocks; D C + decision",
+  "developmentScreen": {
+    "A": [
+      {
+        "bothCorrect": 0,
+        "firstByteBothCorrect": 2,
+        "fullAnswerBothCorrect": 2,
+        "generalLanguageSampleBPB": 2.6403737323228764,
+        "identicalOutputPairs": 19,
+        "seed": 291201,
+        "solvedPairIDs": []
+      },
+      {
+        "bothCorrect": 0,
+        "firstByteBothCorrect": 0,
+        "fullAnswerBothCorrect": 0,
+        "generalLanguageSampleBPB": 2.6373430579861177,
+        "identicalOutputPairs": 20,
+        "seed": 291202,
+        "solvedPairIDs": []
+      },
+      {
+        "bothCorrect": 0,
+        "firstByteBothCorrect": 0,
+        "fullAnswerBothCorrect": 0,
+        "generalLanguageSampleBPB": 2.661072706526274,
+        "identicalOutputPairs": 17,
+        "seed": 291203,
+        "solvedPairIDs": []
+      }
+    ],
+    "B": [
+      {
+        "bothCorrect": 1,
+        "firstByteBothCorrect": 2,
+        "fullAnswerBothCorrect": 2,
+        "generalLanguageSampleBPB": 2.569602299005301,
+        "identicalOutputPairs": 16,
+        "seed": 291201,
+        "solvedPairIDs": [
+          "en-development-2-1"
+        ]
+      },
+      {
+        "bothCorrect": 1,
+        "firstByteBothCorrect": 2,
+        "fullAnswerBothCorrect": 2,
+        "generalLanguageSampleBPB": 2.596352023048297,
+        "identicalOutputPairs": 18,
+        "seed": 291202,
+        "solvedPairIDs": [
+          "en-development-4-0"
+        ]
+      },
+      {
+        "bothCorrect": 0,
+        "firstByteBothCorrect": 2,
+        "fullAnswerBothCorrect": 2,
+        "generalLanguageSampleBPB": 2.643094464754612,
+        "identicalOutputPairs": 17,
+        "seed": 291203,
+        "solvedPairIDs": []
+      }
+    ],
+    "C": [
+      {
+        "bothCorrect": 0,
+        "firstByteBothCorrect": 2,
+        "fullAnswerBothCorrect": 2,
+        "generalLanguageSampleBPB": 2.524228312821018,
+        "identicalOutputPairs": 16,
+        "seed": 291201,
+        "solvedPairIDs": []
+      },
+      {
+        "bothCorrect": 0,
+        "firstByteBothCorrect": 0,
+        "fullAnswerBothCorrect": 1,
+        "generalLanguageSampleBPB": 2.559993222933792,
+        "identicalOutputPairs": 20,
+        "seed": 291202,
+        "solvedPairIDs": []
+      },
+      {
+        "bothCorrect": 0,
+        "firstByteBothCorrect": 1,
+        "fullAnswerBothCorrect": 1,
+        "generalLanguageSampleBPB": 2.599811883332067,
+        "identicalOutputPairs": 18,
+        "seed": 291203,
+        "solvedPairIDs": []
+      }
+    ],
+    "D": [
+      {
+        "bothCorrect": 1,
+        "firstByteBothCorrect": 2,
+        "fullAnswerBothCorrect": 2,
+        "generalLanguageSampleBPB": 2.61681144338071,
+        "identicalOutputPairs": 18,
+        "seed": 291201,
+        "solvedPairIDs": [
+          "en-development-0-1"
+        ]
+      },
+      {
+        "bothCorrect": 0,
+        "firstByteBothCorrect": 1,
+        "fullAnswerBothCorrect": 2,
+        "generalLanguageSampleBPB": 2.5756338031802475,
+        "identicalOutputPairs": 18,
+        "seed": 291202,
+        "solvedPairIDs": []
+      },
+      {
+        "bothCorrect": 0,
+        "firstByteBothCorrect": 1,
+        "fullAnswerBothCorrect": 1,
+        "generalLanguageSampleBPB": 2.5689143039889344,
+        "identicalOutputPairs": 17,
+        "seed": 291203,
+        "solvedPairIDs": []
+      }
+    ]
+  },
+  "eligibleFor400": [],
+  "minimalBindingCapacityDemonstrated": true,
+  "officialPhase29Status": "BLOCKED",
+  "primaryCase": "E",
+  "r1SolvedPairOverlap": false,
+  "reason": "Both V2 and V3 can overfit contradictory train-only pairs; V3 already implements the proposed normalized delta rule and a learned memory readout path. Test curriculum and objective separately before introducing a redundant mechanism.",
+  "schemaVersion": 2,
+  "secondaryCase": "B for delayed recall, pending larger-sample causal replication"
+}

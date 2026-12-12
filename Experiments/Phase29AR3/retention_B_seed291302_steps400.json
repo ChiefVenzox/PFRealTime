@@ -1,0 +1,309 @@
+{
+  "candidate" : "B_seed291302_steps400",
+  "historicalGateStatus" : "Diagnostic unless exact original Gate H\/I evaluator and matched checkpoint lineage are verified",
+  "metrics" : {
+    "test_all" : {
+      "bpb" : 3.1281884670952396,
+      "evaluation" : "fixed historical validation\/test partition sample; diagnostic R2 evaluator, not a substitute for the original Gate H\/I",
+      "lineage" : "B_seed291302_steps400",
+      "nll" : 2.1682950162272023,
+      "sampleBytes" : 24576,
+      "sampleSHA256" : "30ec0bf69f09f2ed5650a12235b27d8a78c5a15bd0cc8af0d003e2ac2c4cb8ca",
+      "targets" : 23934
+    },
+    "test_en" : {
+      "bpb" : 3.1634066846908326,
+      "evaluation" : "fixed historical validation\/test partition sample; diagnostic R2 evaluator, not a substitute for the original Gate H\/I",
+      "lineage" : "B_seed291302_steps400",
+      "nll" : 2.1927064244579344,
+      "sampleBytes" : 16384,
+      "sampleSHA256" : "f5bb7b4716ad5282377df7551966a60ea13b7a8494975bb079738221afa1c1dd",
+      "targets" : 15868
+    },
+    "test_tr" : {
+      "bpb" : 2.8908676240417677,
+      "evaluation" : "fixed historical validation\/test partition sample; diagnostic R2 evaluator, not a substitute for the original Gate H\/I",
+      "lineage" : "B_seed291302_steps400",
+      "nll" : 2.0037967429765793,
+      "sampleBytes" : 16384,
+      "sampleSHA256" : "90c5b5ff9867d34a99a72dd9c819fb703bc2e17e0c9796a3e35db44aee89ffdb",
+      "targets" : 15870
+    },
+    "validation_all" : {
+      "bpb" : 3.2183717004583237,
+      "evaluation" : "fixed historical validation\/test partition sample; diagnostic R2 evaluator, not a substitute for the original Gate H\/I",
+      "lineage" : "B_seed291302_steps400",
+      "nll" : 2.2308052701666039,
+      "sampleBytes" : 6149,
+      "sampleSHA256" : "204fa67cb91bb2c5f67e2a8e9f05133cf012a3a150fa56b566883e8183d0638b",
+      "targets" : 6045
+    },
+    "validation_en" : {
+      "bpb" : 3.3776814829157793,
+      "evaluation" : "fixed historical validation\/test partition sample; diagnostic R2 evaluator, not a substitute for the original Gate H\/I",
+      "lineage" : "B_seed291302_steps400",
+      "nll" : 2.3412303967126076,
+      "sampleBytes" : 4096,
+      "sampleSHA256" : "59af12ca4985a56753ebfd2ac688b7316d265d16e3a3dcf6d9bd446dfb217796",
+      "targets" : 3778
+    },
+    "validation_tr" : {
+      "bpb" : 3.0342021589113042,
+      "evaluation" : "fixed historical validation\/test partition sample; diagnostic R2 evaluator, not a substitute for the original Gate H\/I",
+      "lineage" : "B_seed291302_steps400",
+      "nll" : 2.1031486716982695,
+      "sampleBytes" : 4096,
+      "sampleSHA256" : "419096cfc9fc762f678b37d2a66228cb6c994310d0b8ca70486303065496dcaf",
+      "targets" : 3778
+    }
+  },
+  "repositoryQA" : {
+    "interpretation" : "Held-out symbols are not a valid memorization test; locked test excluded",
+    "rows" : [
+      {
+        "category" : "seen_train",
+        "exact" : false,
+        "expected" : "Decompresses an array of LZW integer codes back to a validated UTF-8 String with Swift 6 typed throws.",
+        "generated" : "I apologize\n",
+        "id" : "029b06663cbae955d25d"
+      },
+      {
+        "category" : "seen_train",
+        "exact" : false,
+        "expected" : "Result of executing a language model action.",
+        "generated" : "Thanks are gold\n",
+        "id" : "049b81969758380b2763"
+      },
+      {
+        "category" : "seen_train",
+        "exact" : false,
+        "expected" : "Represents the reactive state of a language model prompt or streaming operation.",
+        "generated" : "Thank you can provide a specific system string for pink\n",
+        "id" : "05915b1f3c11625453fc"
+      },
+      {
+        "category" : "seen_train",
+        "exact" : false,
+        "expected" : "Encrypts text with key via XOR and encodes the resulting bytes as Base64.",
+        "generated" : "Thank you can prevent your programming system\n",
+        "id" : "07b74b0787e8eae63be8"
+      },
+      {
+        "category" : "seen_train",
+        "exact" : false,
+        "expected" : "Errors that can occur during language model interactions.",
+        "generated" : "I apologize\n",
+        "id" : "0e749adbb97cd165bc11"
+      },
+      {
+        "category" : "seen_train",
+        "exact" : false,
+        "expected" : "Encrypts text by shifting ASCII alphabetic characters forward by shift positions.",
+        "generated" : "I apologize\nCan\nIn gray\n",
+        "id" : "14f819de5aaecba2e6e3"
+      },
+      {
+        "category" : "seen_train",
+        "exact" : false,
+        "expected" : "RFC 5869 §2.2 HKDF-Extract(salt, IKM) -> PRK (32-byte pseudorandom key).",
+        "generated" : "The pink\n",
+        "id" : "162218ce91204c03cd26"
+      },
+      {
+        "category" : "seen_train",
+        "exact" : false,
+        "expected" : "Namespace and metadata for the SwiftCryptEngine library.",
+        "generated" : "I apologize\n",
+        "id" : "1b94f8efb0ba0b92ae6f"
+      },
+      {
+        "category" : "heldout_symbol_validation",
+        "exact" : false,
+        "expected" : "Encrypts text dynamically using ASCII alphabetic shift offsets derived from keyword.",
+        "generated" : "I apologize\nCan\nInvolve\n",
+        "id" : "000101e62dd275c9567b"
+      },
+      {
+        "category" : "heldout_symbol_validation",
+        "exact" : false,
+        "expected" : "Authenticates and decrypts an SCE1 binary envelope sealed with a 256-bit SymmetricKey.",
+        "generated" : "I apologize\nCan\nInvolve\n",
+        "id" : "0cc10b7c8754748fc09a"
+      },
+      {
+        "category" : "heldout_symbol_validation",
+        "exact" : false,
+        "expected" : "Streams generated tokens incrementally as an asynchronous sequence.",
+        "generated" : "I apologize\n",
+        "id" : "11abc471d993f381f8bd"
+      },
+      {
+        "category" : "heldout_symbol_validation",
+        "exact" : false,
+        "expected" : "Encrypts plaintext into (ciphertext, tag) according to NIST SP 800-232 Ascon-AEAD128.enc.",
+        "generated" : "Asia\nI hope I don't\n",
+        "id" : "29c6d6572a453672f011"
+      },
+      {
+        "category" : "heldout_symbol_validation",
+        "exact" : false,
+        "expected" : "Decompresses an array of LZW integer codes into raw bytes, throwing a typed SwiftCryptError if corrupted.",
+        "generated" : "I apologize\n",
+        "id" : "5619bbe2d008438fe972"
+      },
+      {
+        "category" : "heldout_symbol_validation",
+        "exact" : false,
+        "expected" : "Returns the active character-to-bit-code lookup table.",
+        "generated" : "I apologize\n",
+        "id" : "5c7fac95046c042605dd"
+      },
+      {
+        "category" : "heldout_symbol_validation",
+        "exact" : false,
+        "expected" : "Represents an intent to modify the state of the application.",
+        "generated" : "I apologize\n",
+        "id" : "5cedaf187e1cc44a65f0"
+      },
+      {
+        "category" : "heldout_symbol_validation",
+        "exact" : false,
+        "expected" : "Generation configuration options passed to language model requests.",
+        "generated" : "I appears to be\n",
+        "id" : "629b2f7baf99a1fa28af"
+      },
+      {
+        "category" : "heldout_symbol_validation",
+        "exact" : false,
+        "expected" : "Computes bit-level and byte-level compression metrics for text.",
+        "generated" : "I apologize\nCan\nIn gold\n",
+        "id" : "62d0482c0083a34da2d0"
+      },
+      {
+        "category" : "heldout_symbol_validation",
+        "exact" : false,
+        "expected" : "A structured response returned by a language model client.",
+        "generated" : "I apologize\n",
+        "id" : "662af259c185f2551b2c"
+      },
+      {
+        "category" : "heldout_symbol_validation",
+        "exact" : false,
+        "expected" : "A premium, glassmorphic floating debugger panel for TimeTravelStore.",
+        "generated" : "I am sorry source\n",
+        "id" : "6f3ef4ecc2116637167d"
+      },
+      {
+        "category" : "heldout_symbol_validation",
+        "exact" : false,
+        "expected" : "Authenticates and decrypts a SealedBox in constant time, releasing plaintext only if valid.",
+        "generated" : "Asia\nI hope I am not pink\n",
+        "id" : "7b6f7bca8a2b045d42ea"
+      },
+      {
+        "category" : "heldout_symbol_validation",
+        "exact" : false,
+        "expected" : "RFC 8018 Password-Based Key Derivation Function 2 (PBKDF2-HMAC-SHA256)",
+        "generated" : "If you don't go good source pinks, pink\n",
+        "id" : "82eeb0395f8e125629e3"
+      },
+      {
+        "category" : "heldout_symbol_validation",
+        "exact" : false,
+        "expected" : "Seals raw plaintext bytes under a 256-bit SymmetricKey into an authenticated SCE1 binary envelope.",
+        "generated" : "I apologize\nCan\nInvolve\n",
+        "id" : "9a0bbb74d204190c4b22"
+      },
+      {
+        "category" : "heldout_symbol_validation",
+        "exact" : false,
+        "expected" : "Pure-Swift implementation of NIST SP 800-232 Ascon-AEAD128 Authenticated Encryption",
+        "generated" : "Asi\n",
+        "id" : "a50ded9009bb6cff2e7d"
+      },
+      {
+        "category" : "heldout_symbol_validation",
+        "exact" : false,
+        "expected" : "Decrypts a hexadecimal XOR payload using key, returning nil if hex or UTF-8 decoding fails.",
+        "generated" : "Certainly! Consider the pink\n",
+        "id" : "a54e9d052eb4baa762f4"
+      },
+      {
+        "category" : "heldout_symbol_validation",
+        "exact" : false,
+        "expected" : "Jumps to a specific index in the state history.",
+        "generated" : "I apologize\nI hope I don't\n",
+        "id" : "ab6b3d942a501cd5f8ba"
+      },
+      {
+        "category" : "heldout_symbol_validation",
+        "exact" : false,
+        "expected" : "Symmetric repeating-key bitwise XOR (^) cipher with Base64, Hex, and Swift 6.4 Span<UInt8> support.",
+        "generated" : "I apologize\n",
+        "id" : "ac46075d06e6aa4ca4ef"
+      },
+      {
+        "category" : "heldout_symbol_validation",
+        "exact" : false,
+        "expected" : "Encrypts text with key via XOR and encodes the resulting bytes as lowercase hexadecimal.",
+        "generated" : "Certainly! Can Indone\n",
+        "id" : "b5538a122f6056854afd"
+      },
+      {
+        "category" : "heldout_symbol_validation",
+        "exact" : false,
+        "expected" : "Authenticates and decrypts a Base64-encoded SCE1 envelope back into a validated UTF-8 String.",
+        "generated" : "In gray\n",
+        "id" : "b6fd183cab800a058f39"
+      },
+      {
+        "category" : "heldout_symbol_validation",
+        "exact" : false,
+        "expected" : "Computes the 32-byte SHA-256 digest for any byte sequence.",
+        "generated" : "I am sorry gray\ngold\nblue\ngray\ngold\ngray\ngold\ngray\ngram\ngray\ngray\ngraphi\ngray\ngram\ngraf\ngrap\ngram\ngram\ngraf\ngibi\npink\n\npin\n\npid\n\nVarian\n\nEce\n\nAlgoritm\n\nAlgoritm",
+        "id" : "cb253ac0ea544e484cad"
+      },
+      {
+        "category" : "heldout_symbol_validation",
+        "exact" : false,
+        "expected" : "Constant-time comparison and memory hygiene primitives for side-channel defense.",
+        "generated" : "I apologize\n",
+        "id" : "cd50d7c6290875515b4a"
+      },
+      {
+        "category" : "heldout_symbol_validation",
+        "exact" : false,
+        "expected" : "Generates count cryptographically strong random bytes using SystemRandomNumberGenerator",
+        "generated" : "I apologize\n",
+        "id" : "d14bf42aea66367a172f"
+      },
+      {
+        "category" : "heldout_symbol_validation",
+        "exact" : false,
+        "expected" : "Classical polyalphabetic Vigenère substitution cipher operating on ASCII Latin letters (A–Z, a–z).",
+        "generated" : "I apologize\n",
+        "id" : "d653d1fcd1014bde3704"
+      },
+      {
+        "category" : "heldout_symbol_validation",
+        "exact" : false,
+        "expected" : "Token usage statistics for a generation request.",
+        "generated" : "I am sorry\n",
+        "id" : "e643b9daa0023a05f85d"
+      }
+    ],
+    "summaries" : [
+      {
+        "category" : "seen_train",
+        "count" : 8,
+        "exact" : 0
+      },
+      {
+        "category" : "heldout_symbol_validation",
+        "count" : 25,
+        "exact" : 0
+      }
+    ]
+  },
+  "samplePolicy" : "Historical Phase 26 validation\/test partitions with fixed byte caps; identical across candidates; no locked repository test"
+}

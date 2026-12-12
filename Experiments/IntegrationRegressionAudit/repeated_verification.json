@@ -1,0 +1,91 @@
+{
+  "allAccepted": true,
+  "noFileMutation": true,
+  "runs": [
+    {
+      "command": [
+        "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Integrations/PFControlPlane/.build/release/pfcontrol",
+        "verify-checkpoint",
+        "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/checkpoint_copies/source_v3"
+      ],
+      "exitCode": 0,
+      "filesUnchanged": true,
+      "index": 1,
+      "maxResidentSetBytes": 143245312,
+      "timeOutput": "0.45 real         0.43 user         0.01 sys\n           143245312  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                8953  page reclaims\n                  12  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   0  voluntary context switches\n                  63  involuntary context switches\n         11511705057  instructions retired\n          1938930660  cycles elapsed\n           135676480  peak memory footprint",
+      "verifiedFileCount": 1,
+      "wallSeconds": 0.537045042
+    },
+    {
+      "command": [
+        "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Integrations/PFControlPlane/.build/release/pfcontrol",
+        "verify-checkpoint",
+        "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/checkpoint_copies/source_v3"
+      ],
+      "exitCode": 0,
+      "filesUnchanged": true,
+      "index": 2,
+      "maxResidentSetBytes": 143245312,
+      "timeOutput": "0.46 real         0.44 user         0.02 sys\n           143245312  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                8964  page reclaims\n                   1  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   0  voluntary context switches\n                 751  involuntary context switches\n         11520891649  instructions retired\n          1950607743  cycles elapsed\n           135676480  peak memory footprint",
+      "verifiedFileCount": 1,
+      "wallSeconds": 0.554945667
+    },
+    {
+      "command": [
+        "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Integrations/PFControlPlane/.build/release/pfcontrol",
+        "verify-checkpoint",
+        "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/checkpoint_copies/source_v3"
+      ],
+      "exitCode": 0,
+      "filesUnchanged": true,
+      "index": 3,
+      "maxResidentSetBytes": 143245312,
+      "timeOutput": "0.45 real         0.43 user         0.01 sys\n           143245312  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                8964  page reclaims\n                   1  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   0  voluntary context switches\n                  66  involuntary context switches\n         11511097471  instructions retired\n          1927095065  cycles elapsed\n           135676480  peak memory footprint",
+      "verifiedFileCount": 1,
+      "wallSeconds": 0.536307417
+    },
+    {
+      "command": [
+        "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Integrations/PFControlPlane/.build/release/pfcontrol",
+        "verify-checkpoint",
+        "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/checkpoint_copies/source_v3"
+      ],
+      "exitCode": 0,
+      "filesUnchanged": true,
+      "index": 4,
+      "maxResidentSetBytes": 143228928,
+      "timeOutput": "0.45 real         0.43 user         0.01 sys\n           143228928  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                8963  page reclaims\n                   1  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   0  voluntary context switches\n                  95  involuntary context switches\n         11517468560  instructions retired\n          1937218154  cycles elapsed\n           135660096  peak memory footprint",
+      "verifiedFileCount": 1,
+      "wallSeconds": 0.5408349170000002
+    },
+    {
+      "command": [
+        "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Integrations/PFControlPlane/.build/release/pfcontrol",
+        "verify-checkpoint",
+        "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/checkpoint_copies/source_v3"
+      ],
+      "exitCode": 0,
+      "filesUnchanged": true,
+      "index": 5,
+      "maxResidentSetBytes": 144326656,
+      "timeOutput": "0.45 real         0.43 user         0.01 sys\n           144326656  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                9030  page reclaims\n                   1  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   0  voluntary context switches\n                 247  involuntary context switches\n         11513023006  instructions retired\n          1932808486  cycles elapsed\n           136757824  peak memory footprint",
+      "verifiedFileCount": 1,
+      "wallSeconds": 0.540749667
+    }
+  ],
+  "source": "/Users/hakankaba/Desktop/Dig\u0306er Projeler/PFRealTime/Experiments/IntegrationRegressionAudit/checkpoint_copies/source_v3",
+  "sourceDigestsAfter": {
+    "metadata.json": "e8bfe81c4a8f258a569cfefeb5a8dd5f636a5f52de82c57274fab7b808cba719",
+    "optimizer_state.bin": "04d1d4c81d30662ac1bdaa25017c1c7b7f16e72c63387067f858e0581a167abe",
+    "recurrent_state.bin": "0ba84536314d4c129bc281e80b82f82413637e4725bcff362de2362a4462d6d3",
+    "shapes.json": "2fd28a1bb95d871520ef551720ae2ceae5304c0975636422b2e0c28662c8d747",
+    "weights.bin": "dac3d207259b74609fc5fe4e626aea4d3336791cfa17459334dd5618ce5d295d"
+  },
+  "sourceDigestsBefore": {
+    "metadata.json": "e8bfe81c4a8f258a569cfefeb5a8dd5f636a5f52de82c57274fab7b808cba719",
+    "optimizer_state.bin": "04d1d4c81d30662ac1bdaa25017c1c7b7f16e72c63387067f858e0581a167abe",
+    "recurrent_state.bin": "0ba84536314d4c129bc281e80b82f82413637e4725bcff362de2362a4462d6d3",
+    "shapes.json": "2fd28a1bb95d871520ef551720ae2ceae5304c0975636422b2e0c28662c8d747",
+    "weights.bin": "dac3d207259b74609fc5fe4e626aea4d3336791cfa17459334dd5618ce5d295d"
+  }
+}

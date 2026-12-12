@@ -1,0 +1,59 @@
+{
+  "exactFinalMomentEquality": false,
+  "initialOptimizerMomentBytesIdentical": true,
+  "initialOptimizerStepsEqualAcrossArms": true,
+  "interpretation": "The same-arm control also develops moment differences; final SHA mismatch alone is not evidence of library-specific optimizer mutation.",
+  "numericFinalComparisons": {
+    "compare_A_continuous_vs_resume_290501": {
+      "firstMomentMaxAbs": 0.014429353177547455,
+      "optimizerStepEqual": true,
+      "parameterMaxAbs": 0.002593398094177246,
+      "parameterMeanAbs": 5.09014138965926e-05,
+      "secondMomentMaxAbs": 0.0003144045113003813
+    },
+    "compare_A_vs_Adata_290501": {
+      "firstMomentMaxAbs": 0.014843262732028961,
+      "optimizerStepEqual": true,
+      "parameterMaxAbs": 0.0037333667278289795,
+      "parameterMeanAbs": 6.585269804858944e-05,
+      "secondMomentMaxAbs": 0.0003173289805999957
+    },
+    "compare_A_vs_Arepeat_290501": {
+      "firstMomentMaxAbs": 0.009233649005182087,
+      "optimizerStepEqual": true,
+      "parameterMaxAbs": 0.0023882389068603516,
+      "parameterMeanAbs": 4.7842519939791004e-05,
+      "secondMomentMaxAbs": 0.00011287489905953407
+    },
+    "compare_A_vs_B_290501": {
+      "firstMomentMaxAbs": 0.01486475020647049,
+      "optimizerStepEqual": true,
+      "parameterMaxAbs": 0.0037333816289901733,
+      "parameterMeanAbs": 6.585030563795565e-05,
+      "secondMomentMaxAbs": 0.0003180155690643005
+    },
+    "compare_A_vs_C_290501": {
+      "firstMomentMaxAbs": 0.009505950030870736,
+      "optimizerStepEqual": true,
+      "parameterMaxAbs": 0.0023882389068603516,
+      "parameterMeanAbs": 4.783703572915431e-05,
+      "secondMomentMaxAbs": 0.00011287641245871782
+    },
+    "compare_A_vs_D_290501": {
+      "firstMomentMaxAbs": 0.014864640310406685,
+      "optimizerStepEqual": true,
+      "parameterMaxAbs": 0.0037334412336349487,
+      "parameterMeanAbs": 6.585028546217544e-05,
+      "secondMomentMaxAbs": 0.0003180152489221655
+    },
+    "compare_A_vs_W_290501": {
+      "firstMomentMaxAbs": 0.014864668250083923,
+      "optimizerStepEqual": true,
+      "parameterMaxAbs": 0.003733396530151367,
+      "parameterMeanAbs": 6.585058745287994e-05,
+      "secondMomentMaxAbs": 0.0003180123967467807
+    }
+  },
+  "sourceMetadataGlobalStep": 176882,
+  "sourceOptimizerStep": 130282
+}

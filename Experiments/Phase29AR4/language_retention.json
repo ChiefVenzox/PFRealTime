@@ -1,0 +1,65 @@
+{
+  "caveat": "A frozen source and zero initial residual do not establish retention after a trainable residual is fitted",
+  "englishTurkishCombinedNLL": null,
+  "frozenBackboneInitialEquality": true,
+  "generalLanguagePreservationEstablishedAfterBindingTraining": false,
+  "matchingV2SourceTestBPB": 2.0612725454837117,
+  "reference": {
+    "test_all": {
+      "bpb": 2.0612725454837117,
+      "evaluation": "fixed historical validation/test partition sample; diagnostic R2 evaluator, not a substitute for the original Gate H/I",
+      "lineage": "baseline",
+      "nll": 1.4287652532676565,
+      "sampleBytes": 24576,
+      "sampleSHA256": "30ec0bf69f09f2ed5650a12235b27d8a78c5a15bd0cc8af0d003e2ac2c4cb8ca",
+      "targets": 23934
+    },
+    "test_en": {
+      "bpb": 2.0431087564048673,
+      "evaluation": "fixed historical validation/test partition sample; diagnostic R2 evaluator, not a substitute for the original Gate H/I",
+      "lineage": "baseline",
+      "nll": 1.4161750740793697,
+      "sampleBytes": 16384,
+      "sampleSHA256": "f5bb7b4716ad5282377df7551966a60ea13b7a8494975bb079738221afa1c1dd",
+      "targets": 15868
+    },
+    "test_tr": {
+      "bpb": 2.032610079777846,
+      "evaluation": "fixed historical validation/test partition sample; diagnostic R2 evaluator, not a substitute for the original Gate H/I",
+      "lineage": "baseline",
+      "nll": 1.4088979459757394,
+      "sampleBytes": 16384,
+      "sampleSHA256": "90c5b5ff9867d34a99a72dd9c819fb703bc2e17e0c9796a3e35db44aee89ffdb",
+      "targets": 15870
+    },
+    "validation_all": {
+      "bpb": 2.184136420382893,
+      "evaluation": "fixed historical validation/test partition sample; diagnostic R2 evaluator, not a substitute for the original Gate H/I",
+      "lineage": "baseline",
+      "nll": 1.5139280017466938,
+      "sampleBytes": 6149,
+      "sampleSHA256": "204fa67cb91bb2c5f67e2a8e9f05133cf012a3a150fa56b566883e8183d0638b",
+      "targets": 6045
+    },
+    "validation_en": {
+      "bpb": 2.233915213240562,
+      "evaluation": "fixed historical validation/test partition sample; diagnostic R2 evaluator, not a substitute for the original Gate H/I",
+      "lineage": "baseline",
+      "nll": 1.5484320316676645,
+      "sampleBytes": 4096,
+      "sampleSHA256": "59af12ca4985a56753ebfd2ac688b7316d265d16e3a3dcf6d9bd446dfb217796",
+      "targets": 3778
+    },
+    "validation_tr": {
+      "bpb": 2.260981704242452,
+      "evaluation": "fixed historical validation/test partition sample; diagnostic R2 evaluator, not a substitute for the original Gate H/I",
+      "lineage": "baseline",
+      "nll": 1.5671930935932756,
+      "sampleBytes": 4096,
+      "sampleSHA256": "419096cfc9fc762f678b37d2a66228cb6c994310d0b8ca70486303065496dcaf",
+      "targets": 3778
+    }
+  },
+  "targetCombinedTestBPB": 2.1,
+  "trainedCombinedOutputStatus": "not_run; standalone transfer gate failed"
+}

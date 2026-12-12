@@ -1,0 +1,1996 @@
+{
+  "decisionObjectiveArmC": {
+    "attributeReplacement_en": {
+      "answerTokensScored": 1000,
+      "bothCorrectPairs": 16,
+      "bothCorrectWilson95": {
+        "lower": 0.10095288488804782,
+        "upper": 0.24420269389270244
+      },
+      "completeAnswerBothCorrectPairs": 17,
+      "evaluationSeconds": 21.36701798439026,
+      "exactMatchRate": 0.57,
+      "familyClusterBootstrap95": null,
+      "familyGroups": {
+        "replacement": {
+          "bothCorrect": 16,
+          "pairs": 100
+        }
+      },
+      "firstByteBothCorrectPairs": 17,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 83,
+      "individualCorrect": 114,
+      "pairCount": 100,
+      "pairsPerSecond": 4.680110255584346,
+      "promptTokensPerSecond": 1226.1888869630984,
+      "promptTokensProcessed": 26200,
+      "variantCount": 200
+    },
+    "attributeReplacement_tr": {
+      "answerTokensScored": 1053,
+      "bothCorrectPairs": 49,
+      "bothCorrectWilson95": {
+        "lower": 0.3942199893044113,
+        "upper": 0.5865198806597283
+      },
+      "completeAnswerBothCorrectPairs": 51,
+      "evaluationSeconds": 23.62673306465149,
+      "exactMatchRate": 0.735,
+      "familyClusterBootstrap95": null,
+      "familyGroups": {
+        "replacement": {
+          "bothCorrect": 49,
+          "pairs": 100
+        }
+      },
+      "firstByteBothCorrectPairs": 51,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 44,
+      "individualCorrect": 147,
+      "pairCount": 100,
+      "pairsPerSecond": 4.232493748770216,
+      "promptTokensPerSecond": 1257.3045930096805,
+      "promptTokensProcessed": 29706,
+      "variantCount": 200
+    },
+    "compositional_en": {
+      "answerTokensScored": 968,
+      "bothCorrectPairs": 3,
+      "bothCorrectWilson95": {
+        "lower": 0.010254524024038925,
+        "upper": 0.0845193642905276
+      },
+      "completeAnswerBothCorrectPairs": 4,
+      "evaluationSeconds": 21.93796706199646,
+      "exactMatchRate": 0.31,
+      "familyClusterBootstrap95": {
+        "groups": 6,
+        "lower": 0.009900990099009901,
+        "upper": 0.05102040816326531
+      },
+      "familyGroups": {
+        "basic": {
+          "bothCorrect": 1,
+          "pairs": 17
+        },
+        "correction": {
+          "bothCorrect": 1,
+          "pairs": 16
+        },
+        "multiEntity": {
+          "bothCorrect": 1,
+          "pairs": 17
+        },
+        "relationReversal": {
+          "bothCorrect": 0,
+          "pairs": 16
+        },
+        "replacement": {
+          "bothCorrect": 0,
+          "pairs": 17
+        },
+        "selectiveUpdate": {
+          "bothCorrect": 0,
+          "pairs": 17
+        }
+      },
+      "firstByteBothCorrectPairs": 4,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 94,
+      "individualCorrect": 62,
+      "pairCount": 100,
+      "pairsPerSecond": 4.558307509415119,
+      "promptTokensPerSecond": 1254.9932234921705,
+      "promptTokensProcessed": 27532,
+      "variantCount": 200
+    },
+    "compositional_tr": {
+      "answerTokensScored": 1017,
+      "bothCorrectPairs": 6,
+      "bothCorrectWilson95": {
+        "lower": 0.027786123963188192,
+        "upper": 0.1247681544589592
+      },
+      "completeAnswerBothCorrectPairs": 16,
+      "evaluationSeconds": 24.25817894935608,
+      "exactMatchRate": 0.275,
+      "familyClusterBootstrap95": {
+        "groups": 6,
+        "lower": 0.009900990099009901,
+        "upper": 0.13725490196078433
+      },
+      "familyGroups": {
+        "basic": {
+          "bothCorrect": 0,
+          "pairs": 17
+        },
+        "correction": {
+          "bothCorrect": 1,
+          "pairs": 16
+        },
+        "multiEntity": {
+          "bothCorrect": 1,
+          "pairs": 17
+        },
+        "relationReversal": {
+          "bothCorrect": 0,
+          "pairs": 16
+        },
+        "replacement": {
+          "bothCorrect": 4,
+          "pairs": 17
+        },
+        "selectiveUpdate": {
+          "bothCorrect": 0,
+          "pairs": 17
+        }
+      },
+      "firstByteBothCorrectPairs": 16,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 78,
+      "individualCorrect": 55,
+      "pairCount": 100,
+      "pairsPerSecond": 4.12232097919512,
+      "promptTokensPerSecond": 1276.1881287392252,
+      "promptTokensProcessed": 30958,
+      "variantCount": 200
+    },
+    "explicitCorrection_en": {
+      "answerTokensScored": 1000,
+      "bothCorrectPairs": 10,
+      "bothCorrectWilson95": {
+        "lower": 0.0552291370606751,
+        "upper": 0.17436566150491345
+      },
+      "completeAnswerBothCorrectPairs": 11,
+      "evaluationSeconds": 25.85194706916809,
+      "exactMatchRate": 0.545,
+      "familyClusterBootstrap95": null,
+      "familyGroups": {
+        "correction": {
+          "bothCorrect": 10,
+          "pairs": 100
+        }
+      },
+      "firstByteBothCorrectPairs": 11,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 90,
+      "individualCorrect": 109,
+      "pairCount": 100,
+      "pairsPerSecond": 3.8681805951577006,
+      "promptTokensPerSecond": 1148.849636761837,
+      "promptTokensProcessed": 29700,
+      "variantCount": 200
+    },
+    "explicitCorrection_tr": {
+      "answerTokensScored": 1050,
+      "bothCorrectPairs": 29,
+      "bothCorrectWilson95": {
+        "lower": 0.2101483574912227,
+        "upper": 0.3853889117557111
+      },
+      "completeAnswerBothCorrectPairs": 33,
+      "evaluationSeconds": 25.829666018486023,
+      "exactMatchRate": 0.64,
+      "familyClusterBootstrap95": null,
+      "familyGroups": {
+        "correction": {
+          "bothCorrect": 29,
+          "pairs": 100
+        }
+      },
+      "firstByteBothCorrectPairs": 33,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 62,
+      "individualCorrect": 128,
+      "pairCount": 100,
+      "pairsPerSecond": 3.8715173447628413,
+      "promptTokensPerSecond": 1273.7292064269748,
+      "promptTokensProcessed": 32900,
+      "variantCount": 200
+    },
+    "iid_en": {
+      "answerTokensScored": 968,
+      "bothCorrectPairs": 4,
+      "bothCorrectWilson95": {
+        "lower": 0.01566330399154762,
+        "upper": 0.0983707143588792
+      },
+      "completeAnswerBothCorrectPairs": 5,
+      "evaluationSeconds": 22.03109300136566,
+      "exactMatchRate": 0.39,
+      "familyClusterBootstrap95": {
+        "groups": 6,
+        "lower": 0.0,
+        "upper": 0.08163265306122448
+      },
+      "familyGroups": {
+        "basic": {
+          "bothCorrect": 0,
+          "pairs": 17
+        },
+        "correction": {
+          "bothCorrect": 2,
+          "pairs": 16
+        },
+        "multiEntity": {
+          "bothCorrect": 0,
+          "pairs": 17
+        },
+        "relationReversal": {
+          "bothCorrect": 0,
+          "pairs": 16
+        },
+        "replacement": {
+          "bothCorrect": 2,
+          "pairs": 17
+        },
+        "selectiveUpdate": {
+          "bothCorrect": 0,
+          "pairs": 17
+        }
+      },
+      "firstByteBothCorrectPairs": 5,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 94,
+      "individualCorrect": 78,
+      "pairCount": 100,
+      "pairsPerSecond": 4.539039438206775,
+      "promptTokensPerSecond": 1249.6883381270893,
+      "promptTokensProcessed": 27532,
+      "variantCount": 200
+    },
+    "iid_tr": {
+      "answerTokensScored": 1010,
+      "bothCorrectPairs": 22,
+      "bothCorrectWilson95": {
+        "lower": 0.150012823846054,
+        "upper": 0.31070353514985793
+      },
+      "completeAnswerBothCorrectPairs": 27,
+      "evaluationSeconds": 24.74894905090332,
+      "exactMatchRate": 0.455,
+      "familyClusterBootstrap95": {
+        "groups": 6,
+        "lower": 0.04950495049504951,
+        "upper": 0.46534653465346537
+      },
+      "familyGroups": {
+        "basic": {
+          "bothCorrect": 1,
+          "pairs": 17
+        },
+        "correction": {
+          "bothCorrect": 4,
+          "pairs": 16
+        },
+        "multiEntity": {
+          "bothCorrect": 4,
+          "pairs": 17
+        },
+        "relationReversal": {
+          "bothCorrect": 0,
+          "pairs": 16
+        },
+        "replacement": {
+          "bothCorrect": 13,
+          "pairs": 17
+        },
+        "selectiveUpdate": {
+          "bothCorrect": 0,
+          "pairs": 17
+        }
+      },
+      "firstByteBothCorrectPairs": 28,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 70,
+      "individualCorrect": 91,
+      "pairCount": 100,
+      "pairsPerSecond": 4.040575613708739,
+      "promptTokensPerSecond": 1251.2854560533224,
+      "promptTokensProcessed": 30968,
+      "variantCount": 200
+    },
+    "relationReversal_en": {
+      "answerTokensScored": 800,
+      "bothCorrectPairs": 0,
+      "bothCorrectWilson95": {
+        "lower": 3.469446951953614e-18,
+        "upper": 0.03699349820698568
+      },
+      "completeAnswerBothCorrectPairs": 3,
+      "evaluationSeconds": 23.08225691318512,
+      "exactMatchRate": 0.11,
+      "familyClusterBootstrap95": null,
+      "familyGroups": {
+        "relationReversal": {
+          "bothCorrect": 0,
+          "pairs": 100
+        }
+      },
+      "firstByteBothCorrectPairs": 0,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 98,
+      "individualCorrect": 22,
+      "pairCount": 100,
+      "pairsPerSecond": 4.332331988856674,
+      "promptTokensPerSecond": 1126.4063171027353,
+      "promptTokensProcessed": 26000,
+      "variantCount": 200
+    },
+    "relationReversal_tr": {
+      "answerTokensScored": 800,
+      "bothCorrectPairs": 0,
+      "bothCorrectWilson95": {
+        "lower": 3.469446951953614e-18,
+        "upper": 0.03699349820698568
+      },
+      "completeAnswerBothCorrectPairs": 1,
+      "evaluationSeconds": 21.233222007751465,
+      "exactMatchRate": 0.14,
+      "familyClusterBootstrap95": null,
+      "familyGroups": {
+        "relationReversal": {
+          "bothCorrect": 0,
+          "pairs": 100
+        }
+      },
+      "firstByteBothCorrectPairs": 4,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 95,
+      "individualCorrect": 28,
+      "pairCount": 100,
+      "pairsPerSecond": 4.7096008304106505,
+      "promptTokensPerSecond": 1286.851330901406,
+      "promptTokensProcessed": 27324,
+      "variantCount": 200
+    },
+    "selectiveCorrection_en": {
+      "answerTokensScored": 1000,
+      "bothCorrectPairs": 0,
+      "bothCorrectWilson95": {
+        "lower": 3.469446951953614e-18,
+        "upper": 0.03699349820698568
+      },
+      "completeAnswerBothCorrectPairs": 0,
+      "evaluationSeconds": 24.380279064178467,
+      "exactMatchRate": 0.395,
+      "familyClusterBootstrap95": null,
+      "familyGroups": {
+        "selectiveUpdate": {
+          "bothCorrect": 0,
+          "pairs": 100
+        }
+      },
+      "firstByteBothCorrectPairs": 0,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 97,
+      "individualCorrect": 79,
+      "pairCount": 100,
+      "pairsPerSecond": 4.101675773963076,
+      "promptTokensPerSecond": 1251.0111110587384,
+      "promptTokensProcessed": 30500,
+      "variantCount": 200
+    },
+    "selectiveCorrection_tr": {
+      "answerTokensScored": 1055,
+      "bothCorrectPairs": 0,
+      "bothCorrectWilson95": {
+        "lower": 3.469446951953614e-18,
+        "upper": 0.03699349820698568
+      },
+      "completeAnswerBothCorrectPairs": 0,
+      "evaluationSeconds": 27.863554000854492,
+      "exactMatchRate": 0.255,
+      "familyClusterBootstrap95": null,
+      "familyGroups": {
+        "selectiveUpdate": {
+          "bothCorrect": 0,
+          "pairs": 100
+        }
+      },
+      "firstByteBothCorrectPairs": 0,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 99,
+      "individualCorrect": 51,
+      "pairCount": 100,
+      "pairsPerSecond": 3.5889176232483946,
+      "promptTokensPerSecond": 1281.6024832620017,
+      "promptTokensProcessed": 35710,
+      "variantCount": 200
+    },
+    "templateTransfer_en": {
+      "answerTokensScored": 968,
+      "bothCorrectPairs": 1,
+      "bothCorrectWilson95": {
+        "lower": 0.0017674320641406505,
+        "upper": 0.054486196178705315
+      },
+      "completeAnswerBothCorrectPairs": 2,
+      "evaluationSeconds": 25.72525990009308,
+      "exactMatchRate": 0.3,
+      "familyClusterBootstrap95": {
+        "groups": 6,
+        "lower": 0.0,
+        "upper": 0.03
+      },
+      "familyGroups": {
+        "basic": {
+          "bothCorrect": 0,
+          "pairs": 17
+        },
+        "correction": {
+          "bothCorrect": 0,
+          "pairs": 16
+        },
+        "multiEntity": {
+          "bothCorrect": 0,
+          "pairs": 17
+        },
+        "relationReversal": {
+          "bothCorrect": 0,
+          "pairs": 16
+        },
+        "replacement": {
+          "bothCorrect": 1,
+          "pairs": 17
+        },
+        "selectiveUpdate": {
+          "bothCorrect": 0,
+          "pairs": 17
+        }
+      },
+      "firstByteBothCorrectPairs": 2,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 98,
+      "individualCorrect": 60,
+      "pairCount": 100,
+      "pairsPerSecond": 3.8872299206445793,
+      "promptTokensPerSecond": 1075.9852420344196,
+      "promptTokensProcessed": 27680,
+      "variantCount": 200
+    },
+    "templateTransfer_tr": {
+      "answerTokensScored": 1015,
+      "bothCorrectPairs": 0,
+      "bothCorrectWilson95": {
+        "lower": 3.469446951953614e-18,
+        "upper": 0.03699349820698568
+      },
+      "completeAnswerBothCorrectPairs": 1,
+      "evaluationSeconds": 23.892326951026917,
+      "exactMatchRate": 0.335,
+      "familyClusterBootstrap95": {
+        "groups": 6,
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "familyGroups": {
+        "basic": {
+          "bothCorrect": 0,
+          "pairs": 17
+        },
+        "correction": {
+          "bothCorrect": 0,
+          "pairs": 16
+        },
+        "multiEntity": {
+          "bothCorrect": 0,
+          "pairs": 17
+        },
+        "relationReversal": {
+          "bothCorrect": 0,
+          "pairs": 16
+        },
+        "replacement": {
+          "bothCorrect": 0,
+          "pairs": 17
+        },
+        "selectiveUpdate": {
+          "bothCorrect": 0,
+          "pairs": 17
+        }
+      },
+      "firstByteBothCorrectPairs": 1,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 99,
+      "individualCorrect": 67,
+      "pairCount": 100,
+      "pairsPerSecond": 4.185444147193118,
+      "promptTokensPerSecond": 1272.0401852149323,
+      "promptTokensProcessed": 30392,
+      "variantCount": 200
+    },
+    "unseenEntity_en": {
+      "answerTokensScored": 968,
+      "bothCorrectPairs": 0,
+      "bothCorrectWilson95": {
+        "lower": 3.469446951953614e-18,
+        "upper": 0.03699349820698568
+      },
+      "completeAnswerBothCorrectPairs": 2,
+      "evaluationSeconds": 23.485183000564575,
+      "exactMatchRate": 0.265,
+      "familyClusterBootstrap95": {
+        "groups": 6,
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "familyGroups": {
+        "basic": {
+          "bothCorrect": 0,
+          "pairs": 17
+        },
+        "correction": {
+          "bothCorrect": 0,
+          "pairs": 16
+        },
+        "multiEntity": {
+          "bothCorrect": 0,
+          "pairs": 17
+        },
+        "relationReversal": {
+          "bothCorrect": 0,
+          "pairs": 16
+        },
+        "replacement": {
+          "bothCorrect": 0,
+          "pairs": 17
+        },
+        "selectiveUpdate": {
+          "bothCorrect": 0,
+          "pairs": 17
+        }
+      },
+      "firstByteBothCorrectPairs": 2,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 93,
+      "individualCorrect": 53,
+      "pairCount": 100,
+      "pairsPerSecond": 4.258003865569028,
+      "promptTokensPerSecond": 1172.313624268465,
+      "promptTokensProcessed": 27532,
+      "variantCount": 200
+    },
+    "unseenEntity_tr": {
+      "answerTokensScored": 1012,
+      "bothCorrectPairs": 9,
+      "bothCorrectWilson95": {
+        "lower": 0.04807254000256516,
+        "upper": 0.1622621285271631
+      },
+      "completeAnswerBothCorrectPairs": 22,
+      "evaluationSeconds": 24.380352020263672,
+      "exactMatchRate": 0.315,
+      "familyClusterBootstrap95": {
+        "groups": 6,
+        "lower": 0.02,
+        "upper": 0.18627450980392157
+      },
+      "familyGroups": {
+        "basic": {
+          "bothCorrect": 2,
+          "pairs": 17
+        },
+        "correction": {
+          "bothCorrect": 0,
+          "pairs": 16
+        },
+        "multiEntity": {
+          "bothCorrect": 2,
+          "pairs": 17
+        },
+        "relationReversal": {
+          "bothCorrect": 0,
+          "pairs": 16
+        },
+        "replacement": {
+          "bothCorrect": 5,
+          "pairs": 17
+        },
+        "selectiveUpdate": {
+          "bothCorrect": 0,
+          "pairs": 17
+        }
+      },
+      "firstByteBothCorrectPairs": 22,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 78,
+      "individualCorrect": 63,
+      "pairCount": 100,
+      "pairsPerSecond": 4.101663500054685,
+      "promptTokensPerSecond": 1269.6289198069271,
+      "promptTokensProcessed": 30954,
+      "variantCount": 200
+    }
+  },
+  "fullRawEvidence": [
+    "evaluation_C_seed291302_steps400.json",
+    "evaluation_A_seed291302_steps400.json",
+    "evaluation_C_seed291302_steps400.json"
+  ],
+  "fullScheduledTrainingGeneration": {
+    "A": {
+      "answerTokensScored": 0,
+      "bothCorrectPairs": 65,
+      "bothCorrectWilson95": {
+        "lower": 0.12958740844606098,
+        "upper": 0.20183339022958918
+      },
+      "completeAnswerBothCorrectPairs": null,
+      "evaluationSeconds": 88.75080704689026,
+      "exactMatchRate": 0.555,
+      "firstByteBothCorrectPairs": null,
+      "freeGenerationValidVariants": 800,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 331,
+      "individualCorrect": 444,
+      "pairCount": 400,
+      "promptTokensProcessed": 116914,
+      "variantCount": 800
+    },
+    "B": {
+      "answerTokensScored": 0,
+      "bothCorrectPairs": 20,
+      "bothCorrectWilson95": {
+        "lower": 0.03259742983714726,
+        "upper": 0.07596363506371961
+      },
+      "completeAnswerBothCorrectPairs": null,
+      "evaluationSeconds": 108.86495506763458,
+      "exactMatchRate": 0.3575,
+      "firstByteBothCorrectPairs": null,
+      "freeGenerationValidVariants": 800,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 360,
+      "individualCorrect": 286,
+      "pairCount": 400,
+      "promptTokensProcessed": 116914,
+      "variantCount": 800
+    },
+    "C": {
+      "answerTokensScored": 0,
+      "bothCorrectPairs": 46,
+      "bothCorrectWilson95": {
+        "lower": 0.0873329226216324,
+        "upper": 0.1499915440157759
+      },
+      "completeAnswerBothCorrectPairs": null,
+      "evaluationSeconds": 164.8664299249649,
+      "exactMatchRate": 0.45,
+      "firstByteBothCorrectPairs": null,
+      "freeGenerationValidVariants": 800,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 328,
+      "individualCorrect": 360,
+      "pairCount": 400,
+      "promptTokensProcessed": 116914,
+      "variantCount": 800
+    }
+  },
+  "lockedTestEvaluated": false,
+  "matchedStaticControl": {
+    "attributeReplacement_en": {
+      "answerTokensScored": 1000,
+      "bothCorrectPairs": 18,
+      "bothCorrectWilson95": {
+        "lower": 0.1170022549894635,
+        "upper": 0.2666735838630073
+      },
+      "completeAnswerBothCorrectPairs": 19,
+      "evaluationSeconds": 20.970348954200745,
+      "exactMatchRate": 0.53,
+      "familyClusterBootstrap95": null,
+      "familyGroups": {
+        "replacement": {
+          "bothCorrect": 18,
+          "pairs": 100
+        }
+      },
+      "firstByteBothCorrectPairs": 19,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 75,
+      "individualCorrect": 106,
+      "pairCount": 100,
+      "pairsPerSecond": 4.768637861887757,
+      "promptTokensPerSecond": 1249.3831198145924,
+      "promptTokensProcessed": 26200,
+      "variantCount": 200
+    },
+    "attributeReplacement_tr": {
+      "answerTokensScored": 1053,
+      "bothCorrectPairs": 14,
+      "bothCorrectWilson95": {
+        "lower": 0.08526343659939134,
+        "upper": 0.22137188210963837
+      },
+      "completeAnswerBothCorrectPairs": 16,
+      "evaluationSeconds": 23.261066913604736,
+      "exactMatchRate": 0.48,
+      "familyClusterBootstrap95": null,
+      "familyGroups": {
+        "replacement": {
+          "bothCorrect": 14,
+          "pairs": 100
+        }
+      },
+      "firstByteBothCorrectPairs": 16,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 86,
+      "individualCorrect": 96,
+      "pairCount": 100,
+      "pairsPerSecond": 4.299028947013296,
+      "promptTokensPerSecond": 1277.0695389997697,
+      "promptTokensProcessed": 29706,
+      "variantCount": 200
+    },
+    "compositional_en": {
+      "answerTokensScored": 968,
+      "bothCorrectPairs": 1,
+      "bothCorrectWilson95": {
+        "lower": 0.0017674320641406505,
+        "upper": 0.054486196178705315
+      },
+      "completeAnswerBothCorrectPairs": 4,
+      "evaluationSeconds": 22.304440021514893,
+      "exactMatchRate": 0.175,
+      "familyClusterBootstrap95": {
+        "groups": 6,
+        "lower": 0.0,
+        "upper": 0.03
+      },
+      "familyGroups": {
+        "basic": {
+          "bothCorrect": 1,
+          "pairs": 17
+        },
+        "correction": {
+          "bothCorrect": 0,
+          "pairs": 16
+        },
+        "multiEntity": {
+          "bothCorrect": 0,
+          "pairs": 17
+        },
+        "relationReversal": {
+          "bothCorrect": 0,
+          "pairs": 16
+        },
+        "replacement": {
+          "bothCorrect": 0,
+          "pairs": 17
+        },
+        "selectiveUpdate": {
+          "bothCorrect": 0,
+          "pairs": 17
+        }
+      },
+      "firstByteBothCorrectPairs": 4,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 93,
+      "individualCorrect": 35,
+      "pairCount": 100,
+      "pairsPerSecond": 4.4834122669540175,
+      "promptTokensPerSecond": 1234.3730653377802,
+      "promptTokensProcessed": 27532,
+      "variantCount": 200
+    },
+    "compositional_tr": {
+      "answerTokensScored": 1017,
+      "bothCorrectPairs": 0,
+      "bothCorrectWilson95": {
+        "lower": 3.469446951953614e-18,
+        "upper": 0.03699349820698568
+      },
+      "completeAnswerBothCorrectPairs": 2,
+      "evaluationSeconds": 24.654745936393738,
+      "exactMatchRate": 0.165,
+      "familyClusterBootstrap95": {
+        "groups": 6,
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "familyGroups": {
+        "basic": {
+          "bothCorrect": 0,
+          "pairs": 17
+        },
+        "correction": {
+          "bothCorrect": 0,
+          "pairs": 16
+        },
+        "multiEntity": {
+          "bothCorrect": 0,
+          "pairs": 17
+        },
+        "relationReversal": {
+          "bothCorrect": 0,
+          "pairs": 16
+        },
+        "replacement": {
+          "bothCorrect": 0,
+          "pairs": 17
+        },
+        "selectiveUpdate": {
+          "bothCorrect": 0,
+          "pairs": 17
+        }
+      },
+      "firstByteBothCorrectPairs": 2,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 98,
+      "individualCorrect": 33,
+      "pairCount": 100,
+      "pairsPerSecond": 4.056014215599216,
+      "promptTokensPerSecond": 1255.6608808652052,
+      "promptTokensProcessed": 30958,
+      "variantCount": 200
+    },
+    "explicitCorrection_en": {
+      "answerTokensScored": 1000,
+      "bothCorrectPairs": 6,
+      "bothCorrectWilson95": {
+        "lower": 0.027786123963188192,
+        "upper": 0.1247681544589592
+      },
+      "completeAnswerBothCorrectPairs": 7,
+      "evaluationSeconds": 23.436320066452026,
+      "exactMatchRate": 0.465,
+      "familyClusterBootstrap95": null,
+      "familyGroups": {
+        "correction": {
+          "bothCorrect": 6,
+          "pairs": 100
+        }
+      },
+      "firstByteBothCorrectPairs": 7,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 89,
+      "individualCorrect": 93,
+      "pairCount": 100,
+      "pairsPerSecond": 4.2668814778283055,
+      "promptTokensPerSecond": 1267.2637989150069,
+      "promptTokensProcessed": 29700,
+      "variantCount": 200
+    },
+    "explicitCorrection_tr": {
+      "answerTokensScored": 1050,
+      "bothCorrectPairs": 9,
+      "bothCorrectWilson95": {
+        "lower": 0.04807254000256516,
+        "upper": 0.1622621285271631
+      },
+      "completeAnswerBothCorrectPairs": 10,
+      "evaluationSeconds": 25.370419025421143,
+      "exactMatchRate": 0.415,
+      "familyClusterBootstrap95": null,
+      "familyGroups": {
+        "correction": {
+          "bothCorrect": 9,
+          "pairs": 100
+        }
+      },
+      "firstByteBothCorrectPairs": 10,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 91,
+      "individualCorrect": 83,
+      "pairCount": 100,
+      "pairsPerSecond": 3.9415982802570215,
+      "promptTokensPerSecond": 1296.7858342045602,
+      "promptTokensProcessed": 32900,
+      "variantCount": 200
+    },
+    "iid_en": {
+      "answerTokensScored": 968,
+      "bothCorrectPairs": 8,
+      "bothCorrectWilson95": {
+        "lower": 0.041093461484380624,
+        "upper": 0.14998107700948735
+      },
+      "completeAnswerBothCorrectPairs": 9,
+      "evaluationSeconds": 24.14903199672699,
+      "exactMatchRate": 0.435,
+      "familyClusterBootstrap95": {
+        "groups": 6,
+        "lower": 0.020202020202020204,
+        "upper": 0.1485148514851485
+      },
+      "familyGroups": {
+        "basic": {
+          "bothCorrect": 0,
+          "pairs": 17
+        },
+        "correction": {
+          "bothCorrect": 1,
+          "pairs": 16
+        },
+        "multiEntity": {
+          "bothCorrect": 2,
+          "pairs": 17
+        },
+        "relationReversal": {
+          "bothCorrect": 0,
+          "pairs": 16
+        },
+        "replacement": {
+          "bothCorrect": 4,
+          "pairs": 17
+        },
+        "selectiveUpdate": {
+          "bothCorrect": 1,
+          "pairs": 17
+        }
+      },
+      "firstByteBothCorrectPairs": 9,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 88,
+      "individualCorrect": 87,
+      "pairCount": 100,
+      "pairsPerSecond": 4.140952731088905,
+      "promptTokensPerSecond": 1140.0871059233975,
+      "promptTokensProcessed": 27532,
+      "variantCount": 200
+    },
+    "iid_tr": {
+      "answerTokensScored": 1010,
+      "bothCorrectPairs": 3,
+      "bothCorrectWilson95": {
+        "lower": 0.010254524024038925,
+        "upper": 0.0845193642905276
+      },
+      "completeAnswerBothCorrectPairs": 8,
+      "evaluationSeconds": 24.38998293876648,
+      "exactMatchRate": 0.26,
+      "familyClusterBootstrap95": {
+        "groups": 6,
+        "lower": 0.0,
+        "upper": 0.09
+      },
+      "familyGroups": {
+        "basic": {
+          "bothCorrect": 0,
+          "pairs": 17
+        },
+        "correction": {
+          "bothCorrect": 0,
+          "pairs": 16
+        },
+        "multiEntity": {
+          "bothCorrect": 0,
+          "pairs": 17
+        },
+        "relationReversal": {
+          "bothCorrect": 0,
+          "pairs": 16
+        },
+        "replacement": {
+          "bothCorrect": 3,
+          "pairs": 17
+        },
+        "selectiveUpdate": {
+          "bothCorrect": 0,
+          "pairs": 17
+        }
+      },
+      "firstByteBothCorrectPairs": 8,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 94,
+      "individualCorrect": 52,
+      "pairCount": 100,
+      "pairsPerSecond": 4.100043868462726,
+      "promptTokensPerSecond": 1269.701585185537,
+      "promptTokensProcessed": 30968,
+      "variantCount": 200
+    },
+    "relationReversal_en": {
+      "answerTokensScored": 800,
+      "bothCorrectPairs": 0,
+      "bothCorrectWilson95": {
+        "lower": 3.469446951953614e-18,
+        "upper": 0.03699349820698568
+      },
+      "completeAnswerBothCorrectPairs": 0,
+      "evaluationSeconds": 20.605759978294373,
+      "exactMatchRate": 0.11,
+      "familyClusterBootstrap95": null,
+      "familyGroups": {
+        "relationReversal": {
+          "bothCorrect": 0,
+          "pairs": 100
+        }
+      },
+      "firstByteBothCorrectPairs": 1,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 97,
+      "individualCorrect": 22,
+      "pairCount": 100,
+      "pairsPerSecond": 4.85301197846319,
+      "promptTokensPerSecond": 1261.7831144004294,
+      "promptTokensProcessed": 26000,
+      "variantCount": 200
+    },
+    "relationReversal_tr": {
+      "answerTokensScored": 800,
+      "bothCorrectPairs": 0,
+      "bothCorrectWilson95": {
+        "lower": 3.469446951953614e-18,
+        "upper": 0.03699349820698568
+      },
+      "completeAnswerBothCorrectPairs": 1,
+      "evaluationSeconds": 20.804193019866943,
+      "exactMatchRate": 0.065,
+      "familyClusterBootstrap95": null,
+      "familyGroups": {
+        "relationReversal": {
+          "bothCorrect": 0,
+          "pairs": 100
+        }
+      },
+      "firstByteBothCorrectPairs": 0,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 94,
+      "individualCorrect": 13,
+      "pairCount": 100,
+      "pairsPerSecond": 4.80672333238329,
+      "promptTokensPerSecond": 1313.38908334041,
+      "promptTokensProcessed": 27324,
+      "variantCount": 200
+    },
+    "selectiveCorrection_en": {
+      "answerTokensScored": 1000,
+      "bothCorrectPairs": 3,
+      "bothCorrectWilson95": {
+        "lower": 0.010254524024038925,
+        "upper": 0.0845193642905276
+      },
+      "completeAnswerBothCorrectPairs": 4,
+      "evaluationSeconds": 24.44100308418274,
+      "exactMatchRate": 0.39,
+      "familyClusterBootstrap95": null,
+      "familyGroups": {
+        "selectiveUpdate": {
+          "bothCorrect": 3,
+          "pairs": 100
+        }
+      },
+      "firstByteBothCorrectPairs": 4,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 95,
+      "individualCorrect": 78,
+      "pairCount": 100,
+      "pairsPerSecond": 4.0914851021280745,
+      "promptTokensPerSecond": 1247.9029561490627,
+      "promptTokensProcessed": 30500,
+      "variantCount": 200
+    },
+    "selectiveCorrection_tr": {
+      "answerTokensScored": 1055,
+      "bothCorrectPairs": 0,
+      "bothCorrectWilson95": {
+        "lower": 3.469446951953614e-18,
+        "upper": 0.03699349820698568
+      },
+      "completeAnswerBothCorrectPairs": 0,
+      "evaluationSeconds": 27.428982973098755,
+      "exactMatchRate": 0.26,
+      "familyClusterBootstrap95": null,
+      "familyGroups": {
+        "selectiveUpdate": {
+          "bothCorrect": 0,
+          "pairs": 100
+        }
+      },
+      "firstByteBothCorrectPairs": 0,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 100,
+      "individualCorrect": 52,
+      "pairCount": 100,
+      "pairsPerSecond": 3.645778631241121,
+      "promptTokensPerSecond": 1301.9075492162044,
+      "promptTokensProcessed": 35710,
+      "variantCount": 200
+    },
+    "templateTransfer_en": {
+      "answerTokensScored": 968,
+      "bothCorrectPairs": 2,
+      "bothCorrectWilson95": {
+        "lower": 0.00550196755016235,
+        "upper": 0.07001179072854388
+      },
+      "completeAnswerBothCorrectPairs": 3,
+      "evaluationSeconds": 21.958575010299683,
+      "exactMatchRate": 0.345,
+      "familyClusterBootstrap95": {
+        "groups": 6,
+        "lower": 0.0,
+        "upper": 0.06
+      },
+      "familyGroups": {
+        "basic": {
+          "bothCorrect": 0,
+          "pairs": 17
+        },
+        "correction": {
+          "bothCorrect": 0,
+          "pairs": 16
+        },
+        "multiEntity": {
+          "bothCorrect": 0,
+          "pairs": 17
+        },
+        "relationReversal": {
+          "bothCorrect": 0,
+          "pairs": 16
+        },
+        "replacement": {
+          "bothCorrect": 2,
+          "pairs": 17
+        },
+        "selectiveUpdate": {
+          "bothCorrect": 0,
+          "pairs": 17
+        }
+      },
+      "firstByteBothCorrectPairs": 2,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 91,
+      "individualCorrect": 69,
+      "pairCount": 100,
+      "pairsPerSecond": 4.554029574009012,
+      "promptTokensPerSecond": 1260.5553860856946,
+      "promptTokensProcessed": 27680,
+      "variantCount": 200
+    },
+    "templateTransfer_tr": {
+      "answerTokensScored": 1015,
+      "bothCorrectPairs": 0,
+      "bothCorrectWilson95": {
+        "lower": 3.469446951953614e-18,
+        "upper": 0.03699349820698568
+      },
+      "completeAnswerBothCorrectPairs": 0,
+      "evaluationSeconds": 24.32369101047516,
+      "exactMatchRate": 0.33,
+      "familyClusterBootstrap95": {
+        "groups": 6,
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "familyGroups": {
+        "basic": {
+          "bothCorrect": 0,
+          "pairs": 17
+        },
+        "correction": {
+          "bothCorrect": 0,
+          "pairs": 16
+        },
+        "multiEntity": {
+          "bothCorrect": 0,
+          "pairs": 17
+        },
+        "relationReversal": {
+          "bothCorrect": 0,
+          "pairs": 16
+        },
+        "replacement": {
+          "bothCorrect": 0,
+          "pairs": 17
+        },
+        "selectiveUpdate": {
+          "bothCorrect": 0,
+          "pairs": 17
+        }
+      },
+      "firstByteBothCorrectPairs": 0,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 99,
+      "individualCorrect": 66,
+      "pairCount": 100,
+      "pairsPerSecond": 4.111218151757245,
+      "promptTokensPerSecond": 1249.481420682062,
+      "promptTokensProcessed": 30392,
+      "variantCount": 200
+    },
+    "unseenEntity_en": {
+      "answerTokensScored": 968,
+      "bothCorrectPairs": 0,
+      "bothCorrectWilson95": {
+        "lower": 3.469446951953614e-18,
+        "upper": 0.03699349820698568
+      },
+      "completeAnswerBothCorrectPairs": 0,
+      "evaluationSeconds": 22.306991934776306,
+      "exactMatchRate": 0.275,
+      "familyClusterBootstrap95": {
+        "groups": 6,
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "familyGroups": {
+        "basic": {
+          "bothCorrect": 0,
+          "pairs": 17
+        },
+        "correction": {
+          "bothCorrect": 0,
+          "pairs": 16
+        },
+        "multiEntity": {
+          "bothCorrect": 0,
+          "pairs": 17
+        },
+        "relationReversal": {
+          "bothCorrect": 0,
+          "pairs": 16
+        },
+        "replacement": {
+          "bothCorrect": 0,
+          "pairs": 17
+        },
+        "selectiveUpdate": {
+          "bothCorrect": 0,
+          "pairs": 17
+        }
+      },
+      "firstByteBothCorrectPairs": 1,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 85,
+      "individualCorrect": 55,
+      "pairCount": 100,
+      "pairsPerSecond": 4.4828993659203915,
+      "promptTokensPerSecond": 1234.2318534252024,
+      "promptTokensProcessed": 27532,
+      "variantCount": 200
+    },
+    "unseenEntity_tr": {
+      "answerTokensScored": 1012,
+      "bothCorrectPairs": 0,
+      "bothCorrectWilson95": {
+        "lower": 3.469446951953614e-18,
+        "upper": 0.03699349820698568
+      },
+      "completeAnswerBothCorrectPairs": 4,
+      "evaluationSeconds": 24.186874985694885,
+      "exactMatchRate": 0.24,
+      "familyClusterBootstrap95": {
+        "groups": 6,
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "familyGroups": {
+        "basic": {
+          "bothCorrect": 0,
+          "pairs": 17
+        },
+        "correction": {
+          "bothCorrect": 0,
+          "pairs": 16
+        },
+        "multiEntity": {
+          "bothCorrect": 0,
+          "pairs": 17
+        },
+        "relationReversal": {
+          "bothCorrect": 0,
+          "pairs": 16
+        },
+        "replacement": {
+          "bothCorrect": 0,
+          "pairs": 17
+        },
+        "selectiveUpdate": {
+          "bothCorrect": 0,
+          "pairs": 17
+        }
+      },
+      "firstByteBothCorrectPairs": 5,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 93,
+      "individualCorrect": 48,
+      "pairCount": 100,
+      "pairsPerSecond": 4.134473761457159,
+      "promptTokensPerSecond": 1279.785008121449,
+      "promptTokensProcessed": 30954,
+      "variantCount": 200
+    }
+  },
+  "selectedArm": "C",
+  "selectedDevelopment": {
+    "attributeReplacement_en": {
+      "answerTokensScored": 1000,
+      "bothCorrectPairs": 16,
+      "bothCorrectWilson95": {
+        "lower": 0.10095288488804782,
+        "upper": 0.24420269389270244
+      },
+      "completeAnswerBothCorrectPairs": 17,
+      "evaluationSeconds": 21.36701798439026,
+      "exactMatchRate": 0.57,
+      "familyClusterBootstrap95": null,
+      "familyGroups": {
+        "replacement": {
+          "bothCorrect": 16,
+          "pairs": 100
+        }
+      },
+      "firstByteBothCorrectPairs": 17,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 83,
+      "individualCorrect": 114,
+      "pairCount": 100,
+      "pairsPerSecond": 4.680110255584346,
+      "promptTokensPerSecond": 1226.1888869630984,
+      "promptTokensProcessed": 26200,
+      "variantCount": 200
+    },
+    "attributeReplacement_tr": {
+      "answerTokensScored": 1053,
+      "bothCorrectPairs": 49,
+      "bothCorrectWilson95": {
+        "lower": 0.3942199893044113,
+        "upper": 0.5865198806597283
+      },
+      "completeAnswerBothCorrectPairs": 51,
+      "evaluationSeconds": 23.62673306465149,
+      "exactMatchRate": 0.735,
+      "familyClusterBootstrap95": null,
+      "familyGroups": {
+        "replacement": {
+          "bothCorrect": 49,
+          "pairs": 100
+        }
+      },
+      "firstByteBothCorrectPairs": 51,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 44,
+      "individualCorrect": 147,
+      "pairCount": 100,
+      "pairsPerSecond": 4.232493748770216,
+      "promptTokensPerSecond": 1257.3045930096805,
+      "promptTokensProcessed": 29706,
+      "variantCount": 200
+    },
+    "compositional_en": {
+      "answerTokensScored": 968,
+      "bothCorrectPairs": 3,
+      "bothCorrectWilson95": {
+        "lower": 0.010254524024038925,
+        "upper": 0.0845193642905276
+      },
+      "completeAnswerBothCorrectPairs": 4,
+      "evaluationSeconds": 21.93796706199646,
+      "exactMatchRate": 0.31,
+      "familyClusterBootstrap95": {
+        "groups": 6,
+        "lower": 0.009900990099009901,
+        "upper": 0.05102040816326531
+      },
+      "familyGroups": {
+        "basic": {
+          "bothCorrect": 1,
+          "pairs": 17
+        },
+        "correction": {
+          "bothCorrect": 1,
+          "pairs": 16
+        },
+        "multiEntity": {
+          "bothCorrect": 1,
+          "pairs": 17
+        },
+        "relationReversal": {
+          "bothCorrect": 0,
+          "pairs": 16
+        },
+        "replacement": {
+          "bothCorrect": 0,
+          "pairs": 17
+        },
+        "selectiveUpdate": {
+          "bothCorrect": 0,
+          "pairs": 17
+        }
+      },
+      "firstByteBothCorrectPairs": 4,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 94,
+      "individualCorrect": 62,
+      "pairCount": 100,
+      "pairsPerSecond": 4.558307509415119,
+      "promptTokensPerSecond": 1254.9932234921705,
+      "promptTokensProcessed": 27532,
+      "variantCount": 200
+    },
+    "compositional_tr": {
+      "answerTokensScored": 1017,
+      "bothCorrectPairs": 6,
+      "bothCorrectWilson95": {
+        "lower": 0.027786123963188192,
+        "upper": 0.1247681544589592
+      },
+      "completeAnswerBothCorrectPairs": 16,
+      "evaluationSeconds": 24.25817894935608,
+      "exactMatchRate": 0.275,
+      "familyClusterBootstrap95": {
+        "groups": 6,
+        "lower": 0.009900990099009901,
+        "upper": 0.13725490196078433
+      },
+      "familyGroups": {
+        "basic": {
+          "bothCorrect": 0,
+          "pairs": 17
+        },
+        "correction": {
+          "bothCorrect": 1,
+          "pairs": 16
+        },
+        "multiEntity": {
+          "bothCorrect": 1,
+          "pairs": 17
+        },
+        "relationReversal": {
+          "bothCorrect": 0,
+          "pairs": 16
+        },
+        "replacement": {
+          "bothCorrect": 4,
+          "pairs": 17
+        },
+        "selectiveUpdate": {
+          "bothCorrect": 0,
+          "pairs": 17
+        }
+      },
+      "firstByteBothCorrectPairs": 16,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 78,
+      "individualCorrect": 55,
+      "pairCount": 100,
+      "pairsPerSecond": 4.12232097919512,
+      "promptTokensPerSecond": 1276.1881287392252,
+      "promptTokensProcessed": 30958,
+      "variantCount": 200
+    },
+    "explicitCorrection_en": {
+      "answerTokensScored": 1000,
+      "bothCorrectPairs": 10,
+      "bothCorrectWilson95": {
+        "lower": 0.0552291370606751,
+        "upper": 0.17436566150491345
+      },
+      "completeAnswerBothCorrectPairs": 11,
+      "evaluationSeconds": 25.85194706916809,
+      "exactMatchRate": 0.545,
+      "familyClusterBootstrap95": null,
+      "familyGroups": {
+        "correction": {
+          "bothCorrect": 10,
+          "pairs": 100
+        }
+      },
+      "firstByteBothCorrectPairs": 11,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 90,
+      "individualCorrect": 109,
+      "pairCount": 100,
+      "pairsPerSecond": 3.8681805951577006,
+      "promptTokensPerSecond": 1148.849636761837,
+      "promptTokensProcessed": 29700,
+      "variantCount": 200
+    },
+    "explicitCorrection_tr": {
+      "answerTokensScored": 1050,
+      "bothCorrectPairs": 29,
+      "bothCorrectWilson95": {
+        "lower": 0.2101483574912227,
+        "upper": 0.3853889117557111
+      },
+      "completeAnswerBothCorrectPairs": 33,
+      "evaluationSeconds": 25.829666018486023,
+      "exactMatchRate": 0.64,
+      "familyClusterBootstrap95": null,
+      "familyGroups": {
+        "correction": {
+          "bothCorrect": 29,
+          "pairs": 100
+        }
+      },
+      "firstByteBothCorrectPairs": 33,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 62,
+      "individualCorrect": 128,
+      "pairCount": 100,
+      "pairsPerSecond": 3.8715173447628413,
+      "promptTokensPerSecond": 1273.7292064269748,
+      "promptTokensProcessed": 32900,
+      "variantCount": 200
+    },
+    "iid_en": {
+      "answerTokensScored": 968,
+      "bothCorrectPairs": 4,
+      "bothCorrectWilson95": {
+        "lower": 0.01566330399154762,
+        "upper": 0.0983707143588792
+      },
+      "completeAnswerBothCorrectPairs": 5,
+      "evaluationSeconds": 22.03109300136566,
+      "exactMatchRate": 0.39,
+      "familyClusterBootstrap95": {
+        "groups": 6,
+        "lower": 0.0,
+        "upper": 0.08163265306122448
+      },
+      "familyGroups": {
+        "basic": {
+          "bothCorrect": 0,
+          "pairs": 17
+        },
+        "correction": {
+          "bothCorrect": 2,
+          "pairs": 16
+        },
+        "multiEntity": {
+          "bothCorrect": 0,
+          "pairs": 17
+        },
+        "relationReversal": {
+          "bothCorrect": 0,
+          "pairs": 16
+        },
+        "replacement": {
+          "bothCorrect": 2,
+          "pairs": 17
+        },
+        "selectiveUpdate": {
+          "bothCorrect": 0,
+          "pairs": 17
+        }
+      },
+      "firstByteBothCorrectPairs": 5,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 94,
+      "individualCorrect": 78,
+      "pairCount": 100,
+      "pairsPerSecond": 4.539039438206775,
+      "promptTokensPerSecond": 1249.6883381270893,
+      "promptTokensProcessed": 27532,
+      "variantCount": 200
+    },
+    "iid_tr": {
+      "answerTokensScored": 1010,
+      "bothCorrectPairs": 22,
+      "bothCorrectWilson95": {
+        "lower": 0.150012823846054,
+        "upper": 0.31070353514985793
+      },
+      "completeAnswerBothCorrectPairs": 27,
+      "evaluationSeconds": 24.74894905090332,
+      "exactMatchRate": 0.455,
+      "familyClusterBootstrap95": {
+        "groups": 6,
+        "lower": 0.04950495049504951,
+        "upper": 0.46534653465346537
+      },
+      "familyGroups": {
+        "basic": {
+          "bothCorrect": 1,
+          "pairs": 17
+        },
+        "correction": {
+          "bothCorrect": 4,
+          "pairs": 16
+        },
+        "multiEntity": {
+          "bothCorrect": 4,
+          "pairs": 17
+        },
+        "relationReversal": {
+          "bothCorrect": 0,
+          "pairs": 16
+        },
+        "replacement": {
+          "bothCorrect": 13,
+          "pairs": 17
+        },
+        "selectiveUpdate": {
+          "bothCorrect": 0,
+          "pairs": 17
+        }
+      },
+      "firstByteBothCorrectPairs": 28,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 70,
+      "individualCorrect": 91,
+      "pairCount": 100,
+      "pairsPerSecond": 4.040575613708739,
+      "promptTokensPerSecond": 1251.2854560533224,
+      "promptTokensProcessed": 30968,
+      "variantCount": 200
+    },
+    "relationReversal_en": {
+      "answerTokensScored": 800,
+      "bothCorrectPairs": 0,
+      "bothCorrectWilson95": {
+        "lower": 3.469446951953614e-18,
+        "upper": 0.03699349820698568
+      },
+      "completeAnswerBothCorrectPairs": 3,
+      "evaluationSeconds": 23.08225691318512,
+      "exactMatchRate": 0.11,
+      "familyClusterBootstrap95": null,
+      "familyGroups": {
+        "relationReversal": {
+          "bothCorrect": 0,
+          "pairs": 100
+        }
+      },
+      "firstByteBothCorrectPairs": 0,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 98,
+      "individualCorrect": 22,
+      "pairCount": 100,
+      "pairsPerSecond": 4.332331988856674,
+      "promptTokensPerSecond": 1126.4063171027353,
+      "promptTokensProcessed": 26000,
+      "variantCount": 200
+    },
+    "relationReversal_tr": {
+      "answerTokensScored": 800,
+      "bothCorrectPairs": 0,
+      "bothCorrectWilson95": {
+        "lower": 3.469446951953614e-18,
+        "upper": 0.03699349820698568
+      },
+      "completeAnswerBothCorrectPairs": 1,
+      "evaluationSeconds": 21.233222007751465,
+      "exactMatchRate": 0.14,
+      "familyClusterBootstrap95": null,
+      "familyGroups": {
+        "relationReversal": {
+          "bothCorrect": 0,
+          "pairs": 100
+        }
+      },
+      "firstByteBothCorrectPairs": 4,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 95,
+      "individualCorrect": 28,
+      "pairCount": 100,
+      "pairsPerSecond": 4.7096008304106505,
+      "promptTokensPerSecond": 1286.851330901406,
+      "promptTokensProcessed": 27324,
+      "variantCount": 200
+    },
+    "selectiveCorrection_en": {
+      "answerTokensScored": 1000,
+      "bothCorrectPairs": 0,
+      "bothCorrectWilson95": {
+        "lower": 3.469446951953614e-18,
+        "upper": 0.03699349820698568
+      },
+      "completeAnswerBothCorrectPairs": 0,
+      "evaluationSeconds": 24.380279064178467,
+      "exactMatchRate": 0.395,
+      "familyClusterBootstrap95": null,
+      "familyGroups": {
+        "selectiveUpdate": {
+          "bothCorrect": 0,
+          "pairs": 100
+        }
+      },
+      "firstByteBothCorrectPairs": 0,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 97,
+      "individualCorrect": 79,
+      "pairCount": 100,
+      "pairsPerSecond": 4.101675773963076,
+      "promptTokensPerSecond": 1251.0111110587384,
+      "promptTokensProcessed": 30500,
+      "variantCount": 200
+    },
+    "selectiveCorrection_tr": {
+      "answerTokensScored": 1055,
+      "bothCorrectPairs": 0,
+      "bothCorrectWilson95": {
+        "lower": 3.469446951953614e-18,
+        "upper": 0.03699349820698568
+      },
+      "completeAnswerBothCorrectPairs": 0,
+      "evaluationSeconds": 27.863554000854492,
+      "exactMatchRate": 0.255,
+      "familyClusterBootstrap95": null,
+      "familyGroups": {
+        "selectiveUpdate": {
+          "bothCorrect": 0,
+          "pairs": 100
+        }
+      },
+      "firstByteBothCorrectPairs": 0,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 99,
+      "individualCorrect": 51,
+      "pairCount": 100,
+      "pairsPerSecond": 3.5889176232483946,
+      "promptTokensPerSecond": 1281.6024832620017,
+      "promptTokensProcessed": 35710,
+      "variantCount": 200
+    },
+    "templateTransfer_en": {
+      "answerTokensScored": 968,
+      "bothCorrectPairs": 1,
+      "bothCorrectWilson95": {
+        "lower": 0.0017674320641406505,
+        "upper": 0.054486196178705315
+      },
+      "completeAnswerBothCorrectPairs": 2,
+      "evaluationSeconds": 25.72525990009308,
+      "exactMatchRate": 0.3,
+      "familyClusterBootstrap95": {
+        "groups": 6,
+        "lower": 0.0,
+        "upper": 0.03
+      },
+      "familyGroups": {
+        "basic": {
+          "bothCorrect": 0,
+          "pairs": 17
+        },
+        "correction": {
+          "bothCorrect": 0,
+          "pairs": 16
+        },
+        "multiEntity": {
+          "bothCorrect": 0,
+          "pairs": 17
+        },
+        "relationReversal": {
+          "bothCorrect": 0,
+          "pairs": 16
+        },
+        "replacement": {
+          "bothCorrect": 1,
+          "pairs": 17
+        },
+        "selectiveUpdate": {
+          "bothCorrect": 0,
+          "pairs": 17
+        }
+      },
+      "firstByteBothCorrectPairs": 2,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 98,
+      "individualCorrect": 60,
+      "pairCount": 100,
+      "pairsPerSecond": 3.8872299206445793,
+      "promptTokensPerSecond": 1075.9852420344196,
+      "promptTokensProcessed": 27680,
+      "variantCount": 200
+    },
+    "templateTransfer_tr": {
+      "answerTokensScored": 1015,
+      "bothCorrectPairs": 0,
+      "bothCorrectWilson95": {
+        "lower": 3.469446951953614e-18,
+        "upper": 0.03699349820698568
+      },
+      "completeAnswerBothCorrectPairs": 1,
+      "evaluationSeconds": 23.892326951026917,
+      "exactMatchRate": 0.335,
+      "familyClusterBootstrap95": {
+        "groups": 6,
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "familyGroups": {
+        "basic": {
+          "bothCorrect": 0,
+          "pairs": 17
+        },
+        "correction": {
+          "bothCorrect": 0,
+          "pairs": 16
+        },
+        "multiEntity": {
+          "bothCorrect": 0,
+          "pairs": 17
+        },
+        "relationReversal": {
+          "bothCorrect": 0,
+          "pairs": 16
+        },
+        "replacement": {
+          "bothCorrect": 0,
+          "pairs": 17
+        },
+        "selectiveUpdate": {
+          "bothCorrect": 0,
+          "pairs": 17
+        }
+      },
+      "firstByteBothCorrectPairs": 1,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 99,
+      "individualCorrect": 67,
+      "pairCount": 100,
+      "pairsPerSecond": 4.185444147193118,
+      "promptTokensPerSecond": 1272.0401852149323,
+      "promptTokensProcessed": 30392,
+      "variantCount": 200
+    },
+    "unseenEntity_en": {
+      "answerTokensScored": 968,
+      "bothCorrectPairs": 0,
+      "bothCorrectWilson95": {
+        "lower": 3.469446951953614e-18,
+        "upper": 0.03699349820698568
+      },
+      "completeAnswerBothCorrectPairs": 2,
+      "evaluationSeconds": 23.485183000564575,
+      "exactMatchRate": 0.265,
+      "familyClusterBootstrap95": {
+        "groups": 6,
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "familyGroups": {
+        "basic": {
+          "bothCorrect": 0,
+          "pairs": 17
+        },
+        "correction": {
+          "bothCorrect": 0,
+          "pairs": 16
+        },
+        "multiEntity": {
+          "bothCorrect": 0,
+          "pairs": 17
+        },
+        "relationReversal": {
+          "bothCorrect": 0,
+          "pairs": 16
+        },
+        "replacement": {
+          "bothCorrect": 0,
+          "pairs": 17
+        },
+        "selectiveUpdate": {
+          "bothCorrect": 0,
+          "pairs": 17
+        }
+      },
+      "firstByteBothCorrectPairs": 2,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 93,
+      "individualCorrect": 53,
+      "pairCount": 100,
+      "pairsPerSecond": 4.258003865569028,
+      "promptTokensPerSecond": 1172.313624268465,
+      "promptTokensProcessed": 27532,
+      "variantCount": 200
+    },
+    "unseenEntity_tr": {
+      "answerTokensScored": 1012,
+      "bothCorrectPairs": 9,
+      "bothCorrectWilson95": {
+        "lower": 0.04807254000256516,
+        "upper": 0.1622621285271631
+      },
+      "completeAnswerBothCorrectPairs": 22,
+      "evaluationSeconds": 24.380352020263672,
+      "exactMatchRate": 0.315,
+      "familyClusterBootstrap95": {
+        "groups": 6,
+        "lower": 0.02,
+        "upper": 0.18627450980392157
+      },
+      "familyGroups": {
+        "basic": {
+          "bothCorrect": 2,
+          "pairs": 17
+        },
+        "correction": {
+          "bothCorrect": 0,
+          "pairs": 16
+        },
+        "multiEntity": {
+          "bothCorrect": 2,
+          "pairs": 17
+        },
+        "relationReversal": {
+          "bothCorrect": 0,
+          "pairs": 16
+        },
+        "replacement": {
+          "bothCorrect": 5,
+          "pairs": 17
+        },
+        "selectiveUpdate": {
+          "bothCorrect": 0,
+          "pairs": 17
+        }
+      },
+      "firstByteBothCorrectPairs": 22,
+      "freeGenerationValidVariants": 200,
+      "generation": "independent unconstrained greedy; max 24 bytes; no expected-answer prefix",
+      "identicalOutputPairs": 78,
+      "individualCorrect": 63,
+      "pairCount": 100,
+      "pairsPerSecond": 4.101663500054685,
+      "promptTokensPerSecond": 1269.6289198069271,
+      "promptTokensProcessed": 30954,
+      "variantCount": 200
+    }
+  },
+  "selectedSeed": 291302,
+  "steps": 400
+}

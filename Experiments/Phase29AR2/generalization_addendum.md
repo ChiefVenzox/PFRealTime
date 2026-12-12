@@ -1,0 +1,7 @@
+# Generalization replication addendum
+
+The initial V3 follow-up trained fresh random V3 for 100 steps because the capacity screen had reached 2/2 at that milestone. In a separate process it produced `greeen` for one expected `green` answer and scored 1/2 on training pairs. The original 100-step predictions and matrix/temporal ablations are retained as `generalization_initial_v3_100.json` and `architecture_ablation_initial_v3_100.json`, with the original log.
+
+This is evidence of fragile free generation near the 100-step boundary, despite a low pair count. To distinguish that instability from an architectural dependency, the same fixed seed, data, optimizer and 400-step diagnostic ceiling were run afresh. This remains a train-only capacity and transfer probe; it cannot select a production architecture or satisfy the historical semantic gate. The final `generalization_results.json` and `architecture_ablation.json` identify the 400-step V3 result explicitly. No R1 outputs or historical checkpoints were changed.
+
+The first 400-step run is preserved as `generalization_v3_400_initial.json` and `architecture_ablation_v3_400_initial.json`. A further 400-step run added `trained_state_retention.json` with state distances at four causal boundaries and seven delays. Its V3 multi-entity score was 1/2 rather than the first run's 2/2; all other broad conclusions held. This variation is reported as a small-sample stability limitation, not discarded. The final files contain the state-probe run.

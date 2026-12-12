@@ -1,0 +1,424 @@
+{
+  "ablationReading": "The two-pair overfit remains 2/2 when relational matrix state is zeroed at every inference token in both V2 and V3, but falls to 0/2 when temporal bands are zeroed. This localizes this tiny solution to temporal state; it does not prove relational memory is globally useless.",
+  "caseMeaning": "Small train-only sets learned; independent contexts require separate generalization and retention evidence",
+  "generalizationV2": [
+    {
+      "bothCorrect": 2,
+      "category": "training_memorization",
+      "pairCount": 2
+    },
+    {
+      "bothCorrect": 2,
+      "category": "unseen_entities",
+      "pairCount": 2
+    },
+    {
+      "bothCorrect": 0,
+      "category": "attribute_replacement",
+      "pairCount": 2
+    },
+    {
+      "bothCorrect": 2,
+      "category": "relation_reversal",
+      "pairCount": 2
+    },
+    {
+      "bothCorrect": 1,
+      "category": "multi_entity_interference",
+      "pairCount": 2
+    },
+    {
+      "bothCorrect": 0,
+      "category": "contradictory_correction",
+      "pairCount": 2
+    },
+    {
+      "bothCorrect": 2,
+      "category": "delay_16",
+      "pairCount": 2
+    },
+    {
+      "bothCorrect": 0,
+      "category": "delay_64",
+      "pairCount": 2
+    },
+    {
+      "bothCorrect": 0,
+      "category": "delay_128",
+      "pairCount": 2
+    },
+    {
+      "bothCorrect": 0,
+      "category": "delay_256",
+      "pairCount": 2
+    },
+    {
+      "bothCorrect": 0,
+      "category": "delay_512",
+      "pairCount": 2
+    },
+    {
+      "bothCorrect": 0,
+      "category": "delay_1024",
+      "pairCount": 2
+    }
+  ],
+  "generalizationV3": [
+    {
+      "bothCorrect": 2,
+      "category": "training_memorization",
+      "pairCount": 2
+    },
+    {
+      "bothCorrect": 2,
+      "category": "unseen_entities",
+      "pairCount": 2
+    },
+    {
+      "bothCorrect": 0,
+      "category": "attribute_replacement",
+      "pairCount": 2
+    },
+    {
+      "bothCorrect": 2,
+      "category": "relation_reversal",
+      "pairCount": 2
+    },
+    {
+      "bothCorrect": 1,
+      "category": "multi_entity_interference",
+      "pairCount": 2
+    },
+    {
+      "bothCorrect": 0,
+      "category": "contradictory_correction",
+      "pairCount": 2
+    },
+    {
+      "bothCorrect": 2,
+      "category": "delay_16",
+      "pairCount": 2
+    },
+    {
+      "bothCorrect": 1,
+      "category": "delay_64",
+      "pairCount": 2
+    },
+    {
+      "bothCorrect": 0,
+      "category": "delay_128",
+      "pairCount": 2
+    },
+    {
+      "bothCorrect": 0,
+      "category": "delay_256",
+      "pairCount": 2
+    },
+    {
+      "bothCorrect": 0,
+      "category": "delay_512",
+      "pairCount": 2
+    },
+    {
+      "bothCorrect": 0,
+      "category": "delay_1024",
+      "pairCount": 2
+    }
+  ],
+  "interpretationLimit": "Overfit capacity and state ablations do not isolate a unique production bottleneck or establish generalization.",
+  "minimalBindingLearnable": true,
+  "primaryCase": "E",
+  "r1InterventionRows": 704,
+  "r1StateRows": 252,
+  "r1V3ReadoutGainResults": [
+    {
+      "alpha": 0,
+      "bothCorrect": 0
+    },
+    {
+      "alpha": 0.5,
+      "bothCorrect": 0
+    },
+    {
+      "alpha": 1,
+      "bothCorrect": 0
+    }
+  ],
+  "secondaryCase": "B: delayed context dependence disappears at longer distractor distances in the isolated overfit probes",
+  "trainedAnswerBoundaryStateByDelay": [
+    {
+      "distance": 0,
+      "firstByteBothCorrect": 2,
+      "lineage": "V2",
+      "meanFastRelativeDistance": 0.07632674003510909,
+      "meanLogitRelativeDistance": 0.12100789416706154,
+      "meanMatrixRelativeDistance": 0.00018569195496050174,
+      "pairCount": 2
+    },
+    {
+      "distance": 16,
+      "firstByteBothCorrect": 2,
+      "lineage": "V2",
+      "meanFastRelativeDistance": 0.056216783899112596,
+      "meanLogitRelativeDistance": 0.11559913221271317,
+      "meanMatrixRelativeDistance": 1.779010659009335e-05,
+      "pairCount": 2
+    },
+    {
+      "distance": 64,
+      "firstByteBothCorrect": 1,
+      "lineage": "V2",
+      "meanFastRelativeDistance": 0.029641401368832074,
+      "meanLogitRelativeDistance": 0.08172391723945856,
+      "meanMatrixRelativeDistance": 2.6072448898113263e-08,
+      "pairCount": 2
+    },
+    {
+      "distance": 128,
+      "firstByteBothCorrect": 0,
+      "lineage": "V2",
+      "meanFastRelativeDistance": 0.021399887775864865,
+      "meanLogitRelativeDistance": 0.132471811532841,
+      "meanMatrixRelativeDistance": 9.624316809867351e-11,
+      "pairCount": 2
+    },
+    {
+      "distance": 256,
+      "firstByteBothCorrect": 0,
+      "lineage": "V2",
+      "meanFastRelativeDistance": 0.003746540708958369,
+      "meanLogitRelativeDistance": 0.06925201342591066,
+      "meanMatrixRelativeDistance": 0,
+      "pairCount": 2
+    },
+    {
+      "distance": 512,
+      "firstByteBothCorrect": 0,
+      "lineage": "V2",
+      "meanFastRelativeDistance": 4.3632925373850556e-05,
+      "meanLogitRelativeDistance": 0.01891308723118887,
+      "meanMatrixRelativeDistance": 0,
+      "pairCount": 2
+    },
+    {
+      "distance": 1024,
+      "firstByteBothCorrect": 0,
+      "lineage": "V2",
+      "meanFastRelativeDistance": 1.23793159863278e-07,
+      "meanLogitRelativeDistance": 0.003763664963234438,
+      "meanMatrixRelativeDistance": 0,
+      "pairCount": 2
+    },
+    {
+      "distance": 0,
+      "firstByteBothCorrect": 2,
+      "lineage": "V3",
+      "meanFastRelativeDistance": 0.08374774367279625,
+      "meanLogitRelativeDistance": 0.13122571445142464,
+      "meanMatrixRelativeDistance": 0.2448315990168048,
+      "pairCount": 2
+    },
+    {
+      "distance": 16,
+      "firstByteBothCorrect": 2,
+      "lineage": "V3",
+      "meanFastRelativeDistance": 0.06797960732750466,
+      "meanLogitRelativeDistance": 0.11002410659436475,
+      "meanMatrixRelativeDistance": 0.23060124440479557,
+      "pairCount": 2
+    },
+    {
+      "distance": 64,
+      "firstByteBothCorrect": 2,
+      "lineage": "V3",
+      "meanFastRelativeDistance": 0.042213108515021816,
+      "meanLogitRelativeDistance": 0.10273632511115674,
+      "meanMatrixRelativeDistance": 0.21386926595941036,
+      "pairCount": 2
+    },
+    {
+      "distance": 128,
+      "firstByteBothCorrect": 1,
+      "lineage": "V3",
+      "meanFastRelativeDistance": 0.02393663758039686,
+      "meanLogitRelativeDistance": 0.13780929240510598,
+      "meanMatrixRelativeDistance": 0.1720786269747061,
+      "pairCount": 2
+    },
+    {
+      "distance": 256,
+      "firstByteBothCorrect": 0,
+      "lineage": "V3",
+      "meanFastRelativeDistance": 0.006830107028901484,
+      "meanLogitRelativeDistance": 0.03523033895272937,
+      "meanMatrixRelativeDistance": 0.13641887242323664,
+      "pairCount": 2
+    },
+    {
+      "distance": 512,
+      "firstByteBothCorrect": 0,
+      "lineage": "V3",
+      "meanFastRelativeDistance": 0.0006871980804098472,
+      "meanLogitRelativeDistance": 0.01864421743637269,
+      "meanMatrixRelativeDistance": 0.11046476720721093,
+      "pairCount": 2
+    },
+    {
+      "distance": 1024,
+      "firstByteBothCorrect": 0,
+      "lineage": "V3",
+      "meanFastRelativeDistance": 7.75503012513149e-06,
+      "meanLogitRelativeDistance": 0.011978078283233076,
+      "meanMatrixRelativeDistance": 0.09575006356049058,
+      "pairCount": 2
+    }
+  ],
+  "v2StateAblation": [
+    {
+      "bothCorrectPairs": 2,
+      "condition": "baseline",
+      "rows": [
+        {
+          "bothCorrect": true,
+          "generatedA": "blue",
+          "generatedB": "green",
+          "pairID": "r2-2-0"
+        },
+        {
+          "bothCorrect": true,
+          "generatedA": "mavi",
+          "generatedB": "yeşil",
+          "pairID": "r2-2-1"
+        }
+      ]
+    },
+    {
+      "bothCorrectPairs": 2,
+      "condition": "zero_matrix",
+      "rows": [
+        {
+          "bothCorrect": true,
+          "generatedA": "blue",
+          "generatedB": "green",
+          "pairID": "r2-2-0"
+        },
+        {
+          "bothCorrect": true,
+          "generatedA": "mavi",
+          "generatedB": "yeşil",
+          "pairID": "r2-2-1"
+        }
+      ]
+    },
+    {
+      "bothCorrectPairs": 0,
+      "condition": "zero_temporal",
+      "rows": [
+        {
+          "bothCorrect": false,
+          "generatedA": "bl",
+          "generatedB": "bl",
+          "pairID": "r2-2-0"
+        },
+        {
+          "bothCorrect": false,
+          "generatedA": "bl",
+          "generatedB": "bl",
+          "pairID": "r2-2-1"
+        }
+      ]
+    },
+    {
+      "bothCorrectPairs": 0,
+      "condition": "zero_all_state",
+      "rows": [
+        {
+          "bothCorrect": false,
+          "generatedA": "bl",
+          "generatedB": "bl",
+          "pairID": "r2-2-0"
+        },
+        {
+          "bothCorrect": false,
+          "generatedA": "bl",
+          "generatedB": "bl",
+          "pairID": "r2-2-1"
+        }
+      ]
+    }
+  ],
+  "v3StateAblation": [
+    {
+      "bothCorrectPairs": 2,
+      "condition": "baseline",
+      "rows": [
+        {
+          "bothCorrect": true,
+          "generatedA": "blue",
+          "generatedB": "green",
+          "pairID": "r2-2-0"
+        },
+        {
+          "bothCorrect": true,
+          "generatedA": "mavi",
+          "generatedB": "yeşil",
+          "pairID": "r2-2-1"
+        }
+      ]
+    },
+    {
+      "bothCorrectPairs": 2,
+      "condition": "zero_matrix",
+      "rows": [
+        {
+          "bothCorrect": true,
+          "generatedA": "blue",
+          "generatedB": "green",
+          "pairID": "r2-2-0"
+        },
+        {
+          "bothCorrect": true,
+          "generatedA": "mavi",
+          "generatedB": "yeşil",
+          "pairID": "r2-2-1"
+        }
+      ]
+    },
+    {
+      "bothCorrectPairs": 0,
+      "condition": "zero_temporal",
+      "rows": [
+        {
+          "bothCorrect": false,
+          "generatedA": "gren",
+          "generatedB": "gren",
+          "pairID": "r2-2-0"
+        },
+        {
+          "bothCorrect": false,
+          "generatedA": "gren",
+          "generatedB": "gren",
+          "pairID": "r2-2-1"
+        }
+      ]
+    },
+    {
+      "bothCorrectPairs": 0,
+      "condition": "zero_all_state",
+      "rows": [
+        {
+          "bothCorrect": false,
+          "generatedA": "gren",
+          "generatedB": "gren",
+          "pairID": "r2-2-0"
+        },
+        {
+          "bothCorrect": false,
+          "generatedA": "gren",
+          "generatedB": "gren",
+          "pairID": "r2-2-1"
+        }
+      ]
+    }
+  ]
+}

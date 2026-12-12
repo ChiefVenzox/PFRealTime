@@ -1,0 +1,178 @@
+{
+  "allWeightCorruptionsRejected": true,
+  "cases": [
+    {
+      "case": "v3_valid",
+      "fileDigestsAfterVerification": {
+        "metadata.json": "e8bfe81c4a8f258a569cfefeb5a8dd5f636a5f52de82c57274fab7b808cba719",
+        "optimizer_state.bin": "04d1d4c81d30662ac1bdaa25017c1c7b7f16e72c63387067f858e0581a167abe",
+        "recurrent_state.bin": "0ba84536314d4c129bc281e80b82f82413637e4725bcff362de2362a4462d6d3",
+        "shapes.json": "2fd28a1bb95d871520ef551720ae2ceae5304c0975636422b2e0c28662c8d747",
+        "weights.bin": "dac3d207259b74609fc5fe4e626aea4d3336791cfa17459334dd5618ce5d295d"
+      },
+      "fileDigestsBeforeVerification": {
+        "metadata.json": "e8bfe81c4a8f258a569cfefeb5a8dd5f636a5f52de82c57274fab7b808cba719",
+        "optimizer_state.bin": "04d1d4c81d30662ac1bdaa25017c1c7b7f16e72c63387067f858e0581a167abe",
+        "recurrent_state.bin": "0ba84536314d4c129bc281e80b82f82413637e4725bcff362de2362a4462d6d3",
+        "shapes.json": "2fd28a1bb95d871520ef551720ae2ceae5304c0975636422b2e0c28662c8d747",
+        "weights.bin": "dac3d207259b74609fc5fe4e626aea4d3336791cfa17459334dd5618ce5d295d"
+      },
+      "mutatedFile": null,
+      "mutation": null,
+      "sourceClass": "v3",
+      "verificationMutatedAnyFile": false,
+      "verifierAccepted": true,
+      "verifierExit": 0,
+      "verifierOutput": "{\n  \"architecture\" : \"PFUnifiedNeuralArchitectureV3-10M-Delta\",\n  \"hasOptimizerState\" : true,\n  \"hasRecurrentState\" : true,\n  \"step\" : 176882,\n  \"verifiedFiles\" : [\n    \"weights.bin\"\n  ],\n  \"weightsBytes\" : 131695960,\n  \"weightsSHA256\" : \"dac3d207259b74609fc5fe4e626aea4d3336791cfa17459334dd5618ce5d295d\"\n}"
+    },
+    {
+      "case": "v3_weight_flip",
+      "fileDigestsAfterVerification": {
+        "metadata.json": "e8bfe81c4a8f258a569cfefeb5a8dd5f636a5f52de82c57274fab7b808cba719",
+        "optimizer_state.bin": "04d1d4c81d30662ac1bdaa25017c1c7b7f16e72c63387067f858e0581a167abe",
+        "recurrent_state.bin": "0ba84536314d4c129bc281e80b82f82413637e4725bcff362de2362a4462d6d3",
+        "shapes.json": "2fd28a1bb95d871520ef551720ae2ceae5304c0975636422b2e0c28662c8d747",
+        "weights.bin": "40c9839d2e7be73dea2af397850eb6afc9ec5c08eab88004441515704afca20b"
+      },
+      "fileDigestsBeforeVerification": {
+        "metadata.json": "e8bfe81c4a8f258a569cfefeb5a8dd5f636a5f52de82c57274fab7b808cba719",
+        "optimizer_state.bin": "04d1d4c81d30662ac1bdaa25017c1c7b7f16e72c63387067f858e0581a167abe",
+        "recurrent_state.bin": "0ba84536314d4c129bc281e80b82f82413637e4725bcff362de2362a4462d6d3",
+        "shapes.json": "2fd28a1bb95d871520ef551720ae2ceae5304c0975636422b2e0c28662c8d747",
+        "weights.bin": "40c9839d2e7be73dea2af397850eb6afc9ec5c08eab88004441515704afca20b"
+      },
+      "mutatedFile": "weights.bin",
+      "mutation": "flip",
+      "sourceClass": "v3",
+      "verificationMutatedAnyFile": false,
+      "verifierAccepted": false,
+      "verifierExit": 1,
+      "verifierOutput": "pfcontrol: weights SHA-256 does not match checkpoint metadata"
+    },
+    {
+      "case": "v3_weight_truncate",
+      "fileDigestsAfterVerification": {
+        "metadata.json": "e8bfe81c4a8f258a569cfefeb5a8dd5f636a5f52de82c57274fab7b808cba719",
+        "optimizer_state.bin": "04d1d4c81d30662ac1bdaa25017c1c7b7f16e72c63387067f858e0581a167abe",
+        "recurrent_state.bin": "0ba84536314d4c129bc281e80b82f82413637e4725bcff362de2362a4462d6d3",
+        "shapes.json": "2fd28a1bb95d871520ef551720ae2ceae5304c0975636422b2e0c28662c8d747",
+        "weights.bin": "bfc141257bd79272ce1be87af0abcabbf341b5b7db7a4e3f6a1b9e51b69f2a7d"
+      },
+      "fileDigestsBeforeVerification": {
+        "metadata.json": "e8bfe81c4a8f258a569cfefeb5a8dd5f636a5f52de82c57274fab7b808cba719",
+        "optimizer_state.bin": "04d1d4c81d30662ac1bdaa25017c1c7b7f16e72c63387067f858e0581a167abe",
+        "recurrent_state.bin": "0ba84536314d4c129bc281e80b82f82413637e4725bcff362de2362a4462d6d3",
+        "shapes.json": "2fd28a1bb95d871520ef551720ae2ceae5304c0975636422b2e0c28662c8d747",
+        "weights.bin": "bfc141257bd79272ce1be87af0abcabbf341b5b7db7a4e3f6a1b9e51b69f2a7d"
+      },
+      "mutatedFile": "weights.bin",
+      "mutation": "truncate",
+      "sourceClass": "v3",
+      "verificationMutatedAnyFile": false,
+      "verifierAccepted": false,
+      "verifierExit": 1,
+      "verifierOutput": "pfcontrol: weights SHA-256 does not match checkpoint metadata"
+    },
+    {
+      "case": "v3_optimizer_flip",
+      "fileDigestsAfterVerification": {
+        "metadata.json": "e8bfe81c4a8f258a569cfefeb5a8dd5f636a5f52de82c57274fab7b808cba719",
+        "optimizer_state.bin": "f02309a01bbc6f4dd264a9cca516b407d27a7f48d948e9cdd2323cf44d0b8ad8",
+        "recurrent_state.bin": "0ba84536314d4c129bc281e80b82f82413637e4725bcff362de2362a4462d6d3",
+        "shapes.json": "2fd28a1bb95d871520ef551720ae2ceae5304c0975636422b2e0c28662c8d747",
+        "weights.bin": "dac3d207259b74609fc5fe4e626aea4d3336791cfa17459334dd5618ce5d295d"
+      },
+      "fileDigestsBeforeVerification": {
+        "metadata.json": "e8bfe81c4a8f258a569cfefeb5a8dd5f636a5f52de82c57274fab7b808cba719",
+        "optimizer_state.bin": "f02309a01bbc6f4dd264a9cca516b407d27a7f48d948e9cdd2323cf44d0b8ad8",
+        "recurrent_state.bin": "0ba84536314d4c129bc281e80b82f82413637e4725bcff362de2362a4462d6d3",
+        "shapes.json": "2fd28a1bb95d871520ef551720ae2ceae5304c0975636422b2e0c28662c8d747",
+        "weights.bin": "dac3d207259b74609fc5fe4e626aea4d3336791cfa17459334dd5618ce5d295d"
+      },
+      "mutatedFile": "optimizer_state.bin",
+      "mutation": "flip",
+      "sourceClass": "v3",
+      "verificationMutatedAnyFile": false,
+      "verifierAccepted": true,
+      "verifierExit": 0,
+      "verifierOutput": "{\n  \"architecture\" : \"PFUnifiedNeuralArchitectureV3-10M-Delta\",\n  \"hasOptimizerState\" : true,\n  \"hasRecurrentState\" : true,\n  \"step\" : 176882,\n  \"verifiedFiles\" : [\n    \"weights.bin\"\n  ],\n  \"weightsBytes\" : 131695960,\n  \"weightsSHA256\" : \"dac3d207259b74609fc5fe4e626aea4d3336791cfa17459334dd5618ce5d295d\"\n}"
+    },
+    {
+      "case": "v3_recurrent_flip",
+      "fileDigestsAfterVerification": {
+        "metadata.json": "e8bfe81c4a8f258a569cfefeb5a8dd5f636a5f52de82c57274fab7b808cba719",
+        "optimizer_state.bin": "04d1d4c81d30662ac1bdaa25017c1c7b7f16e72c63387067f858e0581a167abe",
+        "recurrent_state.bin": "8bcfb9511be2a8191c582f11307c5c628b884d7a8a53714bbf9f6ce28cafe29b",
+        "shapes.json": "2fd28a1bb95d871520ef551720ae2ceae5304c0975636422b2e0c28662c8d747",
+        "weights.bin": "dac3d207259b74609fc5fe4e626aea4d3336791cfa17459334dd5618ce5d295d"
+      },
+      "fileDigestsBeforeVerification": {
+        "metadata.json": "e8bfe81c4a8f258a569cfefeb5a8dd5f636a5f52de82c57274fab7b808cba719",
+        "optimizer_state.bin": "04d1d4c81d30662ac1bdaa25017c1c7b7f16e72c63387067f858e0581a167abe",
+        "recurrent_state.bin": "8bcfb9511be2a8191c582f11307c5c628b884d7a8a53714bbf9f6ce28cafe29b",
+        "shapes.json": "2fd28a1bb95d871520ef551720ae2ceae5304c0975636422b2e0c28662c8d747",
+        "weights.bin": "dac3d207259b74609fc5fe4e626aea4d3336791cfa17459334dd5618ce5d295d"
+      },
+      "mutatedFile": "recurrent_state.bin",
+      "mutation": "flip",
+      "sourceClass": "v3",
+      "verificationMutatedAnyFile": false,
+      "verifierAccepted": true,
+      "verifierExit": 0,
+      "verifierOutput": "{\n  \"architecture\" : \"PFUnifiedNeuralArchitectureV3-10M-Delta\",\n  \"hasOptimizerState\" : true,\n  \"hasRecurrentState\" : true,\n  \"step\" : 176882,\n  \"verifiedFiles\" : [\n    \"weights.bin\"\n  ],\n  \"weightsBytes\" : 131695960,\n  \"weightsSHA256\" : \"dac3d207259b74609fc5fe4e626aea4d3336791cfa17459334dd5618ce5d295d\"\n}"
+    },
+    {
+      "case": "v3_optimizer_missing",
+      "fileDigestsAfterVerification": {
+        "metadata.json": "e8bfe81c4a8f258a569cfefeb5a8dd5f636a5f52de82c57274fab7b808cba719",
+        "recurrent_state.bin": "0ba84536314d4c129bc281e80b82f82413637e4725bcff362de2362a4462d6d3",
+        "shapes.json": "2fd28a1bb95d871520ef551720ae2ceae5304c0975636422b2e0c28662c8d747",
+        "weights.bin": "dac3d207259b74609fc5fe4e626aea4d3336791cfa17459334dd5618ce5d295d"
+      },
+      "fileDigestsBeforeVerification": {
+        "metadata.json": "e8bfe81c4a8f258a569cfefeb5a8dd5f636a5f52de82c57274fab7b808cba719",
+        "recurrent_state.bin": "0ba84536314d4c129bc281e80b82f82413637e4725bcff362de2362a4462d6d3",
+        "shapes.json": "2fd28a1bb95d871520ef551720ae2ceae5304c0975636422b2e0c28662c8d747",
+        "weights.bin": "dac3d207259b74609fc5fe4e626aea4d3336791cfa17459334dd5618ce5d295d"
+      },
+      "mutatedFile": "optimizer_state.bin",
+      "mutation": "remove",
+      "sourceClass": "v3",
+      "verificationMutatedAnyFile": false,
+      "verifierAccepted": false,
+      "verifierExit": 1,
+      "verifierOutput": "pfcontrol: missing checkpoint file: optimizer_state.bin"
+    },
+    {
+      "case": "r4_optimizer_flip",
+      "fileDigestsAfterVerification": {
+        "dataset_manifest.json": "59a05f8680d9369751f31a0b4150bc38db7b9f37abbb98c12cd58b84863ed282",
+        "experiment_config.json": "3e9ff52c2ecf3a863e68a349acff05d21368c593ba689c7d326cc3582267ded6",
+        "integrity_manifest_v1.json": "13ae8f16023090d5bf959a105a109c8027fb2864b6a697c9d37171c278a8eb6e",
+        "metadata.json": "45d30c0ee3419f42b24e03345617ad9d75e37c5d4f9ed0f22b217e5ee024ab3f",
+        "optimizer_state.bin": "91ccd1e3fd6188bd28f7288e3e0797145112a99b8b54df69df03f91c022b3a4a",
+        "shapes.json": "3aaaf8ea434e0a5b58560bcbc1a75e8bdc36b354678c065b76ea893ce5d20f84",
+        "weights.bin": "7619362e7617e3abe62ebd7620cccd0c090d570bf691d6a1b2e96f172cc33e28"
+      },
+      "fileDigestsBeforeVerification": {
+        "dataset_manifest.json": "59a05f8680d9369751f31a0b4150bc38db7b9f37abbb98c12cd58b84863ed282",
+        "experiment_config.json": "3e9ff52c2ecf3a863e68a349acff05d21368c593ba689c7d326cc3582267ded6",
+        "integrity_manifest_v1.json": "13ae8f16023090d5bf959a105a109c8027fb2864b6a697c9d37171c278a8eb6e",
+        "metadata.json": "45d30c0ee3419f42b24e03345617ad9d75e37c5d4f9ed0f22b217e5ee024ab3f",
+        "optimizer_state.bin": "91ccd1e3fd6188bd28f7288e3e0797145112a99b8b54df69df03f91c022b3a4a",
+        "shapes.json": "3aaaf8ea434e0a5b58560bcbc1a75e8bdc36b354678c065b76ea893ce5d20f84",
+        "weights.bin": "7619362e7617e3abe62ebd7620cccd0c090d570bf691d6a1b2e96f172cc33e28"
+      },
+      "mutatedFile": "optimizer_state.bin",
+      "mutation": "flip",
+      "sourceClass": "r4",
+      "verificationMutatedAnyFile": false,
+      "verifierAccepted": false,
+      "verifierExit": 1,
+      "verifierOutput": "pfcontrol: checkpoint SHA-256 mismatch: optimizer_state.bin"
+    }
+  ],
+  "interpretation": "Legacy V3 schema-28 checkpoints lack a versioned manifest, so optional optimizer/recurrent bytes are existence-checked but not hashed; R4 schema-29 manifests cover these files.",
+  "noVerificationMutation": true,
+  "validAccepted": true
+}

@@ -1,0 +1,39 @@
+{
+  "distance0IIDBothCorrect": 26,
+  "distance0IIDPairs": 200,
+  "distance0PairedAccuracy": 0.13,
+  "familiesMeasuredAtDistance0": [
+    "basic",
+    "replacement",
+    "multiEntity",
+    "selectiveUpdate",
+    "relationReversal",
+    "correction"
+  ],
+  "longerDistances": {
+    "1024": {
+      "reason": "Frozen protocol requires short-context IID paired accuracy >=80% before increasing distance",
+      "status": "not_run"
+    },
+    "128": {
+      "reason": "Frozen protocol requires short-context IID paired accuracy >=80% before increasing distance",
+      "status": "not_run"
+    },
+    "16": {
+      "reason": "Frozen protocol requires short-context IID paired accuracy >=80% before increasing distance",
+      "status": "not_run"
+    },
+    "256": {
+      "reason": "Frozen protocol requires short-context IID paired accuracy >=80% before increasing distance",
+      "status": "not_run"
+    },
+    "512": {
+      "reason": "Frozen protocol requires short-context IID paired accuracy >=80% before increasing distance",
+      "status": "not_run"
+    },
+    "64": {
+      "reason": "Frozen protocol requires short-context IID paired accuracy >=80% before increasing distance",
+      "status": "not_run"
+    }
+  }
+}

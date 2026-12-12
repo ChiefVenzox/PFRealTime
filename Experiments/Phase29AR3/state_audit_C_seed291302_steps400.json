@@ -1,0 +1,2989 @@
+{
+  "arm" : "C",
+  "caveat" : "State distance alone is not semantic understanding; causal generations and shortcut controls are separate",
+  "deltaReadAblation" : "not applicable: selected lineage is V2 matrix memory, not V3 Delta",
+  "deltaWriteAblation" : "not applicable: selected lineage is V2 matrix memory, not V3 Delta",
+  "interventions" : [
+    {
+      "condition" : "matchedStateExchange",
+      "expectedA" : "blue",
+      "expectedB" : "pink",
+      "family" : "basic",
+      "firstByteLogitDifference" : 0.7769317626953125,
+      "generatedA" : "gray",
+      "generatedB" : "gray",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-basic-291401-0-dynamic"
+    },
+    {
+      "condition" : "zeroStateAtQuestion",
+      "expectedA" : "blue",
+      "expectedB" : "pink",
+      "family" : "basic",
+      "firstByteLogitDifference" : 0,
+      "generatedA" : "",
+      "generatedB" : "",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-basic-291401-0-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "normal",
+      "expectedA" : "blue",
+      "expectedB" : "pink",
+      "family" : "basic",
+      "generatedA" : "gray",
+      "generatedB" : "gray",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-basic-291401-0-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroTemporal",
+      "expectedA" : "blue",
+      "expectedB" : "pink",
+      "family" : "basic",
+      "generatedA" : "� � � � � � � � � � � � ",
+      "generatedB" : "� � � � � � � � � � � � ",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-basic-291401-0-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroMatrix",
+      "expectedA" : "blue",
+      "expectedB" : "pink",
+      "family" : "basic",
+      "generatedA" : "gray",
+      "generatedB" : "gray",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-basic-291401-0-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroState",
+      "expectedA" : "blue",
+      "expectedB" : "pink",
+      "family" : "basic",
+      "generatedA" : "� � � � � � � � � � � � ",
+      "generatedB" : "� � � � � � � � � � � � ",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-basic-291401-0-dynamic"
+    },
+    {
+      "condition" : "matchedStateExchange",
+      "expectedA" : "gold",
+      "expectedB" : "gray",
+      "family" : "basic",
+      "firstByteLogitDifference" : 0.87459564208984375,
+      "generatedA" : "gray",
+      "generatedB" : "gray",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-basic-291401-1-dynamic"
+    },
+    {
+      "condition" : "zeroStateAtQuestion",
+      "expectedA" : "gold",
+      "expectedB" : "gray",
+      "family" : "basic",
+      "firstByteLogitDifference" : 0,
+      "generatedA" : "",
+      "generatedB" : "",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-basic-291401-1-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "normal",
+      "expectedA" : "gold",
+      "expectedB" : "gray",
+      "family" : "basic",
+      "generatedA" : "gray",
+      "generatedB" : "gray",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-basic-291401-1-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroTemporal",
+      "expectedA" : "gold",
+      "expectedB" : "gray",
+      "family" : "basic",
+      "generatedA" : "� � � � � � � � � � � � ",
+      "generatedB" : "� � � � � � � � � � � � ",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-basic-291401-1-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroMatrix",
+      "expectedA" : "gold",
+      "expectedB" : "gray",
+      "family" : "basic",
+      "generatedA" : "gray",
+      "generatedB" : "gray",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-basic-291401-1-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroState",
+      "expectedA" : "gold",
+      "expectedB" : "gray",
+      "family" : "basic",
+      "generatedA" : "� � � � � � � � � � � � ",
+      "generatedB" : "� � � � � � � � � � � � ",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-basic-291401-1-dynamic"
+    },
+    {
+      "condition" : "matchedStateExchange",
+      "expectedA" : "mavi",
+      "expectedB" : "pembe",
+      "family" : "basic",
+      "firstByteLogitDifference" : 0.7075958251953125,
+      "generatedA" : "mavi",
+      "generatedB" : "mavi",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-basic-301401-0-dynamic"
+    },
+    {
+      "condition" : "zeroStateAtQuestion",
+      "expectedA" : "mavi",
+      "expectedB" : "pembe",
+      "family" : "basic",
+      "firstByteLogitDifference" : 0,
+      "generatedA" : "",
+      "generatedB" : "",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-basic-301401-0-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "normal",
+      "expectedA" : "mavi",
+      "expectedB" : "pembe",
+      "family" : "basic",
+      "generatedA" : "mavi",
+      "generatedB" : "mavi",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-basic-301401-0-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroTemporal",
+      "expectedA" : "mavi",
+      "expectedB" : "pembe",
+      "family" : "basic",
+      "generatedA" : "� � � � � � � � � � � � ",
+      "generatedB" : "� � � � � � � � � � � � ",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-basic-301401-0-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroMatrix",
+      "expectedA" : "mavi",
+      "expectedB" : "pembe",
+      "family" : "basic",
+      "generatedA" : "mavi",
+      "generatedB" : "mavi",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-basic-301401-0-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroState",
+      "expectedA" : "mavi",
+      "expectedB" : "pembe",
+      "family" : "basic",
+      "generatedA" : "� � � � � � � � � � � � ",
+      "generatedB" : "� � � � � � � � � � � � ",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-basic-301401-0-dynamic"
+    },
+    {
+      "condition" : "matchedStateExchange",
+      "expectedA" : "mavi",
+      "expectedB" : "pembe",
+      "family" : "basic",
+      "firstByteLogitDifference" : 2.1238327026367188,
+      "generatedA" : "pembe",
+      "generatedB" : "mavi",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-basic-301401-1-dynamic"
+    },
+    {
+      "condition" : "zeroStateAtQuestion",
+      "expectedA" : "mavi",
+      "expectedB" : "pembe",
+      "family" : "basic",
+      "firstByteLogitDifference" : 0,
+      "generatedA" : "",
+      "generatedB" : "",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-basic-301401-1-dynamic"
+    },
+    {
+      "bothCorrect" : true,
+      "condition" : "normal",
+      "expectedA" : "mavi",
+      "expectedB" : "pembe",
+      "family" : "basic",
+      "generatedA" : "mavi",
+      "generatedB" : "pembe",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-basic-301401-1-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroTemporal",
+      "expectedA" : "mavi",
+      "expectedB" : "pembe",
+      "family" : "basic",
+      "generatedA" : "� � � � � � � � � � � � ",
+      "generatedB" : "� � � � � � � � � � � � ",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-basic-301401-1-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroMatrix",
+      "expectedA" : "mavi",
+      "expectedB" : "pembe",
+      "family" : "basic",
+      "generatedA" : "mavi",
+      "generatedB" : "mavi",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-basic-301401-1-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroState",
+      "expectedA" : "mavi",
+      "expectedB" : "pembe",
+      "family" : "basic",
+      "generatedA" : "� � � � � � � � � � � � ",
+      "generatedB" : "� � � � � � � � � � � � ",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-basic-301401-1-dynamic"
+    },
+    {
+      "condition" : "matchedStateExchange",
+      "expectedA" : "pink",
+      "expectedB" : "blue",
+      "family" : "replacement",
+      "firstByteLogitDifference" : 1.2004661560058594,
+      "generatedA" : "gray",
+      "generatedB" : "gray",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-replacement-391401-0-dynamic"
+    },
+    {
+      "condition" : "zeroStateAtQuestion",
+      "expectedA" : "pink",
+      "expectedB" : "blue",
+      "family" : "replacement",
+      "firstByteLogitDifference" : 0,
+      "generatedA" : "",
+      "generatedB" : "",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-replacement-391401-0-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "normal",
+      "expectedA" : "pink",
+      "expectedB" : "blue",
+      "family" : "replacement",
+      "generatedA" : "gray",
+      "generatedB" : "gray",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-replacement-391401-0-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroTemporal",
+      "expectedA" : "pink",
+      "expectedB" : "blue",
+      "family" : "replacement",
+      "generatedA" : "� � � � � � � � � � � � ",
+      "generatedB" : "� � � � � � � � � � � � ",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-replacement-391401-0-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroMatrix",
+      "expectedA" : "pink",
+      "expectedB" : "blue",
+      "family" : "replacement",
+      "generatedA" : "gray",
+      "generatedB" : "gray",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-replacement-391401-0-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroState",
+      "expectedA" : "pink",
+      "expectedB" : "blue",
+      "family" : "replacement",
+      "generatedA" : "� � � � � � � � � � � � ",
+      "generatedB" : "� � � � � � � � � � � � ",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-replacement-391401-0-dynamic"
+    },
+    {
+      "condition" : "matchedStateExchange",
+      "expectedA" : "gray",
+      "expectedB" : "gold",
+      "family" : "replacement",
+      "firstByteLogitDifference" : 0.5657501220703125,
+      "generatedA" : "gray",
+      "generatedB" : "gray",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-replacement-391401-1-dynamic"
+    },
+    {
+      "condition" : "zeroStateAtQuestion",
+      "expectedA" : "gray",
+      "expectedB" : "gold",
+      "family" : "replacement",
+      "firstByteLogitDifference" : 0,
+      "generatedA" : "",
+      "generatedB" : "",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-replacement-391401-1-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "normal",
+      "expectedA" : "gray",
+      "expectedB" : "gold",
+      "family" : "replacement",
+      "generatedA" : "gray",
+      "generatedB" : "gray",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-replacement-391401-1-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroTemporal",
+      "expectedA" : "gray",
+      "expectedB" : "gold",
+      "family" : "replacement",
+      "generatedA" : "� � � � � � � � � � � � ",
+      "generatedB" : "� � � � � � � � � � � � ",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-replacement-391401-1-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroMatrix",
+      "expectedA" : "gray",
+      "expectedB" : "gold",
+      "family" : "replacement",
+      "generatedA" : "gray",
+      "generatedB" : "gray",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-replacement-391401-1-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroState",
+      "expectedA" : "gray",
+      "expectedB" : "gold",
+      "family" : "replacement",
+      "generatedA" : "� � � � � � � � � � � � ",
+      "generatedB" : "� � � � � � � � � � � � ",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-replacement-391401-1-dynamic"
+    },
+    {
+      "condition" : "matchedStateExchange",
+      "expectedA" : "gri",
+      "expectedB" : "sarı",
+      "family" : "replacement",
+      "firstByteLogitDifference" : 14.266677856445312,
+      "generatedA" : "sarı",
+      "generatedB" : "gri",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-replacement-401401-0-dynamic"
+    },
+    {
+      "condition" : "zeroStateAtQuestion",
+      "expectedA" : "gri",
+      "expectedB" : "sarı",
+      "family" : "replacement",
+      "firstByteLogitDifference" : 0,
+      "generatedA" : "",
+      "generatedB" : "",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-replacement-401401-0-dynamic"
+    },
+    {
+      "bothCorrect" : true,
+      "condition" : "normal",
+      "expectedA" : "gri",
+      "expectedB" : "sarı",
+      "family" : "replacement",
+      "generatedA" : "gri",
+      "generatedB" : "sarı",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-replacement-401401-0-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroTemporal",
+      "expectedA" : "gri",
+      "expectedB" : "sarı",
+      "family" : "replacement",
+      "generatedA" : "� � � � � � � � � � � � ",
+      "generatedB" : "� � � � � � � � � � � � ",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-replacement-401401-0-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroMatrix",
+      "expectedA" : "gri",
+      "expectedB" : "sarı",
+      "family" : "replacement",
+      "generatedA" : "sarı",
+      "generatedB" : "sarı",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-replacement-401401-0-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroState",
+      "expectedA" : "gri",
+      "expectedB" : "sarı",
+      "family" : "replacement",
+      "generatedA" : "� � � � � � � � � � � � ",
+      "generatedB" : "� � � � � � � � � � � � ",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-replacement-401401-0-dynamic"
+    },
+    {
+      "condition" : "matchedStateExchange",
+      "expectedA" : "pembe",
+      "expectedB" : "mavi",
+      "family" : "replacement",
+      "firstByteLogitDifference" : 2.8774337768554688,
+      "generatedA" : "mavi",
+      "generatedB" : "mavi",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-replacement-401401-1-dynamic"
+    },
+    {
+      "condition" : "zeroStateAtQuestion",
+      "expectedA" : "pembe",
+      "expectedB" : "mavi",
+      "family" : "replacement",
+      "firstByteLogitDifference" : 0,
+      "generatedA" : "",
+      "generatedB" : "",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-replacement-401401-1-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "normal",
+      "expectedA" : "pembe",
+      "expectedB" : "mavi",
+      "family" : "replacement",
+      "generatedA" : "mavi",
+      "generatedB" : "mavi",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-replacement-401401-1-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroTemporal",
+      "expectedA" : "pembe",
+      "expectedB" : "mavi",
+      "family" : "replacement",
+      "generatedA" : "� � � � � � � � � � � � ",
+      "generatedB" : "� � � � � � � � � � � � ",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-replacement-401401-1-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroMatrix",
+      "expectedA" : "pembe",
+      "expectedB" : "mavi",
+      "family" : "replacement",
+      "generatedA" : "mavi",
+      "generatedB" : "mavi",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-replacement-401401-1-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroState",
+      "expectedA" : "pembe",
+      "expectedB" : "mavi",
+      "family" : "replacement",
+      "generatedA" : "� � � � � � � � � � � � ",
+      "generatedB" : "� � � � � � � � � � � � ",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-replacement-401401-1-dynamic"
+    },
+    {
+      "condition" : "matchedStateExchange",
+      "expectedA" : "gray",
+      "expectedB" : "gold",
+      "family" : "selectiveUpdate",
+      "firstByteLogitDifference" : 0.233856201171875,
+      "generatedA" : "gray",
+      "generatedB" : "gray",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-selectiveUpdate-591401-0-dynamic"
+    },
+    {
+      "condition" : "zeroStateAtQuestion",
+      "expectedA" : "gray",
+      "expectedB" : "gold",
+      "family" : "selectiveUpdate",
+      "firstByteLogitDifference" : 0,
+      "generatedA" : "",
+      "generatedB" : "",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-selectiveUpdate-591401-0-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "normal",
+      "expectedA" : "gray",
+      "expectedB" : "gold",
+      "family" : "selectiveUpdate",
+      "generatedA" : "gray",
+      "generatedB" : "gray",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-selectiveUpdate-591401-0-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroTemporal",
+      "expectedA" : "gray",
+      "expectedB" : "gold",
+      "family" : "selectiveUpdate",
+      "generatedA" : "� � � � � � � � � � � � ",
+      "generatedB" : "� � � � � � � � � � � � ",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-selectiveUpdate-591401-0-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroMatrix",
+      "expectedA" : "gray",
+      "expectedB" : "gold",
+      "family" : "selectiveUpdate",
+      "generatedA" : "gray",
+      "generatedB" : "gray",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-selectiveUpdate-591401-0-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroState",
+      "expectedA" : "gray",
+      "expectedB" : "gold",
+      "family" : "selectiveUpdate",
+      "generatedA" : "� � � � � � � � � � � � ",
+      "generatedB" : "� � � � � � � � � � � � ",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-selectiveUpdate-591401-0-dynamic"
+    },
+    {
+      "condition" : "matchedStateExchange",
+      "expectedA" : "gray",
+      "expectedB" : "gold",
+      "family" : "selectiveUpdate",
+      "firstByteLogitDifference" : 0.2326202392578125,
+      "generatedA" : "gold",
+      "generatedB" : "gold",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-selectiveUpdate-591401-1-dynamic"
+    },
+    {
+      "condition" : "zeroStateAtQuestion",
+      "expectedA" : "gray",
+      "expectedB" : "gold",
+      "family" : "selectiveUpdate",
+      "firstByteLogitDifference" : 0,
+      "generatedA" : "",
+      "generatedB" : "",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-selectiveUpdate-591401-1-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "normal",
+      "expectedA" : "gray",
+      "expectedB" : "gold",
+      "family" : "selectiveUpdate",
+      "generatedA" : "gold",
+      "generatedB" : "gold",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-selectiveUpdate-591401-1-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroTemporal",
+      "expectedA" : "gray",
+      "expectedB" : "gold",
+      "family" : "selectiveUpdate",
+      "generatedA" : "� � � � � � � � � � � � ",
+      "generatedB" : "� � � � � � � � � � � � ",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-selectiveUpdate-591401-1-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroMatrix",
+      "expectedA" : "gray",
+      "expectedB" : "gold",
+      "family" : "selectiveUpdate",
+      "generatedA" : "go",
+      "generatedB" : "go",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-selectiveUpdate-591401-1-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroState",
+      "expectedA" : "gray",
+      "expectedB" : "gold",
+      "family" : "selectiveUpdate",
+      "generatedA" : "� � � � � � � � � � � � ",
+      "generatedB" : "� � � � � � � � � � � � ",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-selectiveUpdate-591401-1-dynamic"
+    },
+    {
+      "condition" : "matchedStateExchange",
+      "expectedA" : "gri",
+      "expectedB" : "sarı",
+      "family" : "selectiveUpdate",
+      "firstByteLogitDifference" : 0.31982421875,
+      "generatedA" : "sarı",
+      "generatedB" : "sarı",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-selectiveUpdate-601401-0-dynamic"
+    },
+    {
+      "condition" : "zeroStateAtQuestion",
+      "expectedA" : "gri",
+      "expectedB" : "sarı",
+      "family" : "selectiveUpdate",
+      "firstByteLogitDifference" : 0,
+      "generatedA" : "",
+      "generatedB" : "",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-selectiveUpdate-601401-0-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "normal",
+      "expectedA" : "gri",
+      "expectedB" : "sarı",
+      "family" : "selectiveUpdate",
+      "generatedA" : "sarı",
+      "generatedB" : "sarı",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-selectiveUpdate-601401-0-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroTemporal",
+      "expectedA" : "gri",
+      "expectedB" : "sarı",
+      "family" : "selectiveUpdate",
+      "generatedA" : "� � � � � � � � � � � � ",
+      "generatedB" : "� � � � � � � � � � � � ",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-selectiveUpdate-601401-0-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroMatrix",
+      "expectedA" : "gri",
+      "expectedB" : "sarı",
+      "family" : "selectiveUpdate",
+      "generatedA" : "sarı",
+      "generatedB" : "sarı",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-selectiveUpdate-601401-0-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroState",
+      "expectedA" : "gri",
+      "expectedB" : "sarı",
+      "family" : "selectiveUpdate",
+      "generatedA" : "� � � � � � � � � � � � ",
+      "generatedB" : "� � � � � � � � � � � � ",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-selectiveUpdate-601401-0-dynamic"
+    },
+    {
+      "condition" : "matchedStateExchange",
+      "expectedA" : "pembe",
+      "expectedB" : "mavi",
+      "family" : "selectiveUpdate",
+      "firstByteLogitDifference" : 0.20049285888671875,
+      "generatedA" : "sarı",
+      "generatedB" : "sarı",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-selectiveUpdate-601401-1-dynamic"
+    },
+    {
+      "condition" : "zeroStateAtQuestion",
+      "expectedA" : "pembe",
+      "expectedB" : "mavi",
+      "family" : "selectiveUpdate",
+      "firstByteLogitDifference" : 0,
+      "generatedA" : "",
+      "generatedB" : "",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-selectiveUpdate-601401-1-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "normal",
+      "expectedA" : "pembe",
+      "expectedB" : "mavi",
+      "family" : "selectiveUpdate",
+      "generatedA" : "sarı",
+      "generatedB" : "sarı",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-selectiveUpdate-601401-1-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroTemporal",
+      "expectedA" : "pembe",
+      "expectedB" : "mavi",
+      "family" : "selectiveUpdate",
+      "generatedA" : "� � � � � � � � � � � � ",
+      "generatedB" : "� � � � � � � � � � � � ",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-selectiveUpdate-601401-1-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroMatrix",
+      "expectedA" : "pembe",
+      "expectedB" : "mavi",
+      "family" : "selectiveUpdate",
+      "generatedA" : "sarı",
+      "generatedB" : "sarı",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-selectiveUpdate-601401-1-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroState",
+      "expectedA" : "pembe",
+      "expectedB" : "mavi",
+      "family" : "selectiveUpdate",
+      "generatedA" : "� � � � � � � � � � � � ",
+      "generatedB" : "� � � � � � � � � � � � ",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-selectiveUpdate-601401-1-dynamic"
+    },
+    {
+      "condition" : "matchedStateExchange",
+      "expectedA" : "pink",
+      "expectedB" : "blue",
+      "family" : "correction",
+      "firstByteLogitDifference" : 1.3543853759765625,
+      "generatedA" : "pink",
+      "generatedB" : "pink",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-correction-791401-0-dynamic"
+    },
+    {
+      "condition" : "zeroStateAtQuestion",
+      "expectedA" : "pink",
+      "expectedB" : "blue",
+      "family" : "correction",
+      "firstByteLogitDifference" : 0,
+      "generatedA" : "",
+      "generatedB" : "",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-correction-791401-0-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "normal",
+      "expectedA" : "pink",
+      "expectedB" : "blue",
+      "family" : "correction",
+      "generatedA" : "pink",
+      "generatedB" : "pink",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-correction-791401-0-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroTemporal",
+      "expectedA" : "pink",
+      "expectedB" : "blue",
+      "family" : "correction",
+      "generatedA" : "� � � � � � � � � � � � ",
+      "generatedB" : "� � � � � � � � � � � � ",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-correction-791401-0-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroMatrix",
+      "expectedA" : "pink",
+      "expectedB" : "blue",
+      "family" : "correction",
+      "generatedA" : "pink",
+      "generatedB" : "pink",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-correction-791401-0-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroState",
+      "expectedA" : "pink",
+      "expectedB" : "blue",
+      "family" : "correction",
+      "generatedA" : "� � � � � � � � � � � � ",
+      "generatedB" : "� � � � � � � � � � � � ",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-correction-791401-0-dynamic"
+    },
+    {
+      "condition" : "matchedStateExchange",
+      "expectedA" : "pink",
+      "expectedB" : "blue",
+      "family" : "correction",
+      "firstByteLogitDifference" : 0.624542236328125,
+      "generatedA" : "pink",
+      "generatedB" : "pink",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-correction-791401-1-dynamic"
+    },
+    {
+      "condition" : "zeroStateAtQuestion",
+      "expectedA" : "pink",
+      "expectedB" : "blue",
+      "family" : "correction",
+      "firstByteLogitDifference" : 0,
+      "generatedA" : "",
+      "generatedB" : "",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-correction-791401-1-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "normal",
+      "expectedA" : "pink",
+      "expectedB" : "blue",
+      "family" : "correction",
+      "generatedA" : "pink",
+      "generatedB" : "pink",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-correction-791401-1-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroTemporal",
+      "expectedA" : "pink",
+      "expectedB" : "blue",
+      "family" : "correction",
+      "generatedA" : "� � � � � � � � � � � � ",
+      "generatedB" : "� � � � � � � � � � � � ",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-correction-791401-1-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroMatrix",
+      "expectedA" : "pink",
+      "expectedB" : "blue",
+      "family" : "correction",
+      "generatedA" : "pink",
+      "generatedB" : "pink",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-correction-791401-1-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroState",
+      "expectedA" : "pink",
+      "expectedB" : "blue",
+      "family" : "correction",
+      "generatedA" : "� � � � � � � � � � � � ",
+      "generatedB" : "� � � � � � � � � � � � ",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-correction-791401-1-dynamic"
+    },
+    {
+      "condition" : "matchedStateExchange",
+      "expectedA" : "gri",
+      "expectedB" : "sarı",
+      "family" : "correction",
+      "firstByteLogitDifference" : 11.79388427734375,
+      "generatedA" : "sarı",
+      "generatedB" : "gri",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-correction-801401-0-dynamic"
+    },
+    {
+      "condition" : "zeroStateAtQuestion",
+      "expectedA" : "gri",
+      "expectedB" : "sarı",
+      "family" : "correction",
+      "firstByteLogitDifference" : 0,
+      "generatedA" : "",
+      "generatedB" : "",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-correction-801401-0-dynamic"
+    },
+    {
+      "bothCorrect" : true,
+      "condition" : "normal",
+      "expectedA" : "gri",
+      "expectedB" : "sarı",
+      "family" : "correction",
+      "generatedA" : "gri",
+      "generatedB" : "sarı",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-correction-801401-0-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroTemporal",
+      "expectedA" : "gri",
+      "expectedB" : "sarı",
+      "family" : "correction",
+      "generatedA" : "� � � � � � � � � � � � ",
+      "generatedB" : "� � � � � � � � � � � � ",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-correction-801401-0-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroMatrix",
+      "expectedA" : "gri",
+      "expectedB" : "sarı",
+      "family" : "correction",
+      "generatedA" : "mavi",
+      "generatedB" : "sarı",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-correction-801401-0-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroState",
+      "expectedA" : "gri",
+      "expectedB" : "sarı",
+      "family" : "correction",
+      "generatedA" : "� � � � � � � � � � � � ",
+      "generatedB" : "� � � � � � � � � � � � ",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-correction-801401-0-dynamic"
+    },
+    {
+      "condition" : "matchedStateExchange",
+      "expectedA" : "pembe",
+      "expectedB" : "mavi",
+      "family" : "correction",
+      "firstByteLogitDifference" : 3.5428466796875,
+      "generatedA" : "mavi",
+      "generatedB" : "pembe",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-correction-801401-1-dynamic"
+    },
+    {
+      "condition" : "zeroStateAtQuestion",
+      "expectedA" : "pembe",
+      "expectedB" : "mavi",
+      "family" : "correction",
+      "firstByteLogitDifference" : 0,
+      "generatedA" : "",
+      "generatedB" : "",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-correction-801401-1-dynamic"
+    },
+    {
+      "bothCorrect" : true,
+      "condition" : "normal",
+      "expectedA" : "pembe",
+      "expectedB" : "mavi",
+      "family" : "correction",
+      "generatedA" : "pembe",
+      "generatedB" : "mavi",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-correction-801401-1-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroTemporal",
+      "expectedA" : "pembe",
+      "expectedB" : "mavi",
+      "family" : "correction",
+      "generatedA" : "� � � � � � � � � � � � ",
+      "generatedB" : "� � � � � � � � � � � � ",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-correction-801401-1-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroMatrix",
+      "expectedA" : "pembe",
+      "expectedB" : "mavi",
+      "family" : "correction",
+      "generatedA" : "mavi",
+      "generatedB" : "mavi",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-correction-801401-1-dynamic"
+    },
+    {
+      "bothCorrect" : false,
+      "condition" : "zeroState",
+      "expectedA" : "pembe",
+      "expectedB" : "mavi",
+      "family" : "correction",
+      "generatedA" : "� � � � � � � � � � � � ",
+      "generatedB" : "� � � � � � � � � � � � ",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-correction-801401-1-dynamic"
+    }
+  ],
+  "samplePairCount" : 16,
+  "seed" : 291302,
+  "stateBoundaries" : [
+    {
+      "boundary" : "afterEntity",
+      "family" : "basic",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-basic-291401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0,
+        "maxRawLogitDifference" : 0,
+        "sFast" : 0,
+        "sMid" : 0,
+        "sPhrase" : 0,
+        "sSlow" : 0,
+        "sUltra" : 0
+      }
+    },
+    {
+      "boundary" : "afterAttribute",
+      "family" : "basic",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-basic-291401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.71541566592270778,
+        "maxRawLogitDifference" : 138.26001739501953,
+        "sFast" : 0.650192220389048,
+        "sMid" : 0.70357168100761247,
+        "sPhrase" : 0.10281979765196345,
+        "sSlow" : 0.55334356736958423,
+        "sUltra" : 0.2316951418511134
+      }
+    },
+    {
+      "boundary" : "afterOtherEntity",
+      "family" : "basic",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-basic-291401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.0025858289814606294,
+        "maxRawLogitDifference" : 26.2037353515625,
+        "sFast" : 0.0013367979853247795,
+        "sMid" : 0.021658552823122824,
+        "sPhrase" : 0.011404419675585782,
+        "sSlow" : 0.047032705654134775,
+        "sUltra" : 0.072783143689207602
+      }
+    },
+    {
+      "boundary" : "afterLastAttributeOrUpdate",
+      "family" : "basic",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-basic-291401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.71541566607421447,
+        "maxRawLogitDifference" : 144.3017578125,
+        "sFast" : 0.65044776544810845,
+        "sMid" : 0.70343541843348445,
+        "sPhrase" : 0.10349300875660529,
+        "sSlow" : 0.53232091439177709,
+        "sUltra" : 0.22859683300899694
+      }
+    },
+    {
+      "boundary" : "afterContext",
+      "family" : "basic",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-basic-291401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.26720575900084553,
+        "maxRawLogitDifference" : 38.139328002929688,
+        "sFast" : 0.21783410451469779,
+        "sMid" : 0.17204725193233864,
+        "sPhrase" : 0.051288639508189474,
+        "sSlow" : 0.24050318708338336,
+        "sUltra" : 0.14220591880695163
+      }
+    },
+    {
+      "boundary" : "answerBoundary",
+      "family" : "basic",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-basic-291401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0,
+        "maxRawLogitDifference" : 0.7769317626953125,
+        "sFast" : 0,
+        "sMid" : 0,
+        "sPhrase" : 0.00018409854402869381,
+        "sSlow" : 0.00021658995088992685,
+        "sUltra" : 0.013717972013392929
+      }
+    },
+    {
+      "boundary" : "withinAAfterOtherEntity",
+      "family" : "basic",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-basic-291401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.69700033049332244,
+        "maxRawLogitDifference" : 53.0067138671875,
+        "sFast" : 0.67908899241254739,
+        "sMid" : 0.67966085783649288,
+        "sPhrase" : 0.093361747108672122,
+        "sSlow" : 0.62942096776167167,
+        "sUltra" : 0.23753380405609151
+      }
+    },
+    {
+      "boundary" : "withinBAfterOtherEntity",
+      "family" : "basic",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-basic-291401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.66170645230392122,
+        "maxRawLogitDifference" : 142.17205810546875,
+        "sFast" : 0.75321786681380876,
+        "sMid" : 0.72511939944034354,
+        "sPhrase" : 0.10591042183368857,
+        "sSlow" : 0.65332660227911399,
+        "sUltra" : 0.26883012760603353
+      }
+    },
+    {
+      "boundary" : "afterEntity",
+      "family" : "basic",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-basic-291401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 8.2920803100845334e-07,
+        "maxRawLogitDifference" : 5.24517822265625,
+        "sFast" : 3.0000507639758745e-05,
+        "sMid" : 3.7616188372784927e-05,
+        "sPhrase" : 0.0012525121493011451,
+        "sSlow" : 0.016742189986843108,
+        "sUltra" : 0.037880763001679224
+      }
+    },
+    {
+      "boundary" : "afterAttribute",
+      "family" : "basic",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-basic-291401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.7027229020797906,
+        "maxRawLogitDifference" : 108.31674194335938,
+        "sFast" : 0.61667119089974642,
+        "sMid" : 0.61920836805522839,
+        "sPhrase" : 0.097122553600456199,
+        "sSlow" : 0.6473936009117498,
+        "sUltra" : 0.22703167778514088
+      }
+    },
+    {
+      "boundary" : "afterOtherEntity",
+      "family" : "basic",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-basic-291401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0,
+        "maxRawLogitDifference" : 0,
+        "sFast" : 0,
+        "sMid" : 0,
+        "sPhrase" : 0,
+        "sSlow" : 0,
+        "sUltra" : 0
+      }
+    },
+    {
+      "boundary" : "afterLastAttributeOrUpdate",
+      "family" : "basic",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-basic-291401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.7027237715748621,
+        "maxRawLogitDifference" : 120.60671997070312,
+        "sFast" : 0.61702616732942517,
+        "sMid" : 0.61927948220597817,
+        "sPhrase" : 0.096705988461755724,
+        "sSlow" : 0.64763687833090111,
+        "sUltra" : 0.22217471599720454
+      }
+    },
+    {
+      "boundary" : "afterContext",
+      "family" : "basic",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-basic-291401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.31943783037876844,
+        "maxRawLogitDifference" : 15.030441284179688,
+        "sFast" : 0.28285165102445953,
+        "sMid" : 0.27391610417161794,
+        "sPhrase" : 0.03608504465195151,
+        "sSlow" : 0.18120622321305693,
+        "sUltra" : 0.10510229631425591
+      }
+    },
+    {
+      "boundary" : "answerBoundary",
+      "family" : "basic",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-basic-291401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0,
+        "maxRawLogitDifference" : 0.87459564208984375,
+        "sFast" : 0,
+        "sMid" : 0,
+        "sPhrase" : 0.00050008839280085975,
+        "sSlow" : 0.00042989161008777501,
+        "sUltra" : 0.0082815005655620267
+      }
+    },
+    {
+      "boundary" : "withinAAfterOtherEntity",
+      "family" : "basic",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-basic-291401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.69980449591338523,
+        "maxRawLogitDifference" : 150.02763366699219,
+        "sFast" : 0.71271041995833107,
+        "sMid" : 0.68711189989864763,
+        "sPhrase" : 0.09371236430350588,
+        "sSlow" : 0.62915629644944737,
+        "sUltra" : 0.23882281261881211
+      }
+    },
+    {
+      "boundary" : "withinBAfterOtherEntity",
+      "family" : "basic",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-basic-291401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.70750143426727197,
+        "maxRawLogitDifference" : 121.66084289550781,
+        "sFast" : 0.72547231016384639,
+        "sMid" : 0.76045525871211705,
+        "sPhrase" : 0.10999358078342161,
+        "sSlow" : 0.69596474366811323,
+        "sUltra" : 0.29327309873993573
+      }
+    },
+    {
+      "boundary" : "afterEntity",
+      "family" : "basic",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-basic-301401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0,
+        "maxRawLogitDifference" : 0,
+        "sFast" : 0,
+        "sMid" : 0,
+        "sPhrase" : 0,
+        "sSlow" : 0,
+        "sUltra" : 0
+      }
+    },
+    {
+      "boundary" : "afterAttribute",
+      "family" : "basic",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-basic-301401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.69986292139889394,
+        "maxRawLogitDifference" : 146.39407348632812,
+        "sFast" : 0.70399076457995746,
+        "sMid" : 0.65954039521024577,
+        "sPhrase" : 0.10835517531974631,
+        "sSlow" : 0.64846903597223149,
+        "sUltra" : 0.2710593373762375
+      }
+    },
+    {
+      "boundary" : "afterOtherEntity",
+      "family" : "basic",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-basic-301401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.0091819937581213481,
+        "maxRawLogitDifference" : 40.346435546875,
+        "sFast" : 0.010863782485405652,
+        "sMid" : 0.035724907047219583,
+        "sPhrase" : 0.01892584562261853,
+        "sSlow" : 0.042704104259786144,
+        "sUltra" : 0.10238601856762879
+      }
+    },
+    {
+      "boundary" : "afterLastAttributeOrUpdate",
+      "family" : "basic",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-basic-301401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.69986292139218054,
+        "maxRawLogitDifference" : 158.73275756835938,
+        "sFast" : 0.7039908087198844,
+        "sMid" : 0.65954063351153769,
+        "sPhrase" : 0.10868646905053109,
+        "sSlow" : 0.64733527761722687,
+        "sUltra" : 0.27110968697461213
+      }
+    },
+    {
+      "boundary" : "afterContext",
+      "family" : "basic",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-basic-301401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.29109188401394015,
+        "maxRawLogitDifference" : 116.31582641601562,
+        "sFast" : 0.43594402803964044,
+        "sMid" : 0.31555950348922779,
+        "sPhrase" : 0.05766923755461998,
+        "sSlow" : 0.37415272930122989,
+        "sUltra" : 0.17294112318754978
+      }
+    },
+    {
+      "boundary" : "answerBoundary",
+      "family" : "basic",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-basic-301401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0,
+        "maxRawLogitDifference" : 0.7075958251953125,
+        "sFast" : 0,
+        "sMid" : 0,
+        "sPhrase" : 0.00067401659975732436,
+        "sSlow" : 0.00049097669932829586,
+        "sUltra" : 0.011611655693725662
+      }
+    },
+    {
+      "boundary" : "withinAAfterOtherEntity",
+      "family" : "basic",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-basic-301401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.70487538781240289,
+        "maxRawLogitDifference" : 65.901433944702148,
+        "sFast" : 0.68848545799975414,
+        "sMid" : 0.71614005661354874,
+        "sPhrase" : 0.10708209323321891,
+        "sSlow" : 0.70094392219792101,
+        "sUltra" : 0.30512553034797218
+      }
+    },
+    {
+      "boundary" : "withinBAfterOtherEntity",
+      "family" : "basic",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-basic-301401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.55518105490944536,
+        "maxRawLogitDifference" : 152.67251586914062,
+        "sFast" : 0.54362934944718921,
+        "sMid" : 0.66494471168503533,
+        "sPhrase" : 0.098727427323222566,
+        "sSlow" : 0.60752084600897882,
+        "sUltra" : 0.2256141821331025
+      }
+    },
+    {
+      "boundary" : "afterEntity",
+      "family" : "basic",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-basic-301401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.0014875327871583628,
+        "maxRawLogitDifference" : 15.691879272460938,
+        "sFast" : 0.0050609217790917715,
+        "sMid" : 0.015136361111099322,
+        "sPhrase" : 0.016516837787667004,
+        "sSlow" : 0.12203232053332669,
+        "sUltra" : 0.13374935371612995
+      }
+    },
+    {
+      "boundary" : "afterAttribute",
+      "family" : "basic",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-basic-301401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.69974055020371939,
+        "maxRawLogitDifference" : 179.3524169921875,
+        "sFast" : 0.70351686124485802,
+        "sMid" : 0.66051349300445461,
+        "sPhrase" : 0.10718976809015578,
+        "sSlow" : 0.65247741576919405,
+        "sUltra" : 0.28634046987467676
+      }
+    },
+    {
+      "boundary" : "afterOtherEntity",
+      "family" : "basic",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-basic-301401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0,
+        "maxRawLogitDifference" : 0,
+        "sFast" : 0,
+        "sMid" : 0,
+        "sPhrase" : 0,
+        "sSlow" : 0,
+        "sUltra" : 0
+      }
+    },
+    {
+      "boundary" : "afterLastAttributeOrUpdate",
+      "family" : "basic",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-basic-301401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.6997405502368359,
+        "maxRawLogitDifference" : 171.049560546875,
+        "sFast" : 0.70351686151304127,
+        "sMid" : 0.66051348794111764,
+        "sPhrase" : 0.10796810488656122,
+        "sSlow" : 0.65377411598742929,
+        "sUltra" : 0.28328330073750108
+      }
+    },
+    {
+      "boundary" : "afterContext",
+      "family" : "basic",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-basic-301401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.29110921764031211,
+        "maxRawLogitDifference" : 60.97833251953125,
+        "sFast" : 0.44014069415213969,
+        "sMid" : 0.32665784077528803,
+        "sPhrase" : 0.056803813722328164,
+        "sSlow" : 0.3898949691785758,
+        "sUltra" : 0.20032430714353491
+      }
+    },
+    {
+      "boundary" : "answerBoundary",
+      "family" : "basic",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-basic-301401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0,
+        "maxRawLogitDifference" : 2.1238327026367188,
+        "sFast" : 0,
+        "sMid" : 0,
+        "sPhrase" : 0.00053126317065024277,
+        "sSlow" : 0.00045485694938740697,
+        "sUltra" : 0.038661080937551898
+      }
+    },
+    {
+      "boundary" : "withinAAfterOtherEntity",
+      "family" : "basic",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-basic-301401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.70364521629189813,
+        "maxRawLogitDifference" : 138.84490966796875,
+        "sFast" : 0.64022477549230539,
+        "sMid" : 0.73558269933446685,
+        "sPhrase" : 0.15927630750791105,
+        "sSlow" : 0.6825549309090827,
+        "sUltra" : 0.33550354292341883
+      }
+    },
+    {
+      "boundary" : "withinBAfterOtherEntity",
+      "family" : "basic",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-basic-301401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.68102780012679598,
+        "maxRawLogitDifference" : 106.16294860839844,
+        "sFast" : 0.68775279739934847,
+        "sMid" : 0.68983176434154669,
+        "sPhrase" : 0.14766652608344505,
+        "sSlow" : 0.67171031631974953,
+        "sUltra" : 0.35879044914523117
+      }
+    },
+    {
+      "boundary" : "afterEntity",
+      "family" : "replacement",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-replacement-391401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0,
+        "maxRawLogitDifference" : 0,
+        "sFast" : 0,
+        "sMid" : 0,
+        "sPhrase" : 0,
+        "sSlow" : 0,
+        "sUltra" : 0
+      }
+    },
+    {
+      "boundary" : "afterAttribute",
+      "family" : "replacement",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-replacement-391401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.71541566137065571,
+        "maxRawLogitDifference" : 131.87440872192383,
+        "sFast" : 0.65069542872736419,
+        "sMid" : 0.70328831866470076,
+        "sPhrase" : 0.10256672252565735,
+        "sSlow" : 0.55676828203466366,
+        "sUltra" : 0.23345869728709415
+      }
+    },
+    {
+      "boundary" : "afterLastAttributeOrUpdate",
+      "family" : "replacement",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-replacement-391401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.71567508375267608,
+        "maxRawLogitDifference" : 200.41157531738281,
+        "sFast" : 0.65063877303774731,
+        "sMid" : 0.69832521359301059,
+        "sPhrase" : 0.10112638601454248,
+        "sSlow" : 0.57725211286316436,
+        "sUltra" : 0.24347763078434551
+      }
+    },
+    {
+      "boundary" : "afterContext",
+      "family" : "replacement",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-replacement-391401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.26744732044269237,
+        "maxRawLogitDifference" : 56.2952880859375,
+        "sFast" : 0.21610963332540772,
+        "sMid" : 0.18743158780894498,
+        "sPhrase" : 0.050142513475930586,
+        "sSlow" : 0.22430482386887735,
+        "sUltra" : 0.16280082260638465
+      }
+    },
+    {
+      "boundary" : "answerBoundary",
+      "family" : "replacement",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-replacement-391401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0,
+        "maxRawLogitDifference" : 1.2004661560058594,
+        "sFast" : 0,
+        "sMid" : 0,
+        "sPhrase" : 0.00016490502385238163,
+        "sSlow" : 0.00023661999729681783,
+        "sUltra" : 0.041332898624214243
+      }
+    },
+    {
+      "boundary" : "withinAAfterUpdate",
+      "family" : "replacement",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-replacement-391401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.71576252348751501,
+        "maxRawLogitDifference" : 145.08157348632812,
+        "sFast" : 0.65118428823939911,
+        "sMid" : 0.70232146677344387,
+        "sPhrase" : 0.10322890814834328,
+        "sSlow" : 0.61305895898960905,
+        "sUltra" : 0.25736806095230846
+      }
+    },
+    {
+      "boundary" : "withinBAfterUpdate",
+      "family" : "replacement",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-replacement-391401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.7153539634643582,
+        "maxRawLogitDifference" : 187.20441055297852,
+        "sFast" : 0.65015153926422375,
+        "sMid" : 0.69977570930018884,
+        "sPhrase" : 0.10285488343701844,
+        "sSlow" : 0.62261535835883253,
+        "sUltra" : 0.28462505683414197
+      }
+    },
+    {
+      "boundary" : "afterEntity",
+      "family" : "replacement",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-replacement-391401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0,
+        "maxRawLogitDifference" : 0,
+        "sFast" : 0,
+        "sMid" : 0,
+        "sPhrase" : 0,
+        "sSlow" : 0,
+        "sUltra" : 0
+      }
+    },
+    {
+      "boundary" : "afterAttribute",
+      "family" : "replacement",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-replacement-391401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.70272369632360321,
+        "maxRawLogitDifference" : 120.94253540039062,
+        "sFast" : 0.61672508544585991,
+        "sMid" : 0.61929770921400062,
+        "sPhrase" : 0.096760572963792188,
+        "sSlow" : 0.63458670788944527,
+        "sUltra" : 0.22455787517677755
+      }
+    },
+    {
+      "boundary" : "afterLastAttributeOrUpdate",
+      "family" : "replacement",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-replacement-391401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.70272369634203646,
+        "maxRawLogitDifference" : 125.59109497070312,
+        "sFast" : 0.61672464135399285,
+        "sMid" : 0.61929794635676549,
+        "sPhrase" : 0.096759139523442256,
+        "sSlow" : 0.6235651840454991,
+        "sUltra" : 0.22343735563786365
+      }
+    },
+    {
+      "boundary" : "afterContext",
+      "family" : "replacement",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-replacement-391401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.31943713709560972,
+        "maxRawLogitDifference" : 17.884178161621094,
+        "sFast" : 0.28279613705393086,
+        "sMid" : 0.27414889713603863,
+        "sPhrase" : 0.036271692578161721,
+        "sSlow" : 0.16661149028430738,
+        "sUltra" : 0.10988549373684608
+      }
+    },
+    {
+      "boundary" : "answerBoundary",
+      "family" : "replacement",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-replacement-391401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0,
+        "maxRawLogitDifference" : 0.5657501220703125,
+        "sFast" : 0,
+        "sMid" : 0,
+        "sPhrase" : 0.00021378023544947557,
+        "sSlow" : 0.00024042047265011824,
+        "sUltra" : 0.0091317692265269462
+      }
+    },
+    {
+      "boundary" : "withinAAfterUpdate",
+      "family" : "replacement",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-replacement-391401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.70272369632199561,
+        "maxRawLogitDifference" : 132.95419311523438,
+        "sFast" : 0.61672475333750509,
+        "sMid" : 0.61929738595342732,
+        "sPhrase" : 0.097489575936074171,
+        "sSlow" : 0.62791638489955026,
+        "sUltra" : 0.23327847073481064
+      }
+    },
+    {
+      "boundary" : "withinBAfterUpdate",
+      "family" : "replacement",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-replacement-391401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.70272369633839515,
+        "maxRawLogitDifference" : 113.57943725585938,
+        "sFast" : 0.61672497839449358,
+        "sMid" : 0.61929826324032655,
+        "sPhrase" : 0.097518394642360895,
+        "sSlow" : 0.63142591744288024,
+        "sUltra" : 0.2329831803992691
+      }
+    },
+    {
+      "boundary" : "afterEntity",
+      "family" : "replacement",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-replacement-401401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0,
+        "maxRawLogitDifference" : 0,
+        "sFast" : 0,
+        "sMid" : 0,
+        "sPhrase" : 0,
+        "sSlow" : 0,
+        "sUltra" : 0
+      }
+    },
+    {
+      "boundary" : "afterAttribute",
+      "family" : "replacement",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-replacement-401401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.56745718879632623,
+        "maxRawLogitDifference" : 37.240058898925781,
+        "sFast" : 0.701576241663601,
+        "sMid" : 0.60590713664032747,
+        "sPhrase" : 0.090655314075965748,
+        "sSlow" : 0.60822162175151229,
+        "sUltra" : 0.25513779068914438
+      }
+    },
+    {
+      "boundary" : "afterLastAttributeOrUpdate",
+      "family" : "replacement",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-replacement-401401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.56762566662263703,
+        "maxRawLogitDifference" : 42.689788818359375,
+        "sFast" : 0.70208691992117656,
+        "sMid" : 0.60653681595299636,
+        "sPhrase" : 0.089568460386752743,
+        "sSlow" : 0.62610291394145667,
+        "sUltra" : 0.21816180882632424
+      }
+    },
+    {
+      "boundary" : "afterContext",
+      "family" : "replacement",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-replacement-401401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.23776030659384914,
+        "maxRawLogitDifference" : 47.341854095458984,
+        "sFast" : 0.23957109867528548,
+        "sMid" : 0.14642109797111438,
+        "sPhrase" : 0.048423897752052344,
+        "sSlow" : 0.38098785912823513,
+        "sUltra" : 0.17419629362847625
+      }
+    },
+    {
+      "boundary" : "answerBoundary",
+      "family" : "replacement",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-replacement-401401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0,
+        "maxRawLogitDifference" : 14.266677856445312,
+        "sFast" : 0,
+        "sMid" : 0,
+        "sPhrase" : 0.00065859092004446989,
+        "sSlow" : 0.00020821398510395759,
+        "sUltra" : 0.08127023935918222
+      }
+    },
+    {
+      "boundary" : "withinAAfterUpdate",
+      "family" : "replacement",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-replacement-401401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.56647810057540526,
+        "maxRawLogitDifference" : 60.639938354492188,
+        "sFast" : 0.70137695796687294,
+        "sMid" : 0.6059100135262514,
+        "sPhrase" : 0.089868669845379459,
+        "sSlow" : 0.61727695709130748,
+        "sUltra" : 0.22554123622787331
+      }
+    },
+    {
+      "boundary" : "withinBAfterUpdate",
+      "family" : "replacement",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-replacement-401401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.56864453103215939,
+        "maxRawLogitDifference" : 36.175195693969727,
+        "sFast" : 0.70247361344729464,
+        "sMid" : 0.60755430512753994,
+        "sPhrase" : 0.096109951791971002,
+        "sSlow" : 0.62009488035250693,
+        "sUltra" : 0.30384912764529731
+      }
+    },
+    {
+      "boundary" : "afterEntity",
+      "family" : "replacement",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-replacement-401401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0,
+        "maxRawLogitDifference" : 0,
+        "sFast" : 0,
+        "sMid" : 0,
+        "sPhrase" : 0,
+        "sSlow" : 0,
+        "sUltra" : 0
+      }
+    },
+    {
+      "boundary" : "afterAttribute",
+      "family" : "replacement",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-replacement-401401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.69974055022286985,
+        "maxRawLogitDifference" : 182.38687133789062,
+        "sFast" : 0.70351686086232923,
+        "sMid" : 0.66051349701573925,
+        "sPhrase" : 0.1071872806946204,
+        "sSlow" : 0.65362832158037942,
+        "sUltra" : 0.28734822141085614
+      }
+    },
+    {
+      "boundary" : "afterLastAttributeOrUpdate",
+      "family" : "replacement",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-replacement-401401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.69974055021908577,
+        "maxRawLogitDifference" : 186.37979125976562,
+        "sFast" : 0.70351686087209286,
+        "sMid" : 0.66051355139425916,
+        "sPhrase" : 0.10785192131241432,
+        "sSlow" : 0.65353105083583884,
+        "sUltra" : 0.28686570598313899
+      }
+    },
+    {
+      "boundary" : "afterContext",
+      "family" : "replacement",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-replacement-401401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.2911092175546508,
+        "maxRawLogitDifference" : 61.180984497070312,
+        "sFast" : 0.44014069418367396,
+        "sMid" : 0.32665786472118075,
+        "sPhrase" : 0.056801798619833345,
+        "sSlow" : 0.39096534997308741,
+        "sUltra" : 0.20729550794662285
+      }
+    },
+    {
+      "boundary" : "answerBoundary",
+      "family" : "replacement",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-replacement-401401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0,
+        "maxRawLogitDifference" : 2.8774337768554688,
+        "sFast" : 0,
+        "sMid" : 0,
+        "sPhrase" : 0.00072957660089713111,
+        "sSlow" : 0.00066101096432931092,
+        "sUltra" : 0.047316777772713883
+      }
+    },
+    {
+      "boundary" : "withinAAfterUpdate",
+      "family" : "replacement",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-replacement-401401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.69974055022294723,
+        "maxRawLogitDifference" : 166.93890380859375,
+        "sFast" : 0.70351686086700183,
+        "sMid" : 0.66051352578165379,
+        "sPhrase" : 0.1116440308228256,
+        "sSlow" : 0.65367795119266681,
+        "sUltra" : 0.2997059988804327
+      }
+    },
+    {
+      "boundary" : "withinBAfterUpdate",
+      "family" : "replacement",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-replacement-401401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.6997405502150108,
+        "maxRawLogitDifference" : 201.8277587890625,
+        "sFast" : 0.70351686086742038,
+        "sMid" : 0.66051352229008498,
+        "sPhrase" : 0.10839222189441293,
+        "sSlow" : 0.6540004493752406,
+        "sUltra" : 0.29860562926708328
+      }
+    },
+    {
+      "boundary" : "afterEntity",
+      "family" : "selectiveUpdate",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-selectiveUpdate-591401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.0066003211898985831,
+        "maxRawLogitDifference" : 38.310577392578125,
+        "sFast" : 0.010294618085133315,
+        "sMid" : 0.028859204341637183,
+        "sPhrase" : 0.010778402509520255,
+        "sSlow" : 0.15973679338236116,
+        "sUltra" : 0.080299890626889969
+      }
+    },
+    {
+      "boundary" : "afterAttribute",
+      "family" : "selectiveUpdate",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-selectiveUpdate-591401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.70272310021949946,
+        "maxRawLogitDifference" : 138.00961303710938,
+        "sFast" : 0.61654339175087802,
+        "sMid" : 0.61893260755704638,
+        "sPhrase" : 0.096539571369964855,
+        "sSlow" : 0.63857907853861928,
+        "sUltra" : 0.23171618665577137
+      }
+    },
+    {
+      "boundary" : "afterOtherEntity",
+      "family" : "selectiveUpdate",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-selectiveUpdate-591401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0,
+        "maxRawLogitDifference" : 0,
+        "sFast" : 0,
+        "sMid" : 0,
+        "sPhrase" : 0,
+        "sSlow" : 0,
+        "sUltra" : 0
+      }
+    },
+    {
+      "boundary" : "afterLastAttributeOrUpdate",
+      "family" : "selectiveUpdate",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-selectiveUpdate-591401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 5.4412404512758561e-09,
+        "maxRawLogitDifference" : 2.0119743347167969,
+        "sFast" : 2.817860348924987e-06,
+        "sMid" : 1.0204713840181697e-05,
+        "sPhrase" : 0.00070115954178068241,
+        "sSlow" : 0.0050088906649555162,
+        "sUltra" : 0.016374601317818423
+      }
+    },
+    {
+      "boundary" : "afterContext",
+      "family" : "selectiveUpdate",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-selectiveUpdate-591401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 4.360199228509653e-09,
+        "maxRawLogitDifference" : 1.074127197265625,
+        "sFast" : 6.1919444726847992e-07,
+        "sMid" : 7.6019354361169441e-06,
+        "sPhrase" : 0.00019650193854411815,
+        "sSlow" : 0.0039506645571466183,
+        "sUltra" : 0.016971420280902001
+      }
+    },
+    {
+      "boundary" : "answerBoundary",
+      "family" : "selectiveUpdate",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-selectiveUpdate-591401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0,
+        "maxRawLogitDifference" : 0.233856201171875,
+        "sFast" : 0,
+        "sMid" : 0,
+        "sPhrase" : 7.2771456052212851e-05,
+        "sSlow" : 0.00010638114049415924,
+        "sUltra" : 0.0053530733426821213
+      }
+    },
+    {
+      "boundary" : "withinAAfterOtherEntity",
+      "family" : "selectiveUpdate",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-selectiveUpdate-591401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.7002610618266214,
+        "maxRawLogitDifference" : 71.032333374023438,
+        "sFast" : 0.69425588453843101,
+        "sMid" : 0.71339425992041849,
+        "sPhrase" : 0.11183568292117729,
+        "sSlow" : 0.71467850486841866,
+        "sUltra" : 0.38155333312650985
+      }
+    },
+    {
+      "boundary" : "withinAAfterUpdate",
+      "family" : "selectiveUpdate",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-selectiveUpdate-591401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.71383694276435383,
+        "maxRawLogitDifference" : 234.0194091796875,
+        "sFast" : 0.67283772161814914,
+        "sMid" : 0.68310519977812767,
+        "sPhrase" : 0.098043540074147756,
+        "sSlow" : 0.61615473530703069,
+        "sUltra" : 0.31561168437702408
+      }
+    },
+    {
+      "boundary" : "withinBAfterOtherEntity",
+      "family" : "selectiveUpdate",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-selectiveUpdate-591401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.64181309790630536,
+        "maxRawLogitDifference" : 73.3482666015625,
+        "sFast" : 0.58942319840037638,
+        "sMid" : 0.74390513257365132,
+        "sPhrase" : 0.11139484453868519,
+        "sSlow" : 0.63263456013396435,
+        "sUltra" : 0.37099138830945599
+      }
+    },
+    {
+      "boundary" : "withinBAfterUpdate",
+      "family" : "selectiveUpdate",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-selectiveUpdate-591401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.69267106849225357,
+        "maxRawLogitDifference" : 248.58921813964844,
+        "sFast" : 0.62113162536969613,
+        "sMid" : 0.66725704725470891,
+        "sPhrase" : 0.10523133526345879,
+        "sSlow" : 0.61664536487925348,
+        "sUltra" : 0.30757071631974642
+      }
+    },
+    {
+      "boundary" : "afterEntity",
+      "family" : "selectiveUpdate",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-selectiveUpdate-591401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 7.8919518542971771e-07,
+        "maxRawLogitDifference" : 4.2573165893554688,
+        "sFast" : 3.7357774452131848e-06,
+        "sMid" : 1.2282797617181435e-05,
+        "sPhrase" : 0.001299384159906091,
+        "sSlow" : 0.017129099465335029,
+        "sUltra" : 0.040781004053944032
+      }
+    },
+    {
+      "boundary" : "afterAttribute",
+      "family" : "selectiveUpdate",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-selectiveUpdate-591401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.7027229849218225,
+        "maxRawLogitDifference" : 135.12088012695312,
+        "sFast" : 0.61698111991238347,
+        "sMid" : 0.61931012652220074,
+        "sPhrase" : 0.096623206928897323,
+        "sSlow" : 0.64657402113912477,
+        "sUltra" : 0.23032119344721833
+      }
+    },
+    {
+      "boundary" : "afterOtherEntity",
+      "family" : "selectiveUpdate",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-selectiveUpdate-591401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0,
+        "maxRawLogitDifference" : 0,
+        "sFast" : 0,
+        "sMid" : 0,
+        "sPhrase" : 0,
+        "sSlow" : 0,
+        "sUltra" : 0
+      }
+    },
+    {
+      "boundary" : "afterLastAttributeOrUpdate",
+      "family" : "selectiveUpdate",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-selectiveUpdate-591401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 1.5075250108098954e-09,
+        "maxRawLogitDifference" : 1.1013641357421875,
+        "sFast" : 5.3327857628964987e-08,
+        "sMid" : 9.7345213670333081e-08,
+        "sPhrase" : 0.00063710946818591936,
+        "sSlow" : 0.0060060415936853077,
+        "sUltra" : 0.012516810869859759
+      }
+    },
+    {
+      "boundary" : "afterContext",
+      "family" : "selectiveUpdate",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-selectiveUpdate-591401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 1.6076479055450111e-09,
+        "maxRawLogitDifference" : 1.0067291259765625,
+        "sFast" : 4.3619144598378539e-08,
+        "sMid" : 6.2384317570041219e-08,
+        "sPhrase" : 0.00038606271732123491,
+        "sSlow" : 0.0080448409073971636,
+        "sUltra" : 0.011878983917636053
+      }
+    },
+    {
+      "boundary" : "answerBoundary",
+      "family" : "selectiveUpdate",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-selectiveUpdate-591401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0,
+        "maxRawLogitDifference" : 0.2326202392578125,
+        "sFast" : 0,
+        "sMid" : 0,
+        "sPhrase" : 0.00030366621043599964,
+        "sSlow" : 0.0002264293433658124,
+        "sUltra" : 0.0053260496644599543
+      }
+    },
+    {
+      "boundary" : "withinAAfterOtherEntity",
+      "family" : "selectiveUpdate",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-selectiveUpdate-591401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.61004856519268336,
+        "maxRawLogitDifference" : 98.057449340820312,
+        "sFast" : 0.69171289638523481,
+        "sMid" : 0.67097353603456544,
+        "sPhrase" : 0.099346629006030918,
+        "sSlow" : 0.64086770971920903,
+        "sUltra" : 0.24366417860497208
+      }
+    },
+    {
+      "boundary" : "withinAAfterUpdate",
+      "family" : "selectiveUpdate",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-selectiveUpdate-591401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.71357771824612892,
+        "maxRawLogitDifference" : 212.64785766601562,
+        "sFast" : 0.67316613344587228,
+        "sMid" : 0.6882512160424572,
+        "sPhrase" : 0.098967392669371698,
+        "sSlow" : 0.63239659214708377,
+        "sUltra" : 0.30600475487065348
+      }
+    },
+    {
+      "boundary" : "withinBAfterOtherEntity",
+      "family" : "selectiveUpdate",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-selectiveUpdate-591401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.63758397293907232,
+        "maxRawLogitDifference" : 183.42095947265625,
+        "sFast" : 0.67718379223153469,
+        "sMid" : 0.69745641560075966,
+        "sPhrase" : 0.11006632922965641,
+        "sSlow" : 0.6876491943428501,
+        "sUltra" : 0.25622335620689229
+      }
+    },
+    {
+      "boundary" : "withinBAfterUpdate",
+      "family" : "selectiveUpdate",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-selectiveUpdate-591401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.69307329799546502,
+        "maxRawLogitDifference" : 198.27970886230469,
+        "sFast" : 0.62206656155691342,
+        "sMid" : 0.67105220422398271,
+        "sPhrase" : 0.10650200659226891,
+        "sSlow" : 0.62263983722474392,
+        "sUltra" : 0.31959786044925509
+      }
+    },
+    {
+      "boundary" : "afterEntity",
+      "family" : "selectiveUpdate",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-selectiveUpdate-601401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.0062112933447712329,
+        "maxRawLogitDifference" : 31.832962036132812,
+        "sFast" : 0.015919293644298189,
+        "sMid" : 0.012887310960613104,
+        "sPhrase" : 0.012055892594367748,
+        "sSlow" : 0.090667645032511249,
+        "sUltra" : 0.13482582372423654
+      }
+    },
+    {
+      "boundary" : "afterAttribute",
+      "family" : "selectiveUpdate",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-selectiveUpdate-601401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.56745718645948851,
+        "maxRawLogitDifference" : 39.964439392089844,
+        "sFast" : 0.70157621443965434,
+        "sMid" : 0.60590709072867632,
+        "sPhrase" : 0.090644102036765178,
+        "sSlow" : 0.60802490063632808,
+        "sUltra" : 0.24433425347527765
+      }
+    },
+    {
+      "boundary" : "afterOtherEntity",
+      "family" : "selectiveUpdate",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-selectiveUpdate-601401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0,
+        "maxRawLogitDifference" : 0,
+        "sFast" : 0,
+        "sMid" : 0,
+        "sPhrase" : 0,
+        "sSlow" : 0,
+        "sUltra" : 0
+      }
+    },
+    {
+      "boundary" : "afterLastAttributeOrUpdate",
+      "family" : "selectiveUpdate",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-selectiveUpdate-601401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0,
+        "maxRawLogitDifference" : 1.04449462890625,
+        "sFast" : 0,
+        "sMid" : 3.7283058870175974e-09,
+        "sPhrase" : 0.0012368399454829597,
+        "sSlow" : 0.0035466056614630232,
+        "sUltra" : 0.012994864470525492
+      }
+    },
+    {
+      "boundary" : "afterContext",
+      "family" : "selectiveUpdate",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-selectiveUpdate-601401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0,
+        "maxRawLogitDifference" : 1.792510986328125,
+        "sFast" : 0,
+        "sMid" : 2.3283388354150946e-10,
+        "sPhrase" : 0.00092928238152152317,
+        "sSlow" : 0.0048714389062126419,
+        "sUltra" : 0.013546027330543046
+      }
+    },
+    {
+      "boundary" : "answerBoundary",
+      "family" : "selectiveUpdate",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-selectiveUpdate-601401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0,
+        "maxRawLogitDifference" : 0.31982421875,
+        "sFast" : 0,
+        "sMid" : 0,
+        "sPhrase" : 0.00033101782355035293,
+        "sSlow" : 0.00012760183711988711,
+        "sUltra" : 0.0032264440560576782
+      }
+    },
+    {
+      "boundary" : "withinAAfterOtherEntity",
+      "family" : "selectiveUpdate",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-selectiveUpdate-601401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.7064527154178134,
+        "maxRawLogitDifference" : 105.62713623046875,
+        "sFast" : 0.70314302283661034,
+        "sMid" : 0.74737817601533529,
+        "sPhrase" : 0.12067515109917071,
+        "sSlow" : 0.70437365023928011,
+        "sUltra" : 0.31528210263591905
+      }
+    },
+    {
+      "boundary" : "withinAAfterUpdate",
+      "family" : "selectiveUpdate",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-selectiveUpdate-601401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.70344864925957939,
+        "maxRawLogitDifference" : 88.4393310546875,
+        "sFast" : 0.72623020666656024,
+        "sMid" : 0.69462282271927134,
+        "sPhrase" : 0.11439125669450427,
+        "sSlow" : 0.65095203489596354,
+        "sUltra" : 0.28578235999363255
+      }
+    },
+    {
+      "boundary" : "withinBAfterOtherEntity",
+      "family" : "selectiveUpdate",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-selectiveUpdate-601401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.66632030595296798,
+        "maxRawLogitDifference" : 109.9520263671875,
+        "sFast" : 0.64521425495742513,
+        "sMid" : 0.69011519622022954,
+        "sPhrase" : 0.11416057447182716,
+        "sSlow" : 0.66472498368560073,
+        "sUltra" : 0.36354186410503314
+      }
+    },
+    {
+      "boundary" : "withinBAfterUpdate",
+      "family" : "selectiveUpdate",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-selectiveUpdate-601401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.69672270271448022,
+        "maxRawLogitDifference" : 103.09289169311523,
+        "sFast" : 0.7070398464930191,
+        "sMid" : 0.66744092124445653,
+        "sPhrase" : 0.10473429762298736,
+        "sSlow" : 0.69422062154344677,
+        "sUltra" : 0.31072360889753808
+      }
+    },
+    {
+      "boundary" : "afterEntity",
+      "family" : "selectiveUpdate",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-selectiveUpdate-601401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.0014875328044388219,
+        "maxRawLogitDifference" : 13.901077270507812,
+        "sFast" : 0.0050609217790917715,
+        "sMid" : 0.015136361111099322,
+        "sPhrase" : 0.016716194694068015,
+        "sSlow" : 0.12040680127994531,
+        "sUltra" : 0.12894849760057661
+      }
+    },
+    {
+      "boundary" : "afterAttribute",
+      "family" : "selectiveUpdate",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-selectiveUpdate-601401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.6997405501347268,
+        "maxRawLogitDifference" : 181.26361083984375,
+        "sFast" : 0.70351686201949515,
+        "sMid" : 0.66051346945420542,
+        "sPhrase" : 0.10718428641275443,
+        "sSlow" : 0.653941878985978,
+        "sUltra" : 0.28549032459829038
+      }
+    },
+    {
+      "boundary" : "afterOtherEntity",
+      "family" : "selectiveUpdate",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-selectiveUpdate-601401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0,
+        "maxRawLogitDifference" : 0,
+        "sFast" : 0,
+        "sMid" : 0,
+        "sPhrase" : 0,
+        "sSlow" : 0,
+        "sUltra" : 0
+      }
+    },
+    {
+      "boundary" : "afterLastAttributeOrUpdate",
+      "family" : "selectiveUpdate",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-selectiveUpdate-601401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0,
+        "maxRawLogitDifference" : 2.41845703125,
+        "sFast" : 0,
+        "sMid" : 3.4635287357792283e-08,
+        "sPhrase" : 0.00091408831523700823,
+        "sSlow" : 0.0023156065850749841,
+        "sUltra" : 0.015919217408206121
+      }
+    },
+    {
+      "boundary" : "afterContext",
+      "family" : "selectiveUpdate",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-selectiveUpdate-601401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0,
+        "maxRawLogitDifference" : 0.76919937133789062,
+        "sFast" : 0,
+        "sMid" : 1.5612528113081626e-08,
+        "sPhrase" : 0.00046467823242858218,
+        "sSlow" : 0.0020217209766262337,
+        "sUltra" : 0.011410993606923497
+      }
+    },
+    {
+      "boundary" : "answerBoundary",
+      "family" : "selectiveUpdate",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-selectiveUpdate-601401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0,
+        "maxRawLogitDifference" : 0.20049285888671875,
+        "sFast" : 0,
+        "sMid" : 0,
+        "sPhrase" : 0.00031957611359650375,
+        "sSlow" : 0.00026698468671287868,
+        "sUltra" : 0.0069254462609287951
+      }
+    },
+    {
+      "boundary" : "withinAAfterOtherEntity",
+      "family" : "selectiveUpdate",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-selectiveUpdate-601401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.69981855001940285,
+        "maxRawLogitDifference" : 100.28315734863281,
+        "sFast" : 0.69292318690355303,
+        "sMid" : 0.65631696288001484,
+        "sPhrase" : 0.12266642307601952,
+        "sSlow" : 0.70214991685555928,
+        "sUltra" : 0.3769460243609653
+      }
+    },
+    {
+      "boundary" : "withinAAfterUpdate",
+      "family" : "selectiveUpdate",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-selectiveUpdate-601401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.69674388797765663,
+        "maxRawLogitDifference" : 199.25888061523438,
+        "sFast" : 0.70847048814411273,
+        "sMid" : 0.67119301706708689,
+        "sPhrase" : 0.10735596686829277,
+        "sSlow" : 0.69540914751425653,
+        "sUltra" : 0.326790210241104
+      }
+    },
+    {
+      "boundary" : "withinBAfterOtherEntity",
+      "family" : "selectiveUpdate",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-selectiveUpdate-601401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.57476550679341953,
+        "maxRawLogitDifference" : 181.91122436523438,
+        "sFast" : 0.62970030457129222,
+        "sMid" : 0.58476683855313505,
+        "sPhrase" : 0.10192096980782558,
+        "sSlow" : 0.60155092293618373,
+        "sUltra" : 0.3361751104121708
+      }
+    },
+    {
+      "boundary" : "withinBAfterUpdate",
+      "family" : "selectiveUpdate",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-selectiveUpdate-601401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.65131288475614091,
+        "maxRawLogitDifference" : 88.5941162109375,
+        "sFast" : 0.67502729662770367,
+        "sMid" : 0.66544012342092151,
+        "sPhrase" : 0.099681662374290839,
+        "sSlow" : 0.58512289716057508,
+        "sUltra" : 0.32224380776993239
+      }
+    },
+    {
+      "boundary" : "afterEntity",
+      "family" : "correction",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-correction-791401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0,
+        "maxRawLogitDifference" : 0,
+        "sFast" : 0,
+        "sMid" : 0,
+        "sPhrase" : 0,
+        "sSlow" : 0,
+        "sUltra" : 0
+      }
+    },
+    {
+      "boundary" : "afterAttribute",
+      "family" : "correction",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-correction-791401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.71541566655654398,
+        "maxRawLogitDifference" : 126.57296752929688,
+        "sFast" : 0.65121976117132396,
+        "sMid" : 0.70300121654537695,
+        "sPhrase" : 0.10283866234073702,
+        "sSlow" : 0.54889073477730144,
+        "sUltra" : 0.23551376480736397
+      }
+    },
+    {
+      "boundary" : "afterLastAttributeOrUpdate",
+      "family" : "correction",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-correction-791401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.71541566636955989,
+        "maxRawLogitDifference" : 148.25902557373047,
+        "sFast" : 0.65121321203971838,
+        "sMid" : 0.70300456303218706,
+        "sPhrase" : 0.10265987054246231,
+        "sSlow" : 0.54196399698766273,
+        "sUltra" : 0.22867791876985374
+      }
+    },
+    {
+      "boundary" : "afterContext",
+      "family" : "correction",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-correction-791401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.26720576584510353,
+        "maxRawLogitDifference" : 57.4755859375,
+        "sFast" : 0.21800691045892795,
+        "sMid" : 0.1720576590526299,
+        "sPhrase" : 0.050219138472500535,
+        "sSlow" : 0.25614440079385109,
+        "sUltra" : 0.13553693058777486
+      }
+    },
+    {
+      "boundary" : "answerBoundary",
+      "family" : "correction",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-correction-791401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0,
+        "maxRawLogitDifference" : 1.3543853759765625,
+        "sFast" : 0,
+        "sMid" : 0,
+        "sPhrase" : 0.00037679147882608698,
+        "sSlow" : 0.00038832497465215055,
+        "sUltra" : 0.011885872721583297
+      }
+    },
+    {
+      "boundary" : "withinAAfterUpdate",
+      "family" : "correction",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-correction-791401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.7154156663901966,
+        "maxRawLogitDifference" : 141.14286041259766,
+        "sFast" : 0.65121916723218143,
+        "sMid" : 0.7030020954994638,
+        "sPhrase" : 0.10311632741875308,
+        "sSlow" : 0.54453166432602707,
+        "sUltra" : 0.25147374603539169
+      }
+    },
+    {
+      "boundary" : "withinBAfterUpdate",
+      "family" : "correction",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-correction-791401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.71541566653755706,
+        "maxRawLogitDifference" : 133.68913269042969,
+        "sFast" : 0.65121380426421038,
+        "sMid" : 0.70300368467650765,
+        "sPhrase" : 0.10344166632438494,
+        "sSlow" : 0.54688914265853916,
+        "sUltra" : 0.25181520458337608
+      }
+    },
+    {
+      "boundary" : "afterEntity",
+      "family" : "correction",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-correction-791401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0,
+        "maxRawLogitDifference" : 0,
+        "sFast" : 0,
+        "sMid" : 0,
+        "sPhrase" : 0,
+        "sSlow" : 0,
+        "sUltra" : 0
+      }
+    },
+    {
+      "boundary" : "afterAttribute",
+      "family" : "correction",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-correction-791401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.71540443412937837,
+        "maxRawLogitDifference" : 197.56118774414062,
+        "sFast" : 0.65211502026418922,
+        "sMid" : 0.70203227721492933,
+        "sPhrase" : 0.1029450453628189,
+        "sSlow" : 0.55063596304139784,
+        "sUltra" : 0.23976348697411493
+      }
+    },
+    {
+      "boundary" : "afterLastAttributeOrUpdate",
+      "family" : "correction",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-correction-791401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.71540443410258647,
+        "maxRawLogitDifference" : 184.26069641113281,
+        "sFast" : 0.65211490267690742,
+        "sMid" : 0.70203227823354597,
+        "sPhrase" : 0.1027320033976859,
+        "sSlow" : 0.55034914088946041,
+        "sUltra" : 0.23746721346723443
+      }
+    },
+    {
+      "boundary" : "afterContext",
+      "family" : "correction",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-correction-791401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.26720435476947352,
+        "maxRawLogitDifference" : 51.16473388671875,
+        "sFast" : 0.21826970809726579,
+        "sMid" : 0.17214417740621848,
+        "sPhrase" : 0.049335611082136945,
+        "sSlow" : 0.242358520301245,
+        "sUltra" : 0.15289504427284473
+      }
+    },
+    {
+      "boundary" : "answerBoundary",
+      "family" : "correction",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-correction-791401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0,
+        "maxRawLogitDifference" : 0.624542236328125,
+        "sFast" : 0,
+        "sMid" : 0,
+        "sPhrase" : 0.00050081259732831344,
+        "sSlow" : 0.00065726382258772954,
+        "sUltra" : 0.011669358148510563
+      }
+    },
+    {
+      "boundary" : "withinAAfterUpdate",
+      "family" : "correction",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-correction-791401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.71540443411219912,
+        "maxRawLogitDifference" : 202.12623596191406,
+        "sFast" : 0.65211500976858383,
+        "sMid" : 0.7020322278512271,
+        "sPhrase" : 0.10303524296850322,
+        "sSlow" : 0.55292738239675077,
+        "sUltra" : 0.2622555033001453
+      }
+    },
+    {
+      "boundary" : "withinBAfterUpdate",
+      "family" : "correction",
+      "language" : "en",
+      "pairID" : "r3-iidDevelopment-en-correction-791401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.71540443412260812,
+        "maxRawLogitDifference" : 179.69564819335938,
+        "sFast" : 0.65211491261741383,
+        "sMid" : 0.70203232569058849,
+        "sPhrase" : 0.10332793950339479,
+        "sSlow" : 0.54914515837923172,
+        "sUltra" : 0.25528848032637641
+      }
+    },
+    {
+      "boundary" : "afterEntity",
+      "family" : "correction",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-correction-801401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0,
+        "maxRawLogitDifference" : 0,
+        "sFast" : 0,
+        "sMid" : 0,
+        "sPhrase" : 0,
+        "sSlow" : 0,
+        "sUltra" : 0
+      }
+    },
+    {
+      "boundary" : "afterAttribute",
+      "family" : "correction",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-correction-801401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.56745718863971384,
+        "maxRawLogitDifference" : 40.274162292480469,
+        "sFast" : 0.70157617609368628,
+        "sMid" : 0.60590788624461656,
+        "sPhrase" : 0.090579153204455753,
+        "sSlow" : 0.60756622291270346,
+        "sUltra" : 0.25002187357062938
+      }
+    },
+    {
+      "boundary" : "afterLastAttributeOrUpdate",
+      "family" : "correction",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-correction-801401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.56745718870148365,
+        "maxRawLogitDifference" : 38.236209869384766,
+        "sFast" : 0.70157614496974785,
+        "sMid" : 0.60590789582951354,
+        "sPhrase" : 0.0906648533735991,
+        "sSlow" : 0.60795055353371574,
+        "sUltra" : 0.21939304064802057
+      }
+    },
+    {
+      "boundary" : "afterContext",
+      "family" : "correction",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-correction-801401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.23807731333654866,
+        "maxRawLogitDifference" : 23.533805847167969,
+        "sFast" : 0.23521747046051486,
+        "sMid" : 0.14229529153995119,
+        "sPhrase" : 0.047543524608246797,
+        "sSlow" : 0.27098076596861104,
+        "sUltra" : 0.14661771042718619
+      }
+    },
+    {
+      "boundary" : "answerBoundary",
+      "family" : "correction",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-correction-801401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0,
+        "maxRawLogitDifference" : 11.79388427734375,
+        "sFast" : 0,
+        "sMid" : 0,
+        "sPhrase" : 0.0016341335852342628,
+        "sSlow" : 0.00068200395878183077,
+        "sUltra" : 0.068766451859554795
+      }
+    },
+    {
+      "boundary" : "withinAAfterUpdate",
+      "family" : "correction",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-correction-801401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.56745718868971118,
+        "maxRawLogitDifference" : 36.429203033447266,
+        "sFast" : 0.70157616369564924,
+        "sMid" : 0.60590785998488683,
+        "sPhrase" : 0.094210312262589371,
+        "sSlow" : 0.60754021285903159,
+        "sUltra" : 0.24231288192557798
+      }
+    },
+    {
+      "boundary" : "withinBAfterUpdate",
+      "family" : "correction",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-correction-801401-0-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.5674571886435481,
+        "maxRawLogitDifference" : 39.961601257324219,
+        "sFast" : 0.70157615716566057,
+        "sMid" : 0.60590791802323907,
+        "sPhrase" : 0.093500875678900516,
+        "sSlow" : 0.60807860107585543,
+        "sUltra" : 0.26665798427823839
+      }
+    },
+    {
+      "boundary" : "afterEntity",
+      "family" : "correction",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-correction-801401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0,
+        "maxRawLogitDifference" : 0,
+        "sFast" : 0,
+        "sMid" : 0,
+        "sPhrase" : 0,
+        "sSlow" : 0,
+        "sUltra" : 0
+      }
+    },
+    {
+      "boundary" : "afterAttribute",
+      "family" : "correction",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-correction-801401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.69974055013698655,
+        "maxRawLogitDifference" : 180.06900024414062,
+        "sFast" : 0.70351686201949515,
+        "sMid" : 0.66051346867124427,
+        "sPhrase" : 0.10718116453724257,
+        "sSlow" : 0.65402550515632785,
+        "sUltra" : 0.2856120481677249
+      }
+    },
+    {
+      "boundary" : "afterLastAttributeOrUpdate",
+      "family" : "correction",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-correction-801401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.69974055010569458,
+        "maxRawLogitDifference" : 196.2052001953125,
+        "sFast" : 0.70351686201015018,
+        "sMid" : 0.66051346528082855,
+        "sPhrase" : 0.10775811953671484,
+        "sSlow" : 0.65339289233120379,
+        "sUltra" : 0.28276117666183453
+      }
+    },
+    {
+      "boundary" : "afterContext",
+      "family" : "correction",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-correction-801401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.29110921780092747,
+        "maxRawLogitDifference" : 58.855434417724609,
+        "sFast" : 0.44014069415213969,
+        "sMid" : 0.32665784840088119,
+        "sPhrase" : 0.056864097100529296,
+        "sSlow" : 0.38786537339850718,
+        "sUltra" : 0.19943419149279129
+      }
+    },
+    {
+      "boundary" : "answerBoundary",
+      "family" : "correction",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-correction-801401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0,
+        "maxRawLogitDifference" : 3.5428466796875,
+        "sFast" : 0,
+        "sMid" : 0,
+        "sPhrase" : 0.0010406076248425783,
+        "sSlow" : 0.00057354361992575313,
+        "sUltra" : 0.049237752546518805
+      }
+    },
+    {
+      "boundary" : "withinAAfterUpdate",
+      "family" : "correction",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-correction-801401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.6997405501358317,
+        "maxRawLogitDifference" : 176.650390625,
+        "sFast" : 0.70351686201015018,
+        "sMid" : 0.66051346828672575,
+        "sPhrase" : 0.10910574940552878,
+        "sSlow" : 0.653535520903888,
+        "sUltra" : 0.29648322942607991
+      }
+    },
+    {
+      "boundary" : "withinBAfterUpdate",
+      "family" : "correction",
+      "language" : "tr",
+      "pairID" : "r3-iidDevelopment-tr-correction-801401-1-dynamic",
+      "relativeDistances" : {
+        "matrixMem" : 0.69974055010608571,
+        "maxRawLogitDifference" : 199.62380981445312,
+        "sFast" : 0.70351686201949515,
+        "sMid" : 0.66051346566534885,
+        "sPhrase" : 0.10734283275879504,
+        "sSlow" : 0.65403147108210469,
+        "sUltra" : 0.29539275684953553
+      }
+    }
+  ],
+  "steps" : 400
+}

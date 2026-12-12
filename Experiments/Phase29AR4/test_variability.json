@@ -1,0 +1,13 @@
+{
+  "assessment": "Existing unseeded depth-expansion test is nonrepeatable across these runs; root test gate is conservatively failed. No historical threshold or test was changed.",
+  "failedFullRunObservedMaxLogitDifference": 0.00020861626,
+  "finalFullRootSwiftTestPassed": false,
+  "initialFullRootSwiftTestPassed": true,
+  "logs": [
+    "root_test.log",
+    "root_test_final.log",
+    "depth_equivalence_retest_1.log"
+  ],
+  "targetedExistingDepthTestRetestPassed": true,
+  "unchangedTestStrictTolerance": 0.0001
+}

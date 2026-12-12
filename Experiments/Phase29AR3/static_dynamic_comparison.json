@@ -1,0 +1,430 @@
+{
+  "eligibleFor1000ByFrozenRule": [],
+  "groupedSeedVariation": {
+    "A": {
+      "compositional": [
+        1,
+        0,
+        0
+      ],
+      "iid": [
+        2,
+        2,
+        2
+      ]
+    },
+    "B": {
+      "compositional": [
+        0,
+        1,
+        0
+      ],
+      "iid": [
+        1,
+        2,
+        2
+      ]
+    },
+    "C": {
+      "compositional": [
+        0,
+        1,
+        0
+      ],
+      "iid": [
+        0,
+        5,
+        2
+      ]
+    }
+  },
+  "lockedTestUsedForSelection": false,
+  "matchedInitialWeights": "All arms load immutable V2 step 294860 afresh",
+  "perArmQualifyingSeeds": {
+    "B": [],
+    "C": []
+  },
+  "screenRows": [
+    {
+      "arm": "A",
+      "compositional": {
+        "bothCorrect": 0,
+        "identicalOutputs": 32,
+        "individualCorrect": 10,
+        "pairCount": 32
+      },
+      "iid": {
+        "bothCorrect": 0,
+        "identicalOutputs": 31,
+        "individualCorrect": 14,
+        "pairCount": 32
+      },
+      "iidAdvantageOverMatchedStaticPairs": 0,
+      "seed": 291301,
+      "steps": 100,
+      "trainBothCorrect": 0,
+      "trainPairs": 16,
+      "uniqueSemanticTasks": 46
+    },
+    {
+      "arm": "B",
+      "compositional": {
+        "bothCorrect": 0,
+        "identicalOutputs": 31,
+        "individualCorrect": 10,
+        "pairCount": 32
+      },
+      "iid": {
+        "bothCorrect": 1,
+        "identicalOutputs": 31,
+        "individualCorrect": 15,
+        "pairCount": 32
+      },
+      "iidAdvantageOverMatchedStaticPairs": 1,
+      "seed": 291301,
+      "steps": 100,
+      "trainBothCorrect": 0,
+      "trainPairs": 16,
+      "uniqueSemanticTasks": 100
+    },
+    {
+      "arm": "C",
+      "compositional": {
+        "bothCorrect": 0,
+        "identicalOutputs": 32,
+        "individualCorrect": 10,
+        "pairCount": 32
+      },
+      "iid": {
+        "bothCorrect": 0,
+        "identicalOutputs": 32,
+        "individualCorrect": 14,
+        "pairCount": 32
+      },
+      "iidAdvantageOverMatchedStaticPairs": 0,
+      "seed": 291301,
+      "steps": 100,
+      "trainBothCorrect": 0,
+      "trainPairs": 16,
+      "uniqueSemanticTasks": 100
+    },
+    {
+      "arm": "A",
+      "compositional": {
+        "bothCorrect": 0,
+        "identicalOutputs": 32,
+        "individualCorrect": 11,
+        "pairCount": 32
+      },
+      "iid": {
+        "bothCorrect": 0,
+        "identicalOutputs": 32,
+        "individualCorrect": 16,
+        "pairCount": 32
+      },
+      "iidAdvantageOverMatchedStaticPairs": 0,
+      "seed": 291302,
+      "steps": 100,
+      "trainBothCorrect": 0,
+      "trainPairs": 16,
+      "uniqueSemanticTasks": 45
+    },
+    {
+      "arm": "B",
+      "compositional": {
+        "bothCorrect": 0,
+        "identicalOutputs": 31,
+        "individualCorrect": 13,
+        "pairCount": 32
+      },
+      "iid": {
+        "bothCorrect": 0,
+        "identicalOutputs": 32,
+        "individualCorrect": 14,
+        "pairCount": 32
+      },
+      "iidAdvantageOverMatchedStaticPairs": 0,
+      "seed": 291302,
+      "steps": 100,
+      "trainBothCorrect": 0,
+      "trainPairs": 16,
+      "uniqueSemanticTasks": 100
+    },
+    {
+      "arm": "C",
+      "compositional": {
+        "bothCorrect": 0,
+        "identicalOutputs": 32,
+        "individualCorrect": 13,
+        "pairCount": 32
+      },
+      "iid": {
+        "bothCorrect": 0,
+        "identicalOutputs": 31,
+        "individualCorrect": 13,
+        "pairCount": 32
+      },
+      "iidAdvantageOverMatchedStaticPairs": 0,
+      "seed": 291302,
+      "steps": 100,
+      "trainBothCorrect": 0,
+      "trainPairs": 16,
+      "uniqueSemanticTasks": 100
+    },
+    {
+      "arm": "A",
+      "compositional": {
+        "bothCorrect": 0,
+        "identicalOutputs": 32,
+        "individualCorrect": 13,
+        "pairCount": 32
+      },
+      "iid": {
+        "bothCorrect": 0,
+        "identicalOutputs": 32,
+        "individualCorrect": 13,
+        "pairCount": 32
+      },
+      "iidAdvantageOverMatchedStaticPairs": 0,
+      "seed": 291303,
+      "steps": 100,
+      "trainBothCorrect": 0,
+      "trainPairs": 16,
+      "uniqueSemanticTasks": 47
+    },
+    {
+      "arm": "B",
+      "compositional": {
+        "bothCorrect": 0,
+        "identicalOutputs": 32,
+        "individualCorrect": 13,
+        "pairCount": 32
+      },
+      "iid": {
+        "bothCorrect": 0,
+        "identicalOutputs": 32,
+        "individualCorrect": 13,
+        "pairCount": 32
+      },
+      "iidAdvantageOverMatchedStaticPairs": 0,
+      "seed": 291303,
+      "steps": 100,
+      "trainBothCorrect": 0,
+      "trainPairs": 16,
+      "uniqueSemanticTasks": 100
+    },
+    {
+      "arm": "C",
+      "compositional": {
+        "bothCorrect": 0,
+        "identicalOutputs": 32,
+        "individualCorrect": 13,
+        "pairCount": 32
+      },
+      "iid": {
+        "bothCorrect": 0,
+        "identicalOutputs": 32,
+        "individualCorrect": 13,
+        "pairCount": 32
+      },
+      "iidAdvantageOverMatchedStaticPairs": 0,
+      "seed": 291303,
+      "steps": 100,
+      "trainBothCorrect": 0,
+      "trainPairs": 16,
+      "uniqueSemanticTasks": 100
+    },
+    {
+      "arm": "A",
+      "compositional": {
+        "bothCorrect": 1,
+        "identicalOutputs": 29,
+        "individualCorrect": 14,
+        "pairCount": 32
+      },
+      "iid": {
+        "bothCorrect": 2,
+        "identicalOutputs": 28,
+        "individualCorrect": 20,
+        "pairCount": 32
+      },
+      "iidAdvantageOverMatchedStaticPairs": 0,
+      "seed": 291301,
+      "steps": 400,
+      "trainBothCorrect": 4,
+      "trainPairs": 16,
+      "uniqueSemanticTasks": 48
+    },
+    {
+      "arm": "B",
+      "compositional": {
+        "bothCorrect": 0,
+        "identicalOutputs": 32,
+        "individualCorrect": 10,
+        "pairCount": 32
+      },
+      "iid": {
+        "bothCorrect": 1,
+        "identicalOutputs": 31,
+        "individualCorrect": 17,
+        "pairCount": 32
+      },
+      "iidAdvantageOverMatchedStaticPairs": -1,
+      "seed": 291301,
+      "steps": 400,
+      "trainBothCorrect": 0,
+      "trainPairs": 16,
+      "uniqueSemanticTasks": 383
+    },
+    {
+      "arm": "C",
+      "compositional": {
+        "bothCorrect": 0,
+        "identicalOutputs": 31,
+        "individualCorrect": 11,
+        "pairCount": 32
+      },
+      "iid": {
+        "bothCorrect": 0,
+        "identicalOutputs": 32,
+        "individualCorrect": 14,
+        "pairCount": 32
+      },
+      "iidAdvantageOverMatchedStaticPairs": -2,
+      "seed": 291301,
+      "steps": 400,
+      "trainBothCorrect": 0,
+      "trainPairs": 16,
+      "uniqueSemanticTasks": 383
+    },
+    {
+      "arm": "A",
+      "compositional": {
+        "bothCorrect": 0,
+        "identicalOutputs": 32,
+        "individualCorrect": 12,
+        "pairCount": 32
+      },
+      "iid": {
+        "bothCorrect": 2,
+        "identicalOutputs": 29,
+        "individualCorrect": 23,
+        "pairCount": 32
+      },
+      "iidAdvantageOverMatchedStaticPairs": 0,
+      "seed": 291302,
+      "steps": 400,
+      "trainBothCorrect": 1,
+      "trainPairs": 16,
+      "uniqueSemanticTasks": 48
+    },
+    {
+      "arm": "B",
+      "compositional": {
+        "bothCorrect": 1,
+        "identicalOutputs": 31,
+        "individualCorrect": 14,
+        "pairCount": 32
+      },
+      "iid": {
+        "bothCorrect": 2,
+        "identicalOutputs": 30,
+        "individualCorrect": 22,
+        "pairCount": 32
+      },
+      "iidAdvantageOverMatchedStaticPairs": 0,
+      "seed": 291302,
+      "steps": 400,
+      "trainBothCorrect": 0,
+      "trainPairs": 16,
+      "uniqueSemanticTasks": 380
+    },
+    {
+      "arm": "C",
+      "compositional": {
+        "bothCorrect": 1,
+        "identicalOutputs": 28,
+        "individualCorrect": 16,
+        "pairCount": 32
+      },
+      "iid": {
+        "bothCorrect": 5,
+        "identicalOutputs": 26,
+        "individualCorrect": 24,
+        "pairCount": 32
+      },
+      "iidAdvantageOverMatchedStaticPairs": 3,
+      "seed": 291302,
+      "steps": 400,
+      "trainBothCorrect": 0,
+      "trainPairs": 16,
+      "uniqueSemanticTasks": 380
+    },
+    {
+      "arm": "A",
+      "compositional": {
+        "bothCorrect": 0,
+        "identicalOutputs": 32,
+        "individualCorrect": 10,
+        "pairCount": 32
+      },
+      "iid": {
+        "bothCorrect": 2,
+        "identicalOutputs": 27,
+        "individualCorrect": 16,
+        "pairCount": 32
+      },
+      "iidAdvantageOverMatchedStaticPairs": 0,
+      "seed": 291303,
+      "steps": 400,
+      "trainBothCorrect": 0,
+      "trainPairs": 16,
+      "uniqueSemanticTasks": 48
+    },
+    {
+      "arm": "B",
+      "compositional": {
+        "bothCorrect": 0,
+        "identicalOutputs": 31,
+        "individualCorrect": 13,
+        "pairCount": 32
+      },
+      "iid": {
+        "bothCorrect": 2,
+        "identicalOutputs": 29,
+        "individualCorrect": 19,
+        "pairCount": 32
+      },
+      "iidAdvantageOverMatchedStaticPairs": 0,
+      "seed": 291303,
+      "steps": 400,
+      "trainBothCorrect": 0,
+      "trainPairs": 16,
+      "uniqueSemanticTasks": 383
+    },
+    {
+      "arm": "C",
+      "compositional": {
+        "bothCorrect": 0,
+        "identicalOutputs": 29,
+        "individualCorrect": 14,
+        "pairCount": 32
+      },
+      "iid": {
+        "bothCorrect": 2,
+        "identicalOutputs": 30,
+        "individualCorrect": 20,
+        "pairCount": 32
+      },
+      "iidAdvantageOverMatchedStaticPairs": 0,
+      "seed": 291303,
+      "steps": 400,
+      "trainBothCorrect": 0,
+      "trainPairs": 16,
+      "uniqueSemanticTasks": 383
+    }
+  ],
+  "selectedDiagnosticArm": "C",
+  "selectedDiagnosticSeed": 291302,
+  "selectedSteps": 400
+}

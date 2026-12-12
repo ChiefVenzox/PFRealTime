@@ -1,0 +1,30 @@
+{
+  "blockingGates": [
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J"
+  ],
+  "controlTestsPassed": true,
+  "eligibleFor1000": [],
+  "historicalDigestPreserved": true,
+  "iidBothCorrect": 26,
+  "iidPairs": 200,
+  "lockedTestEvaluated": false,
+  "officialPhase29Started": false,
+  "r3CheckpointCount": 18,
+  "realDataReadinessScreenRun": false,
+  "resetCrossLengthFusedStrictPass": false,
+  "resetIndependentStrictPass": true,
+  "rootTestsPassed": true,
+  "scope": "R3 synthetic development cannot open historical Phase 29 gates",
+  "selectedDiagnosticArm": "C",
+  "selectedDiagnosticSeed": 291302,
+  "selectedFullTrainingBothCorrect": 46,
+  "selectedFullTrainingPairCount": 400,
+  "verdict": "BLOCKED"
+}
