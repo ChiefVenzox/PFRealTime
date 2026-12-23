@@ -14,6 +14,12 @@ public final class AdamWOptimizer: @unchecked Sendable {
 
     private var m: [String: MLXArray] = [:]
     private var v: [String: MLXArray] = [:]
+    private var gpuStepCount: MLXArray? = nil
+    /// Host counter of attempted optimizer steps.
+    /// Policy: When `finiteGuard` is provided to `buildUpdateGraph`, `stepCount` increments
+    /// deterministically per step invocation without host synchronization, while the GPU-resident
+    /// effective step counter (`gpuStepCount`) used for AdamW bias correction only increments
+    /// when `finiteGuard` evaluates to `true` (so non-finite steps are exact GPU no-ops).
     public private(set) var stepCount: Int = 0
 
     public var firstMoments: [String: MLXArray] {
@@ -24,8 +30,17 @@ public final class AdamWOptimizer: @unchecked Sendable {
         get { v }
         set { v = newValue }
     }
+    /// Auxiliary GPU state tensors (such as the guarded effective step counter) that should be
+    /// included in the caller's single step-end `eval(...)` when using `buildUpdateGraph`.
+    public var auxiliaryStateTensors: [MLXArray] {
+        if let st = gpuStepCount {
+            return [st]
+        }
+        return []
+    }
     public func setStepCount(_ count: Int) {
         stepCount = count
+        gpuStepCount = MLXArray(Float(count))
     }
 
     public init(
@@ -42,15 +57,16 @@ public final class AdamWOptimizer: @unchecked Sendable {
         self.weightDecay = weightDecay
     }
 
-    /// Performs an optimization step given the model and parameter gradients.
-    public func update(model: PFRealTimeModel, gradients: [String: MLXArray]) {
-        var params = model.parameters
-        update(parameters: &params, gradients: gradients)
-        model.parameters = params
-    }
-
-    /// Generic optimization step updating any dictionary of parameter tensors.
-    public func update(parameters: inout [String: MLXArray], gradients: [String: MLXArray]) {
+    /// Builds the lazy AdamW parameter and moment update graph without calling `eval()`.
+    ///
+    /// When `finiteGuard` (a scalar boolean `MLXArray`) is supplied, every parameter, moment, and
+    /// effective bias-correction step tensor is guarded on GPU via `MLX.where(finiteGuard, new, old)`
+    /// so non-finite losses or gradients act as a zero-sync GPU no-op.
+    public func buildUpdateGraph(
+        parameters: [String: MLXArray],
+        gradients: [String: MLXArray],
+        finiteGuard: MLXArray? = nil
+    ) -> (updatedParams: [String: MLXArray], updatedM: [String: MLXArray], updatedV: [String: MLXArray]) {
         stepCount += 1
 
         let b1 = MLXArray(beta1)
@@ -61,37 +77,92 @@ public final class AdamWOptimizer: @unchecked Sendable {
         let wd = MLXArray(1.0 - learningRate * weightDecay)
         let epsilon = MLXArray(eps)
 
-        // Bias correction factors
-        let biasCorrection1 = MLXArray(1.0 - pow(beta1, Float(stepCount)))
-        let biasCorrection2 = MLXArray(1.0 - pow(beta2, Float(stepCount)))
+        let biasCorrection1: MLXArray
+        let biasCorrection2: MLXArray
+        if let guardMask = finiteGuard {
+            let currentStepTensor = gpuStepCount ?? MLXArray(Float(stepCount - 1))
+            let nextStepTensor = currentStepTensor + MLXArray(Float(1.0))
+            let b1Pow = beta1 > 0.0
+                ? exp(nextStepTensor * MLXArray(Foundation.log(beta1)))
+                : MLXArray(Float(0.0))
+            let b2Pow = beta2 > 0.0
+                ? exp(nextStepTensor * MLXArray(Foundation.log(beta2)))
+                : MLXArray(Float(0.0))
+            biasCorrection1 = MLXArray(Float(1.0)) - b1Pow
+            biasCorrection2 = MLXArray(Float(1.0)) - b2Pow
+            gpuStepCount = MLX.where(guardMask, nextStepTensor, currentStepTensor)
+        } else {
+            biasCorrection1 = MLXArray(1.0 - pow(beta1, Float(stepCount)))
+            biasCorrection2 = MLXArray(1.0 - pow(beta2, Float(stepCount)))
+            gpuStepCount = MLXArray(Float(stepCount))
+        }
+
+        var updatedParams = parameters
+        var updatedM = m
+        var updatedV = v
 
         for (name, grad) in gradients {
-            guard var theta = parameters[name] else { continue }
+            guard let thetaPrev = parameters[name] else { continue }
 
             // Retrieve or initialize moments
             let mPrev = m[name] ?? MLXArray.zeros(grad.shape)
             let vPrev = v[name] ?? MLXArray.zeros(grad.shape)
 
             // Update biased 1st moment: m_t = beta1 * m_{t-1} + (1 - beta1) * g
-            let mNext = (b1 * mPrev) + (oneMinusB1 * grad)
+            let mCandidate = (b1 * mPrev) + (oneMinusB1 * grad)
             // Update biased 2nd moment: v_t = beta2 * v_{t-1} + (1 - beta2) * g^2
-            let vNext = (b2 * vPrev) + (oneMinusB2 * (grad * grad))
-
-            m[name] = mNext
-            v[name] = vNext
+            let vCandidate = (b2 * vPrev) + (oneMinusB2 * (grad * grad))
 
             // Compute bias-corrected moments
-            let mHat = mNext / biasCorrection1
-            let vHat = vNext / biasCorrection2
+            let mHat = mCandidate / biasCorrection1
+            let vHat = vCandidate / biasCorrection2
 
             // Apply AdamW decoupled weight decay and moment step:
             // theta = theta * (1 - lr * wd) - lr * (mHat / (sqrt(vHat) + eps))
             let updateStep = lr * (mHat / (sqrt(vHat) + epsilon))
-            theta = (theta * wd) - updateStep
+            let thetaCandidate = (thetaPrev * wd) - updateStep
 
-            eval(theta, mNext, vNext)
-            parameters[name] = theta
+            if let guardMask = finiteGuard {
+                updatedM[name] = MLX.where(guardMask, mCandidate, mPrev)
+                updatedV[name] = MLX.where(guardMask, vCandidate, vPrev)
+                updatedParams[name] = MLX.where(guardMask, thetaCandidate, thetaPrev)
+            } else {
+                updatedM[name] = mCandidate
+                updatedV[name] = vCandidate
+                updatedParams[name] = thetaCandidate
+            }
         }
+
+        m = updatedM
+        v = updatedV
+
+        return (updatedParams: updatedParams, updatedM: updatedM, updatedV: updatedV)
+    }
+
+    /// Performs an optimization step given the model and parameter gradients.
+    public func update(model: PFRealTimeModel, gradients: [String: MLXArray]) {
+        var params = model.parameters
+        update(parameters: &params, gradients: gradients)
+        model.parameters = params
+    }
+
+    /// Generic optimization step updating any dictionary of parameter tensors with a single batched `eval()`.
+    public func update(parameters: inout [String: MLXArray], gradients: [String: MLXArray]) {
+        let (updatedParams, updatedM, updatedV) = buildUpdateGraph(
+            parameters: parameters,
+            gradients: gradients,
+            finiteGuard: nil
+        )
+        var toEval: [MLXArray] = []
+        toEval.reserveCapacity(updatedParams.count + updatedM.count + updatedV.count + auxiliaryStateTensors.count)
+        toEval.append(contentsOf: updatedParams.values)
+        toEval.append(contentsOf: updatedM.values)
+        toEval.append(contentsOf: updatedV.values)
+        toEval.append(contentsOf: auxiliaryStateTensors)
+        if !toEval.isEmpty {
+            eval(toEval)
+        }
+        parameters = updatedParams
     }
 }
 
@@ -111,60 +182,87 @@ public final class Trainer: @unchecked Sendable {
         )
     }
 
-    /// Single TBPTT step: Computes gradients over (inputs, targets) and updates weights.
-    public func trainStep(
+    /// Fused deferred-telemetry TBPTT step: executes forward, backward, GPU clipping, finite-guarded AdamW,
+    /// optional update norm, and state detachment in one lazy graph with a single step-end `eval()` and
+    /// zero `.item(Float.self)` host readbacks.
+    public func trainStepDeferred(
         inputs: MLXArray,
         targets: MLXArray,
-        state: inout NeuralState
-    ) -> (loss: Float, updateNorm: Float) {
+        state: inout NeuralState,
+        computeUpdateNorm: Bool = false
+    ) -> DeferredStepMetrics {
         let paramKeys = Array(model.parameters.keys).sorted()
         let paramValues = paramKeys.map { model.parameters[$0]! }
 
-        // Local copy of persistent state tensor for autodiff closure
         let stateTensor = state.state
         let lastTs = state.lastTimestamp
+        var capturedFinalState: NeuralState? = nil
 
         let lossAndGradFn = valueAndGrad({ (params: [MLXArray]) -> [MLXArray] in
-            // Reconstruct model parameter mapping
             var paramDict = [String: MLXArray]()
+            paramDict.reserveCapacity(paramKeys.count)
             for (i, k) in paramKeys.enumerated() {
                 paramDict[k] = params[i]
             }
             self.model.parameters = paramDict
 
             let initialS = NeuralState(state: stateTensor, lastTimestamp: lastTs)
-            let (logits, _) = self.model.forwardSequence(
+            let (logits, finalS) = self.model.forwardSequence(
                 tokens: inputs,
                 initialState: initialS
             )
+            capturedFinalState = finalS
             let loss = self.lossFn(logits: logits, targets: targets)
             return [loss]
         }, argumentNumbers: Array(0..<paramValues.count))
 
         let (lossArr, gradArr) = lossAndGradFn(paramValues)
-        let lossVal = lossArr[0].item(Float.self)
 
-        // Advance the persistent state forward using evaluated tensors
-        let (_, finalState) = model.forwardSequence(tokens: inputs, initialState: state)
-        eval(finalState.state)
-        state = finalState.detached()
-
-        // Map gradients back to names
         var gradDict = [String: MLXArray]()
+        gradDict.reserveCapacity(paramKeys.count)
         for (i, k) in paramKeys.enumerated() {
             gradDict[k] = gradArr[i]
         }
 
-        // Apply gradient clipping
-        let clippedGrads = GradientEngine.clipGradients(gradDict, maxNorm: config.gradientClipNorm)
+        let nextStates: [MLXArray] = capturedFinalState.map { [$0.state] } ?? []
+        let prevStates: [MLXArray]? = capturedFinalState != nil ? [stateTensor] : nil
 
-        // Snapshot parameters before update to verify change
-        let oldParams = model.parameters
-        optimizer.update(model: model, gradients: clippedGrads)
-        let newParams = model.parameters
+        let output = TrainingStepPipeline.executeStep(
+            parameters: model.parameters,
+            gradients: gradDict,
+            lossTensor: lossArr[0],
+            optimizer: .adamW(optimizer),
+            maxGradNorm: config.gradientClipNorm,
+            stepIndex: optimizer.stepCount + 1,
+            learningRate: optimizer.learningRate,
+            processedBytes: inputs.dim(0) * inputs.dim(1),
+            computeUpdateNorm: computeUpdateNorm,
+            nextStates: nextStates,
+            previousStates: prevStates
+        )
 
-        let updateNorm = GradientEngine.computeUpdateNorm(oldParams: oldParams, newParams: newParams)
-        return (lossVal, updateNorm)
+        model.parameters = output.updatedParameters
+        if let finalS = capturedFinalState, let newStateTensor = output.evaluatedStates.first {
+            state = NeuralState(state: newStateTensor, lastTimestamp: finalS.lastTimestamp)
+        }
+
+        return output.metrics
+    }
+
+    /// Single TBPTT step: Computes gradients over (inputs, targets) and updates weights.
+    public func trainStep(
+        inputs: MLXArray,
+        targets: MLXArray,
+        state: inout NeuralState
+    ) -> (loss: Float, updateNorm: Float) {
+        let metrics = trainStepDeferred(
+            inputs: inputs,
+            targets: targets,
+            state: &state,
+            computeUpdateNorm: true
+        )
+        let host = metrics.readHostScalars()
+        return (host.loss, host.updateNorm ?? 0.0)
     }
 
     /// Detailed TBPTT step returning gradient norms and per-layer gradient diagnostics.
@@ -178,46 +276,72 @@ public final class Trainer: @unchecked Sendable {
 
         let stateTensor = state.state
         let lastTs = state.lastTimestamp
+        var capturedFinalState: NeuralState? = nil
 
         let lossAndGradFn = valueAndGrad({ (params: [MLXArray]) -> [MLXArray] in
             var paramDict = [String: MLXArray]()
+            paramDict.reserveCapacity(paramKeys.count)
             for (i, k) in paramKeys.enumerated() {
                 paramDict[k] = params[i]
             }
             self.model.parameters = paramDict
 
             let initialS = NeuralState(state: stateTensor, lastTimestamp: lastTs)
-            let (logits, _) = self.model.forwardSequence(
+            let (logits, finalS) = self.model.forwardSequence(
                 tokens: inputs,
                 initialState: initialS
             )
+            capturedFinalState = finalS
             let loss = self.lossFn(logits: logits, targets: targets)
             return [loss]
         }, argumentNumbers: Array(0..<paramValues.count))
 
         let (lossArr, gradArr) = lossAndGradFn(paramValues)
-        let lossVal = lossArr[0].item(Float.self)
-
-        let (_, finalState) = model.forwardSequence(tokens: inputs, initialState: state)
-        eval(finalState.state)
-        state = finalState.detached()
 
         var gradDict = [String: MLXArray]()
+        gradDict.reserveCapacity(paramKeys.count)
         for (i, k) in paramKeys.enumerated() {
             gradDict[k] = gradArr[i]
         }
 
-        let rawGradNorm = GradientEngine.computeGlobalNorm(gradDict)
-        let layerNorms = GradientEngine.computePerLayerNorms(gradDict)
+        // Build per-layer norm tensors lazily before the fused step eval
+        var layerNormTensors: [String: MLXArray] = [:]
+        layerNormTensors.reserveCapacity(gradDict.count)
+        for (name, g) in gradDict {
+            layerNormTensors[name] = sqrt((g * g).sum())
+        }
 
-        let clippedGrads = GradientEngine.clipGradients(gradDict, maxNorm: config.gradientClipNorm)
+        let nextStates: [MLXArray] = capturedFinalState.map { [$0.state] } ?? []
+        let prevStates: [MLXArray]? = capturedFinalState != nil ? [stateTensor] : nil
 
-        let oldParams = model.parameters
-        optimizer.update(model: model, gradients: clippedGrads)
-        let newParams = model.parameters
+        let output = TrainingStepPipeline.executeStep(
+            parameters: model.parameters,
+            gradients: gradDict,
+            lossTensor: lossArr[0],
+            optimizer: .adamW(optimizer),
+            maxGradNorm: config.gradientClipNorm,
+            stepIndex: optimizer.stepCount + 1,
+            learningRate: optimizer.learningRate,
+            processedBytes: inputs.dim(0) * inputs.dim(1),
+            computeUpdateNorm: true,
+            nextStates: nextStates,
+            previousStates: prevStates
+        )
 
-        let updateNorm = GradientEngine.computeUpdateNorm(oldParams: oldParams, newParams: newParams)
-        return (lossVal, updateNorm, rawGradNorm, layerNorms)
+        model.parameters = output.updatedParameters
+        if let finalS = capturedFinalState, let newStateTensor = output.evaluatedStates.first {
+            state = NeuralState(state: newStateTensor, lastTimestamp: finalS.lastTimestamp)
+        }
+
+        eval(Array(layerNormTensors.values))
+        var layerNorms: [String: Float] = [:]
+        layerNorms.reserveCapacity(layerNormTensors.count)
+        for (name, normTensor) in layerNormTensors {
+            layerNorms[name] = normTensor.item(Float.self)
+        }
+
+        let host = output.metrics.readHostScalars()
+        return (host.loss, host.updateNorm ?? 0.0, host.gradNorm, layerNorms)
     }
 
     /// Executes a full training epoch across the training split of a dataset.
