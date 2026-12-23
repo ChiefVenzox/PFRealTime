@@ -27,6 +27,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/ml-explore/mlx-swift", "0.31.1"..."0.31.6"),
+        .package(url: "https://github.com/apple/swift-argument-parser", from: "1.8.2"),
     ],
     targets: [
         // Core binary protocol, ring buffers, runtime config
@@ -126,6 +127,7 @@ let package = Package(
                 "PFRuntime",
                 "PFGrowth",
                 "PFBenchmark",
+                .product(name: "ArgumentParser", package: "swift-argument-parser"),
             ],
             path: "Sources/PFCLI"
         ),
@@ -228,6 +230,16 @@ let package = Package(
             name: "PFRuntimeTests",
             dependencies: ["PFCore", "PFByteEngine", "PFNeural", "PFRuntime"],
             path: "Tests/PFRuntimeTests"
+        ),
+        .testTarget(
+            name: "PFCLITests",
+            dependencies: [
+                "PFCLI",
+                "PFCore",
+                "PFTraining",
+                .product(name: "ArgumentParser", package: "swift-argument-parser"),
+            ],
+            path: "Tests/PFCLITests"
         ),
     ]
 )

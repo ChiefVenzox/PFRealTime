@@ -15,124 +15,48 @@ import CryptoKit
 ///   configurable batch/chunk sizes, warmup/cosine LR decay, 4-stage curriculum (`--curriculum-stage`),
 ///   native Metal parallel scan vs sequential fallback (`--execution-mode`), and machine-readable JSONL telemetry.
 /// - Full backward compatibility with `PFUnifiedNeuralArchitectureV1` (`874,425` params) and `Datasets/corpus_phase25/`.
-public func runSustainedTrainingCLI(args: [String]) {
+public func runSustainedTrainingCLI(options: TrainSustainedCommand) {
     print("===================================================================")
     print(" PFRealTime — Sustained Neural Training (Phase 26 / Phase 28)")
     print(" Pure Swift 6 & MLX-Swift | Native Metal Scan | Full State Persistence")
     print(" Target: Physical Apple Silicon M5 (24 GiB Unified Memory)")
     print("===================================================================\n")
 
-    var modelType = "PFUnifiedNeuralArchitectureV2-10M"
-    var corpusDir = "Datasets/corpus_phase26"
-    var durationHours: Double = 8.0
-    var durationSecondsOverride: Double? = nil
-    var maxSteps: Int = 500_000
-    var optimizerType = "metal-8bit"
-    var optimizerWasSpecified = false
-    var lr: Float = 2.5e-4
-    var minLR: Float? = nil
-    var warmupSteps: Int = 200
-    var batchSize: Int? = nil
-    var chunkSize = 256
-    var validationEverySteps = 200
-    var checkpointIntervalMins = 15
-    var checkpointEveryStepsOverride: Int? = nil
-    var checkpointDir = "Checkpoints/phase26_production_10m"
-    var initialCheckpointDir: String? = nil
-    var migrateFromDir: String? = nil
-    var expandFromDir: String? = nil
-    var curriculumStageArg = "balanced"
-    var executionMode = "metal-parallel"
-    var langPrefixProb: Double = 0.85
-    var knowledgeCorpusDir: String? = nil
-    var repositoryQAIndex: String? = nil
-    var repositoryQAShare: Double = 0.50
-    var factualQARatioOpt: Double? = nil
-    var contextTaskRatioOpt: Double? = nil
-    var dialogueCorpusDir: String? = nil
-    var dialogueRatioOpt: Double? = nil
-    var replayRatioOpt: Double? = nil
-    var validationMode: String = "combined"
-    var selectiveFreeze: Bool = false
-    var anchorLambda: Float = 0.01
-    var resume = false
-    var offline = false
-
-    var idx = 2
-    while idx < args.count {
-        let arg = args[idx]
-        if (arg == "--model" || arg == "--architecture") && idx + 1 < args.count {
-            modelType = args[idx + 1]; idx += 2
-        } else if arg == "--corpus-dir" && idx + 1 < args.count {
-            corpusDir = args[idx + 1]; idx += 2
-        } else if arg == "--knowledge-corpus-dir" && idx + 1 < args.count {
-            knowledgeCorpusDir = args[idx + 1]; idx += 2
-        } else if arg == "--repo-qa-index" && idx + 1 < args.count {
-            repositoryQAIndex = args[idx + 1]; idx += 2
-        } else if arg == "--repo-qa-share" && idx + 1 < args.count {
-            repositoryQAShare = Double(args[idx + 1]) ?? -1; idx += 2
-        } else if arg == "--factual-qa-ratio" && idx + 1 < args.count {
-            factualQARatioOpt = Double(args[idx + 1]); idx += 2
-        } else if arg == "--context-task-ratio" && idx + 1 < args.count {
-            contextTaskRatioOpt = Double(args[idx + 1]); idx += 2
-        } else if arg == "--dialogue-corpus-dir" && idx + 1 < args.count {
-            dialogueCorpusDir = args[idx + 1]; idx += 2
-        } else if arg == "--dialogue-ratio" && idx + 1 < args.count {
-            dialogueRatioOpt = Double(args[idx + 1]); idx += 2
-        } else if arg == "--replay-ratio" && idx + 1 < args.count {
-            replayRatioOpt = Double(args[idx + 1]); idx += 2
-        } else if arg == "--validation-mode" && idx + 1 < args.count {
-            validationMode = args[idx + 1].lowercased(); idx += 2
-        } else if arg == "--selective-freeze" {
-            selectiveFreeze = true; idx += 1
-        } else if arg == "--anchor-lambda" && idx + 1 < args.count {
-            anchorLambda = Float(args[idx + 1]) ?? 0.01; idx += 2
-        } else if arg == "--duration-hours" && idx + 1 < args.count {
-            durationHours = Double(args[idx + 1]) ?? 8.0; idx += 2
-        } else if arg == "--duration-seconds" && idx + 1 < args.count {
-            durationSecondsOverride = Double(args[idx + 1]); idx += 2
-        } else if arg == "--max-steps" && idx + 1 < args.count {
-            maxSteps = Int(args[idx + 1]) ?? 500_000; idx += 2
-        } else if arg == "--optimizer" && idx + 1 < args.count {
-            optimizerType = args[idx + 1]; optimizerWasSpecified = true; idx += 2
-        } else if (arg == "--learning-rate" || arg == "--lr") && idx + 1 < args.count {
-            lr = Float(args[idx + 1]) ?? 2.5e-4; idx += 2
-        } else if arg == "--min-lr" && idx + 1 < args.count {
-            minLR = Float(args[idx + 1]); idx += 2
-        } else if arg == "--warmup-steps" && idx + 1 < args.count {
-            warmupSteps = Int(args[idx + 1]) ?? 200; idx += 2
-        } else if arg == "--batch-size" && idx + 1 < args.count {
-            batchSize = Int(args[idx + 1]); idx += 2
-        } else if arg == "--chunk-size" && idx + 1 < args.count {
-            chunkSize = Int(args[idx + 1]) ?? 256; idx += 2
-        } else if arg == "--validation-every-steps" && idx + 1 < args.count {
-            validationEverySteps = max(10, Int(args[idx + 1]) ?? 200); idx += 2
-        } else if arg == "--checkpoint-interval-mins" && idx + 1 < args.count {
-            checkpointIntervalMins = Int(args[idx + 1]) ?? 15; idx += 2
-        } else if arg == "--checkpoint-every-steps" && idx + 1 < args.count {
-            checkpointEveryStepsOverride = Int(args[idx + 1]); idx += 2
-        } else if arg == "--checkpoint-dir" && idx + 1 < args.count {
-            checkpointDir = args[idx + 1]; idx += 2
-        } else if (arg == "--initial-checkpoint" || arg == "--init-from") && idx + 1 < args.count {
-            initialCheckpointDir = args[idx + 1]; idx += 2
-        } else if arg == "--migrate-from" && idx + 1 < args.count {
-            migrateFromDir = args[idx + 1]; idx += 2
-        } else if arg == "--expand-from" && idx + 1 < args.count {
-            expandFromDir = args[idx + 1]; idx += 2
-        } else if arg == "--curriculum-stage" && idx + 1 < args.count {
-            curriculumStageArg = args[idx + 1].lowercased(); idx += 2
-        } else if arg == "--execution-mode" && idx + 1 < args.count {
-            executionMode = args[idx + 1].lowercased(); idx += 2
-        } else if arg == "--lang-prefix-prob" && idx + 1 < args.count {
-            langPrefixProb = Double(args[idx + 1]) ?? 0.85; idx += 2
-        } else if arg == "--resume" {
-            resume = true; idx += 1
-        } else if arg == "--offline" {
-            offline = true; idx += 1
-        } else {
-            idx += 1
-        }
-    }
+    let modelType = options.model.rawValue
+    let corpusDir = options.corpusDir
+    let durationHours: Double = options.durationHours
+    let durationSecondsOverride: Double? = options.durationSeconds
+    let maxSteps: Int = options.maxSteps
+    let optimizerType = options.optimizer?.rawValue ?? "metal-8bit"
+    let optimizerWasSpecified = (options.optimizer != nil)
+    let lr: Float = options.learningRate
+    let minLR: Float? = options.minLR
+    let warmupSteps: Int = options.warmupSteps
+    let batchSize: Int? = options.batchSize
+    let chunkSize = options.chunkSize
+    let validationEverySteps = max(10, options.validationEverySteps)
+    let checkpointIntervalMins = options.checkpointIntervalMins
+    let checkpointEveryStepsOverride: Int? = options.checkpointEverySteps
+    let checkpointDir = options.checkpointDir
+    let initialCheckpointDir: String? = options.initialCheckpoint
+    let migrateFromDir: String? = options.migrateFrom
+    let expandFromDir: String? = options.expandFrom
+    let curriculumStageArg = options.curriculumStage.rawValue
+    let executionMode = options.executionMode.rawValue
+    let langPrefixProb: Double = options.langPrefixProb
+    let knowledgeCorpusDir: String? = options.knowledgeCorpusDir
+    let repositoryQAIndex: String? = options.repoQAIndex
+    let repositoryQAShare: Double = options.repoQAShare
+    let factualQARatioOpt: Double? = options.factualQARatio
+    let contextTaskRatioOpt: Double? = options.contextTaskRatio
+    let dialogueCorpusDir: String? = options.dialogueCorpusDir
+    let dialogueRatioOpt: Double? = options.dialogueRatio
+    let replayRatioOpt: Double? = options.replayRatio
+    let validationMode: String = options.validationMode.rawValue
+    let selectiveFreeze: Bool = options.selectiveFreeze
+    let anchorLambda: Float = options.anchorLambda
+    let resume = options.resume
+    let offline = options.offline
 
     let corpusURL = URL(fileURLWithPath: corpusDir)
     let isV3Delta = (modelType == "PFUnifiedNeuralArchitectureV3-10M-Delta" || modelType.lowercased() == "v3-10m-delta" || modelType.lowercased() == "delta-10m")
