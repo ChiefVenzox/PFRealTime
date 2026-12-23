@@ -138,7 +138,7 @@ func printUsage() {
       pfcli eval-phase26-completion --checkpoint-dir <path> [--output-file <path>] [--max-test-bytes <int>]
           Measure held-out Phase 26 BPB using the same 256-byte window method as the sustained-training audit.
 
-      pfcli eval-post-training
+      pfcli eval-post-training [--checkpoint-dir <path>]
           Run comprehensive Post-Training Intelligence and Language Evaluation on the production checkpoint.
 
       pfcli chat [--checkpoint-dir <path>] [--mode <completion|persistent|dialogue|user_input_only>] [--lang <auto|en|tr|none>] [--temp <float>] [--topk <int>] [--topp <float>] [--max-bytes <int>] [--seed <int>]
@@ -670,7 +670,13 @@ case "compare-baseline":
 
     print("Loading multi-domain dataset from \(datasetPath)...")
     let engine = DatasetEngine(chunkLength: 32)
-    try! engine.loadFile(atPath: datasetPath, valSplit: 0.20)
+    do {
+        try engine.loadFile(atPath: datasetPath, valSplit: 0.20)
+    } catch {
+        print("ERROR: Failed to load dataset at '\(datasetPath)': \(error.localizedDescription)")
+        print("Usage: pfcli compare-baseline --dataset <path>")
+        exit(1)
+    }
     engine.finalizeSplits(trainRatio: 0.80, valRatio: 0.10, testRatio: 0.10, enforceNearDuplicateFilter: true)
 
     let stats = engine.statistics()
@@ -735,7 +741,13 @@ case "train":
 
     print("Loading multi-domain dataset from \(datasetPath)...")
     let engine = DatasetEngine(chunkLength: chunk)
-    try! engine.loadFile(atPath: datasetPath, valSplit: 0.20)
+    do {
+        try engine.loadFile(atPath: datasetPath, valSplit: 0.20)
+    } catch {
+        print("ERROR: Failed to load dataset at '\(datasetPath)': \(error.localizedDescription)")
+        print("Usage: pfcli train --dataset <path> [--epochs <N>] [--chunk <N>] [--lr <float>]")
+        exit(1)
+    }
     engine.finalizeSplits(trainRatio: 0.80, valRatio: 0.10, testRatio: 0.10, enforceNearDuplicateFilter: true)
 
     let stats = engine.statistics()
@@ -995,21 +1007,41 @@ case "interactive":
             engine.reset()
             print("[Neural state reset to zero]\n")
             continue
-        } else if trimmed.hasPrefix(":temp ") {
-            let valStr = trimmed.dropFirst(6).trimmingCharacters(in: .whitespaces)
-            if let v = Float(valStr) { currentConfig.temperature = v; print("[Temperature set to \(v)]\n") }
+        } else if trimmed == ":temp" || trimmed.hasPrefix(":temp ") {
+            let valStr = trimmed.dropFirst(5).trimmingCharacters(in: .whitespaces)
+            if let v = Float(valStr), v.isFinite {
+                currentConfig.temperature = v
+                print("[Temperature set to \(v)]\n")
+            } else {
+                print("[Invalid argument. Usage: :temp <float>, e.g. :temp 0.8]\n")
+            }
             continue
-        } else if trimmed.hasPrefix(":topk ") {
-            let valStr = trimmed.dropFirst(6).trimmingCharacters(in: .whitespaces)
-            if let v = Int(valStr) { currentConfig.topK = v; print("[Top-K set to \(v)]\n") }
+        } else if trimmed == ":topk" || trimmed.hasPrefix(":topk ") {
+            let valStr = trimmed.dropFirst(5).trimmingCharacters(in: .whitespaces)
+            if let v = Int(valStr) {
+                currentConfig.topK = v
+                print("[Top-K set to \(v)]\n")
+            } else {
+                print("[Invalid argument. Usage: :topk <int>, e.g. :topk 20]\n")
+            }
             continue
-        } else if trimmed.hasPrefix(":topp ") {
-            let valStr = trimmed.dropFirst(6).trimmingCharacters(in: .whitespaces)
-            if let v = Float(valStr) { currentConfig.topP = v; print("[Top-P set to \(v)]\n") }
+        } else if trimmed == ":topp" || trimmed.hasPrefix(":topp ") {
+            let valStr = trimmed.dropFirst(5).trimmingCharacters(in: .whitespaces)
+            if let v = Float(valStr), v.isFinite {
+                currentConfig.topP = v
+                print("[Top-P set to \(v)]\n")
+            } else {
+                print("[Invalid argument. Usage: :topp <float>, e.g. :topp 0.9]\n")
+            }
             continue
-        } else if trimmed.hasPrefix(":maxbytes ") {
-            let valStr = trimmed.dropFirst(10).trimmingCharacters(in: .whitespaces)
-            if let v = Int(valStr) { currentConfig.maxOutputBytes = v; print("[Max output bytes set to \(v)]\n") }
+        } else if trimmed == ":maxbytes" || trimmed.hasPrefix(":maxbytes ") {
+            let valStr = trimmed.dropFirst(9).trimmingCharacters(in: .whitespaces)
+            if let v = Int(valStr) {
+                currentConfig.maxOutputBytes = v
+                print("[Max output bytes set to \(v)]\n")
+            } else {
+                print("[Invalid argument. Usage: :maxbytes <int>, e.g. :maxbytes 128]\n")
+            }
             continue
         } else if trimmed.hasPrefix(":rollback") {
             let parts = trimmed.split(separator: " ")
@@ -1017,11 +1049,19 @@ case "interactive":
             engine.stateManager.rollback(count: count)
             print("[State rolled back by \(count) tokens]\n")
             continue
-        } else if trimmed.hasPrefix(":export ") {
-            let path = String(trimmed.dropFirst(8)).trimmingCharacters(in: .whitespaces)
+        } else if trimmed == ":export" || trimmed.hasPrefix(":export ") {
+            let path = String(trimmed.dropFirst(7)).trimmingCharacters(in: .whitespaces)
+            guard !path.isEmpty else {
+                print("[Invalid argument. Usage: :export <path>]\n")
+                continue
+            }
             let content = sessionLog.joined(separator: "\n")
-            try? content.write(toFile: path, atomically: true, encoding: .utf8)
-            print("[Exported session log to \(path)]\n")
+            do {
+                try content.write(toFile: path, atomically: true, encoding: .utf8)
+                print("[Exported session log to \(path)]\n")
+            } catch {
+                print("[Error exporting session log to '\(path)': \(error.localizedDescription)]\n")
+            }
             continue
         } else if trimmed == ":stats" {
             let kernelRssMB = Double(MemoryTracker.currentResidentMemoryBytes()) / (1024.0 * 1024.0)
@@ -4381,7 +4421,17 @@ case "eval-phase26-completion":
     runPhase26CompletionEvaluation(args: args)
 
 case "eval-post-training", "evaluate-post-training":
-    _ = PostTrainingEvaluator().executePostTrainingEvaluation()
+    var checkpointDir = "Checkpoints/phase24_sustained_production"
+    var i = 2
+    while i < args.count {
+        if args[i] == "--checkpoint-dir" && i + 1 < args.count {
+            checkpointDir = args[i + 1]
+            i += 2
+        } else {
+            i += 1
+        }
+    }
+    _ = PostTrainingEvaluator().executePostTrainingEvaluation(checkpointDir: checkpointDir)
 
 case "chat", "interactive-unified":
     runUnifiedInteractiveCLI(args: args)
