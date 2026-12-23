@@ -8,166 +8,8 @@ import PFRuntime
 import PFGrowth
 import PFBenchmark
 
-#if os(Linux)
-Device.setDefault(device: .cpu)
-#endif
-
-func printBanner() {
-    print("""
-    ===================================================================
-     PFRealTime — Real-Time Stateful Neural Engine
-     Pure Swift 6 & MLX-Swift | 128-Bit Event Protocol | Tokenizer-Free
-    ===================================================================
-    """)
-}
-
-func printUsage() {
+func runBenchmarkCommand(profile: ModelProfile) {
     printBanner()
-    print("""
-    Commands:
-      pfcli benchmark [--profile <micro|1m|10m>]
-          Run event codec, state update latency, and throughput benchmarks.
-
-      pfcli overfit [--epochs <N>] [--text <string>]
-          Run single-batch overfitting scientific verification.
-
-      pfcli train [--dataset <path>] [--epochs <N>] [--chunk <N>] [--lr <float>]
-          Train PFRT-Micro on multi-domain corpus with TBPTT and validation tracking.
-
-      pfcli compare-baseline [--dataset <path>]
-          Compare PFRealTime against Byte-Level N-Gram baseline on identical unseen documents.
-
-      pfcli scaling-report
-          Display exact parameter, memory, and FLOP scaling across all profiles.
-
-      pfcli interactive [--profile <micro|1m>]
-          Start interactive real-time REPL with persistent neural state.
-          Special commands in REPL:
-            :reset        - Reset persistent neural state to zero
-            :rollback <n> - Rollback neural state by <n> tokens (simulate backspaces)
-            :stats        - Display model parameter and state memory footprint
-            :quit         - Exit REPL
-
-      pfcli phase5
-          Run Phase 5 Multi-Timescale Memory research verification suite.
-
-      pfcli phase6
-          Run Phase 6 Controlled 1M Scaling and Language Acquisition verification suite.
-
-      pfcli phase7
-          Run Phase 7 Coherent Language Generation and Native Metal Optimization suite.
-
-      pfcli phase8
-          Run Phase 8 Neural Convergence and Parallel State Computation suite.
-
-      pfcli phase9
-          Run Phase 9 Native Apple Silicon, Adaptive Neural Architecture and Intelligent Scaling suite.
-
-      pfcli phase10
-          Run Phase 10 Unified Adaptive Neural Architecture, Sustained Learning and Intelligent Scaling suite.
-
-      pfcli phase11
-          Run Phase 11 Sustained Intelligence Acquisition, Architectural Acceleration and Model Scaling suite.
-
-      pfcli phase12
-          Run Phase 12 Deep Language Acquisition, Parallel Scaling and Memory-Efficient Neural Architecture suite.
-
-      pfcli phase13
-          Run Phase 13 Genuine Language Acquisition, 124M Parallel Scaling and Mathematical Architecture Evolution suite.
-
-      pfcli phase14
-          Run Phase 14 Adaptive Matrix Memory, Genuine Generalization and 500M Neural Scaling suite.
-
-      pfcli phase15
-          Run Phase 15 Billion-Parameter Neural Architecture, Genuine Intelligence Acquisition and Computational Evolution suite.
-
-      pfcli phase16
-          Run Phase 16 Sustained Foundation Model Pretraining, Computational Efficiency and Neural Architecture Evolution suite.
-
-      pfcli phase17
-          Run Phase 17 Neural Learning Advancement, Computational Architecture Evolution and Genuine Language Acquisition suite.
-
-      pfcli verify-generations
-          Run standalone independent generation authenticity verification against checkpoints.
-
-      pfcli phase18
-          Run Phase 18 Genuine Neural Learning, Hierarchical Computation and Sustained Pretraining suite.
-
-      pfcli phase19
-          Run Phase 19 Sustained Neural Learning, Adaptive Computational Intelligence and Long-Duration Pretraining suite.
-
-      pfcli phase20
-          Run Phase 20 Advanced Neural Intelligence, Mathematical Learning & Cognitive Efficiency suite.
-
-      pfcli phase21
-          Run Phase 21 Unified Neural Architecture, Sustained Learning & Emergent Language Intelligence suite.
-
-      pfcli phase21-sample
-          Run Phase 21 native checkpoint-restored natural language generation sampling battery (10 EN + 10 TR).
-
-      pfcli phase22
-          Run Phase 22 Neural Learning Recovery, Native Metal Acceleration & Genuine Language Acquisition suite.
-
-      pfcli phase22-sample
-          Run Phase 22 native clean-checkpoint generation sampling battery (10 EN + 10 TR).
-
-      pfcli phase23
-          Run Phase 23 Sustained Neural Learning, Linguistic Emergence & Knowledge Acquisition suite.
-
-      pfcli phase23-sample
-          Run Phase 23 native checkpoint linguistic emergence sampling battery (10 EN + 10 TR).
-
-      pfcli phase24
-          Run Phase 24 Production Neural Pretraining, Linguistic Generalization & Learning Efficiency suite.
-
-      pfcli phase25
-          Run Phase 25 Genuine Language Acquisition, Balanced Neural Learning, Knowledge Retention & 10M Unified Scaling suite.
-
-      pfcli phase26
-          Run Phase 26 Large-Scale Knowledge Acquisition, Native Parallel Learning & Genuine Language Intelligence suite.
-
-      pfcli phase27
-          Run Phase 27 Semantic Conditioning, Relational Neural Memory, Supervised Dialogue Learning & Contextual Intelligence suite.
-
-      pfcli phase28
-          Run Phase 28 Delta-Rule Unified Intelligence, Factual Knowledge Acquisition & Semantic Generalization suite.
-
-      pfcli eval-phase28 [--checkpoint-dir <path>]
-          Run Phase 28 post-training intelligence, factual generalization, and bilingual conversational evaluation.
-
-      pfcli eval-phase26-completion --checkpoint-dir <path> [--output-file <path>] [--max-test-bytes <int>]
-          Measure held-out Phase 26 BPB using the same 256-byte window method as the sustained-training audit.
-
-      pfcli eval-post-training
-          Run comprehensive Post-Training Intelligence and Language Evaluation on the production checkpoint.
-
-      pfcli chat [--checkpoint-dir <path>] [--mode <completion|persistent|dialogue|user_input_only>] [--lang <auto|en|tr|none>] [--temp <float>] [--topk <int>] [--topp <float>] [--max-bytes <int>] [--seed <int>]
-          Start native interactive neural chat REPL with automatic unified architecture detection.
-
-      pfcli train-sustained [--model <PFUnifiedNeuralArchitectureV1|PFUnifiedNeuralArchitectureV2-10M|PFUnifiedNeuralArchitectureV3-10M-Delta>] [--corpus-dir <path>] [--duration-hours <float>] [--batch-size <int>] [--chunk-size <int>] [--optimizer <metal-8bit|fp32|fp32-uncapped|mixed-fp16|error-feedback-8bit>] [--learning-rate <float>] [--min-lr <float>] [--warmup-steps <int>] [--validation-every-steps <int>] [--checkpoint-interval-mins <int>] [--checkpoint-dir <path>] [--migrate-from <path>] [--curriculum-stage <balanced|stage_a|stage_b|stage_c|stage_d>] [--execution-mode <metal-parallel|sequential-fallback>] [--resume]
-          Run extended foundation model sustained pretraining on Apple Silicon Metal GPU.
-          For V2-10M, fp32 uses a normalized-step cap of 20; fp32-uncapped is diagnostic only.
-          V3-10M-Delta defaults to FP32 AdamW; V1/V2 retain their existing optimizer defaults.
-          V3 repository learning: --repo-qa-index <Phase 28 QA JSON> [--repo-qa-share <0..1>].
-
-      pfcli help
-          Show this help message.
-    """)
-}
-
-let args = CommandLine.arguments
-
-if args.count < 2 || args[1] == "help" {
-    printUsage()
-    exit(0)
-}
-
-let command = args[1].lowercased()
-
-switch command {
-case "benchmark":
-    printBanner()
-    let profile: ModelProfile = (args.count > 3 && args[3].lowercased() == "1m") ? .pfrt1M : .micro
     print("Running benchmarks for profile: \(profile.rawValue)...")
 
     let runner = BenchmarkRunner()
@@ -187,36 +29,29 @@ case "benchmark":
     print(String(format: "• MLX GPU Memory:              Active: %.2f MB | Peak: %.2f MB", Float(res.mlxActiveMemoryBytes) / (1024.0 * 1024.0), Float(res.mlxPeakMemoryBytes) / (1024.0 * 1024.0)))
     print(String(format: "• OS Physical Memory (RSS):    Current: %.2f MB | Peak: %.2f MB", Float(res.kernelRssBytes) / (1024.0 * 1024.0), Float(res.peakRssBytes) / (1024.0 * 1024.0)))
     print("--------------------------\n")
+}
 
-case "overfit":
+func runOverfitCommand(profile: ModelProfile, epochs: Int, text: String) {
     printBanner()
-    var epochs = 150
-    var text = "PFRealTime Stateful Engine"
-
-    var i = 2
-    while i < args.count {
-        if args[i] == "--epochs" && i + 1 < args.count {
-            epochs = Int(args[i + 1]) ?? 150
-            i += 2
-        } else if args[i] == "--text" && i + 1 < args.count {
-            text = args[i + 1]
-            i += 2
-        } else {
-            i += 1
-        }
-    }
-
     print("Verifying backpropagation via single-batch overfitting...")
     print("Target sequence: \"\(text)\" (\(text.utf8.count) bytes)")
     print("Max Epochs: \(epochs)\n")
 
-    let config = ModelConfiguration(
-        profile: .micro,
-        customLayers: 2,
-        customHiddenDim: 96,
-        customEmbeddingDim: 48,
-        temporal: .disabled
-    )
+    let config: ModelConfiguration
+    if profile == .micro {
+        config = ModelConfiguration(
+            profile: .micro,
+            customLayers: 2,
+            customHiddenDim: 96,
+            customEmbeddingDim: 48,
+            temporal: .disabled
+        )
+    } else {
+        config = ModelConfiguration(
+            profile: profile,
+            temporal: .disabled
+        )
+    }
     let model = PFRealTimeModel(config: config)
     let trainConfig = TrainingConfiguration(
         learningRate: 0.015,
@@ -233,8 +68,9 @@ case "overfit":
     print(String(format: "• Final Loss:   %.4f", res.finalLoss))
     print("• Epochs Run:   \(res.epochsRun) / \(epochs)")
     print("----------------------------------------\n")
+}
 
-case "scaling-report":
+func runScalingReportCommand() {
     printBanner()
     print("--- MODEL SCALING & RESOURCE PROFILES ---")
     print("Profile      | Target     | Actual Params | Diff %  | Master RAM | Grads RAM  | AdamW RAM  | Act RAM (K=64) | State / Snapshots  | Peak RAM    | Train FLOPs/tok")
@@ -261,8 +97,9 @@ case "scaling-report":
         ))
     }
     print("------------------------------------------------------------------------------------------------------------------------------------------------------\n")
+}
 
-case "audit":
+func runAuditCommand() {
     printBanner()
     print("===================================================================")
     print(" PFRealTime — Phase 4.1: Scientific Audit and Architecture Verification")
@@ -421,7 +258,9 @@ case "audit":
     }
     print("===================================================================\n")
 
-case "phase5":
+}
+
+func runPhase5() {
     printBanner()
     print("===================================================================")
     print(" PFRealTime — Phase 5: Adaptive Multi-Timescale Neural Memory Research")
@@ -655,19 +494,10 @@ case "phase5":
     print(String(format: "• Peak Unified Memory:         %.2f MB", Float(profile1M.peakUnifiedMemoryBytes) / (1024.0 * 1024.0)))
     print("===================================================================\n")
 
-case "compare-baseline":
-    printBanner()
-    var datasetPath = "Datasets/controlled_10kb.txt"
-    var i = 2
-    while i < args.count {
-        if args[i] == "--dataset" && i + 1 < args.count {
-            datasetPath = args[i + 1]
-            i += 2
-        } else {
-            i += 1
-        }
-    }
+}
 
+func runCompareBaselineCommand(datasetPath: String) {
+    printBanner()
     print("Loading multi-domain dataset from \(datasetPath)...")
     let engine = DatasetEngine(chunkLength: 32)
     try! engine.loadFile(atPath: datasetPath, valSplit: 0.20)
@@ -697,33 +527,10 @@ case "compare-baseline":
     print(String(format: "• 3-Gram: Loss = %.4f | BPC = %.4f | Accuracy = %.2f%%", eval3.loss, eval3.bpc, eval3.accuracy * 100.0))
     print(String(format: "• 4-Gram: Loss = %.4f | BPC = %.4f | Accuracy = %.2f%%", eval4.loss, eval4.bpc, eval4.accuracy * 100.0))
     print("---------------------------------------\n")
+}
 
-case "train":
+func runTrainCommand(datasetPath: String, epochs: Int, chunk: Int, lr: Float) {
     printBanner()
-    var datasetPath = "Datasets/controlled_10kb.txt"
-    var epochs = 5
-    var chunk = 32
-    var lr: Float = 0.005
-
-    var i = 2
-    while i < args.count {
-        if args[i] == "--dataset" && i + 1 < args.count {
-            datasetPath = args[i + 1]
-            i += 2
-        } else if args[i] == "--epochs" && i + 1 < args.count {
-            epochs = Int(args[i + 1]) ?? 5
-            i += 2
-        } else if args[i] == "--chunk" && i + 1 < args.count {
-            chunk = Int(args[i + 1]) ?? 32
-            i += 2
-        } else if args[i] == "--lr" && i + 1 < args.count {
-            lr = Float(args[i + 1]) ?? 0.005
-            i += 2
-        } else {
-            i += 1
-        }
-    }
-
     print("--- PRE-TRAINING RESOURCE ESTIMATION ---")
     let profile = ScalingCalculator.profileFor(.micro, temporalEnabled: false)
     print("• Target Model:          \(profile.profileName) (\(profile.totalParameters) parameters)")
@@ -788,7 +595,9 @@ case "train":
     print(String(format: "• Top-1 Byte Accuracy: %.2f%%", testMetrics.accuracy * 100.0))
     print("----------------------------------------\n")
 
-case "experiments":
+}
+
+func runExperimentsCommand() {
     printBanner()
     print("===================================================================")
     print(" PFRealTime — Phase 4 Controlled Scientific Verification Experiments")
@@ -916,31 +725,11 @@ case "experiments":
     print(String(format: "• Multi-Byte Character Delta:     %.3f ms", max(0.0, ttfc - ttfb)))
     print("===================================================================\n")
 
-case "interactive":
+}
+
+func runInteractiveCommand(profile: ModelProfile, checkpointName: String?) {
     printBanner()
-    var profile: ModelProfile = .pfrt1M
-    var checkpointName: String? = nil
     var currentConfig = InferenceConfiguration(temperature: 0.8, topK: 20, topP: 0.9, maxOutputBytes: 128)
-
-    var i = 2
-    while i < args.count {
-        if args[i] == "--profile" && i + 1 < args.count {
-            let pStr = args[i + 1].lowercased()
-            if pStr == "micro" { profile = .micro }
-            else if pStr == "10m" { profile = .pfrt10M }
-            else if pStr == "50m" { profile = .pfrt50M }
-            else if pStr == "124m" { profile = .pfrt124M }
-            else if pStr == "500m" { profile = .pfrt500M }
-            else { profile = .pfrt1M }
-            i += 2
-        } else if (args[i] == "--checkpoint" || args[i] == "-c") && i + 1 < args.count {
-            checkpointName = args[i + 1]
-            i += 2
-        } else {
-            i += 1
-        }
-    }
-
     print("Initializing stateful neural model (\(profile.rawValue))...")
     let model = PFRealTimeModel(profile: profile, temporalEnabled: true)
     let ckptManager = CheckpointManager(directoryPath: "Checkpoints")
@@ -1068,7 +857,9 @@ case "interactive":
         sessionLog.append("PFRT: \(fullResponse)")
     }
 
-case "phase6":
+}
+
+func runPhase6() {
     printBanner()
     print("===================================================================")
     print(" PFRealTime — Phase 6: Controlled Neural Scaling & Language Acquisition")
@@ -1317,7 +1108,9 @@ case "phase6":
     print("  Theoretical Master Weights: 3.94 MB | Theoretical AdamW State: 7.87 MB | Theoretical Persistent State: 3.75 KB")
     print("===================================================================\n")
 
-case "phase7":
+}
+
+func runPhase7() {
     printBanner()
     print("===================================================================")
     print(" PFRealTime — Phase 7: Coherent Language Generation & Native Metal Optimization")
@@ -1645,7 +1438,9 @@ case "phase7":
     print("• Mathematical Capability: Halts compounding decay when w_t -> 0; empirical task generalization remains to be verified.")
     print("===================================================================\n")
 
-case "phase8":
+}
+
+func runPhase8() {
     printBanner()
     print("===================================================================")
     print(" PFRealTime — Phase 8: Neural Convergence and Parallel State Computation")
@@ -1895,7 +1690,9 @@ case "phase8":
     print("• Pilot Constraint: Full 10M training deferred until user authorization and native Apple Silicon M5 availability.")
     print("===================================================================\n")
 
-case "phase9":
+}
+
+func runPhase9() {
     printBanner()
     print("===================================================================")
     print(" PFRealTime — Phase 9: Native Apple Silicon, Adaptive Neural Architecture and Intelligent Scaling")
@@ -2373,7 +2170,9 @@ case "phase9":
     print("• 1B parameters: Requires ~14.0 GB in FP32 training (or ~7.0 GB in BF16/FP16), viable on 24 GB Unified Memory with gradient accumulation.")
     print("===================================================================\n")
 
-case "phase10":
+}
+
+func runPhase10() {
     printBanner()
     print("===================================================================")
     print(" PFRealTime — Phase 10: Unified Adaptive Neural Architecture, Sustained Learning and Intelligent Scaling")
@@ -2722,7 +2521,9 @@ case "phase10":
     print("  Latency monitoring, streaming output, and zero external APIs verified.")
     print("===================================================================\n")
 
-case "phase11":
+}
+
+func runPhase11() {
     printBanner()
     print("===================================================================")
     print(" PFRealTime — Phase 11: Sustained Intelligence Acquisition, Architectural Acceleration and Model Scaling")
@@ -3252,7 +3053,9 @@ case "phase11":
     print("  Full architecture compatibility validation & mismatch rejection active.")
     print("===================================================================\n")
 
-case "phase12":
+}
+
+func runPhase12() {
     printBanner()
     print("===================================================================")
     print(" PFRealTime — Phase 12: Deep Language Acquisition, Parallel Scaling and Memory-Efficient Neural Architecture")
@@ -3766,7 +3569,9 @@ case "phase12":
     print("  4. PFMemoryOptimizer: 8-bit quantized states ready for 1B model scaling on 24 GB M5.")
     print("===================================================================\n")
 
-case "phase13":
+}
+
+func runPhase13() {
     printBanner()
     print("===================================================================")
     print(" PFRealTime — Phase 13: Genuine Language Acquisition, 124M Parallel Scaling and Mathematical Architecture Evolution")
@@ -4317,80 +4122,5 @@ case "phase13":
     print("• Interactive execution ready: run 'pfcli interactive --profile 124m' or '--profile 50m'")
     print("===================================================================\n")
 
-case "phase14":
-    runPhase14()
-
-case "phase15":
-    runPhase15()
-
-case "phase16":
-    runPhase16()
-
-case "phase17":
-    runPhase17()
-
-case "verify-generations":
-    VerifyGenerationsRunner().runVerification()
-
-case "phase18":
-    runPhase18()
-
-case "phase19":
-    runPhase19()
-
-case "phase20":
-    runPhase20()
-
-case "phase21":
-    runPhase21()
-
-case "phase21-sample":
-    runPhase21Sampling()
-
-case "phase22":
-    runPhase22()
-
-case "phase22-sample":
-    runPhase22Sampling()
-
-case "phase23":
-    runPhase23()
-
-case "phase23-sample":
-    runPhase23Sampling()
-
-case "phase24":
-    runPhase24()
-
-case "phase25":
-    runPhase25Suite()
-
-case "phase26":
-    runPhase26Suite()
-
-case "phase27":
-    runPhase27Suite()
-
-case "phase28":
-    runPhase28Suite()
-
-case "eval-phase28":
-    runPhase28PostTrainingEval(args: args)
-
-case "eval-phase26-completion":
-    runPhase26CompletionEvaluation(args: args)
-
-case "eval-post-training", "evaluate-post-training":
-    _ = PostTrainingEvaluator().executePostTrainingEvaluation()
-
-case "chat", "interactive-unified":
-    runUnifiedInteractiveCLI(args: args)
-
-case "train-sustained":
-    runSustainedTrainingCLI(args: args)
-
-default:
-    print("Unknown command: \(command)")
-    printUsage()
-    exit(1)
 }
+

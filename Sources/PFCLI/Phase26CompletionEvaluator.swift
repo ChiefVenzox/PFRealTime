@@ -26,27 +26,8 @@ private struct Phase26CompletionEvaluation: Codable {
 
 /// Reuses the held-out token stream and 256-byte window method from the Phase 27 forensic audit.
 /// The default overall stream is 24,576 bytes, matching the reported Phase 26 2.1154 BPB baseline.
-public func runPhase26CompletionEvaluation(args: [String]) {
-    var checkpointDir: String?
-    var outputFile: String?
-    var maxBytes = 24_576
-    var idx = 2
-    while idx < args.count {
-        switch args[idx] {
-        case "--checkpoint-dir" where idx + 1 < args.count:
-            checkpointDir = args[idx + 1]; idx += 2
-        case "--output-file" where idx + 1 < args.count:
-            outputFile = args[idx + 1]; idx += 2
-        case "--max-test-bytes" where idx + 1 < args.count:
-            maxBytes = max(512, Int(args[idx + 1]) ?? 24_576); idx += 2
-        default:
-            idx += 1
-        }
-    }
-    guard let checkpointDir else {
-        print("FATAL ERROR: --checkpoint-dir is required for eval-phase26-completion.")
-        exit(1)
-    }
+public func runPhase26CompletionEvaluation(checkpointDir: String, outputFile: String?, maxTestBytes: Int) {
+    let maxBytes = max(512, maxTestBytes)
 
     let checkpointURL = URL(fileURLWithPath: checkpointDir)
     let weightsURL = checkpointURL.appendingPathComponent("weights.bin")
