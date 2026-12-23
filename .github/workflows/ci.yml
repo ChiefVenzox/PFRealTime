@@ -25,6 +25,9 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  SWIFT_RELEASE: swift-6.4.4-RELEASE
+
 jobs:
   portable-tests:
     name: Governance, QA & PFCoreTests
@@ -34,10 +37,18 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Swift 6.4 toolchain
-        uses: swift-actions/setup-swift@v2
-        with:
-          swift-version: "6.4"
+      - name: Install Swift 6.4.4 toolchain
+        run: |
+          TOOLCHAIN_DIR="/Library/Developer/Toolchains/${SWIFT_RELEASE}.xctoolchain"
+          if [ ! -d "$TOOLCHAIN_DIR" ]; then
+            curl -fsSL -o "/tmp/${SWIFT_RELEASE}-osx.pkg" \
+              "https://download.swift.org/swift-6.4.4-release/xcode/${SWIFT_RELEASE}/${SWIFT_RELEASE}-osx.pkg"
+            sudo installer -pkg "/tmp/${SWIFT_RELEASE}-osx.pkg" -target /
+            rm -f "/tmp/${SWIFT_RELEASE}-osx.pkg"
+          fi
+          TOOLCHAIN_ID=$(/usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$TOOLCHAIN_DIR/Info.plist")
+          echo "TOOLCHAINS=$TOOLCHAIN_ID" >> "$GITHUB_ENV"
+          echo "$TOOLCHAIN_DIR/usr/bin" >> "$GITHUB_PATH"
 
       - name: Inspect Swift & macOS environment
         run: |
@@ -64,9 +75,9 @@ jobs:
           path: |
             .build
             ~/Library/Caches/org.swift.swiftpm
-          key: ${{ runner.os }}-swift6.4-pfcore-${{ hashFiles('Package.swift', 'Package.resolved') }}
+          key: ${{ runner.os }}-${{ env.SWIFT_RELEASE }}-pfcore-${{ hashFiles('Package.swift', 'Package.resolved') }}
           restore-keys: |
-            ${{ runner.os }}-swift6.4-pfcore-
+            ${{ runner.os }}-${{ env.SWIFT_RELEASE }}-pfcore-
 
       - name: Run CPU-portable binary protocol & ring-buffer tests (PFCoreTests)
         run: swift test --disable-automatic-resolution --filter PFCoreTests
@@ -79,10 +90,18 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Swift 6.4 toolchain
-        uses: swift-actions/setup-swift@v2
-        with:
-          swift-version: "6.4"
+      - name: Install Swift 6.4.4 toolchain
+        run: |
+          TOOLCHAIN_DIR="/Library/Developer/Toolchains/${SWIFT_RELEASE}.xctoolchain"
+          if [ ! -d "$TOOLCHAIN_DIR" ]; then
+            curl -fsSL -o "/tmp/${SWIFT_RELEASE}-osx.pkg" \
+              "https://download.swift.org/swift-6.4.4-release/xcode/${SWIFT_RELEASE}/${SWIFT_RELEASE}-osx.pkg"
+            sudo installer -pkg "/tmp/${SWIFT_RELEASE}-osx.pkg" -target /
+            rm -f "/tmp/${SWIFT_RELEASE}-osx.pkg"
+          fi
+          TOOLCHAIN_ID=$(/usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$TOOLCHAIN_DIR/Info.plist")
+          echo "TOOLCHAINS=$TOOLCHAIN_ID" >> "$GITHUB_ENV"
+          echo "$TOOLCHAIN_DIR/usr/bin" >> "$GITHUB_PATH"
 
       - name: Inspect Swift & macOS environment
         run: |
@@ -97,9 +116,9 @@ jobs:
           path: |
             .build
             ~/Library/Caches/org.swift.swiftpm
-          key: ${{ runner.os }}-swift6.4-pfcli-${{ hashFiles('Package.swift', 'Package.resolved') }}
+          key: ${{ runner.os }}-${{ env.SWIFT_RELEASE }}-pfcli-${{ hashFiles('Package.swift', 'Package.resolved') }}
           restore-keys: |
-            ${{ runner.os }}-swift6.4-pfcli-
+            ${{ runner.os }}-${{ env.SWIFT_RELEASE }}-pfcli-
 
       - name: Build core PFRealTime product (pfcli, Debug)
         run: swift build --disable-automatic-resolution --product pfcli
@@ -118,10 +137,18 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Swift 6.4 toolchain
-        uses: swift-actions/setup-swift@v2
-        with:
-          swift-version: "6.4"
+      - name: Install Swift 6.4.4 toolchain
+        run: |
+          TOOLCHAIN_DIR="/Library/Developer/Toolchains/${SWIFT_RELEASE}.xctoolchain"
+          if [ ! -d "$TOOLCHAIN_DIR" ]; then
+            curl -fsSL -o "/tmp/${SWIFT_RELEASE}-osx.pkg" \
+              "https://download.swift.org/swift-6.4.4-release/xcode/${SWIFT_RELEASE}/${SWIFT_RELEASE}-osx.pkg"
+            sudo installer -pkg "/tmp/${SWIFT_RELEASE}-osx.pkg" -target /
+            rm -f "/tmp/${SWIFT_RELEASE}-osx.pkg"
+          fi
+          TOOLCHAIN_ID=$(/usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$TOOLCHAIN_DIR/Info.plist")
+          echo "TOOLCHAINS=$TOOLCHAIN_ID" >> "$GITHUB_ENV"
+          echo "$TOOLCHAIN_DIR/usr/bin" >> "$GITHUB_PATH"
 
       - name: Inspect Swift & macOS environment
         run: |
@@ -136,9 +163,9 @@ jobs:
           path: |
             Integrations/PFControlPlane/.build
             ~/Library/Caches/org.swift.swiftpm
-          key: ${{ runner.os }}-swift6.4-pfcontrolplane-${{ hashFiles('Integrations/PFControlPlane/Package.swift', 'Integrations/PFControlPlane/Package.resolved') }}
+          key: ${{ runner.os }}-${{ env.SWIFT_RELEASE }}-pfcontrolplane-${{ hashFiles('Integrations/PFControlPlane/Package.swift', 'Integrations/PFControlPlane/Package.resolved') }}
           restore-keys: |
-            ${{ runner.os }}-swift6.4-pfcontrolplane-
+            ${{ runner.os }}-${{ env.SWIFT_RELEASE }}-pfcontrolplane-
 
       - name: Build PFControlPlane
         run: swift build --package-path Integrations/PFControlPlane --disable-automatic-resolution
@@ -155,10 +182,18 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Swift 6.4 toolchain
-        uses: swift-actions/setup-swift@v2
-        with:
-          swift-version: "6.4"
+      - name: Install Swift 6.4.4 toolchain
+        run: |
+          TOOLCHAIN_DIR="/Library/Developer/Toolchains/${SWIFT_RELEASE}.xctoolchain"
+          if [ ! -d "$TOOLCHAIN_DIR" ]; then
+            curl -fsSL -o "/tmp/${SWIFT_RELEASE}-osx.pkg" \
+              "https://download.swift.org/swift-6.4.4-release/xcode/${SWIFT_RELEASE}/${SWIFT_RELEASE}-osx.pkg"
+            sudo installer -pkg "/tmp/${SWIFT_RELEASE}-osx.pkg" -target /
+            rm -f "/tmp/${SWIFT_RELEASE}-osx.pkg"
+          fi
+          TOOLCHAIN_ID=$(/usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$TOOLCHAIN_DIR/Info.plist")
+          echo "TOOLCHAINS=$TOOLCHAIN_ID" >> "$GITHUB_ENV"
+          echo "$TOOLCHAIN_DIR/usr/bin" >> "$GITHUB_PATH"
 
       - name: Inspect Swift & macOS environment
         run: |
@@ -173,9 +208,9 @@ jobs:
           path: |
             .build
             ~/Library/Caches/org.swift.swiftpm
-          key: ${{ runner.os }}-swift6.4-experimental-${{ hashFiles('Package.swift', 'Package.resolved') }}
+          key: ${{ runner.os }}-${{ env.SWIFT_RELEASE }}-experimental-${{ hashFiles('Package.swift', 'Package.resolved') }}
           restore-keys: |
-            ${{ runner.os }}-swift6.4-experimental-
+            ${{ runner.os }}-${{ env.SWIFT_RELEASE }}-experimental-
 
       - name: Build all PFRealTime targets including experimental CLIs (Debug)
         run: swift build --disable-automatic-resolution
