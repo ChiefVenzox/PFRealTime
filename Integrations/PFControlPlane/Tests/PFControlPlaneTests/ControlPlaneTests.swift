@@ -1,6 +1,11 @@
 import CryptoKit
 import Foundation
 import XCTest
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#endif
 @testable import PFControlPlane
 
 final class ControlPlaneTests: XCTestCase {
@@ -171,5 +176,146 @@ final class ControlPlaneTests: XCTestCase {
         XCTAssertTrue(manifest.files.contains { $0.name == "dataset_manifest.json" })
         XCTAssertTrue(manifest.files.contains { $0.name == "experiment_config.json" })
         XCTAssertEqual(try CheckpointVerifier.verify(at: directory).verifiedFiles.count, 8)
+    }
+
+    func testRejectsSymlinkedCheckpointFiles() throws {
+        let directory = try fixture()
+        let externalFile = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer {
+            try? FileManager.default.removeItem(at: directory)
+            try? FileManager.default.removeItem(at: externalFile)
+        }
+        let weightsURL = directory.appendingPathComponent("weights.bin")
+        try FileManager.default.moveItem(at: weightsURL, to: externalFile)
+        try FileManager.default.createSymbolicLink(at: weightsURL, withDestinationURL: externalFile)
+
+        XCTAssertThrowsError(try CheckpointVerifier.verify(at: directory)) { error in
+            guard case CheckpointVerificationError.unsafeFile("weights.bin") = error else {
+                XCTFail("Expected unsafeFile(weights.bin), got \(error)")
+                return
+            }
+        }
+        XCTAssertThrowsError(try CheckpointVerifier.createManifest(at: directory)) { error in
+            guard case CheckpointVerificationError.unsafeFile("weights.bin") = error else {
+                XCTFail("Expected unsafeFile(weights.bin), got \(error)")
+                return
+            }
+        }
+
+        // Restore weights.bin as a regular file and replace an optional file with a symlink.
+        try FileManager.default.removeItem(at: weightsURL)
+        try FileManager.default.copyItem(at: externalFile, to: weightsURL)
+        let optimizerURL = directory.appendingPathComponent("optimizer_state.bin")
+        try FileManager.default.removeItem(at: optimizerURL)
+        try FileManager.default.createSymbolicLink(at: optimizerURL, withDestinationURL: externalFile)
+
+        XCTAssertThrowsError(try CheckpointVerifier.verify(at: directory)) { error in
+            guard case CheckpointVerificationError.unsafeFile("optimizer_state.bin") = error else {
+                XCTFail("Expected unsafeFile(optimizer_state.bin), got \(error)")
+                return
+            }
+        }
+        XCTAssertThrowsError(try CheckpointVerifier.createManifest(at: directory)) { error in
+            guard case CheckpointVerificationError.unsafeFile("optimizer_state.bin") = error else {
+                XCTFail("Expected unsafeFile(optimizer_state.bin), got \(error)")
+                return
+            }
+        }
+
+        // Restore optimizer_state.bin and symlink the manifest itself.
+        try FileManager.default.removeItem(at: optimizerURL)
+        try Data([7, 8, 9]).write(to: optimizerURL)
+        let manifestURL = directory.appendingPathComponent(CheckpointVerifier.manifestName)
+        try FileManager.default.createSymbolicLink(at: manifestURL, withDestinationURL: externalFile)
+
+        XCTAssertThrowsError(try CheckpointVerifier.verify(at: directory)) { error in
+            guard case CheckpointVerificationError.unsafeFile(let name) = error,
+                  name == CheckpointVerifier.manifestName else {
+                XCTFail("Expected unsafeFile(manifest), got \(error)")
+                return
+            }
+        }
+        XCTAssertThrowsError(try CheckpointVerifier.createManifest(at: directory)) { error in
+            guard case CheckpointVerificationError.unsafeFile(let name) = error,
+                  name == CheckpointVerifier.manifestName else {
+                XCTFail("Expected unsafeFile(manifest), got \(error)")
+                return
+            }
+        }
+    }
+
+    func testRejectsNonAllowlistedAndDotManifestEntries() throws {
+        let directory = try fixture()
+        let externalFile = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer {
+            try? FileManager.default.removeItem(at: directory)
+            try? FileManager.default.removeItem(at: externalFile)
+        }
+        try Data("secret".utf8).write(to: externalFile)
+        let baseManifest = try CheckpointVerifier.createManifest(at: directory)
+        let manifestURL = directory.appendingPathComponent(CheckpointVerifier.manifestName)
+        let secretDigest = CryptoKit.SHA256.hash(data: Data("secret".utf8)).map { String(format: "%02x", $0) }.joined()
+
+        let extraRegularURL = directory.appendingPathComponent("extra.txt")
+        try Data("secret".utf8).write(to: extraRegularURL)
+        let extraSymlinkURL = directory.appendingPathComponent("leak.bin")
+        try FileManager.default.createSymbolicLink(at: extraSymlinkURL, withDestinationURL: externalFile)
+
+        for disallowedName in ["extra.txt", "leak.bin", ".", "..", CheckpointVerifier.manifestName] {
+            let tampered = CheckpointIntegrityManifest(
+                schemaVersion: baseManifest.schemaVersion,
+                architecture: baseManifest.architecture,
+                step: baseManifest.step,
+                files: baseManifest.files + [.init(name: disallowedName, bytes: 6, sha256: secretDigest)]
+            )
+            try JSONEncoder().encode(tampered).write(to: manifestURL, options: .atomic)
+            XCTAssertThrowsError(try CheckpointVerifier.verify(at: directory)) { error in
+                guard case CheckpointVerificationError.invalidManifest = error else {
+                    XCTFail("Expected invalidManifest for \(disallowedName), got \(error)")
+                    return
+                }
+            }
+        }
+    }
+
+    func testRejectsFIFOSpecialFiles() throws {
+        let directory = try fixture()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let optimizerURL = directory.appendingPathComponent("optimizer_state.bin")
+        try FileManager.default.removeItem(at: optimizerURL)
+        let rc = optimizerURL.withUnsafeFileSystemRepresentation { path -> Int32 in
+            guard let path else { return -1 }
+            return mkfifo(path, mode_t(0o600))
+        }
+        XCTAssertEqual(rc, 0, "mkfifo should succeed")
+
+        XCTAssertThrowsError(try CheckpointVerifier.verify(at: directory)) { error in
+            guard case CheckpointVerificationError.unsafeFile("optimizer_state.bin") = error else {
+                XCTFail("Expected unsafeFile(optimizer_state.bin), got \(error)")
+                return
+            }
+        }
+        XCTAssertThrowsError(try CheckpointVerifier.createManifest(at: directory)) { error in
+            guard case CheckpointVerificationError.unsafeFile("optimizer_state.bin") = error else {
+                XCTFail("Expected unsafeFile(optimizer_state.bin), got \(error)")
+                return
+            }
+        }
+    }
+
+    func testAllowsSymlinkedCheckpointDirectoryWithRegularFiles() throws {
+        let directory = try fixture()
+        let latestLink = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer {
+            try? FileManager.default.removeItem(at: latestLink)
+            try? FileManager.default.removeItem(at: directory)
+        }
+        try FileManager.default.createSymbolicLink(at: latestLink, withDestinationURL: directory)
+
+        let manifest = try CheckpointVerifier.createManifest(at: latestLink)
+        XCTAssertEqual(manifest.files.count, 6)
+        let report = try CheckpointVerifier.verify(at: latestLink)
+        XCTAssertEqual(report.manifestVersion, 1)
+        XCTAssertEqual(report.verifiedFiles.count, 6)
     }
 }
