@@ -12,9 +12,28 @@ Thank you for your interest in contributing to **PFRealTime**, an independent re
 
 ## Local Verification Checklist Before Opening a Pull Request
 
+Run the same checks executed by CI (`.github/workflows/ci.yml`):
+
 ```bash
-swift build -c release
-swift test
+# Repository QA corpus verification
+python3 Scripts/verify_repository_qa.py
+
+# CPU-portable core tests (PFCoreTests)
+swift test --disable-automatic-resolution --filter PFCoreTests
+
+# Core PFRealTime product build (pinned dependencies from Package.resolved)
+swift build --disable-automatic-resolution --product pfcli
+
+# Separate Swift 6.4 control-plane package build & tests
+swift build --package-path Integrations/PFControlPlane --disable-automatic-resolution
+swift test --package-path Integrations/PFControlPlane --disable-automatic-resolution
+```
+
+On Apple Silicon with Metal support, also verify release builds and the full test suite before merging architectural changes:
+
+```bash
+swift build --disable-automatic-resolution -c release --product pfcli
+swift test --disable-automatic-resolution
 ```
 
 Ensure all existing unit tests pass (`0` failures) and add targeted unit tests under `Tests/` for any new neural, runtime, or training component.
