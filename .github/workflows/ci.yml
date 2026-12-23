@@ -28,19 +28,11 @@ permissions:
 jobs:
   portable-tests:
     name: Governance, QA & PFCoreTests
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 20
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
-      - name: Select latest available Xcode toolchain
-        run: |
-          ls -d /Applications/Xcode*.app || true
-          LATEST_XCODE=$(ls -d /Applications/Xcode*.app 2>/dev/null | sort -V | tail -n 1 || true)
-          if [ -n "$LATEST_XCODE" ]; then
-            sudo xcode-select -s "$LATEST_XCODE/Contents/Developer"
-          fi
 
       - name: Inspect Swift & macOS environment
         run: |
@@ -76,19 +68,11 @@ jobs:
 
   core-build:
     name: Core Build (pfcli)
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 25
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
-      - name: Select latest available Xcode toolchain
-        run: |
-          ls -d /Applications/Xcode*.app || true
-          LATEST_XCODE=$(ls -d /Applications/Xcode*.app 2>/dev/null | sort -V | tail -n 1 || true)
-          if [ -n "$LATEST_XCODE" ]; then
-            sudo xcode-select -s "$LATEST_XCODE/Contents/Developer"
-          fi
 
       - name: Inspect Swift & macOS environment
         run: |
@@ -118,21 +102,17 @@ jobs:
 
   control-plane-tests:
     name: PFControlPlane Build & Tests (Swift 6.4)
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 20
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Swift 6.4 toolchain
-        uses: swift-actions/setup-swift@v2
-        with:
-          swift-version: "6.4"
-
       - name: Inspect Swift & macOS environment
         run: |
           sw_vers
           uname -m
+          xcodebuild -version || true
           swift --version
 
       - name: Cache PFControlPlane SwiftPM build & checkouts
@@ -154,19 +134,11 @@ jobs:
   experimental-build:
     name: Experimental Targets Build (Manual)
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.build_experimental_targets == true }}
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 30
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
-      - name: Select latest available Xcode toolchain
-        run: |
-          ls -d /Applications/Xcode*.app || true
-          LATEST_XCODE=$(ls -d /Applications/Xcode*.app 2>/dev/null | sort -V | tail -n 1 || true)
-          if [ -n "$LATEST_XCODE" ]; then
-            sudo xcode-select -s "$LATEST_XCODE/Contents/Developer"
-          fi
 
       - name: Inspect Swift & macOS environment
         run: |
