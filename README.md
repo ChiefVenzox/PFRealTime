@@ -71,7 +71,8 @@ PFRealTime/
 │   ├── PFRuntime/      # Stateful inference engine, top-k/top-p sampler, state rollback
 │   ├── PFGrowth/       # Subspace-isometric knowledge-preserving expansion (874K -> 10.13M)
 │   ├── PFBenchmark/    # Latency, memory, and statistical baseline harnesses
-│   └── PFCLI/          # pfcli executable: train-sustained, chat, phase26, phase25, eval-post-training
+│   └── PFCLI/          # pfcli executable: train-sustained, chat, overfit, benchmark, compare-baseline, scaling-report
+├── Experiments/        # Standalone Swift package (pfresearch & phase experiment binaries)
 ├── Tests/              # 192 unit & integration tests across 5 XCTest suites
 ├── Docs/               # Bilingual phase reports (en/, tr/), vector diagrams/, research/ PDFs
 ├── Evidence/public/    # Sanitized structured JSON benchmark & shutdown evidence
@@ -153,6 +154,10 @@ swift test
 ## 6. Reproducible Usage (Zero Private Dependencies vs. Local Checkpoints)
 
 ### 6.1 Standalone Offline Training & Chat Quickstart (Runs Out-of-the-Box After Clone)
+The root package builds only the core libraries and `pfcli`, whose focused command surface covers:
+- **Core Workflows**: `train-sustained`, `chat`
+- **Verification Utilities**: `overfit`, `benchmark`, `compare-baseline`, `scaling-report`, `help`
+
 No pre-existing checkpoints, network downloads, or private datasets are required:
 
 ```bash
@@ -240,6 +245,20 @@ caffeinate -dimsu .build/release/pfcli train-sustained \
   --checkpoint-dir Checkpoints/phase26_production_10m \
   --initial-checkpoint Checkpoints/phase26_production_10m/best_validation \
   --resume
+```
+
+### 6.5 Standalone Research & Experiment Package (`Experiments/`)
+Historical phase suites (`phase5`–`phase28`), sampling batteries, post-training evaluators (`pfresearch`), and the 9 standalone phase audit/experiment binaries (`pfphase27audit`, `pfphase28math`, `pfphase28ar1`, `pfphase29`, `pfphase29ar1`–`pfphase29ar4`, `pfregressionaudit`) live in `Experiments/Package.swift` so they do not slow down default root builds. On a workstation with local research checkpoints:
+
+```bash
+# Build pfresearch and all 9 experiment executables
+swift build --package-path Experiments
+
+# Run a historical phase suite or post-training evaluator
+swift run --package-path Experiments pfresearch phase26
+
+# Run a standalone experiment binary
+swift run --package-path Experiments pfphase27audit
 ```
 
 ---
