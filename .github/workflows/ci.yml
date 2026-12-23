@@ -12,23 +12,41 @@ on:
         required: false
         default: false
         type: boolean
+      build_experimental_targets:
+        description: "Compile all experimental Phase 27-29 and regression audit CLI targets"
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
 
 jobs:
-  build-and-portable-tests:
-    name: Swift 6 Build & CPU-Portable Verification
+  portable-tests:
+    name: Governance, QA & PFCoreTests
     runs-on: macos-15
-    timeout-minutes: 25
+    timeout-minutes: 20
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Select latest available Xcode toolchain
+        run: |
+          ls -d /Applications/Xcode*.app || true
+          LATEST_XCODE=$(ls -d /Applications/Xcode*.app 2>/dev/null | sort -V | tail -n 1 || true)
+          if [ -n "$LATEST_XCODE" ]; then
+            sudo xcode-select -s "$LATEST_XCODE/Contents/Developer"
+          fi
 
       - name: Inspect Swift & macOS environment
         run: |
           sw_vers
           uname -m
+          xcodebuild -version || true
           swift --version
 
       - name: Verify repository governance & secret hygiene
@@ -43,14 +61,129 @@ jobs:
       - name: Verify source-linked repository learning corpus
         run: python3 Scripts/verify_repository_qa.py
 
-      - name: Build PFRealTime targets (Debug)
-        run: swift build
+      - name: Cache SwiftPM build & checkouts
+        uses: actions/cache@v4
+        with:
+          path: |
+            .build
+            ~/Library/Caches/org.swift.swiftpm
+          key: ${{ runner.os }}-pfcore-${{ hashFiles('Package.swift', 'Package.resolved') }}
+          restore-keys: |
+            ${{ runner.os }}-pfcore-
 
       - name: Run CPU-portable binary protocol & ring-buffer tests (PFCoreTests)
-        run: swift test --filter PFCoreTests
+        run: swift test --disable-automatic-resolution --filter PFCoreTests
+
+  core-build:
+    name: Core Build (pfcli)
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Select latest available Xcode toolchain
+        run: |
+          ls -d /Applications/Xcode*.app || true
+          LATEST_XCODE=$(ls -d /Applications/Xcode*.app 2>/dev/null | sort -V | tail -n 1 || true)
+          if [ -n "$LATEST_XCODE" ]; then
+            sudo xcode-select -s "$LATEST_XCODE/Contents/Developer"
+          fi
+
+      - name: Inspect Swift & macOS environment
+        run: |
+          sw_vers
+          uname -m
+          xcodebuild -version || true
+          swift --version
+
+      - name: Cache SwiftPM build & checkouts
+        uses: actions/cache@v4
+        with:
+          path: |
+            .build
+            ~/Library/Caches/org.swift.swiftpm
+          key: ${{ runner.os }}-pfcli-${{ hashFiles('Package.swift', 'Package.resolved') }}
+          restore-keys: |
+            ${{ runner.os }}-pfcli-
+
+      - name: Build core PFRealTime product (pfcli, Debug)
+        run: swift build --disable-automatic-resolution --product pfcli
 
       - name: Optional hardware-dependent Metal GPU suite (manual dispatch only)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_metal_gpu_tests == true }}
         run: |
-          echo "Note: Full 172-test MLX-Swift suite requires Apple Silicon Metal compute shaders."
-          swift test
+          echo "Note: Full MLX-Swift test suite requires Apple Silicon Metal compute shaders."
+          swift test --disable-automatic-resolution
+
+  control-plane-tests:
+    name: PFControlPlane Build & Tests (Swift 6.4)
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Swift 6.4 toolchain
+        uses: swift-actions/setup-swift@v2
+        with:
+          swift-version: "6.4"
+
+      - name: Inspect Swift & macOS environment
+        run: |
+          sw_vers
+          uname -m
+          swift --version
+
+      - name: Cache PFControlPlane SwiftPM build & checkouts
+        uses: actions/cache@v4
+        with:
+          path: |
+            Integrations/PFControlPlane/.build
+            ~/Library/Caches/org.swift.swiftpm
+          key: ${{ runner.os }}-pfcontrolplane-${{ hashFiles('Integrations/PFControlPlane/Package.swift', 'Integrations/PFControlPlane/Package.resolved') }}
+          restore-keys: |
+            ${{ runner.os }}-pfcontrolplane-
+
+      - name: Build PFControlPlane
+        run: swift build --package-path Integrations/PFControlPlane --disable-automatic-resolution
+
+      - name: Test PFControlPlane
+        run: swift test --package-path Integrations/PFControlPlane --disable-automatic-resolution
+
+  experimental-build:
+    name: Experimental Targets Build (Manual)
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.build_experimental_targets == true }}
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Select latest available Xcode toolchain
+        run: |
+          ls -d /Applications/Xcode*.app || true
+          LATEST_XCODE=$(ls -d /Applications/Xcode*.app 2>/dev/null | sort -V | tail -n 1 || true)
+          if [ -n "$LATEST_XCODE" ]; then
+            sudo xcode-select -s "$LATEST_XCODE/Contents/Developer"
+          fi
+
+      - name: Inspect Swift & macOS environment
+        run: |
+          sw_vers
+          uname -m
+          xcodebuild -version || true
+          swift --version
+
+      - name: Cache SwiftPM build & checkouts
+        uses: actions/cache@v4
+        with:
+          path: |
+            .build
+            ~/Library/Caches/org.swift.swiftpm
+          key: ${{ runner.os }}-experimental-${{ hashFiles('Package.swift', 'Package.resolved') }}
+          restore-keys: |
+            ${{ runner.os }}-experimental-
+
+      - name: Build all PFRealTime targets including experimental CLIs (Debug)
+        run: swift build --disable-automatic-resolution
