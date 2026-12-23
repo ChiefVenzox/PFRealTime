@@ -15,7 +15,7 @@ import CryptoKit
 ///   configurable batch/chunk sizes, warmup/cosine LR decay, 4-stage curriculum (`--curriculum-stage`),
 ///   native Metal parallel scan vs sequential fallback (`--execution-mode`), and machine-readable JSONL telemetry.
 /// - Full backward compatibility with `PFUnifiedNeuralArchitectureV1` (`874,425` params) and `Datasets/corpus_phase25/`.
-public func runSustainedTrainingCLI(args: [String]) {
+public func runSustainedTrainingCLI(args: [String]) throws {
     print("===================================================================")
     print(" PFRealTime — Sustained Neural Training (Phase 26 / Phase 28)")
     print(" Pure Swift 6 & MLX-Swift | Native Metal Scan | Full State Persistence")
@@ -57,6 +57,7 @@ public func runSustainedTrainingCLI(args: [String]) {
     var anchorLambda: Float = 0.01
     var resume = false
     var offline = false
+    var allowRandomInit = false
 
     var idx = 2
     while idx < args.count {
@@ -129,6 +130,8 @@ public func runSustainedTrainingCLI(args: [String]) {
             resume = true; idx += 1
         } else if arg == "--offline" {
             offline = true; idx += 1
+        } else if arg == "--allow-random-init" {
+            allowRandomInit = true; idx += 1
         } else {
             idx += 1
         }
@@ -500,8 +503,14 @@ public func runSustainedTrainingCLI(args: [String]) {
                 }
             }
             if !foundResume && initialCheckpointDir == nil {
-                print("FATAL ERROR: --resume specified, no valid checkpoint in '\(checkpointDir)'.")
-                exit(1)
+                throw PFCLIError.checkpointRestoreFailed(
+                    path: checkpointDir,
+                    reason: "--resume was specified, but no valid checkpoint was found in '\(checkpointDir)'.",
+                    recoveryHints: [
+                        "Pass a valid checkpoint directory with: pfcli train-sustained --checkpoint-dir <path> --resume ...",
+                        "Or specify a source checkpoint with: pfcli train-sustained --initial-checkpoint <path> ..."
+                    ]
+                )
             }
         }
 
@@ -513,7 +522,25 @@ public func runSustainedTrainingCLI(args: [String]) {
         let model = PFUnifiedNeuralArchitectureV2_10M()
         model.memoryV6.useAcceleratedMetalKernels = (executionMode != "sequential-fallback" && executionMode != "sequential")
         let loader = PFSustainedLearningEngineV4(model: model, scheduler: consEngine.generalScheduler, batchSize: resolvedBatch, chunkSize: chunkSize)
-        _ = try? loader.migrateOrRestore(from: sourceCkptURL, preserveOptimizerState: true)
+        do {
+            _ = try loader.migrateOrRestore(from: sourceCkptURL, preserveOptimizerState: true)
+        } catch {
+            if allowRandomInit {
+                PFCLIErrorBoundary.warn(
+                    "Checkpoint restore failed for '\(sourceCkptURL.path)' (\(error.localizedDescription)). Proceeding from random weights because --allow-random-init was explicitly set."
+                )
+            } else {
+                throw PFCLIError.checkpointRestoreFailed(
+                    path: sourceCkptURL.path,
+                    reason: error.localizedDescription,
+                    recoveryHints: [
+                        "Pass a valid source checkpoint with: pfcli train-sustained --initial-checkpoint <path> ...",
+                        "Or resume an existing consolidation checkpoint with: pfcli train-sustained --checkpoint-dir <path> --resume ...",
+                        "To intentionally start Phase 27 dialogue consolidation from random weights, re-run with --allow-random-init"
+                    ]
+                )
+            }
+        }
 
         let shutdown = PFGracefulShutdownController()
         shutdown.installSignalHandlers()
