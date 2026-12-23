@@ -461,7 +461,6 @@ public final class PFSustainedLearningEngineV3: @unchecked Sendable {
         } else if let aOpt = adamwOptimizer {
             aOpt.learningRate = lr
             aOpt.update(parameters: &curParams, gradients: clippedGrads)
-            eval(Array(curParams.values))
         }
         model.parameters = curParams
         let optMs = Double(DispatchTime.now().uptimeNanoseconds - tOpt0.uptimeNanoseconds) / 1e6
