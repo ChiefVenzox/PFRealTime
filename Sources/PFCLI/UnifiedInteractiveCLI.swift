@@ -294,28 +294,38 @@ public func runUnifiedInteractiveCLI(args: [String]) {
             else if arg == "tr" || arg == "turkish" { langMode = .turkish }
             else { langMode = .autoDetect }
             print("[Language conditioning = \(langMode.rawValue)]\n")
-        } else if trimmed.hasPrefix(":temp ") {
-            if let v = Float(trimmed.dropFirst(6).trimmingCharacters(in: .whitespaces)) {
+        } else if trimmed == ":temp" || trimmed.hasPrefix(":temp ") {
+            if let v = Float(trimmed.dropFirst(5).trimmingCharacters(in: .whitespaces)), v.isFinite {
                 temp = v; print("[Temperature = \(temp)]\n")
+            } else {
+                print("[Invalid argument. Usage: :temp <float>, e.g. :temp 0.65]\n")
             }
-        } else if trimmed.hasPrefix(":topk ") {
-            if let v = Int(trimmed.dropFirst(6).trimmingCharacters(in: .whitespaces)) {
+        } else if trimmed == ":topk" || trimmed.hasPrefix(":topk ") {
+            if let v = Int(trimmed.dropFirst(5).trimmingCharacters(in: .whitespaces)) {
                 topK = max(0, v); print("[Top-K = \(topK)]\n")
+            } else {
+                print("[Invalid argument. Usage: :topk <int>, e.g. :topk 40]\n")
             }
-        } else if trimmed.hasPrefix(":topp ") {
-            if let v = Float(trimmed.dropFirst(6).trimmingCharacters(in: .whitespaces)) {
+        } else if trimmed == ":topp" || trimmed.hasPrefix(":topp ") {
+            if let v = Float(trimmed.dropFirst(5).trimmingCharacters(in: .whitespaces)), v.isFinite {
                 topP = min(1.0, max(0.05, v)); print("[Top-P = \(topP)]\n")
+            } else {
+                print("[Invalid argument. Usage: :topp <float>, e.g. :topp 0.90]\n")
             }
-        } else if trimmed.hasPrefix(":maxbytes ") {
-            if let v = Int(trimmed.dropFirst(10).trimmingCharacters(in: .whitespaces)) {
+        } else if trimmed == ":maxbytes" || trimmed.hasPrefix(":maxbytes ") {
+            if let v = Int(trimmed.dropFirst(9).trimmingCharacters(in: .whitespaces)) {
                 maxOutputBytes = max(1, v); print("[Max bytes = \(maxOutputBytes)]\n")
+            } else {
+                print("[Invalid argument. Usage: :maxbytes <int>, e.g. :maxbytes 160]\n")
             }
-        } else if trimmed.hasPrefix(":seed ") {
-            let arg = trimmed.dropFirst(6).trimmingCharacters(in: .whitespaces)
+        } else if trimmed == ":seed" || trimmed.hasPrefix(":seed ") {
+            let arg = trimmed.dropFirst(5).trimmingCharacters(in: .whitespaces)
             if arg == "auto" {
                 useFixedSeed = false; print("[Seed set to auto-random]\n")
             } else if let s = UInt64(arg) {
                 seed = s; useFixedSeed = true; print("[Fixed seed = \(seed)]\n")
+            } else {
+                print("[Invalid argument. Usage: :seed <uint64|auto>, e.g. :seed 42 or :seed auto]\n")
             }
         } else if trimmed.hasPrefix(":mode ") {
             let arg = String(trimmed.dropFirst(6)).trimmingCharacters(in: .whitespaces)
@@ -439,6 +449,13 @@ public func loadUnifiedModelForInference(from dir: URL) -> (model: PFUnifiedArch
         }
     }
 
-    print("FATAL ERROR: Could not find valid unified checkpoint at \(dir.path)")
+    print("ERROR: Could not find a valid unified checkpoint at '\(dir.path)'.")
+    print("No local checkpoint was detected in the default Checkpoints/ directory.")
+    print("Recovery options:")
+    print("  1. Specify an existing checkpoint directory:")
+    print("     pfcli chat --checkpoint-dir <path>")
+    print("  2. Train a local model first:")
+    print("     pfcli train-sustained --checkpoint-dir Checkpoints/local_run --duration-seconds 60")
+    print("     (or run a lightweight local training session: pfcli train --dataset Datasets/controlled_10kb.txt)")
     exit(1)
 }

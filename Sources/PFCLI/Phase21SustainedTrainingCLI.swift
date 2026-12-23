@@ -57,6 +57,7 @@ public func runSustainedTrainingCLI(args: [String]) {
     var anchorLambda: Float = 0.01
     var resume = false
     var offline = false
+    var allowRandomInit = false
 
     var idx = 2
     while idx < args.count {
@@ -129,6 +130,8 @@ public func runSustainedTrainingCLI(args: [String]) {
             resume = true; idx += 1
         } else if arg == "--offline" {
             offline = true; idx += 1
+        } else if arg == "--allow-random-init" {
+            allowRandomInit = true; idx += 1
         } else {
             idx += 1
         }
@@ -513,7 +516,18 @@ public func runSustainedTrainingCLI(args: [String]) {
         let model = PFUnifiedNeuralArchitectureV2_10M()
         model.memoryV6.useAcceleratedMetalKernels = (executionMode != "sequential-fallback" && executionMode != "sequential")
         let loader = PFSustainedLearningEngineV4(model: model, scheduler: consEngine.generalScheduler, batchSize: resolvedBatch, chunkSize: chunkSize)
-        _ = try? loader.migrateOrRestore(from: sourceCkptURL, preserveOptimizerState: true)
+        do {
+            _ = try loader.migrateOrRestore(from: sourceCkptURL, preserveOptimizerState: true)
+        } catch {
+            if allowRandomInit {
+                print("WARNING: Failed to restore source checkpoint '\(sourceCkptURL.path)': \(error.localizedDescription)")
+                print("Proceeding with random weight initialization because --allow-random-init was specified.")
+            } else {
+                print("FATAL ERROR: Failed to restore source checkpoint '\(sourceCkptURL.path)': \(error.localizedDescription)")
+                print("Refusing to train from random weights. Pass --initial-checkpoint <path> with a valid checkpoint, or pass --allow-random-init to explicitly opt in to random initialization.")
+                exit(1)
+            }
+        }
 
         let shutdown = PFGracefulShutdownController()
         shutdown.installSignalHandlers()
