@@ -662,7 +662,7 @@ public final class PFUnifiedNeuralArchitectureV2_10M: PFUnifiedArchitectureModel
         tokenID: Int32,
         state: PFAdaptiveMemoryV6.MemoryStateV6?,
         allowEarlyExit: Bool = false,
-        computeEntropy: Bool = true
+        computeEntropy: Bool = false
     ) -> (logits: MLXArray, nextState: PFAdaptiveMemoryV6.MemoryStateV6, exitStage: Int, entropy: Float, hiddenSummary: MLXArray) {
         let curState: PFAdaptiveMemoryV6.MemoryStateV6
         if tokenID == Int32(ByteEncoder.resetTokenId) || state == nil {
@@ -709,7 +709,7 @@ public final class PFUnifiedNeuralArchitectureV2_10M: PFUnifiedArchitectureModel
 
         let finalLogits = matmul(norm, wFinalOut) + bFinalOut
         let entFinal: Float
-        if computeEntropy {
+        if computeEntropy || allowEarlyExit {
             let pFinal = softmax(finalLogits, axis: -1)
             entFinal = -(pFinal * log(pFinal + 1e-9)).sum().item(Float.self)
         } else {
@@ -867,7 +867,12 @@ public final class PFUnifiedNeuralArchitectureV2_10M: PFUnifiedArchitectureModel
         allowEarlyExit: Bool = false
     ) -> (logits: MLXArray, nextState: [String: MLXArray], exitStage: Int, entropy: Float, hiddenSummary: MLXArray) {
         let unpacked = state == nil ? nil : unpackState(state, batchSize: 1)
-        let (logits, nextSt, stage, ent, hid) = forwardStep(tokenID: tokenID, state: unpacked, allowEarlyExit: allowEarlyExit)
+        let (logits, nextSt, stage, ent, hid) = forwardStep(
+            tokenID: tokenID,
+            state: unpacked,
+            allowEarlyExit: allowEarlyExit,
+            computeEntropy: allowEarlyExit
+        )
         return (logits, Self.packState(nextSt), stage, ent, hid)
     }
 
