@@ -56,21 +56,22 @@ public final class ParallelState500MTrainer: @unchecked Sendable {
         }, argumentNumbers: Array(0..<paramValues.count))
 
         let (lossArr, gradArr) = lossAndGradFn(paramValues)
-        let lossVal = lossArr[0].item(Float.self)
 
         // Advance state forward
         let (_, finalStates) = model.forward(tokens: inputs, initialStates: states)
-        for s in finalStates { eval(s) }
+        eval([lossArr[0]] + finalStates)
+        let lossVal = lossArr[0].item(Float.self)
         states = finalStates
 
         // Map gradients to dictionary
         var gradDict = [String: MLXArray]()
+        gradDict.reserveCapacity(paramKeys.count)
         for (i, k) in paramKeys.enumerated() {
             gradDict[k] = gradArr[i]
         }
 
-        // Apply gradient clipping
-        let clippedGrads = GradientEngine.clipGradients(gradDict, maxNorm: config.gradientClipNorm)
+        // Apply GPU-resident gradient clipping
+        let (clippedGrads, _) = GradientEngine.clipGradientsGPU(gradDict, maxNorm: config.gradientClipNorm)
 
         // Optimizer update
         let oldParams = model.parameters
