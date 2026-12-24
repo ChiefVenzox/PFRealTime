@@ -1099,10 +1099,10 @@ public final class PFUnifiedNeuralArchitectureV3_10M_Delta: PFUnifiedArchitectur
             return nil
         }
         var loaded = self.parameters
-        for (k, vals) in pDict {
-            if let sh = sDict[k], vals.count == sh.reduce(1, *), loaded[k]?.shape == sh {
-                loaded[k] = MLXArray(vals).reshaped(sh)
-            }
+        for (key, tensor) in loaded {
+            guard let values = pDict[key], sDict[key] == tensor.shape,
+                  values.count == tensor.size, values.allSatisfy(\.isFinite) else { return nil }
+            loaded[key] = MLXArray(values).reshaped(tensor.shape)
         }
         self.parameters = loaded
         eval(Array(self.parameters.values))

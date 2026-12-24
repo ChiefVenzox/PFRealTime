@@ -26,15 +26,15 @@ private struct Phase26CompletionEvaluation: Codable {
 
 /// Reuses the held-out token stream and 256-byte window method from the Phase 27 forensic audit.
 /// The default overall stream is 24,576 bytes, matching the reported Phase 26 2.1154 BPB baseline.
-public func runPhase26CompletionEvaluation(args: [String]) {
+public func runPhase26CompletionEvaluation(args: [String]) throws {
     var checkpointDir: String?
     var outputFile: String?
     var maxBytes = 24_576
     var idx = 2
     while idx < args.count {
         switch args[idx] {
-        case "--checkpoint-dir" where idx + 1 < args.count:
-            checkpointDir = args[idx + 1]; idx += 2
+        case "--checkpoint-dir":
+            checkpointDir = try optionValue(args, at: idx); idx += 2
         case "--output-file" where idx + 1 < args.count:
             outputFile = args[idx + 1]; idx += 2
         case "--max-test-bytes" where idx + 1 < args.count:
@@ -44,8 +44,7 @@ public func runPhase26CompletionEvaluation(args: [String]) {
         }
     }
     guard let checkpointDir else {
-        print("FATAL ERROR: --checkpoint-dir is required for eval-phase26-completion.")
-        exit(1)
+        throw CLIError("Use --checkpoint-dir <Phase 26 checkpoint directory>.")
     }
 
     let checkpointURL = URL(fileURLWithPath: checkpointDir)
@@ -54,20 +53,17 @@ public func runPhase26CompletionEvaluation(args: [String]) {
           let metadata = try? Data(contentsOf: checkpointURL.appendingPathComponent("metadata.json")),
           let meta = try? JSONSerialization.jsonObject(with: metadata) as? [String: Any],
           let expectedSHA = meta["weightsSHA256"] as? String else {
-        print("FATAL ERROR: Checkpoint weights or metadata could not be read.")
-        exit(1)
+        throw CLIError("Cannot read weights.bin or metadata.json in '\(checkpointDir)'. Use --checkpoint-dir with a complete local Phase 26 checkpoint, e.g. Checkpoints/phase26_production_10m/latest.")
     }
     let actualSHA = SHA256.hash(data: weights).map { String(format: "%02x", $0) }.joined()
     guard actualSHA == expectedSHA else {
-        print("FATAL ERROR: Checkpoint weights SHA-256 does not match metadata.")
-        exit(1)
+        throw CLIError("Weights checksum mismatch in '\(checkpointDir)'. Restore the complete checkpoint or choose a different --checkpoint-dir.")
     }
 
     let corpusURL = URL(fileURLWithPath: "Datasets/corpus_phase26")
     let acquisition = PFLargeScaleCorpusAcquisitionEngine(outputDirectory: corpusURL)
     guard let corpus = acquisition.loadExistingIfSatisfied(minRequiredBytes: 10_000) else {
-        print("FATAL ERROR: Cached Phase 26 corpus is missing.")
-        exit(1)
+        throw CLIError("Restore the cached Phase 26 corpus under Datasets/corpus_phase26 before running evaluation.")
     }
     let scheduler = PFPhase26CorpusScheduler(
         baseDirectory: corpusURL, datasetVersion: corpus.datasetVersion,
@@ -79,8 +75,7 @@ public func runPhase26CompletionEvaluation(args: [String]) {
     do {
         _ = try loader.migrateOrRestore(from: checkpointURL, preserveOptimizerState: false)
     } catch {
-        print("FATAL ERROR: Could not load evaluation checkpoint: \(error)")
-        exit(1)
+        throw CLIError("Cannot load '\(checkpointDir)': \(error.localizedDescription) Choose a complete V2 checkpoint with --checkpoint-dir.")
     }
 
     func evaluate(_ tokens: [Int32]) -> Phase26CompletionSplitMetrics {
@@ -144,10 +139,10 @@ public func runPhase26CompletionEvaluation(args: [String]) {
     )
     if let outputFile {
         let url = URL(fileURLWithPath: outputFile)
-        try? FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
-        try? encoder.encode(report).write(to: url, options: .atomic)
+        try encoder.encode(report).write(to: url, options: .atomic)
     }
     print(String(format: "Phase 26 independent test: Step %d | Overall %.4f NLL / %.4f BPB / %.3f PPL (%d targets) | EN %.4f BPB | TR %.4f BPB",
                  loader.globalStep, overall.nll, overall.bpb, overall.perplexity, overall.evaluatedTargets,

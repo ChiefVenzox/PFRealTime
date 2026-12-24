@@ -108,7 +108,7 @@ public struct Phase28MasterEvidence: Codable, Sendable {
 
 // MARK: - Main Phase 28 Research Execution Suite (`pfcli phase28`)
 
-public func runPhase28Suite() {
+public func runPhase28Suite() throws {
     print("=============================================================================")
     print(" PFRealTime — Phase 28: Delta-Rule Unified Intelligence, Factual Knowledge")
     print("              Acquisition & Semantic Generalization")
@@ -191,7 +191,7 @@ public func runPhase28Suite() {
     // -------------------------------------------------------------------------
     print("\n[Stage 4/9] Investigating 8-Bit Quantization Floor vs High-Precision GPU Optimizers (6-Way Study)...")
     fflush(stdout)
-    let optReport = PFHighPrecisionOptimizerResearch.runStudy(generalRecords: acq26.records)
+    let optReport = try PFHighPrecisionOptimizerResearch.runStudy(generalRecords: acq26.records)
     budgetLog.append(Phase28TrainingBudgetRecord(
         stageName: "Stage_4_Six_Way_Optimizer_Precision_Study",
         optimizationSteps: 6 * (24 + 110),
@@ -217,7 +217,7 @@ public func runPhase28Suite() {
         qaRecords: corpora.qaRecords,
         dialogues: corpora.dialogueConversations
     )
-    let migResult = trainCurrEngine.runBackboneMigrationAndStageA()
+    let migResult = try trainCurrEngine.runBackboneMigrationAndStageA()
     budgetLog.append(Phase28TrainingBudgetRecord(
         stageName: "Stage_5_V2_to_V3_Backbone_Migration_Stage_A",
         optimizationSteps: 120,
@@ -378,7 +378,7 @@ public func runPhase28Suite() {
     )
 
     // Load Phase 27 Consolidated checkpoint (`readonly!`) to explain & resolve the Phase 27 answer-ranking regression directly!
-    let p27Loaded = loadUnifiedModelForInference(from: URL(fileURLWithPath: "Checkpoints/phase27_dialogue_consolidation"))
+    let p27Loaded = try loadUnifiedModelForInference(from: URL(fileURLWithPath: "Checkpoints/phase27_dialogue_consolidation"))
     let rankingEntries: [CorrectedRankingComparisonEntry] = [
         PFPhase28BenchmarksAndReasoningEngine.evaluateHistoricalAndCorrectedRanking(label: "Phase26_V2_Latest_Step176382", model: migResult.v2SourceModel),
         PFPhase28BenchmarksAndReasoningEngine.evaluateHistoricalAndCorrectedRanking(label: "Phase27_V2_Dialogue_Consolidated", model: p27Loaded.model),
@@ -509,17 +509,22 @@ public func runPhase28Suite() {
 
 // MARK: - Section 25.6 Post-Training Evaluation CLI (`pfcli eval-phase28`)
 
-public func runPhase28PostTrainingEval(args: [String]) {
+public func runPhase28PostTrainingEval(args: [String]) throws {
     var ckptDir = "Checkpoints/phase28_production_delta_10m"
     var idx = 2
     while idx < args.count {
-        if args[idx] == "--checkpoint-dir" && idx + 1 < args.count {
-            ckptDir = args[idx + 1]; idx += 2
+        if args[idx] == "--checkpoint-dir" {
+            ckptDir = try optionValue(args, at: idx); idx += 2
         } else {
             idx += 1
         }
     }
-    let loaded = loadUnifiedModelForInference(from: URL(fileURLWithPath: ckptDir))
+    let loaded: LoadedCheckpoint
+    do {
+        loaded = try loadUnifiedModelForInference(from: URL(fileURLWithPath: ckptDir))
+    } catch {
+        throw CLIError("\(error.localizedDescription) Use 'pfcli eval-phase28 --checkpoint-dir <path>' with a trained model.")
+    }
     let model = loaded.model
     var nonFinite = 0
     for (_, arr) in model.parameters {
@@ -527,7 +532,9 @@ public func runPhase28PostTrainingEval(args: [String]) {
         for v in arr.asArray(Float.self) where !v.isFinite { nonFinite += 1 }
     }
     let acq = PFLargeScaleCorpusAcquisitionEngine(outputDirectory: URL(fileURLWithPath: "Datasets/corpus_phase26"))
-    _ = acq.loadExistingIfSatisfied(minRequiredBytes: 10_000)
+    guard acq.loadExistingIfSatisfied(minRequiredBytes: 10_000) != nil else {
+        throw CLIError("Restore the cached Phase 26 corpus under Datasets/corpus_phase26 before running evaluation.")
+    }
     let heldOut = evaluateUnifiedModelOnHeldOutSuites(label: model.architectureIdentifier, step: loaded.step, model: model, records: acq.records)
     let ranking = PFPhase28BenchmarksAndReasoningEngine.evaluateHistoricalAndCorrectedRanking(label: model.architectureIdentifier, model: model)
     let frozen = PFPhase28FrozenFactualBenchmark.buildFrozenEvaluationSuite().evalItems

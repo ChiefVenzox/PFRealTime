@@ -9,6 +9,19 @@ import PFTraining
 
 final class Phase27ComprehensiveTests: XCTestCase {
 
+    func testConsolidationRequiresRestorableSourceBeforeTraining() {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let engine = PFDialogueConsolidationEngine(baseCorpusDir: root, generalRecords: [], conversations: [])
+        let missing = root.appendingPathComponent("missing")
+        XCTAssertThrowsError(try engine.runSingleExperiment(
+            label: "missing-checkpoint", sourceCheckpointDir: missing, steps: 1,
+            learningRate: 1e-5, dialogueRatio: 0.6, saveCheckpointsRoot: root
+        )) { error in
+            XCTAssertTrue(error.localizedDescription.contains(missing.path))
+        }
+        XCTAssertFalse(FileManager.default.fileExists(atPath: root.appendingPathComponent("latest").path))
+    }
+
     // 1. Verifies dialogue control symbols, shifted response-only target masks, EOS supervision,
     //    MediaWiki subheader sanitization, and exact training-vs-inference prefix identity (Sections 7 & 10).
     func testDialogueFormatterShiftedMaskAlignmentAndSanitizer() {

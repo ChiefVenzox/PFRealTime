@@ -390,7 +390,7 @@ public enum PFSupervisedLearnabilityExperiment {
         maxEpochs: Int = 64,
         batchSize: Int = 8,
         baseLR: Float = 4.2e-4
-    ) -> (report: SupervisedLearnabilityReport, trainedModel: PFUnifiedNeuralArchitectureV2_10M) {
+    ) throws -> (report: SupervisedLearnabilityReport, trainedModel: PFUnifiedNeuralArchitectureV2_10M) {
         let dataset = buildControlledDataset()
         let trainExamples = dataset.train
         let heldOutExamples = dataset.heldOut
@@ -398,7 +398,7 @@ public enum PFSupervisedLearnabilityExperiment {
         let model = PFUnifiedNeuralArchitectureV2_10M()
         let dummySched = PFPhase26CorpusScheduler(records: [], numLanes: 1)
         let loader = PFSustainedLearningEngineV4(model: model, scheduler: dummySched, batchSize: 2, chunkSize: 128)
-        _ = try? loader.migrateOrRestore(from: sourceCheckpointDir, preserveOptimizerState: false)
+        _ = try loader.migrateOrRestore(from: sourceCheckpointDir, preserveOptimizerState: false)
 
         // Pre-train baseline evaluation
         let preTrainEval = evaluateExamples(model: model, examples: trainExamples)
@@ -546,7 +546,7 @@ public enum PFSupervisedLearnabilityExperiment {
 
         // Save isolated experimental checkpoint to `Checkpoints/phase27_supervised_learnability/latest`
         let saverEng = PFSustainedLearningEngineV4(model: model, scheduler: dummySched, batchSize: batchSize, chunkSize: maxLen)
-        _ = try? saverEng.saveAtomicCheckpoint(rootDir: outputCheckpointDir, category: .latest, currentLR: curLR)
+        _ = try saverEng.saveAtomicCheckpoint(rootDir: outputCheckpointDir, category: .latest, currentLR: curLR)
 
         let report = SupervisedLearnabilityReport(
             checkpointDirectory: outputCheckpointDir.path,
@@ -884,10 +884,10 @@ public final class PFDialogueConsolidationEngine: @unchecked Sendable {
         anchorConsolidationLambda: Float = 0.0,
         baselineGeneralValNLL: Float? = nil,
         saveCheckpointsRoot: URL? = nil
-    ) -> (entry: DialogueOptimizationRunEntry, bestCombinedModel: PFUnifiedNeuralArchitectureV2_10M, savedDirs: [String: String]) {
+    ) throws -> (entry: DialogueOptimizationRunEntry, bestCombinedModel: PFUnifiedNeuralArchitectureV2_10M, savedDirs: [String: String]) {
         let model = PFUnifiedNeuralArchitectureV2_10M()
         let loader = PFSustainedLearningEngineV4(model: model, scheduler: generalScheduler, batchSize: batchSize, chunkSize: chunkSize)
-        _ = try? loader.migrateOrRestore(from: sourceCheckpointDir, preserveOptimizerState: true)
+        _ = try loader.migrateOrRestore(from: sourceCheckpointDir, preserveOptimizerState: true)
 
         let anchorParams = model.parameters
         eval(Array(anchorParams.values))
@@ -1030,16 +1030,16 @@ public final class PFDialogueConsolidationEngine: @unchecked Sendable {
         candidateBestValDir: URL = URL(fileURLWithPath: "Checkpoints/phase26_production_10m/best_validation"),
         candidateLatestDir: URL = URL(fileURLWithPath: "Checkpoints/phase26_production_10m/latest"),
         checkpointRoot: URL = URL(fileURLWithPath: "Checkpoints/phase27_dialogue_consolidation")
-    ) -> (report: DialogueConsolidationReport, bestModel: PFUnifiedNeuralArchitectureV2_10M, selectedStartStep: Int) {
+    ) throws -> (report: DialogueConsolidationReport, bestModel: PFUnifiedNeuralArchitectureV2_10M, selectedStartStep: Int) {
         // Section 5: Directly compare `best_validation` (Step 109,579) vs `latest` (Step 176,382) on validation!
         let bestCandModel = PFUnifiedNeuralArchitectureV2_10M()
         let bestCandLoader = PFSustainedLearningEngineV4(model: bestCandModel, scheduler: generalScheduler, batchSize: 2, chunkSize: 256)
-        _ = try? bestCandLoader.migrateOrRestore(from: candidateBestValDir, preserveOptimizerState: false)
+        _ = try bestCandLoader.migrateOrRestore(from: candidateBestValDir, preserveOptimizerState: false)
         let mBestCand = evaluateValidationMetrics(model: bestCandModel)
 
         let latestCandModel = PFUnifiedNeuralArchitectureV2_10M()
         let latestCandLoader = PFSustainedLearningEngineV4(model: latestCandModel, scheduler: generalScheduler, batchSize: 2, chunkSize: 256)
-        _ = try? latestCandLoader.migrateOrRestore(from: candidateLatestDir, preserveOptimizerState: false)
+        _ = try latestCandLoader.migrateOrRestore(from: candidateLatestDir, preserveOptimizerState: false)
         let mLatestCand = evaluateValidationMetrics(model: latestCandModel, baselineGeneralValNLL: min(mBestCand.generalValNLL, 1.55))
 
         let useLatest = mLatestCand.combinedScore <= mBestCand.combinedScore
@@ -1065,7 +1065,7 @@ public final class PFDialogueConsolidationEngine: @unchecked Sendable {
             ("lr_5e-5_anchor_plasticity", 5e-5, false, 0.05)
         ]
         for cfg in lrConfigs {
-            let res = runSingleExperiment(
+            let res = try runSingleExperiment(
                 label: cfg.0, sourceCheckpointDir: sourceCheckpointDir, steps: 80,
                 batchSize: 4, chunkSize: 256, learningRate: cfg.1, dialogueRatio: 0.50,
                 selectiveLayerFreezing: cfg.2, anchorConsolidationLambda: cfg.3,
@@ -1081,7 +1081,7 @@ public final class PFDialogueConsolidationEngine: @unchecked Sendable {
                                 ("mix_30pct_dialogue_70pct_general", 0.30),
                                 ("mix_60pct_dialogue_40pct_general", 0.60),
                                 ("mix_90pct_dialogue_10pct_general", 0.90)] {
-            let res = runSingleExperiment(
+            let res = try runSingleExperiment(
                 label: mName, sourceCheckpointDir: sourceCheckpointDir, steps: 100,
                 batchSize: 4, chunkSize: 256, learningRate: bestLREntry.learningRate,
                 dialogueRatio: dRatio, selectiveLayerFreezing: bestLREntry.selectiveLayerFreezing,
@@ -1096,7 +1096,7 @@ public final class PFDialogueConsolidationEngine: @unchecked Sendable {
 
         // 3. Sustained Phase 27 Dialogue Consolidation Production Run (`520` steps at `[4 x 384]` so multi-sentence Q&A + <EOS=257> fit intact!)
         let prodLabel = "sustained_p27_\(bestLREntry.label)_\(bestMixEntry.label)"
-        let prodRun = runSingleExperiment(
+        let prodRun = try runSingleExperiment(
             label: prodLabel,
             sourceCheckpointDir: sourceCheckpointDir,
             steps: 520,
@@ -1128,7 +1128,7 @@ public final class PFDialogueConsolidationEngine: @unchecked Sendable {
 
         let reloadModel = PFUnifiedNeuralArchitectureV2_10M()
         let reloadEng = PFSustainedLearningEngineV4(model: reloadModel, scheduler: generalScheduler, batchSize: 4, chunkSize: 384)
-        _ = try? reloadEng.migrateOrRestore(from: URL(fileURLWithPath: gsPath), preserveOptimizerState: true)
+        _ = try reloadEng.migrateOrRestore(from: URL(fileURLWithPath: gsPath), preserveOptimizerState: true)
         var maxReloadDiff: Float = 0.0
         for (k, arr) in prodRun.bestCombinedModel.parameters {
             if let rArr = reloadModel.parameters[k] {

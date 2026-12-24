@@ -173,6 +173,13 @@ No pre-existing checkpoints, network downloads, or private datasets are required
   --max-bytes 128
 ```
 
+### Troubleshooting local runs
+
+- For a missing or unreadable dataset, run from the repository root and try `pfcli compare-baseline --dataset Datasets/controlled_10kb.txt`. Custom files must contain UTF-8 text.
+- `pfcli chat` checks the quickstart directory after the research checkpoints. Use `--checkpoint-dir` to select one explicitly. Type `:help` in either REPL to see valid commands. Invalid settings leave the previous values intact.
+- `pfcli eval-post-training` needs the original Phase 24 production and preflight checkpoints plus `Datasets/corpus_store`. The quickstart creates a separate demo model.
+- For V2 dialogue consolidation, select a trained source with `--initial-checkpoint` and a separate output with `--checkpoint-dir`. A failed restore stops training. Use `--resume` with the output directory to continue a saved run.
+
 ### 6.2 Repository-Grounded Learning Experiment
 
 [`Datasets/repository_qa/`](Datasets/repository_qa/) contains 97 short programming Q&A records derived from documented public Swift types and methods in [SwiftCryptEngine](https://github.com/ChiefVenzox/SwiftCryptEngine) and [SwiftState](https://github.com/ChiefVenzox/SwiftState). Each record links to an exact source commit and file, carries MIT attribution, and belongs to a symbol-level train, validation, or test split (64/25/8). The [builder](Scripts/build_repository_qa.py) can regenerate the index from clean local checkouts. This is a small controlled learning experiment, not evidence of general Swift programming ability.

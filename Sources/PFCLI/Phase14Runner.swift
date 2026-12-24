@@ -8,7 +8,7 @@ import PFTraining
 
 /// Complete execution runner for PFRealTime Phase 14:
 /// "Adaptive Matrix Memory, Genuine Generalization and 500M Neural Scaling".
-public func runPhase14() {
+public func runPhase14() throws {
     printBanner()
     print("===================================================================")
     print(" PFRealTime — Phase 14: Adaptive Matrix Memory, Genuine Generalization and 500M Neural Scaling")
@@ -275,7 +275,7 @@ public func runPhase14() {
             exposureTracker: tracker1M,
             isExactTrainingState: false
         )
-        try! ckptManager.saveParameters(parameters: model1M.parameters, metadata: meta, filename: ckptName)
+        try ckptManager.saveParameters(parameters: model1M.parameters, metadata: meta, filename: ckptName)
         print("   >>> Checkpoint Saved: Checkpoints/\(ckptName)/")
     }
 
@@ -370,7 +370,7 @@ public func runPhase14() {
             exposureTracker: tracker10M,
             isExactTrainingState: false
         )
-        try! ckptManager.saveParameters(parameters: model10M.parameters, metadata: meta, filename: ckptName)
+        try ckptManager.saveParameters(parameters: model10M.parameters, metadata: meta, filename: ckptName)
         print("   >>> Checkpoint Saved: Checkpoints/\(ckptName)/")
     }
     print()
@@ -412,7 +412,7 @@ public func runPhase14() {
         let dur = Double(DispatchTime.now().uptimeNanoseconds - t0) / 1e9
         print(String(format: "   >>> %@ Finished in %.2f s | Loss: %.4f", milestoneName, dur, stageLoss))
         let meta = CheckpointMetadata(profileName: "PFParallelState-50M", step: tracker50M.optimizerUpdates, epoch: 1, trainLoss: stageLoss, valLoss: nil, timestamp: Date(), datasetPosition: currentBytes50M, exposureTracker: tracker50M, isExactTrainingState: false)
-        try! ckptManager.saveParameters(parameters: model50M.parameters, metadata: meta, filename: ckptName)
+        try ckptManager.saveParameters(parameters: model50M.parameters, metadata: meta, filename: ckptName)
     }
 
     print("\n2. PFParallelState-124M Extended Native Metal GPU Training (50 Steps):")
@@ -441,7 +441,7 @@ public func runPhase14() {
     let dur124 = Double(DispatchTime.now().uptimeNanoseconds - t0_124) / 1e9
     print(String(format: "   >>> 124M 50-Step Extended Pilot Complete in %.2f s (%.1f ms/step)", dur124, (dur124 / 50.0) * 1000.0))
     let meta124 = CheckpointMetadata(profileName: "PFParallelState-124M", step: 50, epoch: 1, trainLoss: finalLoss124, valLoss: nil, timestamp: Date(), datasetPosition: 50 * 64, exposureTracker: TrainingExposureTracker(), isExactTrainingState: false)
-    try! ckptManager.saveParameters(parameters: model124M.parameters, metadata: meta124, filename: "pfparallelstate_124m_phase14_extended")
+    try ckptManager.saveParameters(parameters: model124M.parameters, metadata: meta124, filename: "pfparallelstate_124m_phase14_extended")
     print("   >>> Checkpoint Saved: Checkpoints/pfparallelstate_124m_phase14_extended/\n")
 
     // =========================================================================
@@ -482,7 +482,7 @@ public func runPhase14() {
     print(String(format: "   >>> 500M Bounded Metal Pilot Complete in %.2f s (%.1f ms/step)", dur500, (dur500 / 10.0) * 1000.0))
 
     let meta500 = CheckpointMetadata(profileName: "PFParallelState-500M", step: 10, epoch: 1, trainLoss: finalLoss500, valLoss: nil, timestamp: Date(), datasetPosition: 10 * 32, exposureTracker: TrainingExposureTracker(), isExactTrainingState: false)
-    try! ckptManager.saveParameters(parameters: model500M.parameters, metadata: meta500, filename: "pfparallelstate_500m_phase14_pilot")
+    try ckptManager.saveParameters(parameters: model500M.parameters, metadata: meta500, filename: "pfparallelstate_500m_phase14_pilot")
     print("   >>> Checkpoint Saved: Checkpoints/pfparallelstate_500m_phase14_pilot/\n")
 
     // =========================================================================

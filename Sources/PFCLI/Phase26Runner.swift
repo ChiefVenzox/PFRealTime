@@ -147,7 +147,7 @@ public struct Phase26MasterEvidence: Codable, Sendable {
     public let recommendedChatCommand: String
 }
 
-public func runPhase26Suite() {
+public func runPhase26Suite() throws {
     printBanner()
     print("===================================================================")
     print(" PFRealTime — Phase 26: Large-Scale Knowledge Acquisition,")
@@ -243,9 +243,9 @@ public func runPhase26Suite() {
     }
 
     // Load preserved Phase 24 874K, Phase 25 874K, and Phase 25 10M models
-    let loadedP24_874K = loadUnifiedModelForInference(from: URL(fileURLWithPath: "Checkpoints/phase24_sustained_production"))
-    let loadedP25_874K = loadUnifiedModelForInference(from: URL(fileURLWithPath: "Checkpoints/phase25_improved_874k/best_validation"))
-    let loadedP25_10M = loadUnifiedModelForInference(from: URL(fileURLWithPath: "Checkpoints/phase25_unified_10m/best_validation"))
+    let loadedP24_874K = try loadUnifiedModelForInference(from: URL(fileURLWithPath: "Checkpoints/phase24_sustained_production"))
+    let loadedP25_874K = try loadUnifiedModelForInference(from: URL(fileURLWithPath: "Checkpoints/phase25_improved_874k/best_validation"))
+    let loadedP25_10M = try loadUnifiedModelForInference(from: URL(fileURLWithPath: "Checkpoints/phase25_unified_10m/best_validation"))
     guard let phase25Source10M = loadedP25_10M.model as? PFUnifiedNeuralArchitectureV2_10M else {
         print("FATAL: Expected PFUnifiedNeuralArchitectureV2_10M at Checkpoints/phase25_unified_10m/best_validation")
         exit(1)
@@ -503,7 +503,7 @@ public func runPhase26Suite() {
         baseLR: 2.2e-4, minLR: 3e-5, warmupSteps: 10, maxSessionSteps: ablSteps, maxDurationSeconds: 90.0,
         validationEverySteps: ablSteps, checkpointEverySteps: 999, historicalEverySteps: 999, logEverySteps: 30
     )
-    _ = try? uncondEng.migrateOrRestore(from: URL(fileURLWithPath: "Checkpoints/phase25_unified_10m/best_validation"))
+    _ = try uncondEng.migrateOrRestore(from: URL(fileURLWithPath: "Checkpoints/phase25_unified_10m/best_validation"))
     let uncondRun = uncondEng.runTrainingSession(checkpointRootDir: nil, installSignals: false)
 
     // 5A-2: Language-Conditioned (`languagePrefixProbability = 0.85` via `[263] + "LANG=EN|TR\n"`)
@@ -515,7 +515,7 @@ public func runPhase26Suite() {
         baseLR: 2.2e-4, minLR: 3e-5, warmupSteps: 10, maxSessionSteps: ablSteps, maxDurationSeconds: 90.0,
         validationEverySteps: ablSteps, checkpointEverySteps: 999, historicalEverySteps: 999, logEverySteps: 30
     )
-    _ = try? condEng.migrateOrRestore(from: URL(fileURLWithPath: "Checkpoints/phase25_unified_10m/best_validation"))
+    _ = try condEng.migrateOrRestore(from: URL(fileURLWithPath: "Checkpoints/phase25_unified_10m/best_validation"))
     let condRun = condEng.runTrainingSession(checkpointRootDir: nil, installSignals: false)
 
     let ablEvalPrompts = PFPhase26NaturalLanguageEvaluator.evaluateMandatory24Prompts(phase25Model: uncondModel, phase26Model: condModel)
@@ -574,7 +574,7 @@ public func runPhase26Suite() {
         baseLR: 2.2e-4, minLR: 3e-5, warmupSteps: 8, maxSessionSteps: 15, maxDurationSeconds: 30.0,
         validationEverySteps: 15, checkpointEverySteps: 999, historicalEverySteps: 999, logEverySteps: 15
     )
-    _ = try? currEng.migrateOrRestore(from: URL(fileURLWithPath: "Checkpoints/phase25_unified_10m/best_validation"))
+    _ = try currEng.migrateOrRestore(from: URL(fileURLWithPath: "Checkpoints/phase25_unified_10m/best_validation"))
     var stagesVisited: [String] = [currController.currentStage.rawValue]
     var lastCurrResult = currEng.runTrainingSession(checkpointRootDir: nil, installSignals: false)
     for _ in 0..<3 {
@@ -643,7 +643,7 @@ public func runPhase26Suite() {
         historicalEverySteps: 400,
         logEverySteps: 25
     )
-    let migMode = try! prod26Engine.migrateOrRestore(
+    let migMode = try prod26Engine.migrateOrRestore(
         from: URL(fileURLWithPath: "Checkpoints/phase25_unified_10m/best_validation"),
         preserveOptimizerState: true
     )
@@ -692,7 +692,7 @@ public func runPhase26Suite() {
     totalAutomatedGPUTimeSec += Double(DispatchTime.now().uptimeNanoseconds - tMain0.uptimeNanoseconds) / 1e9
 
     // Reload best_validation checkpoint of Phase 26 Production 10M for all downstream evaluations!
-    let loadedBestP26 = loadUnifiedModelForInference(from: prod26Root.appendingPathComponent("best_validation"))
+    let loadedBestP26 = try loadUnifiedModelForInference(from: prod26Root.appendingPathComponent("best_validation"))
     guard let phase26Best10M = loadedBestP26.model as? PFUnifiedNeuralArchitectureV2_10M else {
         print("FATAL: Failed to reload Checkpoints/phase26_production_10m/best_validation")
         exit(1)
@@ -866,13 +866,13 @@ public func runPhase26Suite() {
     let coldV2 = PFUnifiedNeuralArchitectureV2_10M()
     let scContB2 = PFPhase26CorpusScheduler(baseDirectory: corpus26Dir, records: acqEngine.records, mixture: Phase26MixtureConfiguration(randomSeed: 1), numLanes: 2)
     let engContB2 = PFSustainedLearningEngineV4(model: coldV2, scheduler: scContB2, batchSize: 2, chunkSize: 128, baseLR: 2e-4, minLR: 2e-4, warmupSteps: 0, maxSessionSteps: 4, maxDurationSeconds: 30, validationEverySteps: 99, checkpointEverySteps: 99, historicalEverySteps: 99, logEverySteps: 99)
-    _ = try! engContB2.migrateOrRestore(from: eqDir26.appendingPathComponent("latest"), preserveOptimizerState: true)
+    _ = try engContB2.migrateOrRestore(from: eqDir26.appendingPathComponent("latest"), preserveOptimizerState: true)
     let runContResumed = engContB2.runTrainingSession(checkpointRootDir: nil, installSignals: false)
 
     let scContWarm = PFPhase26CorpusScheduler(baseDirectory: corpus26Dir, records: acqEngine.records, mixture: Phase26MixtureConfiguration(randomSeed: 1), numLanes: 2)
     _ = scContWarm.restoreSnapshot(scContB1.exportSnapshot())
     let engContWarm = PFSustainedLearningEngineV4(model: mContWarm, scheduler: scContWarm, batchSize: 2, chunkSize: 128, baseLR: 2e-4, minLR: 2e-4, warmupSteps: 0, maxSessionSteps: 4, maxDurationSeconds: 30, validationEverySteps: 99, checkpointEverySteps: 99, historicalEverySteps: 99, logEverySteps: 99)
-    _ = try! engContWarm.migrateOrRestore(from: eqDir26.appendingPathComponent("latest"), preserveOptimizerState: false)
+    _ = try engContWarm.migrateOrRestore(from: eqDir26.appendingPathComponent("latest"), preserveOptimizerState: false)
     _ = scContWarm.restoreSnapshot(scContB1.exportSnapshot())
     _ = engContWarm.runTrainingSession(checkpointRootDir: nil, installSignals: false)
 

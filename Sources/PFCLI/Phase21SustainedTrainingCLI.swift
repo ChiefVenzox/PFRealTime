@@ -15,7 +15,7 @@ import CryptoKit
 ///   configurable batch/chunk sizes, warmup/cosine LR decay, 4-stage curriculum (`--curriculum-stage`),
 ///   native Metal parallel scan vs sequential fallback (`--execution-mode`), and machine-readable JSONL telemetry.
 /// - Full backward compatibility with `PFUnifiedNeuralArchitectureV1` (`874,425` params) and `Datasets/corpus_phase25/`.
-public func runSustainedTrainingCLI(args: [String]) {
+public func runSustainedTrainingCLI(args: [String]) throws {
     print("===================================================================")
     print(" PFRealTime — Sustained Neural Training (Phase 26 / Phase 28)")
     print(" Pure Swift 6 & MLX-Swift | Native Metal Scan | Full State Persistence")
@@ -75,10 +75,14 @@ public func runSustainedTrainingCLI(args: [String]) {
             factualQARatioOpt = Double(args[idx + 1]); idx += 2
         } else if arg == "--context-task-ratio" && idx + 1 < args.count {
             contextTaskRatioOpt = Double(args[idx + 1]); idx += 2
-        } else if arg == "--dialogue-corpus-dir" && idx + 1 < args.count {
-            dialogueCorpusDir = args[idx + 1]; idx += 2
-        } else if arg == "--dialogue-ratio" && idx + 1 < args.count {
-            dialogueRatioOpt = Double(args[idx + 1]); idx += 2
+        } else if arg == "--dialogue-corpus-dir" {
+            dialogueCorpusDir = try optionValue(args, at: idx); idx += 2
+        } else if arg == "--dialogue-ratio" {
+            guard let ratio = Double(try optionValue(args, at: idx)), (0...1).contains(ratio) else {
+                throw CLIError("--dialogue-ratio must be between 0 and 1.")
+            }
+            dialogueRatioOpt = ratio
+            idx += 2
         } else if arg == "--replay-ratio" && idx + 1 < args.count {
             replayRatioOpt = Double(args[idx + 1]); idx += 2
         } else if arg == "--validation-mode" && idx + 1 < args.count {
@@ -111,12 +115,12 @@ public func runSustainedTrainingCLI(args: [String]) {
             checkpointIntervalMins = Int(args[idx + 1]) ?? 15; idx += 2
         } else if arg == "--checkpoint-every-steps" && idx + 1 < args.count {
             checkpointEveryStepsOverride = Int(args[idx + 1]); idx += 2
-        } else if arg == "--checkpoint-dir" && idx + 1 < args.count {
-            checkpointDir = args[idx + 1]; idx += 2
-        } else if (arg == "--initial-checkpoint" || arg == "--init-from") && idx + 1 < args.count {
-            initialCheckpointDir = args[idx + 1]; idx += 2
-        } else if arg == "--migrate-from" && idx + 1 < args.count {
-            migrateFromDir = args[idx + 1]; idx += 2
+        } else if arg == "--checkpoint-dir" {
+            checkpointDir = try optionValue(args, at: idx); idx += 2
+        } else if arg == "--initial-checkpoint" || arg == "--init-from" {
+            initialCheckpointDir = try optionValue(args, at: idx); idx += 2
+        } else if arg == "--migrate-from" {
+            migrateFromDir = try optionValue(args, at: idx); idx += 2
         } else if arg == "--expand-from" && idx + 1 < args.count {
             expandFromDir = args[idx + 1]; idx += 2
         } else if arg == "--curriculum-stage" && idx + 1 < args.count {
@@ -457,7 +461,17 @@ public func runSustainedTrainingCLI(args: [String]) {
     // -------------------------------------------------------------------------
     // PHASE 27 SUPERVISED DIALOGUE CONSOLIDATION + REPLAY PATH (`--dialogue-corpus-dir` or `--dialogue-ratio`)
     // -------------------------------------------------------------------------
-    if is10M && (dialogueCorpusDir != nil || dialogueRatioOpt != nil) {
+    if dialogueCorpusDir != nil || dialogueRatioOpt != nil {
+        guard is10M else {
+            throw CLIError("Dialogue consolidation requires --model PFUnifiedNeuralArchitectureV2-10M.")
+        }
+        let ckptRootURL = URL(fileURLWithPath: checkpointDir)
+        let sourceCkptURL = try dialogueSourceCheckpoint(
+            root: ckptRootURL, resume: resume, initial: initialCheckpointDir ?? migrateFromDir
+        )
+        if let interval = checkpointEveryStepsOverride, interval <= 0 {
+            throw CLIError("--checkpoint-every-steps must be a positive integer.")
+        }
         let acq = PFLargeScaleCorpusAcquisitionEngine(outputDirectory: corpusURL)
         _ = acq.loadExistingIfSatisfied(minRequiredBytes: 10_000) ?? acq.acquirePhase26Corpus(enableNetwork: !offline)
 
@@ -486,25 +500,6 @@ public func runSustainedTrainingCLI(args: [String]) {
         }
         let resolvedBatch = batchSize ?? 4
         let totalDurationSec = durationSecondsOverride ?? (durationHours * 3600.0)
-        let ckptRootURL = URL(fileURLWithPath: checkpointDir)
-
-        var sourceCkptURL = URL(fileURLWithPath: initialCheckpointDir ?? "Checkpoints/phase26_production_10m/best_validation")
-        if resume {
-            var foundResume = false
-            for sub in ["graceful_shutdown", "latest", "best_combined_validation", "best_dialogue_validation", "best_general_validation", ""] {
-                let cand = sub.isEmpty ? ckptRootURL : ckptRootURL.appendingPathComponent(sub)
-                if FileManager.default.fileExists(atPath: cand.appendingPathComponent("weights.bin").path) {
-                    sourceCkptURL = cand
-                    foundResume = true
-                    break
-                }
-            }
-            if !foundResume && initialCheckpointDir == nil {
-                print("FATAL ERROR: --resume specified, no valid checkpoint in '\(checkpointDir)'.")
-                exit(1)
-            }
-        }
-
         let consEngine = PFDialogueConsolidationEngine(
             baseCorpusDir: corpusURL,
             generalRecords: acq.records,
@@ -513,7 +508,11 @@ public func runSustainedTrainingCLI(args: [String]) {
         let model = PFUnifiedNeuralArchitectureV2_10M()
         model.memoryV6.useAcceleratedMetalKernels = (executionMode != "sequential-fallback" && executionMode != "sequential")
         let loader = PFSustainedLearningEngineV4(model: model, scheduler: consEngine.generalScheduler, batchSize: resolvedBatch, chunkSize: chunkSize)
-        _ = try? loader.migrateOrRestore(from: sourceCkptURL, preserveOptimizerState: true)
+        do {
+            _ = try loader.migrateOrRestore(from: sourceCkptURL, preserveOptimizerState: true)
+        } catch {
+            throw CLIError("Cannot restore dialogue checkpoint '\(sourceCkptURL.path)': \(error.localizedDescription) Training stopped. Supply a compatible V2 --initial-checkpoint or repair the --resume directory.")
+        }
 
         let shutdown = PFGracefulShutdownController()
         shutdown.installSignalHandlers()
@@ -594,10 +593,10 @@ public func runSustainedTrainingCLI(args: [String]) {
                 let score: Float = (validationMode == "dialogue") ? vm.dialogueValNLL : ((validationMode == "general") ? vm.generalValNLL : vm.combinedScore)
                 if score < bestScore {
                     bestScore = score
-                    _ = try? loader.saveAtomicCheckpoint(rootDir: ckptRootURL, category: .bestValidation, currentLR: curLR)
+                    _ = try loader.saveAtomicCheckpoint(rootDir: ckptRootURL, category: .bestValidation, currentLR: curLR)
                 }
                 if sessionSteps % ckptEvery == 0 {
-                    _ = try? loader.saveAtomicCheckpoint(rootDir: ckptRootURL, category: .latest, currentLR: curLR)
+                    _ = try loader.saveAtomicCheckpoint(rootDir: ckptRootURL, category: .latest, currentLR: curLR)
                 }
                 print(String(format: "[Step %d (+%d)] GenVal %.4f | DlgVal %.4f | CondIG +%.4f | RespB %d | ReplayB %d",
                              loader.globalStep, sessionSteps, vm.generalValNLL, vm.dialogueValNLL, vm.valCondInfoGain, respBytes, repBytes))
@@ -606,9 +605,9 @@ public func runSustainedTrainingCLI(args: [String]) {
         }
 
         if shutdown.isShutdownRequested {
-            _ = try? loader.saveAtomicCheckpoint(rootDir: ckptRootURL, category: .gracefulShutdown, currentLR: opt.learningRate)
+            _ = try loader.saveAtomicCheckpoint(rootDir: ckptRootURL, category: .gracefulShutdown, currentLR: opt.learningRate)
         }
-        _ = try? loader.saveAtomicCheckpoint(rootDir: ckptRootURL, category: .latest, currentLR: opt.learningRate)
+        _ = try loader.saveAtomicCheckpoint(rootDir: ckptRootURL, category: .latest, currentLR: opt.learningRate)
         print("✓ Phase 27 Conversational Consolidation Session Saved to '\(ckptRootURL.path)' (Step \(loader.globalStep), +\(sessionSteps) steps | RespBytes: \(respBytes) | ReplayBytes: \(repBytes))")
         return
     }
@@ -681,30 +680,30 @@ public func runSustainedTrainingCLI(args: [String]) {
             // Continue from the newest full-state checkpoint in this output directory.
             for sub in ["latest", "graceful_shutdown", "best_validation", ""] {
                 let candidate = sub.isEmpty ? ckptRootURL : ckptRootURL.appendingPathComponent(sub)
-                if FileManager.default.fileExists(atPath: candidate.appendingPathComponent("weights.bin").path),
-                   let mode = try? engine.migrateOrRestore(from: candidate, preserveOptimizerState: true) {
+                guard FileManager.default.fileExists(atPath: candidate.appendingPathComponent("weights.bin").path) else { continue }
+                do {
+                    let mode = try engine.migrateOrRestore(from: candidate, preserveOptimizerState: true)
                     print("✓ Resumed from '\(candidate.path)' [Mode: \(mode.rawValue) | Step: \(engine.globalStep) | Supervised: \(engine.cumulativeSupervisedBytes) B]")
                     restored = true
                     break
+                } catch {
+                    reportCLIError(CLIError("Skipping '\(candidate.path)': \(error.localizedDescription)"), command: "train-sustained")
                 }
             }
-            if !restored, let fallback = (migrateFromDir ?? initialCheckpointDir),
-               let mode = try? engine.migrateOrRestore(from: URL(fileURLWithPath: fallback), preserveOptimizerState: true) {
+            if !restored, let fallback = migrateFromDir ?? initialCheckpointDir {
+                let mode = try engine.migrateOrRestore(from: URL(fileURLWithPath: fallback), preserveOptimizerState: true)
                 print("✓ Migrated from initial checkpoint '\(fallback)' [Mode: \(mode.rawValue) | Step: \(engine.globalStep)]")
                 restored = true
             }
             if !restored {
-                print("\nFATAL ERROR: --resume was specified, but no valid checkpoint was found in '\(checkpointDir)'.")
-                print("Refusing to silently initialize random weights.")
-                exit(1)
+                throw CLIError("Cannot resume from '\(checkpointDir)'. Use --checkpoint-dir with a valid V2 run or provide --initial-checkpoint <path>.")
             }
         } else if let migDir = (migrateFromDir ?? initialCheckpointDir) {
             do {
                 let mode = try engine.migrateOrRestore(from: URL(fileURLWithPath: migDir), preserveOptimizerState: true)
                 print("✓ Migrated Checkpoint '\(migDir)' -> '\(checkpointDir)' [Mode: \(mode.rawValue) | Step: \(engine.globalStep)]")
             } catch {
-                print("FATAL ERROR: Failed to migrate checkpoint from '\(migDir)': \(error)")
-                exit(1)
+                throw CLIError("Cannot migrate checkpoint '\(migDir)': \(error.localizedDescription) Select a compatible V2 checkpoint.")
             }
         }
 
@@ -760,7 +759,7 @@ public func runSustainedTrainingCLI(args: [String]) {
             print("FATAL ERROR: --expand-from requires --model PFUnifiedNeuralArchitectureV2-10M")
             exit(1)
         }
-        let loaded = loadUnifiedModelForInference(from: URL(fileURLWithPath: expDir))
+        let loaded = try loadUnifiedModelForInference(from: URL(fileURLWithPath: expDir))
         guard let v1 = loaded.model as? PFUnifiedNeuralArchitectureV1 else {
             print("FATAL ERROR: --expand-from source must be PFUnifiedNeuralArchitectureV1")
             exit(1)
@@ -804,7 +803,7 @@ public func runSustainedTrainingCLI(args: [String]) {
 
     let ckptRootURL = URL(fileURLWithPath: checkpointDir)
     if let expDir = expandFromDir {
-        let loaded = loadUnifiedModelForInference(from: URL(fileURLWithPath: expDir))
+        let loaded = try loadUnifiedModelForInference(from: URL(fileURLWithPath: expDir))
         engine.markAsKnowledgePreservingExpanded(inheritedStep: loaded.step, inheritedBytes: loaded.supervisedBytes)
     } else if resume {
         var restored = false
@@ -858,4 +857,30 @@ private func evaluateRepositoryQANLL(
         if value.isFinite { total += value; count += 1 }
     }
     return count > 0 ? total / Float(count) : nil
+}
+
+/// Reject missing source files before corpus acquisition, optimizer setup or any checkpoint writes.
+func dialogueSourceCheckpoint(root: URL, resume: Bool, initial: String?) throws -> URL {
+    let source = URL(fileURLWithPath: initial ?? "Checkpoints/phase26_production_10m/best_validation")
+    let categories = ["graceful_shutdown", "latest", "best_combined_validation", "best_dialogue_validation", "best_general_validation", "best_validation", ""]
+    let selected: URL
+    if resume, let saved = PFSustainedLearningEngineV4.checkpointDirectory(in: root, categories: categories) {
+        selected = saved
+    } else if resume && initial == nil {
+        throw CLIError("No dialogue checkpoint for --resume in '\(root.path)'. Set --checkpoint-dir to an existing run or start with --initial-checkpoint <V2 directory>.")
+    } else {
+        selected = PFSustainedLearningEngineV4.checkpointDirectory(in: source) ?? source
+    }
+    for file in ["weights.bin", "shapes.json"] {
+        guard FileManager.default.isReadableFile(atPath: selected.appendingPathComponent(file).path) else {
+            throw CLIError("Cannot restore dialogue checkpoint '\(selected.path)': missing or unreadable \(file). Training stopped. Supply a complete V2 --initial-checkpoint or repair the --resume directory.")
+        }
+    }
+    let header = try CheckpointHeader.read(selected.appendingPathComponent("metadata.json"))
+    guard header.architecture == "PFUnifiedNeuralArchitectureV2-10M",
+          let step = header.globalStep ?? header.step, step >= 0,
+          header.weightsSHA256 != nil else {
+        throw CLIError("Invalid dialogue checkpoint metadata in '\(selected.path)'. Select a complete V2 --initial-checkpoint.")
+    }
+    return selected
 }

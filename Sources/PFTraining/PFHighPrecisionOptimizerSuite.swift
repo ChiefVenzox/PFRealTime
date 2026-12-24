@@ -472,7 +472,7 @@ public enum PFHighPrecisionOptimizerResearch {
         sourceV2CheckpointDir: URL = URL(fileURLWithPath: "Checkpoints/phase26_production_10m/latest"),
         generalRecords: [Phase26DocumentRecord],
         corpusDir: URL = URL(fileURLWithPath: "Datasets/corpus_phase26")
-    ) -> HighPrecisionOptimizerReport {
+    ) throws -> HighPrecisionOptimizerReport {
         let tStart = DispatchTime.now()
 
         // 1. Exact analytical & empirical root-cause verification on `3.5e-8` small gradients inside a 64-element block
@@ -522,7 +522,7 @@ public enum PFHighPrecisionOptimizerResearch {
             baseDirectory: corpusDir, datasetVersion: "corpus_phase26_v2", records: generalRecords, numLanes: 4
         )
         let loader = PFSustainedLearningEngineV4(model: srcV2, scheduler: sched, batchSize: 4, chunkSize: 256)
-        _ = try? loader.migrateOrRestore(from: sourceV2CheckpointDir, preserveOptimizerState: false)
+        _ = try loader.migrateOrRestore(from: sourceV2CheckpointDir, preserveOptimizerState: false)
 
         let baseV3 = PFUnifiedNeuralArchitectureV3_10M_Delta()
         baseV3.transferBackboneFromV2(source: srcV2)

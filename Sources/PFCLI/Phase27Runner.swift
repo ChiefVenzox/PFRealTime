@@ -47,7 +47,7 @@ public struct Phase27MasterEvidence: Codable, Sendable {
     public let scalingRoadmap: [UnifiedScalingRoadmapEntry]
 }
 
-public func runPhase27Suite() {
+public func runPhase27Suite() throws {
     print("==========================================================================")
     print(" PFRealTime — Phase 27: Semantic Conditioning, Relational Neural Memory,")
     print("              Supervised Dialogue Learning & Contextual Intelligence")
@@ -79,7 +79,7 @@ public func runPhase27Suite() {
     // -------------------------------------------------------------------------
     print("[Stage 1/8] Auditing Sustained Phase 26 Checkpoints (Step 109,579 & Step 176,382) + Fixed Held-Out Test...")
     fflush(stdout)
-    let stage1 = PFPhase27ForensicSuite.auditSustainedPhase26Baseline()
+    let stage1 = try PFPhase27ForensicSuite.auditSustainedPhase26Baseline()
     for c in stage1.report.checkpoints {
         print("   • \(c.category): Step \(c.globalStep) | SHA-256 \(c.weightsSHA256.prefix(16))... | NonFinite=\(c.nonFiniteParameterCount) | Exp=\(c.cumulativeSupervisedExposureBytes) B")
     }
@@ -129,7 +129,7 @@ public func runPhase27Suite() {
     // -------------------------------------------------------------------------
     print("\n[Stage 4/8] Running Mandatory Small-Dataset Learnability Experiment (160 Train + 64 Held-Out Probes)...")
     fflush(stdout)
-    let stage4 = PFSupervisedLearnabilityExperiment.runExperiment()
+    let stage4 = try PFSupervisedLearnabilityExperiment.runExperiment()
     combinedTrainingSeconds += stage4.report.wallClockSeconds
     print(String(format: "   • Learnability (%d steps, %.2fs): Train NLL %.4f -> %.4f | Exact-Match %.1f%% -> %.1f%% (Norm %.1f%%, >=95%% Target: %@)",
                  stage4.report.optimizationSteps, stage4.report.wallClockSeconds,
@@ -153,7 +153,7 @@ public func runPhase27Suite() {
         generalRecords: acq26.records,
         conversations: stage2.conversations
     )
-    let stage5 = consEngine.runFullConsolidationStudy()
+    let stage5 = try consEngine.runFullConsolidationStudy()
     let stage5TrainSec = stage5.report.lrAndStrategyComparisons.reduce(0.0) { $0 + $1.wallClockSeconds }
         + stage5.report.mixtureComparisons.reduce(0.0) { $0 + $1.wallClockSeconds }
         + stage5.report.sustainedConsolidationRun.wallClockSeconds
@@ -195,7 +195,7 @@ public func runPhase27Suite() {
                  deltaMetalReport.keyOverwriteResidualErrorSelective, deltaMetalReport.keyOverwriteResidualErrorDelta,
                  deltaMetalReport.correlatedKeyCollisionErrorSelective, deltaMetalReport.correlatedKeyCollisionErrorDelta))
 
-    let reasoningReport = PFPhase27ReasoningAcquisitionEngine.runStudy()
+    let reasoningReport = try PFPhase27ReasoningAcquisitionEngine.runStudy()
     combinedTrainingSeconds += reasoningReport.wallClockSecondsTotal
     print(String(format: "   • 8-Task Reasoning (%d unseen trials, %.2fs): Phase26=%d/%d (%.1f%%) | Selective-V6=%d/%d (%.1f%%) | Delta-Rule=%d/%d (%.1f%%)",
                  reasoningReport.totalHeldOutTrials, reasoningReport.wallClockSecondsTotal,

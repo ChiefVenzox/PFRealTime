@@ -166,10 +166,10 @@ public final class PFPhase28TrainingAndCurriculumEngine: @unchecked Sendable {
 
     public func runBackboneMigrationAndStageA(
         sourceLatestDir: URL = URL(fileURLWithPath: "Checkpoints/phase26_production_10m/latest")
-    ) -> (report: BackboneMigrationReport, v2SourceModel: PFUnifiedNeuralArchitectureV2_10M, stageAV3Model: PFUnifiedNeuralArchitectureV3_10M_Delta, stageAOptimizer: PFFP32MetalAdamW) {
+    ) throws -> (report: BackboneMigrationReport, v2SourceModel: PFUnifiedNeuralArchitectureV2_10M, stageAV3Model: PFUnifiedNeuralArchitectureV3_10M_Delta, stageAOptimizer: PFFP32MetalAdamW) {
         let v2 = PFUnifiedNeuralArchitectureV2_10M()
         let v2Loader = PFSustainedLearningEngineV4(model: v2, scheduler: generalScheduler, batchSize: 4, chunkSize: 256)
-        _ = try? v2Loader.migrateOrRestore(from: sourceLatestDir, preserveOptimizerState: true)
+        _ = try v2Loader.migrateOrRestore(from: sourceLatestDir, preserveOptimizerState: true)
         let wSHA = (try? Data(contentsOf: sourceLatestDir.appendingPathComponent("weights.bin"))).map {
             SHA256.hash(data: $0).map { String(format: "%02x", $0) }.joined()
         } ?? ""

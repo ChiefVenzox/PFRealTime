@@ -8,7 +8,7 @@ import PFTraining
 
 /// Complete execution runner for PFRealTime Phase 15:
 /// "Billion-Parameter Neural Architecture, Genuine Intelligence Acquisition and Computational Evolution".
-public func runPhase15() {
+public func runPhase15() throws {
     printBanner()
     print("===================================================================")
     print(" PFRealTime — Phase 15: Billion-Parameter Neural Architecture, Genuine Intelligence Acquisition and Computational Evolution")
@@ -300,7 +300,7 @@ public func runPhase15() {
     print(String(format: "   >>> 500M 20-Step Sustained Run Complete in %.2f s (%.1f ms/step)", dur500M, (dur500M / 20.0) * 1000.0))
 
     let meta500M = CheckpointMetadata(profileName: "PFParallelState-500M", step: 20, epoch: 1, trainLoss: finalLoss500M, valLoss: nil, timestamp: Date(), datasetPosition: 20 * 32, exposureTracker: TrainingExposureTracker(), isExactTrainingState: false)
-    try! ckptManager.saveParameters(parameters: model500M.parameters, metadata: meta500M, filename: "pfparallelstate_500m_phase15_sustained")
+    try ckptManager.saveParameters(parameters: model500M.parameters, metadata: meta500M, filename: "pfparallelstate_500m_phase15_sustained")
     print("   >>> Checkpoint Saved: Checkpoints/pfparallelstate_500m_phase15_sustained/\n")
 
     // =========================================================================
@@ -344,7 +344,7 @@ public func runPhase15() {
     print(String(format: "   >>> 1-Billion Model Metal Pilot Complete in %.2f s (%.1f ms/step)", dur1B, (dur1B / 5.0) * 1000.0))
 
     let meta1B = CheckpointMetadata(profileName: "PFParallelState-1B", step: 5, epoch: 1, trainLoss: finalLoss1B, valLoss: nil, timestamp: Date(), datasetPosition: 5 * 32, exposureTracker: TrainingExposureTracker(), isExactTrainingState: false)
-    try! ckptManager.saveParameters(parameters: model1B.parameters, metadata: meta1B, filename: "pfparallelstate_1b_phase15_pilot")
+    try ckptManager.saveParameters(parameters: model1B.parameters, metadata: meta1B, filename: "pfparallelstate_1b_phase15_pilot")
     print("   >>> Checkpoint Saved: Checkpoints/pfparallelstate_1b_phase15_pilot/\n")
 
     // =========================================================================

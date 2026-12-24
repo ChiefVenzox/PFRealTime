@@ -160,6 +160,13 @@ swift test
   --max-bytes 128
 ```
 
+### Yerel çalıştırma sorunları
+
+- Veri dosyası bulunamazsa depo kökünde `pfcli compare-baseline --dataset Datasets/controlled_10kb.txt` komutunu deneyin. Kendi dosyanızı kullanıyorsanız metnin UTF-8 kodlu olduğundan emin olun.
+- `pfcli chat`, araştırma modellerinden sonra hızlı başlangıç klasörünü de kontrol eder. Belirli bir modeli seçmek için `--checkpoint-dir` kullanın. Her iki etkileşimli modda da `:help` komutları listeler. Geçersiz değerler önceki ayarları değiştirmez.
+- `pfcli eval-post-training` için Faz 24 üretim ve ön eğitim kontrol noktaları ile `Datasets/corpus_store` gerekir. Hızlı başlangıç ayrı bir deneme modeli oluşturur.
+- V2 diyalog eğitimi için `--initial-checkpoint` ile eğitilmiş bir model, `--checkpoint-dir` ile ayrı bir çıktı klasörü seçin. Model yüklenemezse eğitim durur. Kaydedilmiş eğitime devam etmek için çıktı klasörüyle birlikte `--resume` kullanın.
+
 ### 6.2 Depo Kaynaklı Öğrenme Deneyi
 
 [`Datasets/repository_qa/`](Datasets/repository_qa/) içinde [SwiftCryptEngine](https://github.com/ChiefVenzox/SwiftCryptEngine) ve [SwiftState](https://github.com/ChiefVenzox/SwiftState) depolarının belgelenmiş Swift tür ve metotlarından türetilmiş 97 kısa programlama soru-cevap kaydı bulunur. Her kayıt belirli bir commit ve kaynak dosyasına bağlıdır, MIT atfını içerir ve sembol düzeyinde eğitim, doğrulama veya test bölümüne ayrılır (64/25/8). [Oluşturucu](Scripts/build_repository_qa.py), temiz yerel klonlardan kayıtları yeniden üretebilir. Bu küçük bir kontrollü öğrenme deneyidir; genel Swift programlama yetkinliği kanıtı değildir.

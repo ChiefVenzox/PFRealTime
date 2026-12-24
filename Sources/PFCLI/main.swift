@@ -139,13 +139,15 @@ func printUsage() {
           Measure held-out Phase 26 BPB using the same 256-byte window method as the sustained-training audit.
 
       pfcli eval-post-training
-          Run comprehensive Post-Training Intelligence and Language Evaluation on the production checkpoint.
+          Evaluate local Phase 24 production and preflight checkpoints with Datasets/corpus_store.
 
       pfcli chat [--checkpoint-dir <path>] [--mode <completion|persistent|dialogue|user_input_only>] [--lang <auto|en|tr|none>] [--temp <float>] [--topk <int>] [--topp <float>] [--max-bytes <int>] [--seed <int>]
-          Start native interactive neural chat REPL with automatic unified architecture detection.
+          Start chat with a local unified checkpoint. See README section 6.1 for offline training.
 
       pfcli train-sustained [--model <PFUnifiedNeuralArchitectureV1|PFUnifiedNeuralArchitectureV2-10M|PFUnifiedNeuralArchitectureV3-10M-Delta>] [--corpus-dir <path>] [--duration-hours <float>] [--batch-size <int>] [--chunk-size <int>] [--optimizer <metal-8bit|fp32|fp32-uncapped|mixed-fp16|error-feedback-8bit>] [--learning-rate <float>] [--min-lr <float>] [--warmup-steps <int>] [--validation-every-steps <int>] [--checkpoint-interval-mins <int>] [--checkpoint-dir <path>] [--migrate-from <path>] [--curriculum-stage <balanced|stage_a|stage_b|stage_c|stage_d>] [--execution-mode <metal-parallel|sequential-fallback>] [--resume]
           Run extended foundation model sustained pretraining on Apple Silicon Metal GPU.
+          V2 dialogue consolidation: --dialogue-ratio <0..1> --initial-checkpoint <V2 directory>
+          or --resume --checkpoint-dir <existing dialogue run>.
           For V2-10M, fp32 uses a normalized-step cap of 20; fp32-uncapped is diagnostic only.
           V3-10M-Delta defaults to FP32 AdamW; V1/V2 retain their existing optimizer defaults.
           V3 repository learning: --repo-qa-index <Phase 28 QA JSON> [--repo-qa-share <0..1>].
@@ -164,6 +166,7 @@ if args.count < 2 || args[1] == "help" {
 
 let command = args[1].lowercased()
 
+do {
 switch command {
 case "benchmark":
     printBanner()
@@ -195,8 +198,11 @@ case "overfit":
 
     var i = 2
     while i < args.count {
-        if args[i] == "--epochs" && i + 1 < args.count {
-            epochs = Int(args[i + 1]) ?? 150
+        if args[i] == "--epochs" {
+            guard let value = Int(try optionValue(args, at: i)), value > 0 else {
+                throw CLIError("--epochs requires a positive integer.")
+            }
+            epochs = value
             i += 2
         } else if args[i] == "--text" && i + 1 < args.count {
             text = args[i + 1]
@@ -311,7 +317,7 @@ case "audit":
     print("--- [SECTION 2: SCIENTIFIC VALIDATION ON IDENTICAL TEST DATASET] ---")
     let datasetPath = "Datasets/controlled_10kb.txt"
     let dEngine = DatasetEngine(chunkLength: 32)
-    try! dEngine.loadFile(atPath: datasetPath, valSplit: 0.20)
+    try dEngine.loadCLIDataset(atPath: datasetPath, valSplit: 0.20)
     dEngine.finalizeSplits(trainRatio: 0.80, valRatio: 0.10, testRatio: 0.10, enforceNearDuplicateFilter: true)
 
     let evaluator = GeneralizationEvaluator()
@@ -660,8 +666,8 @@ case "compare-baseline":
     var datasetPath = "Datasets/controlled_10kb.txt"
     var i = 2
     while i < args.count {
-        if args[i] == "--dataset" && i + 1 < args.count {
-            datasetPath = args[i + 1]
+        if args[i] == "--dataset" {
+            datasetPath = try optionValue(args, at: i)
             i += 2
         } else {
             i += 1
@@ -670,7 +676,7 @@ case "compare-baseline":
 
     print("Loading multi-domain dataset from \(datasetPath)...")
     let engine = DatasetEngine(chunkLength: 32)
-    try! engine.loadFile(atPath: datasetPath, valSplit: 0.20)
+    try engine.loadCLIDataset(atPath: datasetPath, valSplit: 0.20, customPath: true)
     engine.finalizeSplits(trainRatio: 0.80, valRatio: 0.10, testRatio: 0.10, enforceNearDuplicateFilter: true)
 
     let stats = engine.statistics()
@@ -707,17 +713,26 @@ case "train":
 
     var i = 2
     while i < args.count {
-        if args[i] == "--dataset" && i + 1 < args.count {
-            datasetPath = args[i + 1]
+        if args[i] == "--dataset" {
+            datasetPath = try optionValue(args, at: i)
             i += 2
-        } else if args[i] == "--epochs" && i + 1 < args.count {
-            epochs = Int(args[i + 1]) ?? 5
+        } else if args[i] == "--epochs" {
+            guard let value = Int(try optionValue(args, at: i)), value > 0 else {
+                throw CLIError("--epochs requires a positive integer.")
+            }
+            epochs = value
             i += 2
-        } else if args[i] == "--chunk" && i + 1 < args.count {
-            chunk = Int(args[i + 1]) ?? 32
+        } else if args[i] == "--chunk" {
+            guard let value = Int(try optionValue(args, at: i)), value > 0 else {
+                throw CLIError("--chunk requires a positive integer.")
+            }
+            chunk = value
             i += 2
-        } else if args[i] == "--lr" && i + 1 < args.count {
-            lr = Float(args[i + 1]) ?? 0.005
+        } else if args[i] == "--lr" {
+            guard let value = Float(try optionValue(args, at: i)), value.isFinite, value > 0 else {
+                throw CLIError("--lr requires a finite positive learning rate.")
+            }
+            lr = value
             i += 2
         } else {
             i += 1
@@ -735,9 +750,12 @@ case "train":
 
     print("Loading multi-domain dataset from \(datasetPath)...")
     let engine = DatasetEngine(chunkLength: chunk)
-    try! engine.loadFile(atPath: datasetPath, valSplit: 0.20)
+    try engine.loadCLIDataset(atPath: datasetPath, valSplit: 0.20, customPath: true)
     engine.finalizeSplits(trainRatio: 0.80, valRatio: 0.10, testRatio: 0.10, enforceNearDuplicateFilter: true)
 
+    guard engine.trainTokens.count > chunk else {
+        throw CLIError("Dataset '\(datasetPath)' has \(engine.trainTokens.count) training tokens. Use a smaller --chunk or a larger dataset.")
+    }
     let stats = engine.statistics()
     print("Corpus Prepared:")
     print("• Train Bytes:      \(stats.trainBytes)")
@@ -965,19 +983,23 @@ case "interactive":
 
     let engine = InferenceEngine(model: model)
     print("Model initialized: \(model.trainableParameterCount) parameters.")
-    print("""
-    Stateful Neural REPL Ready.
-    Commands:
-      :reset           - Reset persistent neural state to zero
-      :temp <val>      - Set sampling temperature (current: \(currentConfig.temperature))
-      :topk <val>      - Set Top-K sampling cutoff (current: \(currentConfig.topK))
-      :topp <val>      - Set Nucleus Top-P probability (current: \(currentConfig.topP))
-      :maxbytes <val>  - Set maximum generated bytes (current: \(currentConfig.maxOutputBytes))
-      :rollback <n>    - Rollback persistent state by <n> tokens
-      :stats           - Display neural memory and token metrics
-      :export <path>   - Save current session history to disk
-      :quit            - Exit REPL
-    """)
+    var replHelp: String {
+        """
+        Stateful Neural REPL Ready.
+        Commands:
+          :reset           - Reset persistent neural state to zero
+          :temp <val>      - Set sampling temperature (current: \(currentConfig.temperature))
+          :topk <val>      - Set Top-K sampling cutoff (current: \(currentConfig.topK))
+          :topp <val>      - Set Nucleus Top-P probability (current: \(currentConfig.topP))
+          :maxbytes <val>  - Set maximum generated bytes (current: \(currentConfig.maxOutputBytes))
+          :rollback <n>    - Rollback persistent state by <n> tokens
+          :stats           - Display neural memory and token metrics
+          :export <path>   - Save current session history to disk
+          :help            - Show commands
+          :quit            - Exit REPL
+        """
+    }
+    print(replHelp)
 
     var sessionLog = [String]()
     var lastLatencyMs: Double = 0.0
@@ -995,33 +1017,8 @@ case "interactive":
             engine.reset()
             print("[Neural state reset to zero]\n")
             continue
-        } else if trimmed.hasPrefix(":temp ") {
-            let valStr = trimmed.dropFirst(6).trimmingCharacters(in: .whitespaces)
-            if let v = Float(valStr) { currentConfig.temperature = v; print("[Temperature set to \(v)]\n") }
-            continue
-        } else if trimmed.hasPrefix(":topk ") {
-            let valStr = trimmed.dropFirst(6).trimmingCharacters(in: .whitespaces)
-            if let v = Int(valStr) { currentConfig.topK = v; print("[Top-K set to \(v)]\n") }
-            continue
-        } else if trimmed.hasPrefix(":topp ") {
-            let valStr = trimmed.dropFirst(6).trimmingCharacters(in: .whitespaces)
-            if let v = Float(valStr) { currentConfig.topP = v; print("[Top-P set to \(v)]\n") }
-            continue
-        } else if trimmed.hasPrefix(":maxbytes ") {
-            let valStr = trimmed.dropFirst(10).trimmingCharacters(in: .whitespaces)
-            if let v = Int(valStr) { currentConfig.maxOutputBytes = v; print("[Max output bytes set to \(v)]\n") }
-            continue
-        } else if trimmed.hasPrefix(":rollback") {
-            let parts = trimmed.split(separator: " ")
-            let count = (parts.count > 1 ? Int(parts[1]) : nil) ?? 1
-            engine.stateManager.rollback(count: count)
-            print("[State rolled back by \(count) tokens]\n")
-            continue
-        } else if trimmed.hasPrefix(":export ") {
-            let path = String(trimmed.dropFirst(8)).trimmingCharacters(in: .whitespaces)
-            let content = sessionLog.joined(separator: "\n")
-            try? content.write(toFile: path, atomically: true, encoding: .utf8)
-            print("[Exported session log to \(path)]\n")
+        } else if trimmed == ":help" {
+            print(replHelp)
             continue
         } else if trimmed == ":stats" {
             let kernelRssMB = Double(MemoryTracker.currentResidentMemoryBytes()) / (1024.0 * 1024.0)
@@ -1038,6 +1035,38 @@ case "interactive":
             MLX Peak GPU Mem:   \(String(format: "%.2f MB", mlxPeakMB))
             Last Step Latency:  \(String(format: "%.3f ms", lastLatencyMs))
             """)
+            continue
+        }
+
+        if trimmed.hasPrefix(":") {
+            let (name, value) = splitREPLCommand(trimmed)
+            do {
+                if let message = try currentConfig.applySamplingOption(name, value: value) {
+                    print("[\(message)]")
+                } else if name == ":rollback" {
+                    guard let count = Int(value), count > 0 else {
+                        throw CLIError("Usage: :rollback <positive token count>")
+                    }
+                    let available = engine.stateManager.tokenHistory.count
+                    guard count <= available else {
+                        throw CLIError("Cannot roll back \(count) tokens. Session history contains \(available).")
+                    }
+                    engine.stateManager.rollback(count: count)
+                    print("[State rolled back by \(count) tokens]")
+                } else if name == ":export" {
+                    guard !value.isEmpty else { throw CLIError("Usage: :export <path>") }
+                    do {
+                        try sessionLog.joined(separator: "\n").write(toFile: value, atomically: true, encoding: .utf8)
+                    } catch {
+                        throw CLIError("Cannot export to '\(value)': \(error.localizedDescription) Choose a writable path.")
+                    }
+                    print("[Exported session log to \(value)]")
+                } else {
+                    throw CLIError("Unknown command '\(name)'. Try :help.")
+                }
+            } catch {
+                reportCLIError(error, command: command)
+            }
             continue
         }
 
@@ -1170,7 +1199,7 @@ case "phase6":
     let donorMicro = PFRealTimeModel(profile: .micro, temporalEnabled: false, memoryArchitecture: .standardMicro)
     let donorTrainer = Trainer(model: donorMicro, config: TrainingConfiguration(learningRate: 0.01, chunkLength: 64, seed: 42))
     let engine100k = DatasetEngine(chunkLength: 64)
-    try! engine100k.loadFile(atPath: "Datasets/controlled_100kb.txt", valSplit: 0.15)
+    try engine100k.loadCLIDataset(atPath: "Datasets/controlled_100kb.txt", valSplit: 0.15)
     engine100k.finalizeSplits(trainRatio: 0.85, valRatio: 0.15, testRatio: 0.0, enforceNearDuplicateFilter: false)
 
     var donorState = donorMicro.createInitialState()
@@ -1238,7 +1267,7 @@ case "phase6":
     print("Training 1M models on multi-domain 1MB corpus with identical budget (15 steps x 64 = 960 bytes):")
 
     let engine1M = DatasetEngine(chunkLength: 64)
-    try! engine1M.loadFile(atPath: "Datasets/controlled_1mb.txt", valSplit: 0.10)
+    try engine1M.loadCLIDataset(atPath: "Datasets/controlled_1mb.txt", valSplit: 0.10)
     engine1M.finalizeSplits(trainRatio: 0.80, valRatio: 0.10, testRatio: 0.10, enforceNearDuplicateFilter: false)
 
     let evaluator = GeneralizationEvaluator()
@@ -1436,7 +1465,7 @@ case "phase7":
     // SECTION 4: COHERENT NATURAL LANGUAGE ACQUISITION (PFRT-1M)
     print("--- [SECTION 4: COHERENT NATURAL LANGUAGE ACQUISITION (PFRT-1M)] ---")
     let natEngine = DatasetEngine(chunkLength: 64)
-    try! natEngine.loadFile(atPath: "Datasets/natural_corpus_100kb.txt", valSplit: 0.10)
+    try natEngine.loadCLIDataset(atPath: "Datasets/natural_corpus_100kb.txt", valSplit: 0.10)
     natEngine.finalizeSplits(trainRatio: 0.80, valRatio: 0.10, testRatio: 0.10, enforceNearDuplicateFilter: false)
 
     let pfrt1M = PFRealTimeModel(profile: .pfrt1M, temporalEnabled: false, memoryArchitecture: .standardMicro)
@@ -1658,7 +1687,7 @@ case "phase8":
     // SECTION 1: MODE COLLAPSE ROOT CAUSE ANALYSIS & EMPIRICAL DIAGNOSTICS
     print("--- [SECTION 1: MODE COLLAPSE ROOT CAUSE ANALYSIS & EMPIRICAL DIAGNOSTICS] ---")
     let natEngine8 = DatasetEngine(chunkLength: 64)
-    try! natEngine8.loadFile(atPath: "Datasets/natural_corpus_100kb.txt", valSplit: 0.10)
+    try natEngine8.loadCLIDataset(atPath: "Datasets/natural_corpus_100kb.txt", valSplit: 0.10)
     natEngine8.finalizeSplits(trainRatio: 0.80, valRatio: 0.10, testRatio: 0.10, enforceNearDuplicateFilter: false)
 
     let byteProfile = analyzer.analyzeByteFrequencies(bytes: natEngine8.trainTokens.map { UInt8($0 % 256) })
@@ -1969,7 +1998,7 @@ case "phase9":
     // SECTION 2: PRIORITY 1 — PFPARALLELSTATE TRAINING ON METAL GPU
     print("--- [SECTION 2: PRIORITY 1 — PFPARALLELSTATE TRAINING ON METAL GPU] ---")
     let natEngine9 = DatasetEngine(chunkLength: 64)
-    try! natEngine9.loadFile(atPath: "Datasets/natural_corpus_100kb.txt", valSplit: 0.10)
+    try natEngine9.loadCLIDataset(atPath: "Datasets/natural_corpus_100kb.txt", valSplit: 0.10)
     natEngine9.finalizeSplits(trainRatio: 0.80, valRatio: 0.10, testRatio: 0.10, enforceNearDuplicateFilter: false)
 
     let modelParallel = PFParallelState(profile: .pfrt1M)
@@ -2018,7 +2047,7 @@ case "phase9":
         valLoss: nil,
         timestamp: Date()
     )
-    try! ckptManager.saveParameters(parameters: modelParallel.parameters, metadata: metaPar, filename: "pfparallelstate_1m_step50")
+    try ckptManager.saveParameters(parameters: modelParallel.parameters, metadata: metaPar, filename: "pfparallelstate_1m_step50")
     print("   • Checkpoint Saved: Checkpoints/pfparallelstate_1m_step50/ (parameters + metadata.json)\n")
 
     // Sequential PFRT-1Scale Comparison
@@ -2060,7 +2089,7 @@ case "phase9":
         valLoss: nil,
         timestamp: Date()
     )
-    try! ckptManager.saveCheckpoint(model: modelDense, metadata: metaDense, filename: "pfrt1m_dense_step50")
+    try ckptManager.saveCheckpoint(model: modelDense, metadata: metaDense, filename: "pfrt1m_dense_step50")
     print("   • Checkpoint Saved: Checkpoints/pfrt1m_dense_step50/\n")
 
     // SECTION 3: PRIORITY 2 — ADAPTIVE NEURAL COMPUTATION (PFADAPTIVECOMPUTE)
@@ -2142,7 +2171,7 @@ case "phase9":
         valLoss: nil,
         timestamp: Date()
     )
-    try! ckptManager.saveParameters(parameters: adaptiveModel.parameters, metadata: metaAd, filename: "pfadaptivecompute_1m_step50")
+    try ckptManager.saveParameters(parameters: adaptiveModel.parameters, metadata: metaAd, filename: "pfadaptivecompute_1m_step50")
     print("   • Checkpoint Saved: Checkpoints/pfadaptivecompute_1m_step50/\n")
 
     // SECTION 4: PRIORITY 3 — LEARNED DATA REPRESENTATION (PFADAPTIVEREPRESENTATION)
@@ -2225,7 +2254,7 @@ case "phase9":
         valLoss: nil,
         timestamp: Date()
     )
-    try! ckptManager.saveParameters(parameters: repModel.parameters, metadata: metaRep, filename: "pfadaptiverepresentation_step50")
+    try ckptManager.saveParameters(parameters: repModel.parameters, metadata: metaRep, filename: "pfadaptiverepresentation_step50")
     print("   • Checkpoint Saved: Checkpoints/pfadaptiverepresentation_step50/\n")
 
     // SECTION 5: PRIORITY 4 — SELECTIVE PERSISTENT NEURAL MEMORY
@@ -2490,9 +2519,9 @@ case "phase10":
     print("--- [SECTION 3: UNIFIED ADAPTIVE ARCHITECTURE (PFUNIFIEDSTATE) & ABLATION STUDIES] ---")
     let natEngine10 = DatasetEngine(chunkLength: 64)
     if FileManager.default.fileExists(atPath: "Datasets/natural_corpus_1mb.txt") {
-        try! natEngine10.loadFile(atPath: "Datasets/natural_corpus_1mb.txt", valSplit: 0.10)
+        try natEngine10.loadCLIDataset(atPath: "Datasets/natural_corpus_1mb.txt", valSplit: 0.10)
     } else {
-        try! natEngine10.loadFile(atPath: "Datasets/natural_corpus_100kb.txt", valSplit: 0.10)
+        try natEngine10.loadCLIDataset(atPath: "Datasets/natural_corpus_100kb.txt", valSplit: 0.10)
     }
     natEngine10.finalizeSplits(trainRatio: 0.80, valRatio: 0.10, testRatio: 0.10, enforceNearDuplicateFilter: false)
 
@@ -2586,7 +2615,7 @@ case "phase10":
     print(String(format: "   • Training Runtime: %.2f s | Throughput: %.1f B/s on Metal GPU", durUniSec, uniThroughput))
 
     let metaUni = CheckpointMetadata(profileName: "PFUnifiedState-1M", step: 50, epoch: 1, trainLoss: finalLossUni, valLoss: nil, timestamp: Date())
-    try! ckptManager10.saveParameters(parameters: unifiedModel.parameters, metadata: metaUni, filename: "pfunifiedstate_1m_step50")
+    try ckptManager10.saveParameters(parameters: unifiedModel.parameters, metadata: metaUni, filename: "pfunifiedstate_1m_step50")
     print("   • Checkpoint Saved: Checkpoints/pfunifiedstate_1m_step50/\n")
 
     // SECTION 4: SUSTAINED MULTI-MODEL TRAINING (100KB & 1MB)
@@ -2625,7 +2654,7 @@ case "phase10":
     print(String(format: "   • Runtime: %.2f s | Throughput: %.1f B/s on Metal GPU", durSusSec, susThroughput))
 
     let metaSus = CheckpointMetadata(profileName: "PFParallelState-1M-Sustained", step: sustainedSteps, epoch: 1, trainLoss: finalLossSus, valLoss: nil, timestamp: Date())
-    try! ckptManager10.saveParameters(parameters: sustainedModel.parameters, metadata: metaSus, filename: "pfparallelstate_1m_sustained")
+    try ckptManager10.saveParameters(parameters: sustainedModel.parameters, metadata: metaSus, filename: "pfparallelstate_1m_sustained")
     print("   • Checkpoint Saved: Checkpoints/pfparallelstate_1m_sustained/\n")
 
     // SECTION 5: CONTROLLED PFRT-10M PILOT TRAINING (10,321,640 PARAMETERS)
@@ -2671,7 +2700,7 @@ case "phase10":
     print(String(format: "   • Physical Memory (Kernel RSS): Current = %.2f MB | Peak = %.2f MB", curRSS10, peakRSS10))
 
     let meta10M = CheckpointMetadata(profileName: "PFRT-10M", step: 50, epoch: 1, trainLoss: finalLoss10M, valLoss: nil, timestamp: Date())
-    try! ckptManager10.saveCheckpoint(model: model10M_10, metadata: meta10M, filename: "pfrt10m_pilot_step50")
+    try ckptManager10.saveCheckpoint(model: model10M_10, metadata: meta10M, filename: "pfrt10m_pilot_step50")
     print("   • Checkpoint Saved: Checkpoints/pfrt10m_pilot_step50/\n")
 
     // SECTION 6: 150-TASK COMPREHENSIVE LANGUAGE EVALUATION
@@ -2949,9 +2978,9 @@ case "phase11":
 
     let natEngine11 = DatasetEngine(chunkLength: 64)
     if FileManager.default.fileExists(atPath: "Datasets/natural_corpus_1mb.txt") {
-        try! natEngine11.loadFile(atPath: "Datasets/natural_corpus_1mb.txt", valSplit: 0.10)
+        try natEngine11.loadCLIDataset(atPath: "Datasets/natural_corpus_1mb.txt", valSplit: 0.10)
     } else {
-        try! natEngine11.loadFile(atPath: "Datasets/natural_corpus_100kb.txt", valSplit: 0.10)
+        try natEngine11.loadCLIDataset(atPath: "Datasets/natural_corpus_100kb.txt", valSplit: 0.10)
     }
     natEngine11.finalizeSplits(trainRatio: 0.80, valRatio: 0.10, testRatio: 0.10, enforceNearDuplicateFilter: false)
     print(String(format: "   • Dataset Corpus Loaded: Train = %d bytes | Val = %d bytes | Test = %d bytes",
@@ -3021,7 +3050,7 @@ case "phase11":
     print(String(format: "   • Sustained Training Throughput:      %.1f B/s (Total Runtime: %.2f s)", parThroughput, totalParDur))
 
     let metaPar11 = CheckpointMetadata(profileName: "PFParallelState-1M-Phase11", step: 350, epoch: 1, trainLoss: p2_finalLoss, valLoss: vLoss, timestamp: Date())
-    try! ckptManager11.saveParameters(parameters: parModel11.parameters, metadata: metaPar11, filename: "pfparallelstate_1m_phase11_1m")
+    try ckptManager11.saveParameters(parameters: parModel11.parameters, metadata: metaPar11, filename: "pfparallelstate_1m_phase11_1m")
     print("   • Checkpoint Saved: Checkpoints/pfparallelstate_1m_phase11_1m/\n")
 
     // SECTION 5: SUSTAINED PFRT-10M TRAINING & PFPARALLELSTATE-10M BENCHMARK
@@ -3069,7 +3098,7 @@ case "phase11":
                  m10_initLoss, m10_finalLoss, dur10m, tp10m, lat10m))
 
     let meta10M_11 = CheckpointMetadata(profileName: "PFRT-10M-Phase11", step: 150, epoch: 1, trainLoss: m10_finalLoss, valLoss: nil, timestamp: Date())
-    try! ckptManager11.saveCheckpoint(model: model10M_11, metadata: meta10M_11, filename: "pfrt10m_phase11_100k")
+    try ckptManager11.saveCheckpoint(model: model10M_11, metadata: meta10M_11, filename: "pfrt10m_phase11_100k")
     print("   • Checkpoint Saved: Checkpoints/pfrt10m_phase11_100k/")
 
     print("\n4. Benchmarking PFParallelState-10M Architecture (~10.3M Parameters):")
@@ -3149,7 +3178,7 @@ case "phase11":
     print(String(format: "   • Process Resident Physical Memory (RSS): %.2f MB", curRSS50))
 
     let meta50M = CheckpointMetadata(profileName: "PFRT-50M", step: 10, epoch: 1, trainLoss: m50_finalLoss, valLoss: nil, timestamp: Date())
-    try! ckptManager11.saveCheckpoint(model: model50M, metadata: meta50M, filename: "pfrt50m_pilot_step10")
+    try ckptManager11.saveCheckpoint(model: model50M, metadata: meta50M, filename: "pfrt50m_pilot_step10")
     print("   • Checkpoint Saved: Checkpoints/pfrt50m_pilot_step10/\n")
 
     // SECTION 7: MULTI-DOMAIN 150-TASK EVALUATION & DECODING COMPARISON
@@ -3350,9 +3379,9 @@ case "phase12":
     let natEngine12 = DatasetEngine(chunkLength: 64)
     let corpusPath10MB = "Datasets/controlled_10mb.txt"
     if FileManager.default.fileExists(atPath: corpusPath10MB) {
-        try! natEngine12.loadFile(atPath: corpusPath10MB, valSplit: 0.10)
+        try natEngine12.loadCLIDataset(atPath: corpusPath10MB, valSplit: 0.10)
     } else {
-        try! natEngine12.loadFile(atPath: "Datasets/controlled_1mb.txt", valSplit: 0.10)
+        try natEngine12.loadCLIDataset(atPath: "Datasets/controlled_1mb.txt", valSplit: 0.10)
     }
     natEngine12.finalizeSplits(trainRatio: 0.85, valRatio: 0.08, testRatio: 0.07, enforceNearDuplicateFilter: false)
     let totalCorpusBytes = natEngine12.trainTokens.count + natEngine12.valTokens.count + natEngine12.testTokens.count
@@ -3421,7 +3450,7 @@ case "phase12":
             exposureTracker: tracker1M,
             isExactTrainingState: false
         )
-        try! ckptManager12.saveFullCheckpoint(parameters: parModel1M.parameters, optimizer: trainerPar1M.optimizer, metadata: meta1M, filename: ckptName)
+        try ckptManager12.saveFullCheckpoint(parameters: parModel1M.parameters, optimizer: trainerPar1M.optimizer, metadata: meta1M, filename: ckptName)
         print("   >>> Full Checkpoint Saved: Checkpoints/\(ckptName)/ (weights + optimizer moments + exposure metadata)\n")
     }
 
@@ -3500,7 +3529,7 @@ case "phase12":
             exposureTracker: tracker10M,
             isExactTrainingState: false
         )
-        try! ckptManager12.saveFullCheckpoint(parameters: parModel10M.parameters, optimizer: trainerPar10M.optimizer, metadata: meta10M, filename: ckptName)
+        try ckptManager12.saveFullCheckpoint(parameters: parModel10M.parameters, optimizer: trainerPar10M.optimizer, metadata: meta10M, filename: ckptName)
         print("   >>> Full Checkpoint Saved: Checkpoints/\(ckptName)/\n")
     }
 
@@ -3554,7 +3583,7 @@ case "phase12":
         exposureTracker: nil,
         isExactTrainingState: false
     )
-    try! ckptManager12.saveParameters(parameters: model50M_12.parameters, metadata: meta50M, filename: "pfparallelstate_50m_pilot_step15")
+    try ckptManager12.saveParameters(parameters: model50M_12.parameters, metadata: meta50M, filename: "pfparallelstate_50m_pilot_step15")
     print("   • Pilot Checkpoint Saved: Checkpoints/pfparallelstate_50m_pilot_step15/\n")
 
     // SECTION 6: LEARNED PERSISTENT NEURAL MEMORY EVALUATION (16 TO 4096 BYTES)
@@ -3817,7 +3846,7 @@ case "phase13":
         }
     }
 
-    try! natEngine13.loadFile(atPath: corpusPath1MB, valSplit: 0.10)
+    try natEngine13.loadCLIDataset(atPath: corpusPath1MB, valSplit: 0.10)
     natEngine13.finalizeSplits(trainRatio: 0.85, valRatio: 0.08, testRatio: 0.07, enforceNearDuplicateFilter: false)
 
     let lockedTestData = FileManager.default.contents(atPath: testPathLocked) ?? Data()
@@ -3892,7 +3921,7 @@ case "phase13":
             exposureTracker: tracker1M_13,
             isExactTrainingState: false
         )
-        try! ckptManager13.saveFullCheckpoint(parameters: parModel1M_13.parameters, optimizer: trainerPar1M_13.optimizer, metadata: meta, filename: ckptName)
+        try ckptManager13.saveFullCheckpoint(parameters: parModel1M_13.parameters, optimizer: trainerPar1M_13.optimizer, metadata: meta, filename: ckptName)
         print("   >>> Full Checkpoint Saved: Checkpoints/\(ckptName)/\n")
     }
 
@@ -3958,7 +3987,7 @@ case "phase13":
             exposureTracker: tracker10M_13,
             isExactTrainingState: false
         )
-        try! ckptManager13.saveFullCheckpoint(parameters: parModel10M_13.parameters, optimizer: trainerPar10M_13.optimizer, metadata: meta, filename: ckptName)
+        try ckptManager13.saveFullCheckpoint(parameters: parModel10M_13.parameters, optimizer: trainerPar10M_13.optimizer, metadata: meta, filename: ckptName)
         print("   >>> Full Checkpoint Saved: Checkpoints/\(ckptName)/\n")
     }
 
@@ -4025,7 +4054,7 @@ case "phase13":
             exposureTracker: tracker50M_13,
             isExactTrainingState: false
         )
-        try! ckptManager13.saveParameters(parameters: model50M_13.parameters, metadata: meta, filename: ckptName)
+        try ckptManager13.saveParameters(parameters: model50M_13.parameters, metadata: meta, filename: ckptName)
         print("   >>> Checkpoint Saved: Checkpoints/\(ckptName)/\n")
     }
 
@@ -4079,7 +4108,7 @@ case "phase13":
         exposureTracker: nil,
         isExactTrainingState: false
     )
-    try! ckptManager13.saveParameters(parameters: model124M_13.parameters, metadata: meta124M, filename: "pfparallelstate_124m_phase13_pilot")
+    try ckptManager13.saveParameters(parameters: model124M_13.parameters, metadata: meta124M, filename: "pfparallelstate_124m_phase13_pilot")
     print("   • Pilot Checkpoint Saved: Checkpoints/pfparallelstate_124m_phase13_pilot/\n")
 
     // SECTION 7: PFMEMORYOPTIMIZER MULTI-BLOCK & 50-STEP STABILITY BENCHMARK
@@ -4318,10 +4347,10 @@ case "phase13":
     print("===================================================================\n")
 
 case "phase14":
-    runPhase14()
+    try runPhase14()
 
 case "phase15":
-    runPhase15()
+    try runPhase15()
 
 case "phase16":
     runPhase16()
@@ -4363,34 +4392,36 @@ case "phase24":
     runPhase24()
 
 case "phase25":
-    runPhase25Suite()
+    try runPhase25Suite()
 
 case "phase26":
-    runPhase26Suite()
+    try runPhase26Suite()
 
 case "phase27":
-    runPhase27Suite()
+    try runPhase27Suite()
 
 case "phase28":
-    runPhase28Suite()
+    try runPhase28Suite()
 
 case "eval-phase28":
-    runPhase28PostTrainingEval(args: args)
+    try runPhase28PostTrainingEval(args: args)
 
 case "eval-phase26-completion":
-    runPhase26CompletionEvaluation(args: args)
+    try runPhase26CompletionEvaluation(args: args)
 
 case "eval-post-training", "evaluate-post-training":
-    _ = PostTrainingEvaluator().executePostTrainingEvaluation()
+    _ = try PostTrainingEvaluator().executePostTrainingEvaluation()
 
 case "chat", "interactive-unified":
-    runUnifiedInteractiveCLI(args: args)
+    try runUnifiedInteractiveCLI(args: args)
 
 case "train-sustained":
-    runSustainedTrainingCLI(args: args)
+    try runSustainedTrainingCLI(args: args)
 
 default:
-    print("Unknown command: \(command)")
-    printUsage()
-    exit(1)
+    throw CLIError("Unknown command. Run 'pfcli help' to list available commands.")
+}
+} catch {
+    reportCLIError(error, command: command)
+    exit(EXIT_FAILURE)
 }

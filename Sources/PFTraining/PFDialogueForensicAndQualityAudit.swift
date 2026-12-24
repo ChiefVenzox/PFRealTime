@@ -335,7 +335,7 @@ public enum PFPhase27ForensicSuite {
         backupRoot: URL = URL(fileURLWithPath: "backups/phase26_sustained_baseline/phase26_production_10m"),
         phase26CorpusDir: URL = URL(fileURLWithPath: "Datasets/corpus_phase26"),
         phase25CorpusDir: URL = URL(fileURLWithPath: "Datasets/corpus_phase25")
-    ) -> (report: Phase26SustainedBaselineReport, bestValModel: PFUnifiedNeuralArchitectureV2_10M, latestModel: PFUnifiedNeuralArchitectureV2_10M) {
+    ) throws -> (report: Phase26SustainedBaselineReport, bestValModel: PFUnifiedNeuralArchitectureV2_10M, latestModel: PFUnifiedNeuralArchitectureV2_10M) {
         let fm = FileManager.default
         if !fm.fileExists(atPath: backupRoot.appendingPathComponent("best_validation/weights.bin").path) {
             try? fm.createDirectory(at: backupRoot.deletingLastPathComponent(), withIntermediateDirectories: true)
@@ -361,6 +361,8 @@ public enum PFPhase27ForensicSuite {
 
         for cat in ["best_validation", "latest", "graceful_shutdown"] {
             let dir = checkpointRoot.appendingPathComponent(cat)
+            // A successful uninterrupted training run may have no shutdown snapshot.
+            if cat == "graceful_shutdown" && !fm.fileExists(atPath: dir.path) { continue }
             let wSHA = sha256File(dir.appendingPathComponent("weights.bin"))
             let mData = (try? Data(contentsOf: dir.appendingPathComponent("metadata.json"))) ?? Data()
             let meta = try? JSONDecoder().decode(Phase26CheckpointMetadata.self, from: mData)
@@ -368,7 +370,7 @@ public enum PFPhase27ForensicSuite {
             let probeModel = PFUnifiedNeuralArchitectureV2_10M()
             let dummySched = PFPhase26CorpusScheduler(baseDirectory: phase26CorpusDir, datasetVersion: "corpus_phase26_v2", records: acq.records, numLanes: 2)
             let eng = PFSustainedLearningEngineV4(model: probeModel, scheduler: dummySched, batchSize: 2, chunkSize: 1024)
-            _ = try? eng.migrateOrRestore(from: dir, preserveOptimizerState: true)
+            _ = try eng.migrateOrRestore(from: dir, preserveOptimizerState: true)
 
             var nonFinite = 0
             for (_, arr) in probeModel.parameters {

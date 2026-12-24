@@ -46,6 +46,9 @@ jobs:
       - name: Build PFRealTime targets (Debug)
         run: swift build
 
+      - name: Check CLI recovery without local datasets or checkpoints
+        run: bash Tests/CLIRecovery.sh
+
       - name: Run CPU-portable binary protocol & ring-buffer tests (PFCoreTests)
         run: swift test --filter PFCoreTests
 
@@ -54,3 +57,4 @@ jobs:
         run: |
           echo "Note: Full 172-test MLX-Swift suite requires Apple Silicon Metal compute shaders."
           swift test
+          bash Tests/CLIRecovery.sh --with-model

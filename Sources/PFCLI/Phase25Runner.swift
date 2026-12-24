@@ -1,7 +1,6 @@
 import Foundation
 import MLX
 import MLXRandom
-import CryptoKit
 import PFCore
 import PFByteEngine
 import PFNeural
@@ -103,7 +102,7 @@ public struct Phase25MasterEvidence: Codable, Sendable {
     public let recommendedJustification: String
 }
 
-public func runPhase25Suite() {
+public func runPhase25Suite() throws {
     let suiteStart = DispatchTime.now()
     printBanner()
     print("===================================================================")
@@ -121,41 +120,23 @@ public func runPhase25Suite() {
     // STAGE 1: PRESERVE & AUDIT PHASE 24 PRODUCTION CHECKPOINT (SECTION 3)
     // -------------------------------------------------------------------------
     print("--- [STAGE 1/9] Auditing Phase 24 Production Checkpoint ---")
-    let prodDir = URL(fileURLWithPath: "Checkpoints/phase24_sustained_production")
-    let prodWeightsURL = prodDir.appendingPathComponent("phase24_weights.bin")
-    let prodMetaURL = prodDir.appendingPathComponent("phase24_metadata.json")
-
-    let wData = try! Data(contentsOf: prodWeightsURL)
-    let sha256 = SHA256.hash(data: wData).compactMap { String(format: "%02x", $0) }.joined()
+    let prodDir = phase24ProductionDir
+    let production = try loadPhase24Production()
+    let prodV1 = production.model
     let expectedSHA = "32d432e4503b4ca3e1f118e8948e18b709cf75540e74abc0c037a23973375f39"
-    let mData = try! Data(contentsOf: prodMetaURL)
-    let mJSON = try! JSONSerialization.jsonObject(with: mData) as! [String: Any]
-    let pDict = try! PropertyListSerialization.propertyList(from: wData, format: nil) as! [String: [Float]]
-
-    let prodV1 = PFUnifiedNeuralArchitectureV1()
-    var loadedP = prodV1.parameters
-    var nonFinite = 0
-    var totalCounted = 0
-    for (k, arr) in pDict {
-        totalCounted += arr.count
-        for v in arr where !v.isFinite { nonFinite += 1 }
-        if let ex = loadedP[k] { loadedP[k] = MLXArray(arr).reshaped(ex.shape) }
-    }
-    eval(Array(loadedP.values))
-    prodV1.parameters = loadedP
 
     let step40200Exists = fm.fileExists(atPath: prodDir.appendingPathComponent("step_40200_weights.bin").path)
         || fm.fileExists(atPath: prodDir.appendingPathComponent("best_validation").path)
 
     let ckptAudit = Phase25MasterEvidence.CheckpointAuditRecord(
         path: prodDir.path,
-        architecture: mJSON["architecture"] as? String ?? "PFUnifiedNeuralArchitectureV1",
-        parameters: totalCounted,
-        step: mJSON["step"] as? Int ?? 44100,
-        supervisedBytes: mJSON["processedBytes"] as? Int ?? 2822400,
-        sha256: sha256,
-        expectedSHA256Matched: (sha256 == expectedSHA),
-        nonFiniteCount: nonFinite,
+        architecture: prodV1.architectureIdentifier,
+        parameters: prodV1.parameterCount,
+        step: production.step,
+        supervisedBytes: production.bytes,
+        sha256: production.sha256,
+        expectedSHA256Matched: (production.sha256 == expectedSHA),
+        nonFiniteCount: 0, // loadPhase24Production rejects non-finite tensors.
         step40200ExistsOnDisk: step40200Exists,
         step40200Explanation: "Step 40,200 recorded Val NLL 2.1652 in telemetry, but Phase 24's single-slot saveCheckpoint overwrote phase24_weights.bin in place up to step 44,100; historical step 40,200 weights do not exist on disk. Phase 25 resolves this permanently with dedicated best_validation/ and historical/ categories."
     )
@@ -324,7 +305,7 @@ public func runPhase25Suite() {
         multiHorizonAuxWeight: mhAblation.auxBeneficial ? 0.10 : 0.0
     )
     let v1Engine = PFSustainedLearningEngineV3(model: improvedV1, scheduler: mainSched, config: v1Config)
-    _ = try? v1Engine.restoreCheckpointStrict(from: prodDir) // Restores step 44,100 & 2,822,400 bytes cleanly!
+    _ = try v1Engine.restoreCheckpointStrict(from: prodDir) // Restores step 44,100 & 2,822,400 bytes cleanly!
     v1Engine.estimateConsolidationFisher(tokens: techRefToks, chunkLength: 128, samples: 4)
 
     let v1TrainReport = v1Engine.runTrainingSession(
@@ -458,7 +439,7 @@ public func runPhase25Suite() {
     let coldModel = PFUnifiedNeuralArchitectureV1()
     let schedB2 = PFAdaptiveCorpusScheduler(baseDirectory: corpusDir, records: reconstructor.records, mixture: CorpusMixtureConfiguration(randomSeed: 1), numParallelLanes: 2)
     let engB2 = PFSustainedLearningEngineV3(model: coldModel, scheduler: schedB2, config: eqCfg)
-    _ = try! engB2.restoreCheckpointStrict(from: eqDir)
+    _ = try engB2.restoreCheckpointStrict(from: eqDir)
     let resExactResumed = engB2.runTrainingSession(maxStepsOverride: 12, maxSecondsOverride: 60, installSignalHandlers: false)
 
     // Warm weights-only restart at step 6 (resetting optimizer moments)

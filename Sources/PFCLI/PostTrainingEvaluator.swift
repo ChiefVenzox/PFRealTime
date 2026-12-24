@@ -5,7 +5,6 @@ import PFCore
 import PFByteEngine
 import PFNeural
 import PFTraining
-import CryptoKit
 
 /// Comprehensive Post-Training Intelligence and Language Evaluator for PFRealTime.
 public struct PostTrainingEvaluationReport: Codable, Sendable {
@@ -127,101 +126,59 @@ public final class PostTrainingEvaluator: @unchecked Sendable {
         "hayatın", "anlamı", "su", "önemlidir", "nasılsın", "gün", "büyük", "yeni"
     ]
 
-    public func executePostTrainingEvaluation() -> PostTrainingEvaluationReport {
+    public func executePostTrainingEvaluation() throws -> PostTrainingEvaluationReport {
         printBanner()
         print("===================================================================")
         print(" PFRealTime — Post-Training Intelligence & Language Evaluation")
-        print(" Evaluating Production Checkpoint (Step 44,100 | 2,822,400 Bytes)")
+        print(" Evaluating Phase 24 Production Checkpoint")
         print(" Pure Swift 6 & MLX-Swift | Native Apple Silicon M5 Metal GPU")
         print("===================================================================\n")
 
-        let streamer = PFRealCorpusStreamer(baseDirectory: URL(fileURLWithPath: "Datasets/corpus_store"))
-
-        // 1. AUDIT CHECKPOINT INTEGRITY
         print("--- [1. PRODUCTION CHECKPOINT INTEGRITY AUDIT] ---")
-        let prodDir = URL(fileURLWithPath: "Checkpoints/phase24_sustained_production")
-        let prodMetaURL = prodDir.appendingPathComponent("phase24_metadata.json")
-        let prodWeightsURL = prodDir.appendingPathComponent("phase24_weights.bin")
-
-        guard FileManager.default.fileExists(atPath: prodMetaURL.path),
-              FileManager.default.fileExists(atPath: prodWeightsURL.path) else {
-            fatalError("Could not find production checkpoint files in \(prodDir.path)")
+        let production = try loadPhase24Production()
+        let model = production.model
+        let baseModel = PFUnifiedNeuralArchitectureV1()
+        let preflight = URL(fileURLWithPath: "Checkpoints/phase24_checkpoint/phase24_weights.bin")
+        do {
+            try loadInferenceWeights(from: preflight, into: baseModel)
+        } catch {
+            throw CLIError("\(error.localizedDescription) Restore the Phase 24 preflight checkpoint before comparing models.")
         }
 
-        let metaData = try! Data(contentsOf: prodMetaURL)
-        let metaJSON = try! JSONSerialization.jsonObject(with: metaData) as! [String: Any]
-        let step = metaJSON["step"] as? Int ?? 0
-        let bytes = metaJSON["processedBytes"] as? Int ?? 0
-        let arch = metaJSON["architecture"] as? String ?? ""
-
-        let weightsData = try! Data(contentsOf: prodWeightsURL)
-        let sha256 = SHA256.hash(data: weightsData).compactMap { String(format: "%02x", $0) }.joined()
-
-        let paramDict = try! PropertyListSerialization.propertyList(from: weightsData, format: nil) as! [String: [Float]]
-        var totalFloats = 0
-        var hasNaN = false
-        for (_, arr) in paramDict {
-            totalFloats += arr.count
-            for v in arr {
-                if v.isNaN || v.isInfinite { hasNaN = true; break }
-            }
+        let streamer = PFRealCorpusStreamer(baseDirectory: URL(fileURLWithPath: "Datasets/corpus_store"))
+        let valTokens = streamer.getValidationTokens(maxBytes: 8192)
+        let testTokens = streamer.getTestTokens(maxBytes: 8192)
+        guard streamer.generateManifest().trainBytes > 0, valTokens.count >= 128, testTokens.count >= 128 else {
+            throw CLIError("Restore the local Phase 24 training, validation and test data under Datasets/corpus_store/{train,validation,test} before running evaluation.")
         }
 
-        let model = PFUnifiedNeuralArchitectureV1()
-        var coverageOK = true
-        for (k, _) in model.parameters {
-            if paramDict[k] == nil { coverageOK = false; break }
-        }
-
-        print("✓ Architecture: \(arch) (Compatible)")
-        print("✓ Trainable Parameters: \(totalFloats) (Expected: 874,425)")
-        print("✓ Confirmed Step: \(step) | Supervised Bytes: \(bytes)")
-        print("✓ Weights SHA-256: \(sha256)")
-        print("✓ Numerical Integrity: \(hasNaN ? "FAILED (NaN/Inf Detected)" : "PASSED (Zero NaN/Inf)")")
-        print("✓ Parameter Coverage: \(coverageOK ? "100% Complete" : "Missing Keys")\n")
-
-        // Load production weights into model
-        var loadedParams = model.parameters
-        for (k, arr) in paramDict {
-            if let ex = loadedParams[k] {
-                loadedParams[k] = MLXArray(arr).reshaped(ex.shape)
-            }
-        }
-        model.parameters = loadedParams
+        print("✓ Architecture: \(model.architectureIdentifier) (Compatible)")
+        print("✓ Trainable Parameters: \(model.parameterCount) (Expected: 874,425)")
+        print("✓ Confirmed Step: \(production.step) | Supervised Bytes: \(production.bytes)")
+        print("✓ Weights SHA-256: \(production.sha256)")
+        print("✓ Numerical Integrity: PASSED (Zero NaN/Inf)")
+        print("✓ Parameter Coverage: 100% Complete\n")
 
         let integrity = PostTrainingEvaluationReport.CheckpointIntegrity(
-            architecture: arch,
-            totalParameters: totalFloats,
-            step: step,
-            processedBytes: bytes,
-            weightsSHA256: sha256,
-            hasNaNOrInf: hasNaN,
-            parameterCoverage: coverageOK
+            architecture: model.architectureIdentifier,
+            totalParameters: model.parameterCount,
+            step: production.step,
+            processedBytes: production.bytes,
+            weightsSHA256: production.sha256,
+            hasNaNOrInf: false,
+            parameterCoverage: true
         )
 
         // 2. BEFORE AND AFTER EVALUATION
         print("--- [2. BEFORE & AFTER QUANTITATIVE EVALUATION] ---")
-        let valTokens = streamer.getValidationTokens(maxBytes: 8192)
-        let testTokens = streamer.getTestTokens(maxBytes: 8192)
-
-        print("Evaluating Production Model (Step 44,100 | 2.82 MB)...")
-        let prodMetrics = evaluateModelDetailed(model: model, valTokens: valTokens, testTokens: testTokens, name: "Production (Step 44,100)")
+        print("Evaluating Production Model (Step \(production.step))...")
+        let prodMetrics = evaluateModelDetailed(model: model, valTokens: valTokens, testTokens: testTokens, name: "Production (Step \(production.step))")
         print("   • Val NLL: \(String(format: "%.4f", prodMetrics.validationNLL)) (BPB: \(String(format: "%.3f", prodMetrics.validationBPB)), PPL: \(String(format: "%.2f", prodMetrics.validationPerplexity)))")
         print("   • Test NLL: \(String(format: "%.4f", prodMetrics.testNLL)) (BPB: \(String(format: "%.3f", prodMetrics.testBPB)), PPL: \(String(format: "%.2f", prodMetrics.testPerplexity)))")
         print("   • Top-1 Acc: \(String(format: "%.2f%%", prodMetrics.top1Accuracy * 100)) | Top-5 Acc: \(String(format: "%.2f%%", prodMetrics.top5Accuracy * 100))")
         print("   • Latency: \(String(format: "%.2f", prodMetrics.firstByteLatencyMs)) ms | Throughput: \(String(format: "%.1f", prodMetrics.inferenceTokensPerSec)) tok/s\n")
 
         print("Evaluating Pre-Training Baseline Model (Phase 24 Preflight - Step 7,000 | 448 KB)...")
-        let baseModel = PFUnifiedNeuralArchitectureV1()
-        let p24CkptURL = URL(fileURLWithPath: "Checkpoints/phase24_checkpoint/phase24_weights.bin")
-        if let baseWeights = try? Data(contentsOf: p24CkptURL),
-           let baseParamDict = try? PropertyListSerialization.propertyList(from: baseWeights, format: nil) as? [String: [Float]] {
-            var bParams = baseModel.parameters
-            for (k, arr) in baseParamDict {
-                if let ex = bParams[k] { bParams[k] = MLXArray(arr).reshaped(ex.shape) }
-            }
-            baseModel.parameters = bParams
-        }
         let baseMetrics = evaluateModelDetailed(model: baseModel, valTokens: valTokens, testTokens: testTokens, name: "Phase 24 Preflight (Step 7,000)")
         print("   • Val NLL: \(String(format: "%.4f", baseMetrics.validationNLL)) (BPB: \(String(format: "%.3f", baseMetrics.validationBPB)), PPL: \(String(format: "%.2f", baseMetrics.validationPerplexity)))")
         print("   • Test NLL: \(String(format: "%.4f", baseMetrics.testNLL)) (BPB: \(String(format: "%.3f", baseMetrics.testBPB)), PPL: \(String(format: "%.2f", baseMetrics.testPerplexity)))")
@@ -239,7 +196,7 @@ public final class PostTrainingEvaluator: @unchecked Sendable {
             PostTrainingEvaluationReport.BaselineRow(name: "Bigram (N=2)", nll: baselineReport.bigram.nllLoss, bpb: baselineReport.bigram.bitsPerByte, perplexity: baselineReport.bigram.perplexity, top1Acc: baselineReport.bigram.top1Accuracy),
             PostTrainingEvaluationReport.BaselineRow(name: "Trigram (N=3)", nll: baselineReport.trigram.nllLoss, bpb: baselineReport.trigram.bitsPerByte, perplexity: baselineReport.trigram.perplexity, top1Acc: baselineReport.trigram.top1Accuracy),
             PostTrainingEvaluationReport.BaselineRow(name: "5-Gram (N=5)", nll: baselineReport.fiveGram.nllLoss, bpb: baselineReport.fiveGram.bitsPerByte, perplexity: baselineReport.fiveGram.perplexity, top1Acc: baselineReport.fiveGram.top1Accuracy),
-            PostTrainingEvaluationReport.BaselineRow(name: "Neural Model (Step 44,100)", nll: prodMetrics.validationNLL, bpb: prodMetrics.validationBPB, perplexity: prodMetrics.validationPerplexity, top1Acc: prodMetrics.top1Accuracy)
+            PostTrainingEvaluationReport.BaselineRow(name: "Neural Model (Step \(production.step))", nll: prodMetrics.validationNLL, bpb: prodMetrics.validationBPB, perplexity: prodMetrics.validationPerplexity, top1Acc: prodMetrics.top1Accuracy)
         ]
 
         // 4. NATURAL LANGUAGE GENERATION BATTERY
@@ -331,16 +288,14 @@ public final class PostTrainingEvaluator: @unchecked Sendable {
             baselines: baselinesList,
             promptEvaluations: promptResults,
             totalRecognizedWords: totalRecognizedWords,
-            summary: "Production evaluation confirmed step 44,100 (2.82 MB). Validation loss reduced from 2.7523 to 2.3920 nats. All statistical baselines outperformed."
+            summary: "Production step \(production.step). Validation NLL: preflight \(baseMetrics.validationNLL), production \(prodMetrics.validationNLL)."
         )
 
         let evidenceDir = URL(fileURLWithPath: "Evidence/post_training")
-        try? FileManager.default.createDirectory(at: evidenceDir, withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: evidenceDir, withIntermediateDirectories: true)
         let reportFile = evidenceDir.appendingPathComponent("POST_TRAINING_EVALUATION.json")
-        if let data = try? JSONEncoder().encode(report) {
-            try? data.write(to: reportFile)
-            print("✓ Serialized post-training evaluation to: \(reportFile.path)\n")
-        }
+        try JSONEncoder().encode(report).write(to: reportFile, options: .atomic)
+        print("✓ Serialized post-training evaluation to: \(reportFile.path)\n")
 
         return report
     }

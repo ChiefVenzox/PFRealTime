@@ -716,14 +716,14 @@ public enum PFPhase27ReasoningAcquisitionEngine {
         sourceCheckpointDir: URL = URL(fileURLWithPath: "Checkpoints/phase26_production_10m/latest"),
         deltaCheckpointDir: URL = URL(fileURLWithPath: "Checkpoints/phase27_delta_memory_experimental"),
         stepsPerModel: Int = 440
-    ) -> ReasoningAcquisitionReport {
+    ) throws -> ReasoningAcquisitionReport {
         let sets = generateDisjointReasoningSets()
 
         // Load baseline Phase 26 V2-10M
         let p26Model = PFUnifiedNeuralArchitectureV2_10M()
         let dummySched = PFPhase26CorpusScheduler(records: [], numLanes: 1)
         let loader26 = PFSustainedLearningEngineV4(model: p26Model, scheduler: dummySched, batchSize: 2, chunkSize: 128)
-        _ = try? loader26.migrateOrRestore(from: sourceCheckpointDir, preserveOptimizerState: false)
+        _ = try loader26.migrateOrRestore(from: sourceCheckpointDir, preserveOptimizerState: false)
 
         // Clone two trainable 10M models: (A) Standard Selective-Erasure V2-10M, (B) Experimental Delta-Rule V2-10M
         let selModel = PFUnifiedNeuralArchitectureV2_10M()

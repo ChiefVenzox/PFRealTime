@@ -900,23 +900,38 @@ public final class PFSustainedLearningEngineV4: @unchecked Sendable {
         return minLR + cosVal * (baseLR - minLR)
     }
 
-    /// Migrates or restores from a Phase 25 or Phase 26 checkpoint directory with explicit dataset-version semantics!
-    public func migrateOrRestore(from checkpointDir: URL, preserveOptimizerState: Bool = true) throws -> Phase26MigrationMode {
-        let fm = FileManager.default
-        var resolvedDir = checkpointDir
-        if !fm.fileExists(atPath: resolvedDir.appendingPathComponent("weights.bin").path) {
-            if fm.fileExists(atPath: resolvedDir.appendingPathComponent("best_validation/weights.bin").path) {
-                resolvedDir = resolvedDir.appendingPathComponent("best_validation")
-            } else if fm.fileExists(atPath: resolvedDir.appendingPathComponent("latest/weights.bin").path) {
-                resolvedDir = resolvedDir.appendingPathComponent("latest")
-            } else if fm.fileExists(atPath: resolvedDir.appendingPathComponent("graceful_shutdown/weights.bin").path) {
-                resolvedDir = resolvedDir.appendingPathComponent("graceful_shutdown")
+    /// Resolve an explicit bundle or a training run containing checkpoint categories.
+    public static func checkpointDirectory(in root: URL, categories: [String] = ["", "best_validation", "latest", "graceful_shutdown"]) -> URL? {
+        for category in categories {
+            let candidate = category.isEmpty ? root : root.appendingPathComponent(category)
+            if FileManager.default.fileExists(atPath: candidate.appendingPathComponent("weights.bin").path) {
+                return candidate
             }
         }
+        return nil
+    }
 
+    /// Migrates or restores from a Phase 25 or Phase 26 checkpoint directory with explicit dataset-version semantics.
+    public func migrateOrRestore(from checkpointDir: URL, preserveOptimizerState: Bool = true) throws -> Phase26MigrationMode {
+        guard let resolvedDir = Self.checkpointDirectory(in: checkpointDir) else {
+            throw NSError(domain: "PFPhase26Migration", code: 404, userInfo: [
+                NSLocalizedDescriptionKey: "Missing weights.bin under '\(checkpointDir.path)'. Restore a complete V2 checkpoint before continuing."
+            ])
+        }
         let weightsURL = resolvedDir.appendingPathComponent("weights.bin")
         let shapesURL = resolvedDir.appendingPathComponent("shapes.json")
         let wData = try Data(contentsOf: weightsURL)
+        let metaURL = resolvedDir.appendingPathComponent("metadata.json")
+        let metadata = FileManager.default.fileExists(atPath: metaURL.path) ? try Data(contentsOf: metaURL) : nil
+        if let metadata, let header = try JSONSerialization.jsonObject(with: metadata) as? [String: Any],
+           let expectedSHA = header["weightsSHA256"] as? String {
+            let actualSHA = SHA256.hash(data: wData).map { String(format: "%02x", $0) }.joined()
+            guard actualSHA.caseInsensitiveCompare(expectedSHA) == .orderedSame else {
+                throw NSError(domain: "PFPhase26Migration", code: -5, userInfo: [
+                    NSLocalizedDescriptionKey: "Weights checksum mismatch in '\(resolvedDir.path)'. Restore a complete checkpoint."
+                ])
+            }
+        }
         let sData = try Data(contentsOf: shapesURL)
         guard let pDict = try PropertyListSerialization.propertyList(from: wData, format: nil) as? [String: [Float]],
               let sDict = try JSONSerialization.jsonObject(with: sData) as? [String: [Int]] else {
@@ -925,7 +940,7 @@ public final class PFSustainedLearningEngineV4: @unchecked Sendable {
 
         var loadedParams = model.parameters
         for (k, existing) in loadedParams {
-            guard let vals = pDict[k], let sh = sDict[k], sh == existing.shape else {
+            guard let vals = pDict[k], let sh = sDict[k], sh == existing.shape, vals.count == existing.size else {
                 throw NSError(domain: "PFPhase26Migration", code: -2, userInfo: [NSLocalizedDescriptionKey: "Shape mismatch for tensor \(k)"])
             }
             // Numerical integrity check
@@ -938,7 +953,6 @@ public final class PFSustainedLearningEngineV4: @unchecked Sendable {
         model.parameters = loadedParams
 
         // Inspect metadata (Phase 26 or Phase 25 schema)
-        let metaURL = resolvedDir.appendingPathComponent("metadata.json")
         var loadedOptimizer = false
         let fp32OptURL = resolvedDir.appendingPathComponent("optimizer_fp32.bin")
         let optURL = resolvedDir.appendingPathComponent("optimizer_8bit.bin")
@@ -957,7 +971,7 @@ public final class PFSustainedLearningEngineV4: @unchecked Sendable {
             }
         }
 
-        if let mData = try? Data(contentsOf: metaURL),
+        if let mData = metadata,
            let p26Meta = try? JSONDecoder().decode(Phase26CheckpointMetadata.self, from: mData) {
             if preserveOptimizerState && p26Meta.hasOptimizerState && !loadedOptimizer {
                 throw NSError(domain: "PFPhase26Migration", code: -4, userInfo: [NSLocalizedDescriptionKey: "Checkpoint optimizer state is missing or incompatible with \(optimizerKind.rawValue)"])
@@ -1003,7 +1017,7 @@ public final class PFSustainedLearningEngineV4: @unchecked Sendable {
                 self.migrationMode = loadedOptimizer ? .fullStateCompatibleOptimizerMigration : .datasetAdaptationWeightsOnly
                 return self.migrationMode
             }
-        } else if let mData = try? Data(contentsOf: metaURL),
+        } else if let mData = metadata,
                   let p25Meta = try? JSONDecoder().decode(Phase25CompleteCheckpointMetadata.self, from: mData) {
             // Explicit Phase 25 -> Phase 26 Dataset-Version Migration!
             // Preserve step & cumulative supervised exposure history, preserve compatible 8-bit optimizer moments,
