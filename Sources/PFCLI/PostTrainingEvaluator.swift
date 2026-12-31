@@ -127,7 +127,7 @@ public final class PostTrainingEvaluator: @unchecked Sendable {
         "hayatın", "anlamı", "su", "önemlidir", "nasılsın", "gün", "büyük", "yeni"
     ]
 
-    public func executePostTrainingEvaluation() -> PostTrainingEvaluationReport {
+    public func executePostTrainingEvaluation(checkpointDir: String = "Checkpoints/phase24_sustained_production") throws -> PostTrainingEvaluationReport {
         printBanner()
         print("===================================================================")
         print(" PFRealTime — Post-Training Intelligence & Language Evaluation")
@@ -139,25 +139,105 @@ public final class PostTrainingEvaluator: @unchecked Sendable {
 
         // 1. AUDIT CHECKPOINT INTEGRITY
         print("--- [1. PRODUCTION CHECKPOINT INTEGRITY AUDIT] ---")
-        let prodDir = URL(fileURLWithPath: "Checkpoints/phase24_sustained_production")
+        let prodDir = URL(fileURLWithPath: checkpointDir)
         let prodMetaURL = prodDir.appendingPathComponent("phase24_metadata.json")
         let prodWeightsURL = prodDir.appendingPathComponent("phase24_weights.bin")
 
-        guard FileManager.default.fileExists(atPath: prodMetaURL.path),
-              FileManager.default.fileExists(atPath: prodWeightsURL.path) else {
-            fatalError("Could not find production checkpoint files in \(prodDir.path)")
+        var missingFiles: [String] = []
+        if !FileManager.default.fileExists(atPath: prodMetaURL.path) {
+            missingFiles.append("phase24_metadata.json")
+        }
+        if !FileManager.default.fileExists(atPath: prodWeightsURL.path) {
+            missingFiles.append("phase24_weights.bin")
+        }
+        if !missingFiles.isEmpty {
+            throw PFCLIError.checkpointNotFound(
+                context: "eval-post-training",
+                checkedPaths: [prodDir.path, prodMetaURL.path, prodWeightsURL.path],
+                missingFiles: missingFiles,
+                recoveryHints: [
+                    "Pass an existing checkpoint directory with: pfcli eval-post-training --checkpoint-dir <path>",
+                    "Or generate the default production checkpoint under Checkpoints/phase24_sustained_production via: pfcli phase24"
+                ]
+            )
         }
 
-        let metaData = try! Data(contentsOf: prodMetaURL)
-        let metaJSON = try! JSONSerialization.jsonObject(with: metaData) as! [String: Any]
+        let evalRecoveryHints = [
+            "Verify that phase24_metadata.json and phase24_weights.bin in '\(prodDir.path)' are complete and readable.",
+            "Pass a different checkpoint directory with: pfcli eval-post-training --checkpoint-dir <path>"
+        ]
+
+        let metaData: Data
+        do {
+            metaData = try Data(contentsOf: prodMetaURL)
+        } catch {
+            throw PFCLIError.corruptCheckpoint(
+                path: prodDir.path,
+                file: "phase24_metadata.json",
+                reason: error.localizedDescription,
+                recoveryHints: evalRecoveryHints
+            )
+        }
+
+        let metaJSON: [String: Any]
+        do {
+            guard let parsed = try JSONSerialization.jsonObject(with: metaData) as? [String: Any] else {
+                throw PFCLIError.corruptCheckpoint(
+                    path: prodDir.path,
+                    file: "phase24_metadata.json",
+                    reason: "Expected a top-level JSON object.",
+                    recoveryHints: evalRecoveryHints
+                )
+            }
+            metaJSON = parsed
+        } catch let cliError as PFCLIError {
+            throw cliError
+        } catch {
+            throw PFCLIError.corruptCheckpoint(
+                path: prodDir.path,
+                file: "phase24_metadata.json",
+                reason: "Invalid JSON: \(error.localizedDescription)",
+                recoveryHints: evalRecoveryHints
+            )
+        }
         let step = metaJSON["step"] as? Int ?? 0
         let bytes = metaJSON["processedBytes"] as? Int ?? 0
         let arch = metaJSON["architecture"] as? String ?? ""
 
-        let weightsData = try! Data(contentsOf: prodWeightsURL)
+        let weightsData: Data
+        do {
+            weightsData = try Data(contentsOf: prodWeightsURL)
+        } catch {
+            throw PFCLIError.corruptCheckpoint(
+                path: prodDir.path,
+                file: "phase24_weights.bin",
+                reason: error.localizedDescription,
+                recoveryHints: evalRecoveryHints
+            )
+        }
         let sha256 = SHA256.hash(data: weightsData).compactMap { String(format: "%02x", $0) }.joined()
 
-        let paramDict = try! PropertyListSerialization.propertyList(from: weightsData, format: nil) as! [String: [Float]]
+        let paramDict: [String: [Float]]
+        do {
+            guard let parsed = try PropertyListSerialization.propertyList(from: weightsData, format: nil) as? [String: [Float]] else {
+                throw PFCLIError.corruptCheckpoint(
+                    path: prodDir.path,
+                    file: "phase24_weights.bin",
+                    reason: "Expected a property list dictionary mapping parameter names to [Float].",
+                    recoveryHints: evalRecoveryHints
+                )
+            }
+            paramDict = parsed
+        } catch let cliError as PFCLIError {
+            throw cliError
+        } catch {
+            throw PFCLIError.corruptCheckpoint(
+                path: prodDir.path,
+                file: "phase24_weights.bin",
+                reason: "Failed to decode weights property list: \(error.localizedDescription)",
+                recoveryHints: evalRecoveryHints
+            )
+        }
         var totalFloats = 0
         var hasNaN = false
         for (_, arr) in paramDict {

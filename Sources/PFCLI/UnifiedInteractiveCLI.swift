@@ -13,7 +13,7 @@ import PFTraining
 /// - Explicit inference modes (`completion`, `persistent`, `dialogue`, `user_input_only`).
 /// - Validated native 264-symbol language conditioning (`--lang auto|en|tr|none` via `<SYSTEM_CONTEXT>LANG=EN|TR\n`, zero character filtering).
 /// - Temperature, Top-K, Top-P, deterministic/auto seeds, `<EOS>` termination, incremental UTF-8 streaming, and SIGINT cancellation.
-public func runUnifiedInteractiveCLI(args: [String]) {
+public func runUnifiedInteractiveCLI(args: [String]) throws {
     printBanner()
     print("===================================================================")
     print(" PFRealTime — Phase 26 Interactive Neural Inference REPL")
@@ -28,7 +28,7 @@ public func runUnifiedInteractiveCLI(args: [String]) {
         "Checkpoints/phase25_improved_874k",
         "Checkpoints/phase24_sustained_production"
     ]
-    var checkpointDir = defaultCandidates.first(where: { FileManager.default.fileExists(atPath: $0) }) ?? "Checkpoints/phase26_production_10m"
+    var explicitCheckpointDir: String? = nil
 
     var temp: Float = 0.65
     var topK: Int = 40
@@ -44,8 +44,15 @@ public func runUnifiedInteractiveCLI(args: [String]) {
     var idx = 2
     while idx < args.count {
         let a = args[idx]
-        if a == "--checkpoint-dir" && idx + 1 < args.count {
-            checkpointDir = args[idx + 1]; idx += 2
+        if a == "--checkpoint-dir" {
+            guard idx + 1 < args.count else {
+                throw PFCLIError.invalidArgument(
+                    flag: "--checkpoint-dir",
+                    usage: "pfcli chat --checkpoint-dir <path>"
+                )
+            }
+            explicitCheckpointDir = args[idx + 1]
+            idx += 2
         } else if (a == "--temp" || a == "--temperature") && idx + 1 < args.count {
             temp = Float(args[idx + 1]) ?? 0.65; idx += 2
         } else if (a == "--topk" || a == "--top-k") && idx + 1 < args.count {
@@ -84,7 +91,31 @@ public func runUnifiedInteractiveCLI(args: [String]) {
         }
     }
 
-    let loaded = loadUnifiedModelForInference(from: URL(fileURLWithPath: checkpointDir))
+    let loaded: (model: PFUnifiedArchitectureModeling, resolvedPath: String, step: Int, supervisedBytes: Int)
+    if let explicitDir = explicitCheckpointDir {
+        loaded = try tryLoadUnifiedModelForInference(from: URL(fileURLWithPath: explicitDir))
+    } else {
+        var foundLoaded: (model: PFUnifiedArchitectureModeling, resolvedPath: String, step: Int, supervisedBytes: Int)? = nil
+        for candidatePath in defaultCandidates where FileManager.default.fileExists(atPath: candidatePath) {
+            if let attempt = try? tryLoadUnifiedModelForInference(from: URL(fileURLWithPath: candidatePath)) {
+                foundLoaded = attempt
+                break
+            }
+        }
+        guard let resolved = foundLoaded else {
+            throw PFCLIError.checkpointNotFound(
+                context: "pfcli chat",
+                checkedPaths: defaultCandidates,
+                recoveryHints: [
+                    "Pass a local checkpoint directory with: pfcli chat --checkpoint-dir <path>",
+                    "Train a local sustained checkpoint with: pfcli train-sustained --checkpoint-dir Checkpoints/phase26_production_10m",
+                    "Run a quick local training run with: pfcli train --dataset Datasets/controlled_10kb.txt",
+                    "Or start the micro REPL without a pretrained checkpoint: pfcli interactive --profile micro"
+                ]
+            )
+        }
+        loaded = resolved
+    }
     let model = loaded.model
     print("✓ Loaded Architecture: \(model.architectureIdentifier) (\(model.parameterCount) parameters)")
     print("✓ Checkpoint Source:   \(loaded.resolvedPath)")
@@ -294,28 +325,49 @@ public func runUnifiedInteractiveCLI(args: [String]) {
             else if arg == "tr" || arg == "turkish" { langMode = .turkish }
             else { langMode = .autoDetect }
             print("[Language conditioning = \(langMode.rawValue)]\n")
-        } else if trimmed.hasPrefix(":temp ") {
-            if let v = Float(trimmed.dropFirst(6).trimmingCharacters(in: .whitespaces)) {
-                temp = v; print("[Temperature = \(temp)]\n")
+        } else if let arg = PFCLIREPLCommandValidator.extractArgument(from: trimmed, command: ":temp") {
+            switch PFCLIREPLCommandValidator.parseTemperature(arg) {
+            case .valid(let v):
+                temp = v
+                print("[Temperature = \(temp)]\n")
+            case .invalid(let message):
+                PFCLIREPLCommandValidator.reportError(message)
             }
-        } else if trimmed.hasPrefix(":topk ") {
-            if let v = Int(trimmed.dropFirst(6).trimmingCharacters(in: .whitespaces)) {
-                topK = max(0, v); print("[Top-K = \(topK)]\n")
+        } else if let arg = PFCLIREPLCommandValidator.extractArgument(from: trimmed, command: ":topk") {
+            switch PFCLIREPLCommandValidator.parseTopK(arg) {
+            case .valid(let v):
+                topK = v
+                print("[Top-K = \(topK)]\n")
+            case .invalid(let message):
+                PFCLIREPLCommandValidator.reportError(message)
             }
-        } else if trimmed.hasPrefix(":topp ") {
-            if let v = Float(trimmed.dropFirst(6).trimmingCharacters(in: .whitespaces)) {
-                topP = min(1.0, max(0.05, v)); print("[Top-P = \(topP)]\n")
+        } else if let arg = PFCLIREPLCommandValidator.extractArgument(from: trimmed, command: ":topp") {
+            switch PFCLIREPLCommandValidator.parseTopP(arg) {
+            case .valid(let v):
+                topP = v
+                print("[Top-P = \(topP)]\n")
+            case .invalid(let message):
+                PFCLIREPLCommandValidator.reportError(message)
             }
-        } else if trimmed.hasPrefix(":maxbytes ") {
-            if let v = Int(trimmed.dropFirst(10).trimmingCharacters(in: .whitespaces)) {
-                maxOutputBytes = max(1, v); print("[Max bytes = \(maxOutputBytes)]\n")
+        } else if let arg = PFCLIREPLCommandValidator.extractArgument(from: trimmed, command: ":maxbytes") {
+            switch PFCLIREPLCommandValidator.parseMaxBytes(arg) {
+            case .valid(let v):
+                maxOutputBytes = v
+                print("[Max bytes = \(maxOutputBytes)]\n")
+            case .invalid(let message):
+                PFCLIREPLCommandValidator.reportError(message)
             }
-        } else if trimmed.hasPrefix(":seed ") {
-            let arg = trimmed.dropFirst(6).trimmingCharacters(in: .whitespaces)
-            if arg == "auto" {
-                useFixedSeed = false; print("[Seed set to auto-random]\n")
-            } else if let s = UInt64(arg) {
-                seed = s; useFixedSeed = true; print("[Fixed seed = \(seed)]\n")
+        } else if let arg = PFCLIREPLCommandValidator.extractArgument(from: trimmed, command: ":seed") {
+            switch PFCLIREPLCommandValidator.parseSeed(arg) {
+            case .valid(.auto):
+                useFixedSeed = false
+                print("[Seed set to auto-random]\n")
+            case .valid(.fixed(let s)):
+                seed = s
+                useFixedSeed = true
+                print("[Fixed seed = \(seed)]\n")
+            case .invalid(let message):
+                PFCLIREPLCommandValidator.reportError(message)
             }
         } else if trimmed.hasPrefix(":mode ") {
             let arg = String(trimmed.dropFirst(6)).trimmingCharacters(in: .whitespaces)
@@ -333,6 +385,14 @@ public func runUnifiedInteractiveCLI(args: [String]) {
 }
 
 public func loadUnifiedModelForInference(from dir: URL) -> (model: PFUnifiedArchitectureModeling, resolvedPath: String, step: Int, supervisedBytes: Int) {
+    do {
+        return try tryLoadUnifiedModelForInference(from: dir)
+    } catch {
+        PFCLIErrorBoundary.fail(error)
+    }
+}
+
+public func tryLoadUnifiedModelForInference(from dir: URL) throws -> (model: PFUnifiedArchitectureModeling, resolvedPath: String, step: Int, supervisedBytes: Int) {
     let fm = FileManager.default
     let candidates = [
         dir.appendingPathComponent("best_combined_validation"),
@@ -439,6 +499,13 @@ public func loadUnifiedModelForInference(from dir: URL) -> (model: PFUnifiedArch
         }
     }
 
-    print("FATAL ERROR: Could not find valid unified checkpoint at \(dir.path)")
-    exit(1)
+    throw PFCLIError.checkpointNotFound(
+        context: "unified checkpoint inference",
+        checkedPaths: candidates.map(\.path),
+        recoveryHints: [
+            "Pass a valid checkpoint directory with: pfcli chat --checkpoint-dir <path>",
+            "Train a local sustained checkpoint with: pfcli train-sustained --checkpoint-dir Checkpoints/phase26_production_10m",
+            "Or run a quick local training run with: pfcli train --dataset Datasets/controlled_10kb.txt"
+        ]
+    )
 }
