@@ -1,0 +1,160 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Verify, Build & Package pfcli
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Verify CITATION.cff version matches tag
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          cff_version="$(ruby -ryaml -e 'v = YAML.load_file("CITATION.cff")["version"].to_s.strip; abort("Missing version in CITATION.cff") if v.empty?; puts v')"
+          echo "RELEASE_VERSION=$cff_version" >> "$GITHUB_ENV"
+          if [ "$EVENT_NAME" = "push" ]; then
+            expected_tag="v${cff_version}"
+            if [ "$REF_NAME" != "$expected_tag" ]; then
+              echo "::error::Tag '$REF_NAME' does not match CITATION.cff version '$cff_version' (expected '$expected_tag')"
+              exit 1
+            fi
+          fi
+
+      - name: Inspect Swift & macOS environment
+        run: |
+          sw_vers
+          uname -m
+          swift --version
+
+      - name: Verify repository governance & secret hygiene
+        run: |
+          test -f LICENSE
+          test -f NOTICE
+          test -f CITATION.cff
+          test -f MODEL_CARD.md
+          test -f BENCHMARKS.md
+          ! git ls-files | grep -E '^Checkpoints/|^backups/|\.safetensors$|\.ckpt$|\.bin$'
+
+      - name: Verify source-linked repository learning corpus
+        run: python3 Scripts/verify_repository_qa.py
+
+      - name: Run CPU-portable binary protocol & ring-buffer tests (PFCoreTests)
+        run: swift test --filter PFCoreTests
+
+      - name: Build pfcli release binary
+        run: swift build -c release --product pfcli
+
+      - name: Package pfcli archive and generate SHA256SUMS
+        env:
+          RUNNER_OS: ${{ runner.os }}
+          RUNNER_ARCH: ${{ runner.arch }}
+        run: |
+          bin_dir="$(swift build -c release --show-bin-path)"
+          bin_path="${bin_dir}/pfcli"
+          test -x "$bin_path"
+
+          os_lower="$(printf '%s' "$RUNNER_OS" | tr '[:upper:]' '[:lower:]')"
+          arch_lower="$(printf '%s' "$RUNNER_ARCH" | tr '[:upper:]' '[:lower:]')"
+          stage_name="pfcli-v${RELEASE_VERSION}-${os_lower}-${arch_lower}"
+          archive_name="${stage_name}.tar.gz"
+
+          work_dir="$(mktemp -d)"
+          trap 'rm -rf "$work_dir"' EXIT
+
+          mkdir -p "${work_dir}/${stage_name}"
+          cp "$bin_path" LICENSE NOTICE "${work_dir}/${stage_name}/"
+
+          rm -rf dist
+          mkdir -p dist
+          COPYFILE_DISABLE=1 tar -czf "dist/${archive_name}" -C "$work_dir" "$stage_name"
+
+          (
+            cd dist
+            shasum -a 256 "$archive_name" > SHA256SUMS
+            shasum -a 256 -c SHA256SUMS
+          )
+          ls -la dist
+
+      - name: Upload release artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pfcli-release-${{ runner.os }}-${{ runner.arch }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    name: Attest & Publish GitHub Release
+    needs: build
+    if: ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - name: Download build artifacts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: pfcli-release-*
+          path: downloaded-artifacts
+          merge-multiple: false
+
+      - name: Assemble and verify release assets
+        run: |
+          rm -rf release-assets
+          mkdir -p release-assets
+          : > release-assets/SHA256SUMS
+
+          for dir in downloaded-artifacts/pfcli-release-*; do
+            test -d "$dir"
+            (cd "$dir" && sha256sum -c SHA256SUMS)
+            cat "$dir/SHA256SUMS" >> release-assets/SHA256SUMS
+            for file in "$dir"/*; do
+              base="$(basename "$file")"
+              if [ "$base" != "SHA256SUMS" ]; then
+                cp "$file" "release-assets/$base"
+              fi
+            done
+          done
+
+          LC_ALL=C sort -u -o release-assets/SHA256SUMS release-assets/SHA256SUMS
+          (cd release-assets && sha256sum -c SHA256SUMS)
+          ls -la release-assets
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: release-assets/*
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG_NAME: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          args=(--repo "$REPO" --verify-tag --generate-notes --title "$TAG_NAME")
+          if [[ "$TAG_NAME" == *-* ]]; then
+            args+=(--prerelease)
+          fi
+          gh release create "$TAG_NAME" release-assets/* "${args[@]}"
