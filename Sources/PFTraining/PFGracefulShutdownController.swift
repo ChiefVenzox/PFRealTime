@@ -347,15 +347,17 @@ public final class PFSustainedLearningEngineV3: @unchecked Sendable {
         self.referenceWeights = refW
     }
 
-    /// Single high-throughput GPU-resident TBPTT training step over `[B, T]` tokens.
-    public func stepBatch(
+    /// Single fused GPU-resident TBPTT training step over `[B, T]` tokens with deferred telemetry.
+    /// Executes forward, backward, GPU clipping, finite-guarded optimizer update (both PFMetalOptimizerV2
+    /// and AdamWOptimizer), and state detachment in one lazy graph with 1 step-end `eval()` and 0 host readbacks.
+    public func stepBatchDeferred(
         batchTokens: [[Int32]],
         lossMask: MLXArray? = nil,
         isBatchStart: Bool = false
-    ) -> (loss: Float, gradNorm: Float, lr: Float, fbMs: Double, optMs: Double) {
+    ) -> (metrics: DeferredStepMetrics, fbMs: Double, optMs: Double)? {
         let B = batchTokens.count
         let T = batchTokens.first?.count ?? 0
-        guard B >= 1 && T >= 2 else { return (0, 0, 0, 0, 0) }
+        guard B >= 1 && T >= 2 else { return nil }
 
         let flat = batchTokens.flatMap { $0 }
         let tokensArr = MLXArray(flat).reshaped([B, T])
@@ -367,7 +369,12 @@ public final class PFSustainedLearningEngineV3: @unchecked Sendable {
         if isBatchStart || recurrentOpaqueState == nil {
             initState = nil
         } else {
-            initState = model.detachOpaqueState(recurrentOpaqueState!)
+            var detached: [String: MLXArray] = [:]
+            detached.reserveCapacity(recurrentOpaqueState!.count)
+            for (k, v) in recurrentOpaqueState! {
+                detached[k] = stopGradient(v)
+            }
+            initState = detached
         }
 
         let lambdaEWC = config.lambdaPlasticity
@@ -428,49 +435,87 @@ public final class PFSustainedLearningEngineV3: @unchecked Sendable {
         }, argumentNumbers: Array(0..<paramVals.count))
 
         let (lossArr, gradList) = vg(paramVals)
+        let tFB1 = DispatchTime.now()
+        let fbMs = Double(tFB1.uptimeNanoseconds - tFB0.uptimeNanoseconds) / 1e6
 
         var gradDict: [String: MLXArray] = [:]
         gradDict.reserveCapacity(paramKeys.count)
         for (i, k) in paramKeys.enumerated() { gradDict[k] = gradList[i] }
 
-        // 100% GPU-resident norm & clipping (zero per-tensor `.item()` stalls!)
-        let (clippedGrads, globalNormTensor) = GradientEngine.clipGradientsGPU(gradDict, maxNorm: config.gradientClipNorm)
-        eval(lossArr[0], globalNormTensor)
-        let fbMs = Double(DispatchTime.now().uptimeNanoseconds - tFB0.uptimeNanoseconds) / 1e6
+        let nextStep = totalOptimizerSteps + 1
+        let lr = computeScheduledLR(step: nextStep)
+        let supervisedCount = B * (T - 1)
 
-        let lossVal = lossArr[0].item(Float.self)
-        let gradNormVal = globalNormTensor.item(Float.self)
-
-        guard lossVal.isFinite && gradNormVal.isFinite else {
-            numericalAnomalies += 1
-            return (lossVal, gradNormVal, 0, fbMs, 0)
+        let stateKeys: [String] = capturedNextState.map { Array($0.keys).sorted() } ?? []
+        let nextStateList: [MLXArray] = stateKeys.compactMap { capturedNextState?[$0] }
+        let prevStateList: [MLXArray]? = initState.map { prevDict in
+            stateKeys.compactMap { prevDict[$0] }
         }
+        let alignedPrevStates: [MLXArray]? = (prevStateList?.count == nextStateList.count) ? prevStateList : nil
 
-        if let nextS = capturedNextState {
-            recurrentOpaqueState = model.detachOpaqueState(nextS)
+        let fusedOpt: FusedStepOptimizer
+        if let mOpt = metalOptimizer {
+            fusedOpt = .metalV2(mOpt)
+        } else if let aOpt = adamwOptimizer {
+            fusedOpt = .adamW(aOpt)
+        } else {
+            let fallback = AdamWOptimizer(learningRate: lr, weightDecay: config.weightDecay)
+            self.adamwOptimizer = fallback
+            fusedOpt = .adamW(fallback)
         }
-
-        totalOptimizerSteps += 1
-        let lr = computeScheduledLR(step: totalOptimizerSteps)
 
         let tOpt0 = DispatchTime.now()
-        var curParams = model.parameters
-        if let mOpt = metalOptimizer {
-            mOpt.learningRate = lr
-            mOpt.update(parameters: &curParams, gradients: clippedGrads)
-        } else if let aOpt = adamwOptimizer {
-            aOpt.learningRate = lr
-            aOpt.update(parameters: &curParams, gradients: clippedGrads)
-            eval(Array(curParams.values))
-        }
-        model.parameters = curParams
+        let output = TrainingStepPipeline.executeStep(
+            parameters: model.parameters,
+            gradients: gradDict,
+            lossTensor: lossArr[0],
+            optimizer: fusedOpt,
+            maxGradNorm: config.gradientClipNorm,
+            stepIndex: nextStep,
+            learningRate: lr,
+            processedBytes: supervisedCount,
+            computeUpdateNorm: false,
+            nextStates: nextStateList,
+            previousStates: alignedPrevStates
+        )
         let optMs = Double(DispatchTime.now().uptimeNanoseconds - tOpt0.uptimeNanoseconds) / 1e6
 
-        let supervisedCount = B * (T - 1)
-        cumulativeSupervisedBytes += supervisedCount
-        trainLossHistory.append(lossVal)
+        model.parameters = output.updatedParameters
+        if !stateKeys.isEmpty && output.evaluatedStates.count == stateKeys.count {
+            var newOpaque: [String: MLXArray] = [:]
+            newOpaque.reserveCapacity(stateKeys.count)
+            for (idx, k) in stateKeys.enumerated() {
+                newOpaque[k] = output.evaluatedStates[idx]
+            }
+            recurrentOpaqueState = newOpaque
+        }
 
-        return (lossVal, gradNormVal, lr, fbMs, optMs)
+        totalOptimizerSteps = nextStep
+        cumulativeSupervisedBytes += supervisedCount
+
+        return (metrics: output.metrics, fbMs: fbMs, optMs: optMs)
+    }
+
+    /// Single high-throughput GPU-resident TBPTT training step over `[B, T]` tokens (synchronous wrapper).
+    public func stepBatch(
+        batchTokens: [[Int32]],
+        lossMask: MLXArray? = nil,
+        isBatchStart: Bool = false
+    ) -> (loss: Float, gradNorm: Float, lr: Float, fbMs: Double, optMs: Double) {
+        guard let res = stepBatchDeferred(
+            batchTokens: batchTokens,
+            lossMask: lossMask,
+            isBatchStart: isBatchStart
+        ) else {
+            return (0, 0, 0, 0, 0)
+        }
+        let host = res.metrics.readHostScalars()
+        guard host.isFinite else {
+            numericalAnomalies += 1
+            return (host.loss, host.gradNorm, 0, res.fbMs, res.optMs)
+        }
+        trainLossHistory.append(host.loss)
+        return (host.loss, host.gradNorm, host.learningRate, res.fbMs, res.optMs)
     }
 
     /// Evaluates NLL on any token sequence without mutating training state.
@@ -565,6 +610,28 @@ public final class PFSustainedLearningEngineV3: @unchecked Sendable {
         var bestPath: String? = nil
         var latestPath: String? = nil
 
+        let flushCap = min(DeferredTelemetryBuffer.hardMaxBufferedSteps, max(1, config.logFrequencySteps))
+        let telemetryBuffer = DeferredTelemetryBuffer(maxBufferedSteps: flushCap)
+
+        func drainTelemetryBuffer() -> HostStepTelemetry? {
+            let flushed = telemetryBuffer.flush()
+            var latest: HostStepTelemetry? = nil
+            for host in flushed {
+                if !host.isFinite {
+                    numericalAnomalies += 1
+                } else {
+                    trainLossHistory.append(host.loss)
+                    sumGradNorm += Double(host.gradNorm)
+                    if stepsInRun == 1 || (firstTrainLoss == initialVal.overall && trainLossHistory.count == 1) {
+                        firstTrainLoss = host.loss
+                    }
+                    lastTrainLoss = host.loss
+                }
+                latest = host
+            }
+            return latest
+        }
+
         while totalOptimizerSteps < targetMaxSteps {
             if shutdownController.isShutdownRequested {
                 gracefulTriggered = true
@@ -576,22 +643,33 @@ public final class PFSustainedLearningEngineV3: @unchecked Sendable {
             }
 
             let (batch, isStart) = scheduler.nextTrainBatch(batchSize: config.batchSize, sequenceLength: config.sequenceLength)
-            let (lossVal, gNorm, lr, fbMs, optMs) = stepBatch(batchTokens: batch, lossMask: nil, isBatchStart: isStart)
+            guard let deferred = stepBatchDeferred(batchTokens: batch, lossMask: nil, isBatchStart: isStart) else {
+                continue
+            }
 
             stepsInRun += 1
             let stepBytes = config.batchSize * (config.sequenceLength - 1)
             bytesInRun += stepBytes
-            sumFBMs += fbMs
-            sumOptMs += optMs
-            sumGradNorm += Double(gNorm)
-            if stepsInRun == 1 { firstTrainLoss = lossVal }
-            lastTrainLoss = lossVal
+            sumFBMs += deferred.fbMs
+            sumOptMs += deferred.optMs
+            telemetryBuffer.append(deferred.metrics)
 
-            let curMemMB = Double(MemoryTracker.currentResidentMemoryBytes()) / 1_048_576.0
-            if curMemMB > peakMemMB { peakMemMB = curMemMB }
+            let isValStep = (totalOptimizerSteps % config.validationFrequencySteps == 0)
+            let isLogStep = (totalOptimizerSteps % config.logFrequencySteps == 0 || stepsInRun == 1)
+            let isCkptStep = (checkpointRootDir != nil) && (
+                totalOptimizerSteps % config.checkpointFrequencySteps == 0 ||
+                totalOptimizerSteps % config.historicalSnapshotEverySteps == 0
+            )
+
+            let latestHost: HostStepTelemetry?
+            if isLogStep || isValStep || isCkptStep || telemetryBuffer.isFull {
+                latestHost = drainTelemetryBuffer()
+            } else {
+                latestHost = nil
+            }
 
             var valReported: Float? = nil
-            if totalOptimizerSteps % config.validationFrequencySteps == 0 {
+            if isValStep {
                 let v = evaluateBilingualValidation(maxBytesPerLang: 4096)
                 valReported = v.overall
                 if v.overall < bestValidationNLL {
@@ -604,10 +682,15 @@ public final class PFSustainedLearningEngineV3: @unchecked Sendable {
                 }
             }
 
-            let curWall = Double(DispatchTime.now().uptimeNanoseconds - tWall0.uptimeNanoseconds) / 1e9
-            let tp = curWall > 0 ? Double(bytesInRun) / curWall : 0.0
+            if isLogStep {
+                let curMemMB = Double(MemoryTracker.currentResidentMemoryBytes()) / 1_048_576.0
+                if curMemMB > peakMemMB { peakMemMB = curMemMB }
+                let curWall = Double(DispatchTime.now().uptimeNanoseconds - tWall0.uptimeNanoseconds) / 1e9
+                let tp = curWall > 0 ? Double(bytesInRun) / curWall : 0.0
+                let lossVal = latestHost?.loss ?? lastTrainLoss
+                let gNorm = latestHost?.gradNorm ?? 0.0
+                let lr = latestHost?.learningRate ?? computeScheduledLR(step: totalOptimizerSteps)
 
-            if totalOptimizerSteps % config.logFrequencySteps == 0 || stepsInRun == 1 {
                 onTelemetry?(totalOptimizerSteps, lossVal, valReported, tp)
                 if let lURL = logURL {
                     let ts = ISO8601DateFormatter().string(from: Date())
@@ -632,6 +715,11 @@ public final class PFSustainedLearningEngineV3: @unchecked Sendable {
                 }
             }
         }
+
+        // Flush any remaining buffered telemetry before final evaluation & checkpointing
+        _ = drainTelemetryBuffer()
+        let endMemMB = Double(MemoryTracker.currentResidentMemoryBytes()) / 1_048_576.0
+        if endMemMB > peakMemMB { peakMemMB = endMemMB }
 
         // Final evaluation & synchronization
         eval(Array(model.parameters.values))

@@ -33,7 +33,17 @@ public final class PFMetalOptimizerV2: @unchecked Sendable {
     public let blockSize: Int
 
     public private(set) var stepCount: Int = 0
+    private var gpuStepCount: MLXArray? = nil
     private var gpuStates: [String: GPUQuantizedState] = [:]
+
+    /// Auxiliary GPU state tensors (such as the guarded effective step counter) that should be
+    /// included in the caller's single step-end `eval(...)` when using `buildUpdateGraph`.
+    public var auxiliaryStateTensors: [MLXArray] {
+        if let st = gpuStepCount {
+            return [st]
+        }
+        return []
+    }
 
     public init(
         learningRate: Float = 1e-3,
@@ -69,8 +79,15 @@ public final class PFMetalOptimizerV2: @unchecked Sendable {
         return ((fp32Bytes - quantBytes) / fp32Bytes) * 100.0
     }
 
-    /// Single optimization step executing 100% on Metal GPU without host memory synchronization.
-    public func update(parameters: inout [String: MLXArray], gradients: [String: MLXArray]) {
+    /// Builds the lazy 8-bit block-quantized GPU update graph without calling `eval()`.
+    ///
+    /// When `finiteGuard` is provided, parameter updates, quantized states, and effective step counter
+    /// are guarded on GPU via `MLX.where` so non-finite steps act as a zero-sync GPU no-op.
+    public func buildUpdateGraph(
+        parameters: [String: MLXArray],
+        gradients: [String: MLXArray],
+        finiteGuard: MLXArray? = nil
+    ) -> (updatedParams: [String: MLXArray], updatedStates: [String: GPUQuantizedState], tensorsToEval: [MLXArray]) {
         stepCount += 1
         let b1 = beta1
         let b2 = beta2
@@ -78,11 +95,30 @@ public final class PFMetalOptimizerV2: @unchecked Sendable {
         let wd = 1.0 - (learningRate * weightDecay)
         let epsilon = eps
 
-        let biasCorrection1 = 1.0 - pow(b1, Float(stepCount))
-        let biasCorrection2 = 1.0 - pow(b2, Float(stepCount))
+        let biasCorrection1: MLXArray
+        let biasCorrection2: MLXArray
+        if let guardMask = finiteGuard {
+            let currentStepTensor = gpuStepCount ?? MLXArray(Float(stepCount - 1))
+            let nextStepTensor = currentStepTensor + MLXArray(Float(1.0))
+            let b1Pow = b1 > 0.0
+                ? exp(nextStepTensor * MLXArray(Foundation.log(b1)))
+                : MLXArray(Float(0.0))
+            let b2Pow = b2 > 0.0
+                ? exp(nextStepTensor * MLXArray(Foundation.log(b2)))
+                : MLXArray(Float(0.0))
+            biasCorrection1 = MLXArray(Float(1.0)) - b1Pow
+            biasCorrection2 = MLXArray(Float(1.0)) - b2Pow
+            gpuStepCount = MLX.where(guardMask, nextStepTensor, currentStepTensor)
+        } else {
+            biasCorrection1 = MLXArray(1.0 - pow(b1, Float(stepCount)))
+            biasCorrection2 = MLXArray(1.0 - pow(b2, Float(stepCount)))
+            gpuStepCount = MLXArray(Float(stepCount))
+        }
 
-        var arraysToEvaluate: [MLXArray] = []
-        arraysToEvaluate.reserveCapacity(parameters.count * 3)
+        var updatedParams = parameters
+        var updatedStates = gpuStates
+        var tensorsToEval: [MLXArray] = []
+        tensorsToEval.reserveCapacity(gradients.count * 5 + 1)
 
         for (name, grad) in gradients {
             guard let theta = parameters[name] else { continue }
@@ -95,8 +131,9 @@ public final class PFMetalOptimizerV2: @unchecked Sendable {
             // 1. Dequantize existing GPU state or initialize with zeros
             let mPrev: MLXArray
             let vPrev: MLXArray
+            let existingState = gpuStates[name]
 
-            if let st = gpuStates[name] {
+            if let st = existingState {
                 let mDequantBlocked = st.qM.asType(.float32) * st.scaleM
                 let sDequantBlocked = st.qV.asType(.float32) * st.scaleV
                 let vDequantBlocked = sDequantBlocked * sDequantBlocked
@@ -118,9 +155,7 @@ public final class PFMetalOptimizerV2: @unchecked Sendable {
             let vHat = vNew / biasCorrection2
             let denom = maximum(sqrt(vHat) + epsilon, abs(mHat) * 0.05)
             let step = mHat / denom
-            let updatedTheta = (theta * wd) - (step * lr)
-            parameters[name] = updatedTheta
-            arraysToEvaluate.append(updatedTheta)
+            let candidateTheta = (theta * wd) - (step * lr)
 
             // 4. Quantize updated moments on Metal GPU
             let mFlat = mNew.reshaped([N])
@@ -133,37 +168,83 @@ public final class PFMetalOptimizerV2: @unchecked Sendable {
             let sBlocked = sPadded.reshaped([numBlocks, blockSize])
 
             let maxM = abs(mBlocked).max(axis: -1, keepDims: true)
-            let scaleM = maximum(maxM / 127.0, MLXArray(1e-8))
-            let qM = clip(round(mBlocked / scaleM), min: -127.0, max: 127.0).asType(.int8)
+            let candidateScaleM = maximum(maxM / 127.0, MLXArray(1e-8))
+            let candidateQM = clip(round(mBlocked / candidateScaleM), min: -127.0, max: 127.0).asType(.int8)
 
             let maxS = sBlocked.max(axis: -1, keepDims: true)
-            let scaleV = maximum(maxS / 127.0, MLXArray(1e-8))
-            let qV = clip(round(sBlocked / scaleV), min: 0.0, max: 127.0).asType(.int8)
+            let candidateScaleV = maximum(maxS / 127.0, MLXArray(1e-8))
+            let candidateQV = clip(round(sBlocked / candidateScaleV), min: 0.0, max: 127.0).asType(.int8)
 
-            gpuStates[name] = GPUQuantizedState(
-                qM: qM,
-                scaleM: scaleM,
-                qV: qV,
-                scaleV: scaleV,
+            let finalTheta: MLXArray
+            let finalQM: MLXArray
+            let finalScaleM: MLXArray
+            let finalQV: MLXArray
+            let finalScaleV: MLXArray
+
+            if let guardMask = finiteGuard {
+                finalTheta = MLX.where(guardMask, candidateTheta, theta)
+                let prevQM = existingState?.qM ?? MLXArray.zeros([numBlocks, blockSize]).asType(.int8)
+                let prevScaleM = existingState?.scaleM ?? (MLXArray.zeros([numBlocks, 1]) + MLXArray(Float(1e-8)))
+                let prevQV = existingState?.qV ?? MLXArray.zeros([numBlocks, blockSize]).asType(.int8)
+                let prevScaleV = existingState?.scaleV ?? (MLXArray.zeros([numBlocks, 1]) + MLXArray(Float(1e-8)))
+
+                finalQM = MLX.where(guardMask, candidateQM, prevQM)
+                finalScaleM = MLX.where(guardMask, candidateScaleM, prevScaleM)
+                finalQV = MLX.where(guardMask, candidateQV, prevQV)
+                finalScaleV = MLX.where(guardMask, candidateScaleV, prevScaleV)
+            } else {
+                finalTheta = candidateTheta
+                finalQM = candidateQM
+                finalScaleM = candidateScaleM
+                finalQV = candidateQV
+                finalScaleV = candidateScaleV
+            }
+
+            updatedParams[name] = finalTheta
+            updatedStates[name] = GPUQuantizedState(
+                qM: finalQM,
+                scaleM: finalScaleM,
+                qV: finalQV,
+                scaleV: finalScaleV,
                 originalShape: shape,
                 totalElements: N,
                 padCount: pad
             )
 
-            arraysToEvaluate.append(qM)
-            arraysToEvaluate.append(scaleM)
-            arraysToEvaluate.append(qV)
-            arraysToEvaluate.append(scaleV)
+            tensorsToEval.append(finalTheta)
+            tensorsToEval.append(finalQM)
+            tensorsToEval.append(finalScaleM)
+            tensorsToEval.append(finalQV)
+            tensorsToEval.append(finalScaleV)
         }
 
+        if let st = gpuStepCount {
+            tensorsToEval.append(st)
+        }
+        gpuStates = updatedStates
+
+        return (updatedParams: updatedParams, updatedStates: updatedStates, tensorsToEval: tensorsToEval)
+    }
+
+    /// Single optimization step executing 100% on Metal GPU without host memory synchronization.
+    public func update(parameters: inout [String: MLXArray], gradients: [String: MLXArray]) {
+        let (updatedParams, _, tensorsToEval) = buildUpdateGraph(
+            parameters: parameters,
+            gradients: gradients,
+            finiteGuard: nil
+        )
+        parameters = updatedParams
         // Asynchronously schedule and execute GPU graph without host CPU barrier
-        eval(arraysToEvaluate)
+        if !tensorsToEval.isEmpty {
+            eval(tensorsToEval)
+        }
     }
 
     /// Reset all optimizer moment states.
     public func reset() {
         gpuStates.removeAll(keepingCapacity: true)
         stepCount = 0
+        gpuStepCount = nil
     }
 
     /// Serializable snapshot of all GPU-resident 8-bit quantized moment states and block scales.
@@ -222,6 +303,7 @@ public final class PFMetalOptimizerV2: @unchecked Sendable {
     /// Restores exact 8-bit quantized moment states and step counter onto Metal GPU.
     public func restoreStateSnapshot(_ snapshot: OptimizerStateSnapshot) {
         self.stepCount = snapshot.stepCount
+        self.gpuStepCount = MLXArray(Float(snapshot.stepCount))
         self.beta1 = snapshot.beta1
         self.beta2 = snapshot.beta2
         self.eps = snapshot.eps
@@ -296,6 +378,7 @@ public final class PFMetalOptimizerV2: @unchecked Sendable {
                (root["format"] as? String) == "pf_opt8_bin_v2",
                let statesDict = root["states"] as? [String: [String: Any]] {
                 self.stepCount = (root["stepCount"] as? Int) ?? self.stepCount
+                self.gpuStepCount = MLXArray(Float(self.stepCount))
                 if let b1 = (root["beta1"] as? NSNumber)?.floatValue { self.beta1 = b1 }
                 if let b2 = (root["beta2"] as? NSNumber)?.floatValue { self.beta2 = b2 }
                 if let ep = (root["eps"] as? NSNumber)?.floatValue { self.eps = ep }

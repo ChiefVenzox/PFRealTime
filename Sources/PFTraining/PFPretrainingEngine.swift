@@ -231,6 +231,18 @@ public final class PFPretrainingEngine: @unchecked Sendable {
         var offset = 0
         var lastLoss: Float = 0.0
         var stepInRun = 0
+        let flushCap = min(DeferredTelemetryBuffer.hardMaxBufferedSteps, max(1, config.logFrequencySteps))
+        let telemetryBuffer = DeferredTelemetryBuffer(maxBufferedSteps: flushCap)
+
+        func flushBufferedMetrics(elapsedSec: Double) {
+            let flushed = telemetryBuffer.flush()
+            for host in flushed {
+                if host.isFinite {
+                    lastLoss = host.loss
+                    trainingLossHistory.append(host.loss)
+                }
+            }
+        }
 
         while true {
             let now = DispatchTime.now()
@@ -261,32 +273,49 @@ public final class PFPretrainingEngine: @unchecked Sendable {
             let inArr = MLXArray(inSlice).reshaped([batchSize, seqLen])
             let tgtArr = MLXArray(tgtSlice).reshaped([batchSize, seqLen])
 
-            let res = trainBatch(inputs: inArr, targets: tgtArr)
-            lastLoss = res.loss
+            let res = trainBatchDeferred(inputs: inArr, targets: tgtArr)
             offset += stride
             stepInRun += 1
 
             let currentThroughput = elapsedSec > 0 ? (Double(supervisedTargetBytes) / elapsedSec) : 0.0
 
             if res.didUpdate {
-                let info = PretrainingStepInfo(
-                    step: totalOptimizerSteps,
-                    loss: res.loss,
-                    learningRate: res.lr,
-                    processedBytes: supervisedTargetBytes,
-                    elapsedSeconds: elapsedSec,
-                    throughputBytesPerSec: currentThroughput
-                )
-                onStep?(info)
+                telemetryBuffer.append(res.metrics)
+
+                let isCheckpointStep = (checkpointDirectory != nil) && (totalOptimizerSteps % config.checkpointFrequencySteps == 0)
+                let isLogStep = (totalOptimizerSteps % max(1, config.logFrequencySteps) == 0) || (totalOptimizerSteps == 1)
+                let needsImmediateHostMetrics = (onStep != nil) || isCheckpointStep || isLogStep || telemetryBuffer.isFull
+
+                if needsImmediateHostMetrics {
+                    let flushed = telemetryBuffer.flush()
+                    for host in flushed {
+                        if host.isFinite {
+                            lastLoss = host.loss
+                            trainingLossHistory.append(host.loss)
+                        }
+                    }
+                    if let latest = flushed.last, let stepCallback = onStep {
+                        let info = PretrainingStepInfo(
+                            step: totalOptimizerSteps,
+                            loss: latest.loss,
+                            learningRate: latest.learningRate,
+                            processedBytes: supervisedTargetBytes,
+                            elapsedSeconds: elapsedSec,
+                            throughputBytesPerSec: currentThroughput
+                        )
+                        stepCallback(info)
+                    }
+                }
 
                 // Periodic checkpoint
-                if let ckptDir = checkpointDirectory, totalOptimizerSteps % config.checkpointFrequencySteps == 0 {
+                if let ckptDir = checkpointDirectory, isCheckpointStep {
                     try? saveCheckpoint(to: ckptDir, datasetSHA256: datasetSHA256)
                 }
             }
         }
 
         let totalDuration = Double(DispatchTime.now().uptimeNanoseconds - t0.uptimeNanoseconds) / 1e9
+        flushBufferedMetrics(elapsedSec: totalDuration)
 
         // Final save
         if let ckptDir = checkpointDirectory {
@@ -296,13 +325,15 @@ public final class PFPretrainingEngine: @unchecked Sendable {
         return (totalDuration, lastLoss, supervisedTargetBytes, totalOptimizerSteps)
     }
 
-    /// Single training iteration over batch inputs and targets.
-    public func trainBatch(inputs: MLXArray, targets: MLXArray) -> (loss: Float, lr: Float, didUpdate: Bool) {
+    /// Fused deferred-telemetry training iteration over batch inputs and targets.
+    /// Avoids per-step `.item(Float.self)` host readbacks and uses `TrainingStepPipeline` for AdamW updates.
+    public func trainBatchDeferred(inputs: MLXArray, targets: MLXArray) -> (metrics: DeferredStepMetrics, didUpdate: Bool) {
         let paramKeys = Array(model.parameters.keys).sorted()
         let paramValues = paramKeys.map { model.parameters[$0]! }
 
         let lossAndGradFn = valueAndGrad({ (params: [MLXArray]) -> [MLXArray] in
             var pDict = [String: MLXArray]()
+            pDict.reserveCapacity(paramKeys.count)
             for (i, k) in paramKeys.enumerated() {
                 pDict[k] = params[i]
             }
@@ -317,21 +348,14 @@ public final class PFPretrainingEngine: @unchecked Sendable {
         }, argumentNumbers: Array(0..<paramValues.count))
 
         let (lossArr, gradArr) = lossAndGradFn(paramValues)
-        let lossVal = lossArr[0].item(Float.self)
+        let lossTensor = lossArr[0]
+        let lossFinite = GradientEngine.isFiniteScalar(lossTensor)
 
-        // Numerical stability check
-        if lossVal.isNaN || lossVal.isInfinite {
-            return (loss: lossVal, lr: 0.0, didUpdate: false)
-        }
-
-        // Accumulate gradients
+        // Accumulate gradients on GPU with finite-guarding so a non-finite micro-batch does not poison accumulation
         for (i, k) in paramKeys.enumerated() {
             let g = gradArr[i]
-            if let existing = accumulatedGradients[k] {
-                accumulatedGradients[k] = existing + g
-            } else {
-                accumulatedGradients[k] = g
-            }
+            let prev = accumulatedGradients[k] ?? MLXArray.zeros(g.shape)
+            accumulatedGradients[k] = MLX.where(lossFinite, prev + g, prev)
         }
         accumulationCounter += 1
 
@@ -339,37 +363,101 @@ public final class PFPretrainingEngine: @unchecked Sendable {
         processedInputBytes += batchTokens
         supervisedTargetBytes += batchTokens
 
-        var didUpdate = false
-        var currentLR = config.learningRate
-
-        if accumulationCounter >= config.gradientAccumulationSteps {
-            let scale = Float(1.0 / Float(accumulationCounter))
-            var scaledGrads = [String: MLXArray]()
-            for (k, g) in accumulatedGradients {
-                scaledGrads[k] = g * MLXArray(scale)
-            }
-
-            let clippedGrads = GradientEngine.clipGradients(scaledGrads, maxNorm: config.gradientClipNorm)
-            totalOptimizerSteps += 1
-            currentLR = computeScheduledLR(step: totalOptimizerSteps)
-
-            var currentParams = model.parameters
-            if let opt = adamwOptimizer {
-                opt.learningRate = currentLR
-                opt.update(parameters: &currentParams, gradients: clippedGrads)
-            } else if let memOpt = memoryOptimizer {
-                memOpt.learningRate = currentLR
-                memOpt.update(parameters: &currentParams, gradients: clippedGrads)
-            }
-            model.parameters = currentParams
-
-            accumulatedGradients.removeAll(keepingCapacity: true)
-            accumulationCounter = 0
-            didUpdate = true
-            trainingLossHistory.append(lossVal)
+        if accumulationCounter < config.gradientAccumulationSteps {
+            var toEval = Array(accumulatedGradients.values)
+            toEval.append(lossTensor)
+            toEval.append(lossFinite)
+            eval(toEval)
+            let metrics = DeferredStepMetrics(
+                step: totalOptimizerSteps,
+                learningRate: config.learningRate,
+                processedBytes: batchTokens,
+                lossTensor: lossTensor,
+                gradNormTensor: MLXArray(Float(0.0)),
+                updateNormTensor: nil,
+                finiteMaskTensor: lossFinite
+            )
+            return (metrics: metrics, didUpdate: false)
         }
 
-        return (loss: lossVal, lr: currentLR, didUpdate: didUpdate)
+        let scale = Float(1.0 / Float(accumulationCounter))
+        var scaledGrads = [String: MLXArray]()
+        scaledGrads.reserveCapacity(accumulatedGradients.count)
+        for (k, g) in accumulatedGradients {
+            scaledGrads[k] = g * MLXArray(scale)
+        }
+
+        totalOptimizerSteps += 1
+        let currentLR = computeScheduledLR(step: totalOptimizerSteps)
+
+        let stepMetrics: DeferredStepMetrics
+        if let opt = adamwOptimizer {
+            let output = TrainingStepPipeline.executeStep(
+                parameters: model.parameters,
+                gradients: scaledGrads,
+                lossTensor: lossTensor,
+                optimizer: .adamW(opt),
+                maxGradNorm: config.gradientClipNorm,
+                stepIndex: totalOptimizerSteps,
+                learningRate: currentLR,
+                processedBytes: batchTokens,
+                computeUpdateNorm: false
+            )
+            model.parameters = output.updatedParameters
+            stepMetrics = output.metrics
+        } else if let memOpt = memoryOptimizer {
+            let (clippedGrads, globalNormTensor) = GradientEngine.clipGradientsGPU(
+                scaledGrads,
+                maxNorm: config.gradientClipNorm,
+                finiteGuard: true
+            )
+            let finiteMask = GradientEngine.finiteMask(loss: lossTensor, globalNorm: globalNormTensor)
+            var currentParams = model.parameters
+            memOpt.learningRate = currentLR
+            memOpt.update(parameters: &currentParams, gradients: clippedGrads)
+            model.parameters = currentParams
+            eval(lossTensor, globalNormTensor, finiteMask)
+            stepMetrics = DeferredStepMetrics(
+                step: totalOptimizerSteps,
+                learningRate: currentLR,
+                processedBytes: batchTokens,
+                lossTensor: lossTensor,
+                gradNormTensor: globalNormTensor,
+                updateNormTensor: nil,
+                finiteMaskTensor: finiteMask
+            )
+        } else {
+            let globalNormTensor = GradientEngine.computeGlobalNormGPU(scaledGrads)
+            let finiteMask = GradientEngine.finiteMask(loss: lossTensor, globalNorm: globalNormTensor)
+            eval(lossTensor, globalNormTensor, finiteMask)
+            stepMetrics = DeferredStepMetrics(
+                step: totalOptimizerSteps,
+                learningRate: currentLR,
+                processedBytes: batchTokens,
+                lossTensor: lossTensor,
+                gradNormTensor: globalNormTensor,
+                updateNormTensor: nil,
+                finiteMaskTensor: finiteMask
+            )
+        }
+
+        accumulatedGradients.removeAll(keepingCapacity: true)
+        accumulationCounter = 0
+
+        return (metrics: stepMetrics, didUpdate: true)
+    }
+
+    /// Single training iteration over batch inputs and targets (synchronous compatibility wrapper).
+    public func trainBatch(inputs: MLXArray, targets: MLXArray) -> (loss: Float, lr: Float, didUpdate: Bool) {
+        let (metrics, didUpdate) = trainBatchDeferred(inputs: inputs, targets: targets)
+        let host = metrics.readHostScalars()
+        if !host.isFinite {
+            return (loss: host.loss, lr: 0.0, didUpdate: false)
+        }
+        if didUpdate {
+            trainingLossHistory.append(host.loss)
+        }
+        return (loss: host.loss, lr: host.learningRate, didUpdate: didUpdate)
     }
 
     /// Unified evaluation across unseen token sequences.

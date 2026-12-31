@@ -19,24 +19,28 @@ public final class ParallelState50MTrainer: @unchecked Sendable {
         )
     }
 
-    /// Single TBPTT training step using O(log T) associative parallel prefix scan across 6 layers.
-    public func trainStep(
+    /// Fused deferred-telemetry TBPTT step with 1 step-end `eval()` and 0 `.item(Float.self)` host readbacks.
+    public func trainStepDeferred(
         inputs: MLXArray,
         targets: MLXArray,
-        states: inout [MLXArray]?
-    ) -> (loss: Float, updateNorm: Float) {
+        states: inout [MLXArray]?,
+        computeUpdateNorm: Bool = false
+    ) -> DeferredStepMetrics {
         let paramKeys = Array(model.parameters.keys).sorted()
         let paramValues = paramKeys.map { model.parameters[$0]! }
-        let sIn = states
+        let sIn = states?.map { stopGradient($0) }
+        var capturedFinalStates: [MLXArray]? = nil
 
         let lossAndGradFn = valueAndGrad({ (params: [MLXArray]) -> [MLXArray] in
             var pDict = [String: MLXArray]()
+            pDict.reserveCapacity(paramKeys.count)
             for (i, k) in paramKeys.enumerated() {
                 pDict[k] = params[i]
             }
             self.model.parameters = pDict
 
-            let (logits, _) = self.model.forwardParallelScan(tokens: inputs, initialStates: sIn)
+            let (logits, finalS) = self.model.forwardParallelScan(tokens: inputs, initialStates: sIn)
+            capturedFinalStates = finalS
             let logProbs = logits - logSumExp(logits, axis: -1, keepDims: true)
             let targetsExpanded = expandedDimensions(targets, axis: -1)
             let targetLogProbs = takeAlong(logProbs, targetsExpanded, axis: -1).squeezed(axis: -1)
@@ -45,30 +49,52 @@ public final class ParallelState50MTrainer: @unchecked Sendable {
         }, argumentNumbers: Array(0..<paramValues.count))
 
         let (lossArr, gradArr) = lossAndGradFn(paramValues)
-        let lossVal = lossArr[0].item(Float.self)
 
-        // Advance state forward
-        let (_, finalStates) = model.forwardParallelScan(tokens: inputs, initialStates: states)
-        for s in finalStates { eval(s) }
-        states = finalStates
-
-        // Map gradients to dictionary
         var gradDict = [String: MLXArray]()
+        gradDict.reserveCapacity(paramKeys.count)
         for (i, k) in paramKeys.enumerated() {
             gradDict[k] = gradArr[i]
         }
 
-        // Apply gradient clipping
-        let clippedGrads = GradientEngine.clipGradients(gradDict, maxNorm: config.gradientClipNorm)
+        let nextStates = capturedFinalStates ?? []
+        let prevStates: [MLXArray]? = (sIn?.count == nextStates.count) ? sIn : nil
 
-        // Optimizer update
-        let oldParams = model.parameters
-        var currentParams = model.parameters
-        optimizer.update(parameters: &currentParams, gradients: clippedGrads)
-        model.parameters = currentParams
+        let output = TrainingStepPipeline.executeStep(
+            parameters: model.parameters,
+            gradients: gradDict,
+            lossTensor: lossArr[0],
+            optimizer: .adamW(optimizer),
+            maxGradNorm: config.gradientClipNorm,
+            stepIndex: optimizer.stepCount + 1,
+            learningRate: optimizer.learningRate,
+            processedBytes: inputs.dim(0) * inputs.dim(1),
+            computeUpdateNorm: computeUpdateNorm,
+            nextStates: nextStates,
+            previousStates: prevStates
+        )
 
-        let updateNorm = GradientEngine.computeUpdateNorm(oldParams: oldParams, newParams: currentParams)
-        return (lossVal, updateNorm)
+        model.parameters = output.updatedParameters
+        if !output.evaluatedStates.isEmpty {
+            states = output.evaluatedStates
+        }
+
+        return output.metrics
+    }
+
+    /// Single TBPTT training step using O(log T) associative parallel prefix scan across 6 layers.
+    public func trainStep(
+        inputs: MLXArray,
+        targets: MLXArray,
+        states: inout [MLXArray]?
+    ) -> (loss: Float, updateNorm: Float) {
+        let metrics = trainStepDeferred(
+            inputs: inputs,
+            targets: targets,
+            states: &states,
+            computeUpdateNorm: true
+        )
+        let host = metrics.readHostScalars()
+        return (host.loss, host.updateNorm ?? 0.0)
     }
 
     /// Evaluates model on a sequence of tokens without gradient tracking.
