@@ -49,6 +49,9 @@ jobs:
       - name: Run CPU-portable binary protocol & ring-buffer tests (PFCoreTests)
         run: swift test --filter PFCoreTests
 
+      - name: Run CPU-portable CLI argument parser tests (PFCLITests)
+        run: swift test --filter PFCLITests
+
       - name: Optional hardware-dependent Metal GPU suite (manual dispatch only)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_metal_gpu_tests == true }}
         run: |

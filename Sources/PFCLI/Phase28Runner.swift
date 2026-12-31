@@ -509,16 +509,7 @@ public func runPhase28Suite() {
 
 // MARK: - Section 25.6 Post-Training Evaluation CLI (`pfcli eval-phase28`)
 
-public func runPhase28PostTrainingEval(args: [String]) {
-    var ckptDir = "Checkpoints/phase28_production_delta_10m"
-    var idx = 2
-    while idx < args.count {
-        if args[idx] == "--checkpoint-dir" && idx + 1 < args.count {
-            ckptDir = args[idx + 1]; idx += 2
-        } else {
-            idx += 1
-        }
-    }
+public func runPhase28PostTrainingEval(checkpointDir ckptDir: String) {
     let loaded = loadUnifiedModelForInference(from: URL(fileURLWithPath: ckptDir))
     let model = loaded.model
     var nonFinite = 0

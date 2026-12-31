@@ -13,7 +13,7 @@ import PFTraining
 /// - Explicit inference modes (`completion`, `persistent`, `dialogue`, `user_input_only`).
 /// - Validated native 264-symbol language conditioning (`--lang auto|en|tr|none` via `<SYSTEM_CONTEXT>LANG=EN|TR\n`, zero character filtering).
 /// - Temperature, Top-K, Top-P, deterministic/auto seeds, `<EOS>` termination, incremental UTF-8 streaming, and SIGINT cancellation.
-public func runUnifiedInteractiveCLI(args: [String]) {
+public func runUnifiedInteractiveCLI(options: ChatCommand) {
     printBanner()
     print("===================================================================")
     print(" PFRealTime — Phase 26 Interactive Neural Inference REPL")
@@ -28,61 +28,20 @@ public func runUnifiedInteractiveCLI(args: [String]) {
         "Checkpoints/phase25_improved_874k",
         "Checkpoints/phase24_sustained_production"
     ]
-    var checkpointDir = defaultCandidates.first(where: { FileManager.default.fileExists(atPath: $0) }) ?? "Checkpoints/phase26_production_10m"
+    let checkpointDir = options.checkpointDir
+        ?? defaultCandidates.first(where: { FileManager.default.fileExists(atPath: $0) })
+        ?? "Checkpoints/phase26_production_10m"
 
-    var temp: Float = 0.65
-    var topK: Int = 40
-    var topP: Float = 0.90
-    var maxOutputBytes: Int = 160
-    var seed: UInt64 = 42
-    var useFixedSeed: Bool = false
-    var resetEachTurn: Bool = false
-    var mode: UnifiedInferenceMode = .independentCompletion
-    var langMode: LanguageConditioningMode = .autoDetect
-    var singlePromptExit: String? = nil
-
-    var idx = 2
-    while idx < args.count {
-        let a = args[idx]
-        if a == "--checkpoint-dir" && idx + 1 < args.count {
-            checkpointDir = args[idx + 1]; idx += 2
-        } else if (a == "--temp" || a == "--temperature") && idx + 1 < args.count {
-            temp = Float(args[idx + 1]) ?? 0.65; idx += 2
-        } else if (a == "--topk" || a == "--top-k") && idx + 1 < args.count {
-            topK = Int(args[idx + 1]) ?? 40; idx += 2
-        } else if (a == "--topp" || a == "--top-p") && idx + 1 < args.count {
-            topP = Float(args[idx + 1]) ?? 0.90; idx += 2
-        } else if a == "--max-bytes" && idx + 1 < args.count {
-            maxOutputBytes = Int(args[idx + 1]) ?? 160; idx += 2
-        } else if a == "--seed" && idx + 1 < args.count {
-            seed = UInt64(args[idx + 1]) ?? 42
-            useFixedSeed = true
-            idx += 2
-        } else if a == "--reset-each-turn" {
-            resetEachTurn = true
-            idx += 1
-        } else if a == "--mode" && idx + 1 < args.count {
-            let mv = args[idx + 1]
-            if mv == "dialogue_isolated" || mv == "qa" {
-                mode = .experimentalDialogue
-                resetEachTurn = true
-            } else if let m = UnifiedInferenceMode(rawValue: mv) {
-                mode = m
-            }
-            idx += 2
-        } else if a == "--lang" && idx + 1 < args.count {
-            let v = args[idx + 1].lowercased()
-            if v == "none" || v == "unconditioned" { langMode = .unconditioned }
-            else if v == "en" || v == "english" { langMode = .english }
-            else if v == "tr" || v == "turkish" { langMode = .turkish }
-            else { langMode = .autoDetect }
-            idx += 2
-        } else if a == "--prompt" && idx + 1 < args.count {
-            singlePromptExit = args[idx + 1]; idx += 2
-        } else {
-            idx += 1
-        }
-    }
+    var temp: Float = options.temperature
+    var topK: Int = options.topK
+    var topP: Float = options.topP
+    var maxOutputBytes: Int = options.maxBytes
+    var seed: UInt64 = options.seed ?? 42
+    var useFixedSeed: Bool = (options.seed != nil)
+    let resetEachTurn: Bool = options.effectiveResetEachTurn
+    var mode: UnifiedInferenceMode = options.resolvedUnifiedMode
+    var langMode: LanguageConditioningMode = options.lang
+    let singlePromptExit: String? = options.prompt
 
     let loaded = loadUnifiedModelForInference(from: URL(fileURLWithPath: checkpointDir))
     let model = loaded.model
