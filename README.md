@@ -204,13 +204,15 @@ In the [local pilot](Evidence/public/REPOSITORY_QA_LEARNING_PILOT.json), the bal
 
 ### 6.3 Runtime Integration: SwiftState + SwiftCryptEngine
 
-The separate [PFControlPlane](Integrations/PFControlPlane/README.md) package uses
+The separate [PFControlPlane](Integrations/PFControlPlane/README.md) package ([Türkçe](Integrations/PFControlPlane/README.tr.md)) uses
 SwiftState to track the training process lifecycle and SwiftCryptEngine to verify
 saved checkpoint SHA-256 hashes. Its `pfcontrol` executable starts `pfcli`, relays
-stop signals, and checks `<checkpoint-dir>/latest` after a successful run. The V3
+stop signals, checks `<checkpoint-dir>/latest` after a run, and provides
+`pfcontrol --help`, `pfcontrol status <checkpoint-dir>`, and
+`pfcontrol resume <checkpoint-dir>` for inspecting and resuming interrupted runs. The V3
 loader also verifies the saved hash before restoring weights. Build this optional
 control layer with Swift 6.4; the core package remains Swift 6.0 / macOS 14.
-The [Phase 28 post-integration report](Docs/tr/PHASE_28_REPOSITORY_LEARNING_AND_RUNTIME_INTEGRATION_REPORT.md)
+The [Phase 28 post-integration report (Turkish)](Docs/tr/PHASE_28_REPOSITORY_LEARNING_AND_RUNTIME_INTEGRATION_REPORT.md)
 records the measured learning result, runtime checks, and remaining acceptance limits.
 
 ### 6.4 Commands Requiring Local Phase 25 / Phase 26 Checkpoints & `53.86 MB` Corpus

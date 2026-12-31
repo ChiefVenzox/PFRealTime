@@ -191,13 +191,14 @@ CLI, eğitim öncesi ve sonrasında depo soru-cevaplarının eğitim ve ayrılm�
 
 ### 6.3 Çalışma Zamanı Entegrasyonu: SwiftState + SwiftCryptEngine
 
-Ayrı derlenen [PFControlPlane](Integrations/PFControlPlane/README.md) paketi,
+Ayrı derlenen [PFControlPlane](Integrations/PFControlPlane/README.tr.md) paketi ([English](Integrations/PFControlPlane/README.md)),
 SwiftState ile eğitim sürecinin durumunu tutar; SwiftCryptEngine ile kaydedilen
 kontrol noktasının SHA-256 özetini doğrular. `pfcontrol`, `pfcli` sürecini başlatır,
-durdurma sinyallerini iletir ve başarılı çalışmadan sonra
-`<checkpoint-dir>/latest` dizinini kontrol eder. V3 yükleyici de ağırlıkları
-yüklemeden önce kayıtlı özeti doğrular. Bu kontrol katmanı Swift 6.4 ister;
-ana paket Swift 6.0 ve macOS 14 gereksinimini korur.
+durdurma sinyallerini iletir, çalışma sonrasında `<checkpoint-dir>/latest` dizinini
+kontrol eder ve kesilen eğitimleri inceleyip sürdürmek için `pfcontrol --help`,
+`pfcontrol status <checkpoint-dir>` ve `pfcontrol resume <checkpoint-dir>` komutlarını
+sunar. V3 yükleyici de ağırlıkları yüklemeden önce kayıtlı özeti doğrular. Bu kontrol
+katmanı Swift 6.4 ister; ana paket Swift 6.0 ve macOS 14 gereksinimini korur.
 
 Ölçümler, sınırlar ve geliştirme sırası [Faz 28 sonrası gelişim raporunda](Docs/tr/PHASE_28_REPOSITORY_LEARNING_AND_RUNTIME_INTEGRATION_REPORT.md) açıklanır.
 

@@ -416,6 +416,7 @@ public func runSustainedTrainingCLI(args: [String]) {
                 let msg = String(format: "[Step %d (+%d)] TrainLoss %.4f | GenValNLL %.4f | LR %.2e | SupBytes %d | Speed %.1f B/s",
                                  globalStep, sessionSteps, lastLossVal, vNLL, curLR, cumSupBytes, bps)
                 print(msg)
+                print("[pfcontrol] event=step step=\(globalStep)")
                 fflush(stdout)
                 appendLine(logURL, msg)
                 let jsonLine = String(format: "{\"step\":%d,\"sessionSteps\":%d,\"trainLoss\":%.5f,\"valNLL\":%.5f,\"lr\":%.7f,\"cumulativeSupervisedBytes\":%d,\"throughputBs\":%.2f}",
@@ -451,6 +452,12 @@ public func runSustainedTrainingCLI(args: [String]) {
                                  globalStep, sessionSteps, finalVal, cumSupBytes, Double(sessionSupBytes) / secTotal)
         appendLine(telemetryURL, summaryLine)
         print("✓ Phase 28 Delta-Rule Session Saved to '\(ckptRootURL.path)' (Step \(globalStep), +\(sessionSteps) steps | +\(sessionSupBytes) B | ValNLL \(String(format: "%.4f", finalVal)))")
+        if shutdown.isShutdownRequested {
+            print("[pfcontrol] event=shutdown step=\(globalStep) signal=\(shutdown.signalName)")
+        } else {
+            print("[pfcontrol] event=completed step=\(globalStep) signal=COMPLETED")
+        }
+        fflush(stdout)
         return
     }
 
@@ -601,6 +608,7 @@ public func runSustainedTrainingCLI(args: [String]) {
                 }
                 print(String(format: "[Step %d (+%d)] GenVal %.4f | DlgVal %.4f | CondIG +%.4f | RespB %d | ReplayB %d",
                              loader.globalStep, sessionSteps, vm.generalValNLL, vm.dialogueValNLL, vm.valCondInfoGain, respBytes, repBytes))
+                print("[pfcontrol] event=step step=\(loader.globalStep)")
                 fflush(stdout)
             }
         }
@@ -610,6 +618,12 @@ public func runSustainedTrainingCLI(args: [String]) {
         }
         _ = try? loader.saveAtomicCheckpoint(rootDir: ckptRootURL, category: .latest, currentLR: opt.learningRate)
         print("✓ Phase 27 Conversational Consolidation Session Saved to '\(ckptRootURL.path)' (Step \(loader.globalStep), +\(sessionSteps) steps | RespBytes: \(respBytes) | ReplayBytes: \(repBytes))")
+        if shutdown.isShutdownRequested {
+            print("[pfcontrol] event=shutdown step=\(loader.globalStep) signal=\(shutdown.signalName)")
+        } else {
+            print("[pfcontrol] event=completed step=\(loader.globalStep) signal=COMPLETED")
+        }
+        fflush(stdout)
         return
     }
 
@@ -737,6 +751,12 @@ public func runSustainedTrainingCLI(args: [String]) {
         if let lp = res.latestCheckpointDir { print("   • Latest Checkpoint:    \(lp)") }
         if let bp = res.bestCheckpointDir { print("   • Best Checkpoint:      \(bp)") }
         print("===================================================================")
+        if res.gracefulShutdownTriggered {
+            print("[pfcontrol] event=shutdown step=\(res.endStep) signal=\(shutdownController.signalName)")
+        } else {
+            print("[pfcontrol] event=completed step=\(res.endStep) signal=COMPLETED")
+        }
+        fflush(stdout)
         return
     }
 
@@ -831,11 +851,18 @@ public func runSustainedTrainingCLI(args: [String]) {
         onTelemetry: { step, trLoss, valLoss, tp in
             let vStr = valLoss != nil ? String(format: "%.4f", valLoss!) : "   ---"
             print(String(format: " Step %6d | Train NLL: %.4f | Val NLL: %@ | Throughput: %7.0f B/s", step, trLoss, vStr as NSString, tp))
+            print("[pfcontrol] event=step step=\(step)")
             fflush(stdout)
         }
     )
 
     print("\nSession Finished (\(report.terminationSignal)): Steps \(report.startStep)->\(report.endStep) | Val NLL \(String(format: "%.4f", report.finalValNLL)) | \(String(format: "%.1f B/s", report.effectiveThroughputBytesPerSec)) | Corpus \(manifest.cleanedUniqueBytes) B")
+    if report.gracefulShutdownTriggered {
+        print("[pfcontrol] event=shutdown step=\(report.endStep) signal=\(report.terminationSignal)")
+    } else {
+        print("[pfcontrol] event=completed step=\(report.endStep) signal=\(report.terminationSignal)")
+    }
+    fflush(stdout)
 }
 
 private func evaluateRepositoryQANLL(

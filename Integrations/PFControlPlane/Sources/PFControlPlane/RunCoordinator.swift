@@ -1,5 +1,48 @@
 import Foundation
 import SwiftState
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#endif
+
+/// Thread-safe recorder for POSIX stop signals forwarded to a managed `pfcli` process.
+public final class ForwardedSignalRecorder: @unchecked Sendable {
+    private let lock = NSLock()
+    private var _lastSignal: String?
+
+    public init() {}
+
+    public static func signalName(for signalNumber: Int32) -> String? {
+        switch signalNumber {
+        case SIGINT: return "SIGINT"
+        case SIGTERM: return "SIGTERM"
+        default: return nil
+        }
+    }
+
+    @discardableResult
+    public func record(signalNumber: Int32) -> String? {
+        guard let name = Self.signalName(for: signalNumber) else { return nil }
+        record(signalName: name)
+        return name
+    }
+
+    public func record(signalName: String) {
+        guard signalName == "SIGINT" || signalName == "SIGTERM" else { return }
+        lock.lock()
+        if _lastSignal == nil {
+            _lastSignal = signalName
+        }
+        lock.unlock()
+    }
+
+    public var lastSignal: String? {
+        lock.lock()
+        defer { lock.unlock() }
+        return _lastSignal
+    }
+}
 
 public enum RunPhase: String, Codable, Sendable {
     case idle
@@ -22,6 +65,8 @@ public struct RunSnapshot: State, Codable {
     public var stopSignal: String?
     public var failureCode: String?
     public var error: String?
+    public var executablePath: String?
+    public var launchArguments: [String]?
 
     public init() {}
 }
@@ -30,7 +75,9 @@ public enum RunAction: Action {
     case prepare(String)
     case begin
     case started
+    case configureLaunch(executablePath: String, launchArguments: [String])
     case advanced(Int)
+    case syncVerifiedStep(Int)
     case evaluate
     case checkpoint(String)
     case verifyCheckpoint
@@ -40,6 +87,59 @@ public enum RunAction: Action {
     case completed
     case failed(String)
     case failedWithCode(String, String)
+}
+
+public struct RunStatusReport: Codable, Sendable {
+    public let phase: RunPhase
+    public let step: Int
+    public let stopSignal: String?
+    public let experimentID: String?
+    public let checkpointID: String?
+    public let checkpointSHA256: String?
+    public let executablePath: String?
+    public let launchArguments: [String]?
+    public let checkpointVerified: Bool
+    public let verifiedCheckpointStep: Int?
+    public let verifiedCheckpointSHA256: String?
+    public let verificationError: String?
+    public let resumeEligible: Bool
+    public let failureCode: String?
+    public let error: String?
+}
+
+public struct ResumeLaunchPlan: Sendable {
+    public let experimentID: String
+    public let previousStep: Int
+    public let executablePath: String
+    public let launchArguments: [String]
+    public let checkpointRoot: URL
+}
+
+public enum ResumeValidationError: Error, CustomStringConvertible, Sendable {
+    case alreadyCompleted
+    case runFailed(String?)
+    case notResumeEligible(RunPhase)
+    case checkpointVerificationFailed(String)
+    case checkpointDigestMismatch
+    case missingLaunchArguments
+
+    public var description: String {
+        switch self {
+        case .alreadyCompleted:
+            return "Run is already completed and cannot be resumed. Inspect it with 'pfcontrol status <checkpoint-dir>' or start a new run with 'pfcontrol run'."
+        case .runFailed(let detail):
+            let suffix = detail.map { " (\($0))" } ?? ""
+            return "Previous run failed\(suffix) and cannot be resumed automatically. Verify the checkpoint with 'pfcontrol verify-checkpoint <checkpoint-dir>/latest' or start a new run."
+        case .notResumeEligible(let phase):
+            return "Run in phase '\(phase.rawValue)' is not eligible for resume. Only gracefully stopped runs with a verified checkpoint can be resumed."
+        case .checkpointVerificationFailed(let reason):
+            return "Checkpoint verification failed: \(reason). Refusing to resume; inspect the checkpoint with 'pfcontrol verify-checkpoint <checkpoint-dir>/latest'."
+        case .checkpointDigestMismatch:
+            return "Checkpoint SHA-256 at '<checkpoint-dir>/latest' does not match run_state.json. Refusing to resume; inspect with 'pfcontrol status <checkpoint-dir>'."
+        case .missingLaunchArguments:
+            return "Saved run_state.json does not include launchArguments. Pass explicit pfcli arguments after '--', e.g. 'pfcontrol resume <checkpoint-dir> -- train-sustained ...'."
+        }
+    }
 }
 
 /// Small control state only; neural tensors and optimizer state stay in PFRealTime's Metal process.
@@ -58,7 +158,12 @@ public final class RunCoordinator {
                 state.phase = .running
             case .started where state.phase == .idle:
                 state.phase = .running
+            case .configureLaunch(let executablePath, let launchArguments) where state.phase == .idle || state.phase == .preparing || state.phase == .running:
+                state.executablePath = executablePath
+                state.launchArguments = launchArguments
             case .advanced(let step) where state.phase == .running && step > state.step:
+                state.step = step
+            case .syncVerifiedStep(let step) where state.phase == .verifyingCheckpoint && step > state.step:
                 state.step = step
             case .evaluate where state.phase == .running:
                 state.phase = .evaluating
@@ -101,7 +206,8 @@ public final class RunCoordinator {
         store.dispatch(action)
         let after = store.state
         return before.phase != after.phase || before.step != after.step ||
-            before.stopSignal != after.stopSignal || before.error != after.error
+            before.stopSignal != after.stopSignal || before.error != after.error ||
+            before.executablePath != after.executablePath || before.launchArguments != after.launchArguments
     }
 
     public var resumeEligible: Bool {
@@ -126,5 +232,112 @@ public final class RunCoordinator {
     public static func restore(from url: URL) throws -> RunCoordinator {
         let state = try JSONDecoder().decode(RunSnapshot.self, from: Data(contentsOf: url))
         return RunCoordinator(initialState: state)
+    }
+
+    /// Inspects `run_state.json` and verifies `<checkpoint-dir>/latest` without mutating the checkpoint.
+    public static func inspectStatus(at checkpointRoot: URL) throws -> RunStatusReport {
+        let stateURL = checkpointRoot.appendingPathComponent("run_state.json")
+        let coordinator = try restore(from: stateURL)
+        let state = coordinator.snapshot
+        let latestDir = checkpointRoot.appendingPathComponent("latest")
+
+        var checkpointVerified = false
+        var verifiedStep: Int?
+        var verifiedSHA256: String?
+        var verificationError: String?
+        var validatedResume = false
+
+        do {
+            let report = try CheckpointVerifier.verify(at: latestDir)
+            checkpointVerified = true
+            verifiedStep = report.step
+            verifiedSHA256 = report.weightsSHA256
+            if coordinator.resumeEligible {
+                validatedResume = try coordinator.validateResume(at: latestDir)
+                if !validatedResume {
+                    verificationError = "checkpoint SHA-256 does not match run_state.json"
+                }
+            }
+        } catch {
+            verificationError = "\(error)"
+        }
+
+        return RunStatusReport(
+            phase: state.phase,
+            step: state.step,
+            stopSignal: state.stopSignal,
+            experimentID: state.experimentID,
+            checkpointID: state.checkpointID,
+            checkpointSHA256: state.checkpointSHA256,
+            executablePath: state.executablePath,
+            launchArguments: state.launchArguments,
+            checkpointVerified: checkpointVerified,
+            verifiedCheckpointStep: verifiedStep,
+            verifiedCheckpointSHA256: verifiedSHA256,
+            verificationError: verificationError,
+            resumeEligible: coordinator.resumeEligible && validatedResume,
+            failureCode: state.failureCode,
+            error: state.error
+        )
+    }
+
+    /// Restores `run_state.json`, validates `<checkpoint-dir>/latest`, and builds the relaunch plan.
+    public static func prepareResume(
+        at checkpointRoot: URL,
+        executableOverride: String? = nil,
+        extraArguments: [String] = []
+    ) throws -> ResumeLaunchPlan {
+        let stateURL = checkpointRoot.appendingPathComponent("run_state.json")
+        let coordinator = try restore(from: stateURL)
+        let state = coordinator.snapshot
+
+        switch state.phase {
+        case .completed:
+            throw ResumeValidationError.alreadyCompleted
+        case .failed:
+            throw ResumeValidationError.runFailed(state.error ?? state.failureCode)
+        default:
+            break
+        }
+
+        guard coordinator.resumeEligible else {
+            throw ResumeValidationError.notResumeEligible(state.phase)
+        }
+
+        let latestDir = checkpointRoot.appendingPathComponent("latest")
+        let valid: Bool
+        do {
+            valid = try coordinator.validateResume(at: latestDir)
+        } catch {
+            throw ResumeValidationError.checkpointVerificationFailed("\(error)")
+        }
+        guard valid else {
+            throw ResumeValidationError.checkpointDigestMismatch
+        }
+
+        let executable = executableOverride ?? state.executablePath ?? ".build/release/pfcli"
+        var resolvedArguments: [String]
+        if let saved = state.launchArguments, !saved.isEmpty {
+            resolvedArguments = saved + extraArguments
+        } else if !extraArguments.isEmpty {
+            resolvedArguments = extraArguments
+        } else {
+            throw ResumeValidationError.missingLaunchArguments
+        }
+
+        if !resolvedArguments.contains("--checkpoint-dir") {
+            resolvedArguments.append(contentsOf: ["--checkpoint-dir", checkpointRoot.path])
+        }
+        if !resolvedArguments.contains("--resume") {
+            resolvedArguments.append("--resume")
+        }
+
+        return ResumeLaunchPlan(
+            experimentID: state.experimentID ?? UUID().uuidString,
+            previousStep: state.step,
+            executablePath: executable,
+            launchArguments: resolvedArguments,
+            checkpointRoot: checkpointRoot
+        )
     }
 }
