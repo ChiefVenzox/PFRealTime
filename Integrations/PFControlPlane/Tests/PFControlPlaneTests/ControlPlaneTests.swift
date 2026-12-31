@@ -318,4 +318,214 @@ final class ControlPlaneTests: XCTestCase {
         XCTAssertEqual(report.manifestVersion, 1)
         XCTAssertEqual(report.verifiedFiles.count, 6)
     }
+
+    func testParsesStructuredLifecycleEventsAndLegacyFormats() {
+        XCTAssertEqual(RunLogParser.step(in: "[pfcontrol] event=step step=128"), 128)
+        XCTAssertNil(RunLogParser.stopSignal(in: "[pfcontrol] event=step step=128"))
+
+        XCTAssertEqual(RunLogParser.step(in: "[pfcontrol] event=shutdown step=256 signal=SIGINT"), 256)
+        XCTAssertEqual(RunLogParser.stopSignal(in: "[pfcontrol] event=shutdown step=256 signal=SIGINT"), "SIGINT")
+
+        XCTAssertEqual(RunLogParser.step(in: "[pfcontrol] event=shutdown step=512 signal=SIGTERM"), 512)
+        XCTAssertEqual(RunLogParser.stopSignal(in: "[pfcontrol] event=shutdown step=512 signal=SIGTERM"), "SIGTERM")
+
+        XCTAssertEqual(RunLogParser.step(in: "[pfcontrol] event=completed step=1000 signal=COMPLETED"), 1000)
+        XCTAssertNil(RunLogParser.stopSignal(in: "[pfcontrol] event=completed step=1000 signal=COMPLETED"))
+
+        XCTAssertEqual(RunLogParser.stopSignal(in: "Session Finished (SIGTERM): Steps 10->45"), "SIGTERM")
+        XCTAssertEqual(RunLogParser.step(in: "Session Finished (SIGTERM): Steps 10->45"), 45)
+        XCTAssertNil(RunLogParser.step(in: "Unrelated Step 42"))
+    }
+
+    func testForwardedSignalRecorderAndVerifiedStepSync() async {
+        let intRecorder = ForwardedSignalRecorder()
+        XCTAssertNil(intRecorder.lastSignal)
+        XCTAssertNil(intRecorder.record(signalNumber: 0))
+        XCTAssertEqual(intRecorder.record(signalNumber: SIGINT), "SIGINT")
+        XCTAssertEqual(intRecorder.record(signalNumber: SIGTERM), "SIGTERM")
+        // First forwarded stop signal is retained.
+        XCTAssertEqual(intRecorder.lastSignal, "SIGINT")
+
+        let termRecorder = ForwardedSignalRecorder()
+        XCTAssertEqual(termRecorder.record(signalNumber: SIGTERM), "SIGTERM")
+        XCTAssertEqual(termRecorder.lastSignal, "SIGTERM")
+
+        let fakeDigest = String(repeating: "a", count: 64)
+        await MainActor.run {
+            let coordinator = RunCoordinator()
+            coordinator.dispatch(.prepare("exp-phase26"))
+            coordinator.dispatch(.begin)
+            if let signal = intRecorder.lastSignal {
+                coordinator.dispatch(.gracefulStop(signal))
+            }
+            coordinator.dispatch(.checkpoint("latest"))
+            coordinator.dispatch(.processExited(0))
+            // Sync step from verified CheckpointReport when stdout reported 0.
+            XCTAssertTrue(coordinator.dispatch(.syncVerifiedStep(42)))
+            // Step remains monotonic during verification sync.
+            XCTAssertFalse(coordinator.dispatch(.syncVerifiedStep(10)))
+            coordinator.dispatch(.checkpointVerified(fakeDigest))
+
+            XCTAssertEqual(coordinator.snapshot.phase, .stopped)
+            XCTAssertEqual(coordinator.snapshot.step, 42)
+            XCTAssertEqual(coordinator.snapshot.stopSignal, "SIGINT")
+            XCTAssertTrue(coordinator.resumeEligible)
+        }
+    }
+
+    func testBackwardCompatibleRunSnapshotDecoding() async throws {
+        let legacyJSON = """
+        {
+          "checkpointID": "latest",
+          "checkpointSHA256": "\(String(repeating: "b", count: 64))",
+          "experimentID": "legacy-exp",
+          "phase": "stopped",
+          "step": 47,
+          "stopSignal": "SIGINT"
+        }
+        """
+        let stateURL = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".json")
+        defer { try? FileManager.default.removeItem(at: stateURL) }
+        try Data(legacyJSON.utf8).write(to: stateURL)
+
+        try await MainActor.run {
+            let restored = try RunCoordinator.restore(from: stateURL)
+            XCTAssertEqual(restored.snapshot.phase, .stopped)
+            XCTAssertEqual(restored.snapshot.step, 47)
+            XCTAssertEqual(restored.snapshot.stopSignal, "SIGINT")
+            XCTAssertNil(restored.snapshot.executablePath)
+            XCTAssertNil(restored.snapshot.launchArguments)
+            XCTAssertTrue(restored.resumeEligible)
+
+            let configured = RunCoordinator()
+            configured.dispatch(.prepare("exp-launch"))
+            configured.dispatch(.begin)
+            XCTAssertTrue(configured.dispatch(.configureLaunch(
+                executablePath: ".build/release/pfcli",
+                launchArguments: ["train-sustained", "--model", "PFUnifiedNeuralArchitectureV3-10M-Delta"]
+            )))
+            try configured.persist(to: stateURL)
+            let roundTripped = try RunCoordinator.restore(from: stateURL)
+            XCTAssertEqual(roundTripped.snapshot.executablePath, ".build/release/pfcli")
+            XCTAssertEqual(roundTripped.snapshot.launchArguments, ["train-sustained", "--model", "PFUnifiedNeuralArchitectureV3-10M-Delta"])
+        }
+    }
+
+    func testStatusInspectionAndResumeValidation() async throws {
+        let rootDir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let latestDir = rootDir.appendingPathComponent("latest")
+        try FileManager.default.createDirectory(at: rootDir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: rootDir) }
+
+        let fixtureDir = try fixture()
+        defer { try? FileManager.default.removeItem(at: fixtureDir) }
+        try FileManager.default.moveItem(at: fixtureDir, to: latestDir)
+        _ = try CheckpointVerifier.createManifest(at: latestDir)
+        let report = try CheckpointVerifier.verify(at: latestDir)
+        let stateURL = rootDir.appendingPathComponent("run_state.json")
+
+        try await MainActor.run {
+            // 1. Gracefully stopped run is resumable and status reports valid state.
+            let stopped = RunCoordinator()
+            stopped.dispatch(.prepare("exp-resume"))
+            stopped.dispatch(.begin)
+            stopped.dispatch(.configureLaunch(
+                executablePath: ".build/release/pfcli",
+                launchArguments: ["train-sustained", "--model", "PFUnifiedNeuralArchitectureV3-10M-Delta", "--checkpoint-dir", rootDir.path]
+            ))
+            stopped.dispatch(.gracefulStop("SIGINT"))
+            stopped.dispatch(.checkpoint("latest"))
+            stopped.dispatch(.processExited(0))
+            stopped.dispatch(.syncVerifiedStep(report.step))
+            stopped.dispatch(.checkpointVerified(report.weightsSHA256))
+            try stopped.persist(to: stateURL)
+
+            let status = try RunCoordinator.inspectStatus(at: rootDir)
+            XCTAssertEqual(status.phase, .stopped)
+            XCTAssertEqual(status.step, 42)
+            XCTAssertEqual(status.stopSignal, "SIGINT")
+            XCTAssertTrue(status.checkpointVerified)
+            XCTAssertEqual(status.verifiedCheckpointStep, 42)
+            XCTAssertTrue(status.resumeEligible)
+            XCTAssertNil(status.verificationError)
+
+            let plan = try RunCoordinator.prepareResume(at: rootDir)
+            XCTAssertEqual(plan.executablePath, ".build/release/pfcli")
+            XCTAssertEqual(plan.previousStep, 42)
+            XCTAssertTrue(plan.launchArguments.contains("--resume"))
+
+            let overridden = try RunCoordinator.prepareResume(
+                at: rootDir,
+                executableOverride: "/tmp/custom-pfcli",
+                extraArguments: ["--max-steps", "500"]
+            )
+            XCTAssertEqual(overridden.executablePath, "/tmp/custom-pfcli")
+            XCTAssertTrue(overridden.launchArguments.contains("--max-steps"))
+            XCTAssertTrue(overridden.launchArguments.contains("500"))
+            XCTAssertTrue(overridden.launchArguments.contains("--resume"))
+
+            // 2. Legacy run_state.json without launchArguments requires extra args.
+            var legacyState = stopped.snapshot
+            legacyState.executablePath = nil
+            legacyState.launchArguments = nil
+            try RunCoordinator(initialState: legacyState).persist(to: stateURL)
+            XCTAssertThrowsError(try RunCoordinator.prepareResume(at: rootDir)) { error in
+                guard case ResumeValidationError.missingLaunchArguments = error else {
+                    XCTFail("Expected missingLaunchArguments, got \(error)")
+                    return
+                }
+            }
+            let legacyPlan = try RunCoordinator.prepareResume(
+                at: rootDir,
+                extraArguments: ["train-sustained", "--model", "PFUnifiedNeuralArchitectureV2-10M"]
+            )
+            XCTAssertTrue(legacyPlan.launchArguments.contains("--checkpoint-dir"))
+            XCTAssertTrue(legacyPlan.launchArguments.contains("--resume"))
+
+            // 3. Completed run is rejected by resume.
+            let completed = RunCoordinator()
+            completed.dispatch(.prepare("exp-done"))
+            completed.dispatch(.begin)
+            completed.dispatch(.checkpoint("latest"))
+            completed.dispatch(.processExited(0))
+            completed.dispatch(.checkpointVerified(report.weightsSHA256))
+            try completed.persist(to: stateURL)
+            let completedStatus = try RunCoordinator.inspectStatus(at: rootDir)
+            XCTAssertEqual(completedStatus.phase, .completed)
+            XCTAssertFalse(completedStatus.resumeEligible)
+            XCTAssertThrowsError(try RunCoordinator.prepareResume(at: rootDir)) { error in
+                guard case ResumeValidationError.alreadyCompleted = error else {
+                    XCTFail("Expected alreadyCompleted, got \(error)")
+                    return
+                }
+            }
+
+            // 4. Failed run is rejected by resume.
+            let failed = RunCoordinator()
+            failed.dispatch(.prepare("exp-fail"))
+            failed.dispatch(.begin)
+            failed.dispatch(.processExited(1))
+            try failed.persist(to: stateURL)
+            XCTAssertThrowsError(try RunCoordinator.prepareResume(at: rootDir)) { error in
+                guard case ResumeValidationError.runFailed = error else {
+                    XCTFail("Expected runFailed, got \(error)")
+                    return
+                }
+            }
+
+            // 5. Tampered checkpoint is rejected by status and resume.
+            try stopped.persist(to: stateURL)
+            try Data([9, 9, 9]).write(to: latestDir.appendingPathComponent("weights.bin"))
+            let tamperedStatus = try RunCoordinator.inspectStatus(at: rootDir)
+            XCTAssertFalse(tamperedStatus.checkpointVerified)
+            XCTAssertFalse(tamperedStatus.resumeEligible)
+            XCTAssertNotNil(tamperedStatus.verificationError)
+            XCTAssertThrowsError(try RunCoordinator.prepareResume(at: rootDir)) { error in
+                guard case ResumeValidationError.checkpointVerificationFailed = error else {
+                    XCTFail("Expected checkpointVerificationFailed, got \(error)")
+                    return
+                }
+            }
+        }
+    }
 }

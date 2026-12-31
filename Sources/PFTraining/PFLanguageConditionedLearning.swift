@@ -1373,6 +1373,8 @@ public final class PFSustainedLearningEngineV4: @unchecked Sendable {
                                      effBs, gpuBs, mem.processRSS_MB, mem.mlxActiveMemory_MB)
                     appendLine(to: hURL, data: Data(msg.utf8))
                 }
+                print("[pfcontrol] event=step step=\(globalStep)")
+                fflush(stdout)
             }
         }
 
