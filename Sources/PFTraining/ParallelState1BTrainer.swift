@@ -81,24 +81,31 @@ public final class ParallelState1BTrainer: @unchecked Sendable {
         }, argumentNumbers: Array(0..<paramValues.count))
 
         let (lossArr, gradArr) = lossAndGradFn(paramValues)
-        let lossVal = lossArr[0].item(Float.self)
 
         var gradDict = [String: MLXArray]()
+        gradDict.reserveCapacity(paramKeys.count)
         for (i, k) in paramKeys.enumerated() {
             gradDict[k] = gradArr[i]
         }
 
-        let clippedGrads = GradientEngine.clipGradients(gradDict, maxNorm: config.gradientClipNorm)
-        eval(clippedGrads.values)
+        let (clippedGrads, globalNormTensor) = GradientEngine.clipGradientsGPU(
+            gradDict,
+            maxNorm: config.gradientClipNorm
+        )
+        eval(lossArr[0], globalNormTensor)
         let t1 = CFAbsoluteTimeGetCurrent()
         let fwdBwdMs = (t1 - t0) * 1000.0
 
-        var normSq: Float = 0.0
-        for (_, g) in clippedGrads {
-            let gNorm = (g * g).sum().item(Float.self)
-            normSq += gNorm
+        let lossVal = lossArr[0].item(Float.self)
+        let rawNorm = globalNormTensor.item(Float.self)
+        let updateNorm: Float
+        if !rawNorm.isFinite {
+            updateNorm = 0.0
+        } else if config.gradientClipNorm > 0 && rawNorm > config.gradientClipNorm {
+            updateNorm = config.gradientClipNorm
+        } else {
+            updateNorm = rawNorm
         }
-        let updateNorm = sqrt(normSq)
 
         let t2 = CFAbsoluteTimeGetCurrent()
         var currentP = model.parameters
@@ -108,7 +115,6 @@ public final class ParallelState1BTrainer: @unchecked Sendable {
             memOpt.update(parameters: &currentP, gradients: clippedGrads)
         }
         model.parameters = currentP
-        eval(model.parameters.values)
         let t3 = CFAbsoluteTimeGetCurrent()
         let optMs = (t3 - t2) * 1000.0
 

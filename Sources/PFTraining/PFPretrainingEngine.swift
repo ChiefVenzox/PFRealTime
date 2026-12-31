@@ -349,7 +349,7 @@ public final class PFPretrainingEngine: @unchecked Sendable {
                 scaledGrads[k] = g * MLXArray(scale)
             }
 
-            let clippedGrads = GradientEngine.clipGradients(scaledGrads, maxNorm: config.gradientClipNorm)
+            let (clippedGrads, _) = GradientEngine.clipGradientsGPU(scaledGrads, maxNorm: config.gradientClipNorm)
             totalOptimizerSteps += 1
             currentLR = computeScheduledLR(step: totalOptimizerSteps)
 

@@ -9,20 +9,33 @@ public struct GradientEngine: Sendable {
 
     /// Computes the global L2 norm across all gradient tensors.
     public static func computeGlobalNorm(_ gradients: [String: MLXArray]) -> Float {
-        var totalNormSq: Float = 0.0
+        guard !gradients.isEmpty else { return 0.0 }
+        var sumSqList: [MLXArray] = []
+        sumSqList.reserveCapacity(gradients.count)
         for (_, grad) in gradients {
-            let norm = sum(grad * grad).item(Float.self)
-            totalNormSq += norm
+            sumSqList.append((grad * grad).sum())
         }
-        return sqrt(totalNormSq)
+        let totalNormSq = sumSqList.dropFirst().reduce(sumSqList[0]) { $0 + $1 }
+        return sqrt(totalNormSq).item(Float.self)
     }
 
     /// Computes individual L2 norms per parameter tensor to verify gradient propagation across every layer.
     public static func computePerLayerNorms(_ gradients: [String: MLXArray]) -> [String: Float] {
-        var norms = [String: Float]()
+        guard !gradients.isEmpty else { return [:] }
+        var names: [String] = []
+        names.reserveCapacity(gradients.count)
+        var normTensors: [MLXArray] = []
+        normTensors.reserveCapacity(gradients.count)
         for (name, grad) in gradients {
-            let normSq = sum(grad * grad).item(Float.self)
-            norms[name] = sqrt(normSq)
+            names.append(name)
+            normTensors.append(sqrt((grad * grad).sum()))
+        }
+        let stackedNorms = stacked(normTensors, axis: 0)
+        eval(stackedNorms)
+        let values = stackedNorms.asArray(Float.self)
+        var norms = [String: Float](minimumCapacity: names.count)
+        for (i, name) in names.enumerated() {
+            norms[name] = values[i]
         }
         return norms
     }
@@ -34,28 +47,11 @@ public struct GradientEngine: Sendable {
         maxNorm: Float
     ) -> [String: MLXArray] {
         guard maxNorm > 0 else { return gradients }
-
-        let globalNorm = computeGlobalNorm(gradients)
-        if globalNorm.isNaN || globalNorm.isInfinite {
-            var zeroGrads = [String: MLXArray]()
-            for (k, grad) in gradients {
-                zeroGrads[k] = MLXArray.zeros(grad.shape)
-            }
-            return zeroGrads
-        }
-        if globalNorm > maxNorm && globalNorm > 0 {
-            let scale = MLXArray(maxNorm / globalNorm)
-            var clipped = [String: MLXArray]()
-            for (k, grad) in gradients {
-                clipped[k] = grad * scale
-            }
-            return clipped
-        }
-        return gradients
+        return clipGradientsGPU(gradients, maxNorm: maxNorm).clipped
     }
 
     /// 100% GPU-resident global norm computation and gradient clipping.
-    /// Eliminates 84+ per-step `.item(Float.self)` host-GPU pipeline synchronization stalls.
+    /// Eliminates per-step `.item(Float.self)` host-GPU pipeline synchronization stalls.
     public static func clipGradientsGPU(
         _ gradients: [String: MLXArray],
         maxNorm: Float
@@ -73,13 +69,35 @@ public struct GradientEngine: Sendable {
         guard maxNorm > 0 else {
             return (gradients, globalNorm)
         }
+        let finiteNorm = isFinite(globalNorm)
         let clipScale = minimum(MLXArray(Float(1.0)), MLXArray(maxNorm) / (globalNorm + MLXArray(Float(1e-8))))
         var clipped: [String: MLXArray] = [:]
         clipped.reserveCapacity(gradients.count)
         for (k, g) in gradients {
-            clipped[k] = g * clipScale
+            clipped[k] = MLX.where(finiteNorm, g * clipScale, MLXArray.zeros(g.shape))
         }
         return (clipped, globalNorm)
+    }
+
+    /// Computes the L2 norm of the difference between new and old parameters on the GPU
+    /// without forcing a host synchronization barrier.
+    public static func computeUpdateNormGPU(
+        oldParams: [String: MLXArray],
+        newParams: [String: MLXArray]
+    ) -> MLXArray {
+        var diffSqList: [MLXArray] = []
+        diffSqList.reserveCapacity(oldParams.count)
+        for (k, oldTensor) in oldParams {
+            if let newTensor = newParams[k] {
+                let diff = newTensor - oldTensor
+                diffSqList.append((diff * diff).sum())
+            }
+        }
+        guard !diffSqList.isEmpty else {
+            return MLXArray(Float(0.0))
+        }
+        let totalDiffSq = diffSqList.dropFirst().reduce(diffSqList[0]) { $0 + $1 }
+        return sqrt(totalDiffSq)
     }
 
     /// Computes the L2 norm of the difference between new and old parameters to verify updates.
@@ -87,15 +105,7 @@ public struct GradientEngine: Sendable {
         oldParams: [String: MLXArray],
         newParams: [String: MLXArray]
     ) -> Float {
-        var totalDiffSq: Float = 0.0
-        for (k, oldTensor) in oldParams {
-            if let newTensor = newParams[k] {
-                let diff = newTensor - oldTensor
-                let normSq = sum(diff * diff).item(Float.self)
-                totalDiffSq += normSq
-            }
-        }
-        return sqrt(totalDiffSq)
+        return computeUpdateNormGPU(oldParams: oldParams, newParams: newParams).item(Float.self)
     }
 
     /// Directly measures the gradient of the loss at step k with respect to the initial recurrent state S_0:

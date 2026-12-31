@@ -65,6 +65,9 @@ public final class AdamWOptimizer: @unchecked Sendable {
         let biasCorrection1 = MLXArray(1.0 - pow(beta1, Float(stepCount)))
         let biasCorrection2 = MLXArray(1.0 - pow(beta2, Float(stepCount)))
 
+        var arraysToEvaluate: [MLXArray] = []
+        arraysToEvaluate.reserveCapacity(gradients.count * 3)
+
         for (name, grad) in gradients {
             guard var theta = parameters[name] else { continue }
 
@@ -89,8 +92,14 @@ public final class AdamWOptimizer: @unchecked Sendable {
             let updateStep = lr * (mHat / (sqrt(vHat) + epsilon))
             theta = (theta * wd) - updateStep
 
-            eval(theta, mNext, vNext)
             parameters[name] = theta
+            arraysToEvaluate.append(theta)
+            arraysToEvaluate.append(mNext)
+            arraysToEvaluate.append(vNext)
+        }
+
+        if !arraysToEvaluate.isEmpty {
+            eval(arraysToEvaluate)
         }
     }
 }
@@ -142,21 +151,22 @@ public final class Trainer: @unchecked Sendable {
         }, argumentNumbers: Array(0..<paramValues.count))
 
         let (lossArr, gradArr) = lossAndGradFn(paramValues)
-        let lossVal = lossArr[0].item(Float.self)
 
         // Advance the persistent state forward using evaluated tensors
         let (_, finalState) = model.forwardSequence(tokens: inputs, initialState: state)
-        eval(finalState.state)
+        eval(lossArr[0], finalState.state)
+        let lossVal = lossArr[0].item(Float.self)
         state = finalState.detached()
 
         // Map gradients back to names
         var gradDict = [String: MLXArray]()
+        gradDict.reserveCapacity(paramKeys.count)
         for (i, k) in paramKeys.enumerated() {
             gradDict[k] = gradArr[i]
         }
 
-        // Apply gradient clipping
-        let clippedGrads = GradientEngine.clipGradients(gradDict, maxNorm: config.gradientClipNorm)
+        // Apply GPU-resident gradient clipping
+        let (clippedGrads, _) = GradientEngine.clipGradientsGPU(gradDict, maxNorm: config.gradientClipNorm)
 
         // Snapshot parameters before update to verify change
         let oldParams = model.parameters
@@ -196,21 +206,36 @@ public final class Trainer: @unchecked Sendable {
         }, argumentNumbers: Array(0..<paramValues.count))
 
         let (lossArr, gradArr) = lossAndGradFn(paramValues)
-        let lossVal = lossArr[0].item(Float.self)
 
         let (_, finalState) = model.forwardSequence(tokens: inputs, initialState: state)
-        eval(finalState.state)
-        state = finalState.detached()
 
         var gradDict = [String: MLXArray]()
+        gradDict.reserveCapacity(paramKeys.count)
         for (i, k) in paramKeys.enumerated() {
             gradDict[k] = gradArr[i]
         }
 
-        let rawGradNorm = GradientEngine.computeGlobalNorm(gradDict)
-        let layerNorms = GradientEngine.computePerLayerNorms(gradDict)
+        let (clippedGrads, globalNormTensor) = GradientEngine.clipGradientsGPU(
+            gradDict,
+            maxNorm: config.gradientClipNorm
+        )
 
-        let clippedGrads = GradientEngine.clipGradients(gradDict, maxNorm: config.gradientClipNorm)
+        var layerNorms = [String: Float](minimumCapacity: paramKeys.count)
+        if !paramKeys.isEmpty {
+            let layerNormTensors = paramKeys.map { sqrt((gradDict[$0]! * gradDict[$0]!).sum()) }
+            let stackedLayerNorms = stacked(layerNormTensors, axis: 0)
+            eval(lossArr[0], finalState.state, globalNormTensor, stackedLayerNorms)
+            let layerNormValues = stackedLayerNorms.asArray(Float.self)
+            for (i, k) in paramKeys.enumerated() {
+                layerNorms[k] = layerNormValues[i]
+            }
+        } else {
+            eval(lossArr[0], finalState.state, globalNormTensor)
+        }
+
+        let lossVal = lossArr[0].item(Float.self)
+        let rawGradNorm = globalNormTensor.item(Float.self)
+        state = finalState.detached()
 
         let oldParams = model.parameters
         optimizer.update(model: model, gradients: clippedGrads)

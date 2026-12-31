@@ -206,8 +206,21 @@ public final class PFSustainedLearningEngineV2: @unchecked Sendable {
         }, argumentNumbers: Array(0..<paramValues.count))
 
         let (lossArr, gradList) = lossAndGradFn(paramValues)
-        let lossVal = lossArr[0].item(Float.self)
 
+        // Assemble gradients dictionary
+        var gradDict: [String: MLXArray] = [:]
+        gradDict.reserveCapacity(paramKeys.count)
+        for (i, k) in paramKeys.enumerated() {
+            gradDict[k] = gradList[i]
+        }
+
+        let (clippedGrads, globalNormTensor) = GradientEngine.clipGradientsGPU(
+            gradDict,
+            maxNorm: config.gradientClipNorm
+        )
+        eval(lossArr[0], globalNormTensor)
+
+        let lossVal = lossArr[0].item(Float.self)
         guard !lossVal.isNaN && !lossVal.isInfinite else {
             return (loss: lossVal, gradNorm: 0.0, lr: 0.0)
         }
@@ -216,17 +229,10 @@ public final class PFSustainedLearningEngineV2: @unchecked Sendable {
             self.recurrentMemoryState = detachState(nextS)
         }
 
-        // Assemble gradients dictionary
-        var gradDict: [String: MLXArray] = [:]
-        for (i, k) in paramKeys.enumerated() {
-            gradDict[k] = gradList[i]
-        }
-
-        let gradNorm = GradientEngine.computeGlobalNorm(gradDict)
+        let gradNorm = globalNormTensor.item(Float.self)
         guard !gradNorm.isNaN && !gradNorm.isInfinite else {
             return (loss: lossVal, gradNorm: 0.0, lr: 0.0)
         }
-        let clippedGrads = GradientEngine.clipGradients(gradDict, maxNorm: config.gradientClipNorm)
 
         totalOptimizerSteps += 1
         let currentLR = computeScheduledLR(step: totalOptimizerSteps)
