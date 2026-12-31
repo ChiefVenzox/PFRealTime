@@ -75,6 +75,57 @@ final class Phase25ComprehensiveTests: XCTestCase {
         XCTAssertLessThan(maxDiff, 2e-4, "V2-10M step and fused sequence must match within 2e-4")
     }
 
+    func testUnified10MForwardStepDefaultEntropySkippingAndParity() throws {
+        MLXRandom.seed(321)
+        let v2 = PFUnifiedNeuralArchitectureV2_10M()
+        let tokens: [Int32] = [65, 66, 67, 68]
+
+        var refState: PFAdaptiveMemoryV6.MemoryStateV6? = nil
+        var defaultState: PFAdaptiveMemoryV6.MemoryStateV6? = nil
+        var opaqueState: [String: MLXArray]? = nil
+
+        for tok in tokens {
+            let refRes = v2.forwardStep(tokenID: tok, state: refState, allowEarlyExit: false, computeEntropy: true)
+            let defaultRes = v2.forwardStep(tokenID: tok, state: defaultState, allowEarlyExit: false)
+            let opaqueRes = v2.forwardStepOpaque(tokenID: tok, state: opaqueState, allowEarlyExit: false)
+
+            XCTAssertTrue(refRes.entropy.isFinite && refRes.entropy >= 0, "Explicit computeEntropy: true must return finite non-negative entropy")
+            XCTAssertTrue(defaultRes.entropy.isNaN, "Default forwardStep with allowEarlyExit: false must skip entropy and return .nan")
+            XCTAssertTrue(opaqueRes.entropy.isNaN, "forwardStepOpaque with allowEarlyExit: false must skip entropy and return .nan")
+
+            XCTAssertEqual(defaultRes.exitStage, refRes.exitStage)
+            XCTAssertEqual(opaqueRes.exitStage, refRes.exitStage)
+
+            eval(refRes.logits, defaultRes.logits, opaqueRes.logits, refRes.hiddenSummary, defaultRes.hiddenSummary, opaqueRes.hiddenSummary)
+            XCTAssertLessThan(abs(defaultRes.logits - refRes.logits).max().item(Float.self), 1e-6, "Default forwardStep logits must match computeEntropy: true")
+            XCTAssertLessThan(abs(opaqueRes.logits - refRes.logits).max().item(Float.self), 1e-6, "forwardStepOpaque logits must match computeEntropy: true")
+            XCTAssertLessThan(abs(defaultRes.hiddenSummary - refRes.hiddenSummary).max().item(Float.self), 1e-6, "Default forwardStep hiddenSummary must match computeEntropy: true")
+            XCTAssertLessThan(abs(opaqueRes.hiddenSummary - refRes.hiddenSummary).max().item(Float.self), 1e-6, "forwardStepOpaque hiddenSummary must match computeEntropy: true")
+
+            let refPacked = PFUnifiedNeuralArchitectureV2_10M.packState(refRes.nextState)
+            let defaultPacked = PFUnifiedNeuralArchitectureV2_10M.packState(defaultRes.nextState)
+            for (key, refTensor) in refPacked {
+                let defTensor = try XCTUnwrap(defaultPacked[key], "Missing state tensor \(key) in default forwardStep")
+                let opqTensor = try XCTUnwrap(opaqueRes.nextState[key], "Missing state tensor \(key) in forwardStepOpaque")
+                eval(refTensor, defTensor, opqTensor)
+                XCTAssertLessThan(abs(defTensor - refTensor).max().item(Float.self), 1e-6, "Default forwardStep state \(key) must match computeEntropy: true")
+                XCTAssertLessThan(abs(opqTensor - refTensor).max().item(Float.self), 1e-6, "forwardStepOpaque state \(key) must match computeEntropy: true")
+            }
+
+            refState = refRes.nextState
+            defaultState = defaultRes.nextState
+            opaqueState = opaqueRes.nextState
+        }
+
+        let earlyStep = v2.forwardStep(tokenID: 65, state: nil, allowEarlyExit: true)
+        XCTAssertTrue(earlyStep.entropy.isFinite && earlyStep.entropy >= 0, "forwardStep with allowEarlyExit: true must compute finite non-negative entropy")
+
+        let earlyOpaque = v2.forwardStepOpaque(tokenID: 65, state: nil, allowEarlyExit: true)
+        XCTAssertTrue(earlyOpaque.entropy.isFinite && earlyOpaque.entropy >= 0, "forwardStepOpaque with allowEarlyExit: true must compute finite non-negative entropy")
+        XCTAssertEqual(earlyOpaque.exitStage, earlyStep.exitStage)
+        XCTAssertEqual(earlyOpaque.entropy, earlyStep.entropy, accuracy: 1e-5)
+    }
+
     func testKnowledgePreservingExpansionExactLogitEquivalence() {
         MLXRandom.seed(2025)
         let v1 = PFUnifiedNeuralArchitectureV1()
