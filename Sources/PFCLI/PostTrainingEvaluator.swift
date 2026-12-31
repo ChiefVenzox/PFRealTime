@@ -127,7 +127,7 @@ public final class PostTrainingEvaluator: @unchecked Sendable {
         "hayatın", "anlamı", "su", "önemlidir", "nasılsın", "gün", "büyük", "yeni"
     ]
 
-    public func executePostTrainingEvaluation() -> PostTrainingEvaluationReport {
+    public func executePostTrainingEvaluation(checkpointDir: String = "Checkpoints/phase24_sustained_production") -> PostTrainingEvaluationReport {
         printBanner()
         print("===================================================================")
         print(" PFRealTime — Post-Training Intelligence & Language Evaluation")
@@ -139,25 +139,51 @@ public final class PostTrainingEvaluator: @unchecked Sendable {
 
         // 1. AUDIT CHECKPOINT INTEGRITY
         print("--- [1. PRODUCTION CHECKPOINT INTEGRITY AUDIT] ---")
-        let prodDir = URL(fileURLWithPath: "Checkpoints/phase24_sustained_production")
+        let prodDir = URL(fileURLWithPath: checkpointDir)
         let prodMetaURL = prodDir.appendingPathComponent("phase24_metadata.json")
         let prodWeightsURL = prodDir.appendingPathComponent("phase24_weights.bin")
 
         guard FileManager.default.fileExists(atPath: prodMetaURL.path),
               FileManager.default.fileExists(atPath: prodWeightsURL.path) else {
-            fatalError("Could not find production checkpoint files in \(prodDir.path)")
+            print("ERROR: Could not find required checkpoint files (phase24_metadata.json and phase24_weights.bin) in '\(prodDir.path)'.")
+            print("Supply a valid checkpoint directory with: pfcli eval-post-training --checkpoint-dir <path>")
+            exit(1)
         }
 
-        let metaData = try! Data(contentsOf: prodMetaURL)
-        let metaJSON = try! JSONSerialization.jsonObject(with: metaData) as! [String: Any]
+        let metaJSON: [String: Any]
+        do {
+            let metaData = try Data(contentsOf: prodMetaURL)
+            guard let parsedMeta = try JSONSerialization.jsonObject(with: metaData) as? [String: Any] else {
+                print("ERROR: Malformed checkpoint metadata JSON at '\(prodMetaURL.path)' (expected top-level dictionary).")
+                print("Supply a valid checkpoint directory with: pfcli eval-post-training --checkpoint-dir <path>")
+                exit(1)
+            }
+            metaJSON = parsedMeta
+        } catch {
+            print("ERROR: Failed to read or parse checkpoint metadata at '\(prodMetaURL.path)': \(error.localizedDescription)")
+            print("Supply a valid checkpoint directory with: pfcli eval-post-training --checkpoint-dir <path>")
+            exit(1)
+        }
         let step = metaJSON["step"] as? Int ?? 0
         let bytes = metaJSON["processedBytes"] as? Int ?? 0
         let arch = metaJSON["architecture"] as? String ?? ""
 
-        let weightsData = try! Data(contentsOf: prodWeightsURL)
+        let weightsData: Data
+        let paramDict: [String: [Float]]
+        do {
+            weightsData = try Data(contentsOf: prodWeightsURL)
+            guard let parsedParams = try PropertyListSerialization.propertyList(from: weightsData, format: nil) as? [String: [Float]] else {
+                print("ERROR: Malformed checkpoint weights payload at '\(prodWeightsURL.path)' (expected [String: [Float]] property list).")
+                print("Supply a valid checkpoint directory with: pfcli eval-post-training --checkpoint-dir <path>")
+                exit(1)
+            }
+            paramDict = parsedParams
+        } catch {
+            print("ERROR: Failed to read or parse checkpoint weights at '\(prodWeightsURL.path)': \(error.localizedDescription)")
+            print("Supply a valid checkpoint directory with: pfcli eval-post-training --checkpoint-dir <path>")
+            exit(1)
+        }
         let sha256 = SHA256.hash(data: weightsData).compactMap { String(format: "%02x", $0) }.joined()
-
-        let paramDict = try! PropertyListSerialization.propertyList(from: weightsData, format: nil) as! [String: [Float]]
         var totalFloats = 0
         var hasNaN = false
         for (_, arr) in paramDict {
